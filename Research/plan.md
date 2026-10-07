@@ -7,14 +7,19 @@ Points marked *(to confirm)* are proposals that depend on my availability and on
 ## Purpose and goals
 
 **Topic**
-How people plan and adjust trips on public transport, in two contexts: the daily multimodal commute around Milan (Idea 1) and visiting an unfamiliar city with a personal list of places (Idea 2).
+How people plan and adjust trips on public transport, in two contexts: the daily multimodal commute around Milan.
 
 **Why this study**
-The "Why now" section of [Project.md](../Project.md) is made of assumptions. This study checks them with real users before any design work starts, and gives the evidence to choose which idea to continue with.
+The "Why now" section of [Project.md](../Project.md) is made of assumptions. This study checks them with real users before any design work starts.
+# *(assumptions, to be verified)*
+- Real-time information is split between different operators and apps, so the user has to put it together themselves.
+- Journey planners calculate the route once, at departure, and do not follow the user during the trip to propose an alternative when something changes.
+- Planners optimise mainly for travel time and give little room to personal goals such as crowding, number of changes or walking distance.
+
+**The design challenge is to adapt the route during the trip, according to the goal the user has chosen for that day.**
 
 **Research questions**
 
-Idea 1 — Multimodal commuter
 1. How do commuters plan the trip before leaving, and which tools do they use?
 2. What happens when a delay or disruption hits one leg of the trip? How do they find out, and how do they decide what to do?
 3. Do they have to combine information from several operators and apps, and how much effort does it take?
@@ -26,15 +31,14 @@ For each assumption: confirmed, rejected or still open, with the evidence behind
 
 ## Participants
 
-Sample size: 5 people for each idea.*
+Sample size: 5 people.
 
-**Idea 1 — Multimodal commuter**
 
-Inclusion criteria
-- Works in an office in Milan and commutes at least 3 days a week
+# Inclusion criteria
+- Works in an office in Milan and commutes at least 2 days a week
 - Lives outside the city centre (outskirts or hinterland)
 - Combines at least 2 public transport modes in the same trip (train, metro, bus, tram)
-- Will commute on at least 3 of the days between Day 2 and Day 5
+
 
 Exclusion criteria
 - Commutes only by car, bike or on foot
@@ -46,46 +50,24 @@ Desired mix: different lines and operators (e.g. Trenord, ATM), different trip l
 
 
 **Anonymity**
-Participants are identified by codes in all notes and outputs: C1–C5 for commuters, T1–T5 for tourists. No names or contact details in this repository.
+Participants are identified by codes in all notes and outputs: C1–C5 for commuters
 
 ## Method and procedure
 
-| Method | Idea | What it gives |
-|---|---|---|
-| Review of existing tools | 1 and 2 | What current tools do and do not do (A1–A6) |
-| Commute diary, 3 working days | 1 | What really happens during the trip, noted at the moment |
-| Semi-structured interviews, 30 minutes | 1 and 2 | Behaviours, reasons and workarounds |
-
-**Review of existing tools**
+## **Review of existing tools**
 I use each tool myself on one fixed scenario per idea and note what it does against the assumptions.
-- Idea 1: Google Maps, Moovit, Citymapper, ATM Milano, Trenord. Scenario: a trip from the outskirts of Milan to an office in the centre at rush hour, with at least one change.
-- Idea 2: Google Maps, Citymapper, Tripadvisor, Wanderlog, one ready-made city itinerary. Scenario: 8 points of interest in one day in a city I do not know.
+Google Maps, Moovit, Citymapper, ATM Milano, Trenord. 
+Scenario: a trip from the outskirts of Milan to an office in the centre at rush hour, with at least one change.
 
-**Commute diary (C1–C5)**
-For 3 working days, each commuter sends a short note after every trip, by voice or text message. The prompts are the same every time:
-1. Which route did you take today, and was it the one you planned?
-2. Did anything change during the trip? How did you find out?
-3. What did you do, and which apps did you open?
-4. What mattered most to you today: arriving sooner, less crowding, fewer changes, less walking, or something else?
 
-**Interviews**
+## **Interviews**
 Remote video call or in person, 30 minutes, one participant at a time. Recorded only with consent. No incentive. *(to confirm)*
 
-Commuter interview, after the diary:
-- Walk me through your usual trip, from the door of your home to the office.
-- Tell me about the last time something went wrong during the trip. What did you do, step by step?
-- Follow-up on the events noted in their diary.
-- Which apps or sources do you check, and at which moment of the trip?
-- Are there days when you choose a different route on purpose? Why?
+## **Survey**
 
-Tourist interview, about their last trip:
-- Tell me about the last city you visited. How long did you stay, and how did you move around?
-- How did you decide what to see? Where did you keep the list?
-- How did you decide the order of the visits for a day?
-- Show me, if you can, what you used to plan and to move (apps, maps, notes, saved places).
-- Was there a moment when you lost time or had to give up something you wanted to see? What happened?
 
-**Analysis**
+
+## **Analysis**
 Notes from the diary and the interviews are grouped by theme with an affinity diagram, separately for each idea. Each theme is then linked to the assumptions A1–A7.
 
 ## Logistics

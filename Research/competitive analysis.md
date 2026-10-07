@@ -1,0 +1,106 @@
+## Prompt used
+
+Tool: Claude Code (Claude Opus 5.5), with [Brief.md](../Brief.md) and [Project.md](../Project.md) as input.
+
+```text
+create a new markdown file called competitive analysis.md and write the competitive analysis of existing tools to commute considering Brief.md and Project.md: Google Maps, Moovit, Citymapper, ATM Milano, Trenord. Include in the file the prompt and put it on top of the entire text
+```
+
+---
+
+# Competitive analysis
+
+An analysis of five tools that a commuter around Milan can use today: Google Maps, Moovit, Citymapper, ATM Milano, Trenord.
+It covers Idea 1 of [Brief.md](../Brief.md) (the multimodal commute), as framed in [Project.md](../Project.md).
+
+**Status: desk analysis, not yet tested.**
+This file is based on what is generally known about each app, not on a hands-on test. Apps change often and features differ from city to city, so every cell marked *(to verify)* must be checked during the tool review in [plan.md](plan.md), on the fixed scenario: a trip from the outskirts of Milan to an office in the centre at rush hour, with at least one change.
+
+## What I compare
+
+The criteria come from the three assumptions in the "Why now" section of [Project.md](../Project.md) and from the success scenario.
+
+| Code | Assumption in Project.md | Question for each tool |
+|---|---|---|
+| A1 | Real-time information is split between operators and apps | Does it show real-time data for all the operators of the trip (ATM and Trenord) in one place? |
+| A2 | Planners calculate the route once, at departure | Does it follow the user during the trip and propose an alternative when something changes? |
+| A3 | Planners optimise mainly for travel time | Can the user choose a goal: arrive sooner, avoid crowding, fewer changes, walk less? |
+
+## The five tools
+
+| Tool | Type | Who makes it | Coverage for a Milan commuter |
+|---|---|---|---|
+| Google Maps | General map app with a transit planner | Google | All modes and operators, as far as the operators publish their data |
+| Moovit | Public transport planner | Moovit (Mobileye / Intel group) | All public transport operators in the Milan area |
+| Citymapper | Urban multimodal planner | Citymapper (owned by Via) | Milan area, public transport plus shared bikes, scooters and taxis |
+| ATM Milano | Official operator app | ATM | ATM network: metro, tram, bus. Suburban rail only in part *(to verify)* |
+| Trenord | Official operator app | Trenord | Regional and suburban trains in Lombardy only |
+
+Two groups appear: three **aggregators** (Google Maps, Moovit, Citymapper) that cover the whole trip, and two **operator apps** (ATM Milano, Trenord) that cover only their own network but own the data and the tickets.
+
+## Comparison against the assumptions
+
+| Tool | A1 — real time in one place | A2 — follows the trip and re-plans | A3 — personal goal |
+|---|---|---|---|
+| Google Maps | Partial. Real-time departures depend on the feed of each operator; Trenord delays may be missing or late *(to verify)* | Weak. Step-by-step guidance and alerts to get off, but no automatic new route when a connection is missed *(to verify)* | Partial. Options for fewer transfers, less walking and preferred modes. Crowding is shown as information, not as a goal |
+| Moovit | Partial to good. Real-time arrivals and service alerts for several operators, plus reports from users *(to verify for Trenord)* | Partial. "Live Directions" follows the trip with get-off alerts; re-planning is started by the user *(to verify)* | Partial. Least walking, fewest transfers, choice of modes. No crowding goal *(to verify)* |
+| Citymapper | Partial to good. Real-time departures and disruption notices in the route results *(to verify for Trenord)* | Best of the five. "Go" mode follows the trip and can suggest a new route when the user is off plan or late *(to verify how it reacts to a delayed train)* | Partial. Route types such as fast, simple (fewer changes), less walking. No crowding goal *(to verify)* |
+| ATM Milano | Only ATM. Waiting times at stops and line status; no train delays | No. Planner gives a route at departure; news on disruptions is separate from the planned trip | Weak. Few route options *(to verify)* |
+| Trenord | Only Trenord. Real-time train status and delay, notifications on chosen trains or lines | No re-planning. It tells the user the train is late but does not say what to do next | Weak. Search by time. May show how full a train is expected to be *(to verify)* |
+
+## Tool by tool
+
+### Google Maps
+
+- **Strengths:** already on almost every phone; one planner for walking, public transport, car and bike; route options (fewer transfers, less walking, preferred modes); shows how crowded a line usually is where data exists.
+- **Weaknesses:** the quality of real-time data depends on what each operator publishes; the transit route is calculated at departure and the user has to search again after a missed connection; the goal is set in a filter, not remembered as "the goal of today".
+- **For the commuter in Project.md:** good for planning before leaving, weak in the moment when the train is late.
+
+### Moovit
+
+- **Strengths:** built only for public transport; wide coverage of local operators; real-time arrivals, service alerts and user reports; Live Directions with get-off alerts; favourite lines with notifications.
+- **Weaknesses:** advertising in the free version; alerts are about lines, not about the effect on *this* trip and *this* connection; re-planning is manual.
+- **For the commuter in Project.md:** it tells them something is wrong, but they still have to work out the alternative.
+
+### Citymapper
+
+- **Strengths:** the clearest comparison of route types; "Go" mode follows the trip leg by leg; includes shared bikes, scooters and taxis as part of a mixed route; detailed guidance (where to board, which exit).
+- **Weaknesses:** designed for moving inside the city, so coverage and real-time data for trains from the hinterland need checking; the route type is chosen per search, with no crowding goal.
+- **For the commuter in Project.md:** the closest existing tool to the design challenge, and the main reference to study.
+
+### ATM Milano
+
+- **Strengths:** official source for metro, tram and bus; waiting times at stops; line status; tickets and season passes in the same app.
+- **Weaknesses:** limited to the ATM network, so the train leg of the commute is missing or incomplete; disruption news is a list the user has to read and interpret; little choice of goal.
+- **For the commuter in Project.md:** needed for tickets and for the city leg, but it only covers half of the trip.
+
+### Trenord
+
+- **Strengths:** official source for train delays, cancellations and platform; notifications on chosen trains or lines; tickets and passes.
+- **Weaknesses:** limited to trains; when the train is late the app stops at the information and gives no alternative with metro, bus or tram; nothing links the delay to the next connection.
+- **For the commuter in Project.md:** the first place where they learn about the delay, and the place where the problem in the success scenario starts.
+
+## What this means for the project
+
+1. **A1 looks partly confirmed.** The aggregators bring operators together, but the most reliable real-time data and the tickets stay in the operator apps. A commuter with a train + metro trip probably uses at least two apps. The interviews should check how many, and in which order.
+2. **A2 looks confirmed for four tools out of five.** Only Citymapper follows the trip in a way that is close to re-planning. No tool seems to warn the user *before* the connection is missed and propose an alternative for the rest of the trip. This is the gap described in the success scenario.
+3. **A3 looks partly confirmed.** Fewer changes and less walking exist as filters in the aggregators. Avoiding crowding is not a goal the user can choose in any of them, and no tool keeps the goal active when the route changes during the trip.
+
+# # **Opportunity.** 
+**The space that none of the five tools covers is the combination of the three points: one view of the whole trip across ATM and Trenord, an alert tied to the user's next connection, and an alternative that still respects the goal chosen for that day. This matches the design challenge in [Project.md](../Project.md).**
+
+# **Risks to keep in mind.**
+- The aggregators already have the users and the data; a new feature from Google Maps or Citymapper could close part of the gap.
+- The solution depends on real-time data from ATM and Trenord, and on crowding data that may not be available.
+- Commuters know their route well and may already have their own "plan B", so the value has to be clear in the few minutes when something goes wrong.
+
+## To verify in the hands-on review
+
+- [ ] For each aggregator: are Trenord delays shown in real time on the scenario trip?
+- [ ] For each tool: what happens on screen when a leg is delayed and the connection is missed?
+- [ ] Which goals can be chosen, where in the interface, and are they remembered?
+- [ ] Is crowding shown, for which modes, and can it change the route proposed?
+- [ ] Does the ATM Milano planner include the suburban train lines?
+- [ ] How many apps and how many taps are needed to get from "my train is late" to "this is my new route"?
+
+After the review, replace each *(to verify)* with what was observed and update the three conclusions above.
