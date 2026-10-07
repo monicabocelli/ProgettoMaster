@@ -15,8 +15,9 @@ The "Why now" section of [Project.md](../Project.md) is made of assumptions. Thi
 - Real-time information is split between different operators and apps, so the user has to put it together themselves.
 - Journey planners calculate the route once, at departure, and do not follow the user during the trip to propose an alternative when something changes.
 - Planners optimise mainly for travel time and give little room to personal goals such as crowding, number of changes or walking distance.
+- Accessibility information (step-free access, lifts in service, accessible vehicles, assistance) is incomplete and split between operators, and planners do not treat it as a requirement for the whole trip, so a person with a disability has to check each leg and each change themselves.
 
-**The design challenge is to adapt the route during the trip, according to the goal the user has chosen for that day.**
+**The design challenge is to adapt the route during the trip, according to the goal the user has chosen for that day and to their accessibility needs.**
 
 **Research questions**
 
@@ -24,58 +25,59 @@ The "Why now" section of [Project.md](../Project.md) is made of assumptions. Thi
 2. What happens when a delay or disruption hits one leg of the trip? How do they find out, and how do they decide what to do?
 3. Do they have to combine information from several operators and apps, and how much effort does it take?
 4. Does their goal change from day to day (arrive sooner, avoid crowding, fewer changes, walk less), and do current tools support it?
+5. How do commuters with a disability find a combination of transport modes that is accessible from start to end, and what do they do when a disruption forces them to change it?
 
 
 **Outcome**
 For each assumption: confirmed, rejected or still open, with the evidence behind it. From this, a decision on which idea to continue with and an updated [Project.md](../Project.md).
 
 
-## Method and procedure
+# Method and procedure
 
 ## **Competitive analysis**
-Create a competitive analysis comparing existing tools with strengths and weeknesses section
+Create a competitive analysis comparing existing tools for commuters following the research assumptions with strengths and weeknesses section.
 
 ## **Interviews**
 Remote video call or in person, 30 minutes, one participant at a time. Recorded only with consent. No incentive.
 
-Sample size: 5 people.
+### Sample size: 5 people
+Participants are identified by codes in all notes and outputs: C1–C5 for commuters
+C1 - 08/10 - 14:30 - Remote
+C2 - 08/10 - 18:00 - Remote
+C3 - 09/10 - 9:30 - Remote
+C4 - 
+C5 -
 
-# Inclusion criteria
+#### Inclusion criteria
 - Works in an office in Milan and commutes at least 2 days a week
 - Lives outside the city centre (outskirts or hinterland)
 - Combines at least 2 public transport modes in the same trip (train, metro, bus, tram)
 
-Exclusion criteria
+#### Exclusion criteria
 - Commutes only by car, bike or on foot
 - Uses a single direct line with no changes
 - Works for a transport operator or a mobility app
 
-Desired mix: different lines and operators (e.g. Trenord, ATM), different trip lengths, at least one person with a change between train and metro.
-**Anonymity**
-Participants are identified by codes in all notes and outputs: C1–C5 for commuters
-## Logistics
+**Desired mix: different lines and operators (e.g. Trenord, ATM), different trip lengths, at least one person with a change between train and metro, at least one person with a disability that affects how they travel (for example reduced mobility or a visual impairment) *(to confirm)*.**
 
-Researcher and facilitator: Monica Bocelli. Day 1 should be a Monday, so that the diary falls on working days. Dates *(to confirm)*.
+
 
 | Day | Activity | Output |
 |---|---|---|
-| 1 | Write screener, consent form and guides. Send the screener and recruit. Start the tool review. Brief the commuters on the diary. | Documents ready, participants confirmed |
-| 2 | Commute diary, day 1. Finish the tool review. Tourist interviews T1–T2. | Tool review notes |
-| 3 | Commute diary, day 2. Tourist interviews T3–T5. | Tourist interview notes |
-| 4 | Commute diary, day 3. First reading of the tourist notes. | Diary entries complete |
-| 5 | Commuter interviews C1–C5. | Commuter interview notes |
-| 6 | Affinity diagram for each idea. Link themes to the assumptions. | Themes and evidence |
-| 7 | Write the findings. Update Project.md. Update this plan with what really happened. | Findings, decision on the idea |
+| 1 | Make competitive analysis, write interview script and recruit. Try TypeWhisper. | Competitive analysis and script interview done and tool used |
+| 2 | Commuters interviews C1 and C2. | Extract the audio file and store in Raw Docs and collect notes|
+| 3 | Commuters interviews C3. | Extract the audio file and store in Raw Docs and collect notes|
+| 4 | Commuters interviews C4 and C5. | Extract the audio file and store in Raw Docs and collect notes |
+| 5 | Link themes to the assumptions. | Themes and evidence |
+| 6 | Write the findings. Update Project.md. Update this plan with what really happened. | Findings, decision on the idea |
 
-Tools and supplies: video call tool with recording, messaging app for the diary, a spreadsheet or board for the affinity diagram, phone with the apps to review installed.
 
 ## Relevant documents
 
 To be created on Day 1 in this folder:
 - `screener.md` — screening questions for both groups
-- `consent.md` — consent form for the interviews, the recording and the diary
+- `consent.md` — consent form for the interviews and the recording 
 - `interview-guide-commuter.md` — includes the diary prompts
-- `interview-guide-tourist.md`
 - `tool-review.md` — notes from the review of existing tools
 - `findings.md` — written on Day 7
 
