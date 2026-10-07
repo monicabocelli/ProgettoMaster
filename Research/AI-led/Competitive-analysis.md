@@ -39,7 +39,6 @@ Fewer changes and less walking exist as filters; avoiding crowding is not a sele
 ## Accessibility information incomplete and split: looks partly confirmed.
 Google Maps and Moovit offer a wheelchair-accessible route option, but lift status and assistance stay with ATM and Trenord, and no tool seems to keep accessibility as a requirement when the route changes during the trip.
 
-It also has a strengths and weaknesses section per tool, plus the opportunity and risks for the project.
 
 
 ## The five tools
@@ -71,15 +70,15 @@ On accessibility, two gaps appear across the five tools. Accessibility is a filt
 ### Google Maps
 
 - **Strengths:** already on almost every phone; one planner for walking, public transport, car and bike; route options (fewer transfers, less walking, preferred modes); shows how crowded a line usually is where data exists.
-- **Weaknesses:** the quality of real-time data depends on what each operator publishes; the transit route is calculated at departure and the user has to search again after a missed connection; the goal is set in a filter, not remembered as "the goal of today".
-- **Accessibility:** a "wheelchair accessible" route option exists, but it depends on the data each operator publishes and does not know if a lift is out of service today *(to verify for Milan)*.
+- **Weaknesses:** the quality of real-time data depends on what each operator publishes and alerts about temperature, crowding, accessibility depends on published content from commuters; the transit route is calculated at departure and the user has to search again after a missed connection; the goal is set in a filter, not remembered as "the goal of today".
+- **Accessibility:** a "wheelchair accessible" route option exists, but it depends on the data each operator publishes and does not know if a lift is out of service today.
 - **For the commuter in Project.md:** good for planning before leaving, weak in the moment when the train is late.
 
 ### Moovit
 
 - **Strengths:** built only for public transport; wide coverage of local operators; real-time arrivals, service alerts and user reports; Live Directions with get-off alerts; favourite lines with notifications.
 - **Weaknesses:** advertising in the free version; alerts are about lines, not about the effect on *this* trip and *this* connection; re-planning is manual.
-- **Accessibility:** wheelchair-accessible route option and good screen reader support; station accessibility only where the operator provides it *(to verify for Milan)*.
+- **Accessibility:** wheelchair-accessible route option and good screen reader support; station accessibility only where the operator provides it.
 - **For the commuter in Project.md:** it tells them something is wrong, but they still have to work out the alternative.
 
 ### Citymapper
@@ -113,7 +112,7 @@ On accessibility, two gaps appear across the five tools. Accessibility is a filt
 
 4. **A4 looks partly confirmed.** Google Maps and Moovit offer a wheelchair-accessible route option, so accessibility is not ignored. But lift status and assistance stay in the ATM and Trenord sources, a lift out of service is not treated as a disruption, and no tool seems to keep accessibility as a requirement when the route changes during the trip. A person with a disability probably still has to check each leg and each change themselves. **The interviews should check this with at least one commuter with a disability, as in the desired mix of [plan.md](plan.md) (research question 5).**
 
-# # **Opportunity.** 
+# **Opportunity.** 
 **The space that none of the five tools covers is the combination of the four points: one view of the whole trip across ATM and Trenord, an alert tied to the user's next connection, an alternative that still respects the goal chosen for that day, and a route that stays accessible on every leg when it changes. This matches the design challenge in [Project.md](../Project.md).**
 
 # **Risks to keep in mind.**
@@ -124,7 +123,7 @@ On accessibility, two gaps appear across the five tools. Accessibility is a filt
 
 ## To verify in the hands-on review
 
-- [ ] For each aggregator: are Trenord delays shown in real time on the scenario trip?
+- [ ] For each aggregator: are Trenord delays shown in real time on the scenario trip? 
 - [ ] For each tool: what happens on screen when a leg is delayed and the connection is missed?
 - [ ] Which goals can be chosen, where in the interface, and are they remembered?
 - [ ] Is crowding shown, for which modes, and can it change the route proposed?
