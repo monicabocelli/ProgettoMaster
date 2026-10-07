@@ -6,7 +6,8 @@ Tool: Claude Code (Claude Opus 5.5), with [plan.md](plan.md) as input.
 considering the plan.md file, create a new mardown file called script.md with a script for an interview of 30 minutes. Include the prompt on top of the text
 ```
 
----
+c
+
 
 # Interview script — commuters
 

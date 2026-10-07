@@ -65,11 +65,10 @@ C5 -
 | Day | Activity | Output |
 |---|---|---|
 | 1 | Make competitive analysis, write interview script and recruit. Try TypeWhisper. | Competitive analysis and script interview done and tool used |
-| 2 | Commuters interviews C1 and C2. | Extract the audio file and store in Raw Docs and collect notes|
-| 3 | Commuters interviews C3. | Extract the audio file and store in Raw Docs and collect notes|
-| 4 | Commuters interviews C4 and C5. | Extract the audio file and store in Raw Docs and collect notes |
-| 5 | Link themes to the assumptions. | Themes and evidence |
-| 6 | Write the findings. Update Project.md. Update this plan with what really happened. | Findings, decision on the idea |
+| 2 | Commuters interviews C1 and C2. | transcript and derived note |
+| 3 | Commuters interviews C3. | transcript and derived note |
+| 4 | Commuters interviews C4 and C5. | transcript and derived note |
+| 5 | Collect insights and evidences from competitie analysis and interview ntes.Update Project.md. Update this plan with what really happened. | Findings, decision on the idea |
 
 
 ## Relevant documents
