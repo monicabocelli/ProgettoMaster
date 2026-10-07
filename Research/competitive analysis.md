@@ -25,6 +25,19 @@ The criteria come from the three assumptions in the "Why now" section of [Projec
 | A1 | Real-time information is split between operators and apps | Does it show real-time data for all the operators of the trip (ATM and Trenord) in one place? |
 | A2 | Planners calculate the route once, at departure | Does it follow the user during the trip and propose an alternative when something changes? |
 | A3 | Planners optimise mainly for travel time | Can the user choose a goal: arrive sooner, avoid crowding, fewer changes, walk less? |
+| ACC | Not in Project.md — added criterion | Does it give information for people with disabilities (step-free routes, lifts, assistance, screen reader support)? |
+
+# Summary
+The analysis compares each tool against the three "Why now" assumptions in Project.md:
+
+## Real-time information in one place: looks partly confirmed. 
+Google Maps, Moovit and Citymapper cover the whole trip, but the most reliable delay data and the tickets stay in the ATM and Trenord apps.
+## Route calculated once at departure: looks confirmed for four of the five.
+ Citymapper's "Go" mode is the closest to re-planning during the trip; none seems to warn before a connection is missed and propose an alternative.
+## Optimised mainly for time: looks partly confirmed. 
+Fewer changes and less walking exist as filters; avoiding crowding is not a selectable goal in any of them.
+It also has a strengths and weaknesses section per tool, plus the opportunity and risks for the project.
+
 
 ## The five tools
 
@@ -40,13 +53,15 @@ Two groups appear: three **aggregators** (Google Maps, Moovit, Citymapper) that 
 
 ## Comparison against the assumptions
 
-| Tool | A1 — real time in one place | A2 — follows the trip and re-plans | A3 — personal goal |
-|---|---|---|---|
-| Google Maps | Partial. Real-time departures depend on the feed of each operator; Trenord delays may be missing or late *(to verify)* | Weak. Step-by-step guidance and alerts to get off, but no automatic new route when a connection is missed *(to verify)* | Partial. Options for fewer transfers, less walking and preferred modes. Crowding is shown as information, not as a goal |
-| Moovit | Partial to good. Real-time arrivals and service alerts for several operators, plus reports from users *(to verify for Trenord)* | Partial. "Live Directions" follows the trip with get-off alerts; re-planning is started by the user *(to verify)* | Partial. Least walking, fewest transfers, choice of modes. No crowding goal *(to verify)* |
-| Citymapper | Partial to good. Real-time departures and disruption notices in the route results *(to verify for Trenord)* | Best of the five. "Go" mode follows the trip and can suggest a new route when the user is off plan or late *(to verify how it reacts to a delayed train)* | Partial. Route types such as fast, simple (fewer changes), less walking. No crowding goal *(to verify)* |
-| ATM Milano | Only ATM. Waiting times at stops and line status; no train delays | No. Planner gives a route at departure; news on disruptions is separate from the planned trip | Weak. Few route options *(to verify)* |
-| Trenord | Only Trenord. Real-time train status and delay, notifications on chosen trains or lines | No re-planning. It tells the user the train is late but does not say what to do next | Weak. Search by time. May show how full a train is expected to be *(to verify)* |
+| Tool | A1 — real time in one place | A2 — follows the trip and re-plans | A3 — personal goal | ACC — accessibility |
+|---|---|---|---|---|
+| Google Maps | Partial. Real-time departures depend on the feed of each operator; Trenord delays may be missing or late *(to verify)* | Weak. Step-by-step guidance and alerts to get off, but no automatic new route when a connection is missed *(to verify)* | Partial. Options for fewer transfers, less walking and preferred modes. Crowding is shown as information, not as a goal | Partial. "Wheelchair accessible" route option and accessibility details for places, such as a step-free entrance. Works with screen readers *(to verify for Milan)* |
+| Moovit | Partial to good. Real-time arrivals and service alerts for several operators, plus reports from users *(to verify for Trenord)* | Partial. "Live Directions" follows the trip with get-off alerts; re-planning is started by the user *(to verify)* | Partial. Least walking, fewest transfers, choice of modes. No crowding goal *(to verify)* | Partial. Wheelchair-accessible route option and station accessibility where the operator provides it. Good screen reader support *(to verify for Milan)* |
+| Citymapper | Partial to good. Real-time departures and disruption notices in the route results *(to verify for Trenord)* | Best of the five. "Go" mode follows the trip and can suggest a new route when the user is off plan or late *(to verify how it reacts to a delayed train)* | Partial. Route types such as fast, simple (fewer changes), less walking. No crowding goal *(to verify)* | Unclear. Step-free route option in some cities *(to verify if available for Milan)* |
+| ATM Milano | Only ATM. Waiting times at stops and line status; no train delays | No. Planner gives a route at departure; news on disruptions is separate from the planned trip | Weak. Few route options *(to verify)* | Partial. Accessible metro stations and lifts, including lifts out of service *(to verify what is in the app and what is only on the website)* |
+| Trenord | Only Trenord. Real-time train status and delay, notifications on chosen trains or lines | No re-planning. It tells the user the train is late but does not say what to do next | Weak. Search by time. May show how full a train is expected to be *(to verify)* | Partial. Accessible stations and trains; assistance for reduced mobility to be booked in advance *(to verify if possible in the app)* |
+
+On accessibility, two gaps appear across the five tools. Accessibility is a filter set before the search, not a requirement that stays active when the route changes during the trip. And a lift out of service is not treated as a disruption that triggers a new route. Needs other than reduced mobility (visual, hearing, cognitive) are covered mainly by the accessibility features of the phone, not by specific route information.
 
 ## Tool by tool
 
@@ -82,8 +97,10 @@ Two groups appear: three **aggregators** (Google Maps, Moovit, Citymapper) that 
 
 ## What this means for the project
 
-1. **A1 looks partly confirmed.** The aggregators bring operators together, but the most reliable real-time data and the tickets stay in the operator apps. A commuter with a train + metro trip probably uses at least two apps. The interviews should check how many, and in which order.
-2. **A2 looks confirmed for four tools out of five.** Only Citymapper follows the trip in a way that is close to re-planning. No tool seems to warn the user *before* the connection is missed and propose an alternative for the rest of the trip. This is the gap described in the success scenario.
+1. **A1 looks partly confirmed.** The aggregators bring operators together, but the most reliable real-time data and the tickets stay in the operator apps. A commuter with a train + metro trip probably uses at least two apps. **### The interviews should check how many, and in which order.**
+
+2. **A2 looks confirmed for four tools out of five.** Only Citymapper follows the trip in a way that is close to re-planning. **No tool seems to warn the user *before* the connection is missed and propose an alternative for the rest of the trip. This is the gap described in the success scenario.**
+
 3. **A3 looks partly confirmed.** Fewer changes and less walking exist as filters in the aggregators. Avoiding crowding is not a goal the user can choose in any of them, and no tool keeps the goal active when the route changes during the trip.
 
 # # **Opportunity.** 
@@ -102,5 +119,10 @@ Two groups appear: three **aggregators** (Google Maps, Moovit, Citymapper) that 
 - [ ] Is crowding shown, for which modes, and can it change the route proposed?
 - [ ] Does the ATM Milano planner include the suburban train lines?
 - [ ] How many apps and how many taps are needed to get from "my train is late" to "this is my new route"?
+- [ ] Accessibility: does each tool offer a step-free or wheelchair-accessible route on the scenario trip, and where is the option in the interface?
+- [ ] Accessibility: is lift status shown (ATM metro, Trenord stations), and does a lift out of service change the route proposed?
+- [ ] Accessibility: can assistance for reduced mobility be requested inside the Trenord app?
+- [ ] Accessibility: does the step-free requirement stay active when the route is re-planned during the trip?
+- [ ] Accessibility: can the main flow (search a route, read a delay) be completed with a screen reader (VoiceOver or TalkBack)?
 
 After the review, replace each *(to verify)* with what was observed and update the three conclusions above.

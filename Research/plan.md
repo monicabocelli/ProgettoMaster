@@ -29,16 +29,21 @@ The "Why now" section of [Project.md](../Project.md) is made of assumptions. Thi
 **Outcome**
 For each assumption: confirmed, rejected or still open, with the evidence behind it. From this, a decision on which idea to continue with and an updated [Project.md](../Project.md).
 
-## Participants
+
+## Method and procedure
+
+## **Competitive analysis**
+Create a competitive analysis comparing existing tools with strengths and weeknesses section
+
+## **Interviews**
+Remote video call or in person, 30 minutes, one participant at a time. Recorded only with consent. No incentive.
 
 Sample size: 5 people.
-
 
 # Inclusion criteria
 - Works in an office in Milan and commutes at least 2 days a week
 - Lives outside the city centre (outskirts or hinterland)
 - Combines at least 2 public transport modes in the same trip (train, metro, bus, tram)
-
 
 Exclusion criteria
 - Commutes only by car, bike or on foot
@@ -46,30 +51,8 @@ Exclusion criteria
 - Works for a transport operator or a mobility app
 
 Desired mix: different lines and operators (e.g. Trenord, ATM), different trip lengths, at least one person with a change between train and metro.
-
-
-
 **Anonymity**
 Participants are identified by codes in all notes and outputs: C1–C5 for commuters
-
-## Method and procedure
-
-## **Review of existing tools**
-I use each tool myself on one fixed scenario per idea and note what it does against the assumptions.
-Google Maps, Moovit, Citymapper, ATM Milano, Trenord. 
-Scenario: a trip from the outskirts of Milan to an office in the centre at rush hour, with at least one change.
-
-
-## **Interviews**
-Remote video call or in person, 30 minutes, one participant at a time. Recorded only with consent. No incentive. *(to confirm)*
-
-## **Survey**
-
-
-
-## **Analysis**
-Notes from the diary and the interviews are grouped by theme with an affinity diagram, separately for each idea. Each theme is then linked to the assumptions A1–A7.
-
 ## Logistics
 
 Researcher and facilitator: Monica Bocelli. Day 1 should be a Monday, so that the diary falls on working days. Dates *(to confirm)*.
