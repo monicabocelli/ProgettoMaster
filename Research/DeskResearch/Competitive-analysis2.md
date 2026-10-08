@@ -21,12 +21,12 @@ This file is based on what is generally known about each app, not on a hands-on 
 The criteria come from the four assumptions in the "Why now" section of [Project2.md](../../Project2.md) and from the success scenario.
 The codes are B1–B4, to keep them separate from the A1–A4 codes of the first analysis in [Competitive-analysis.md](Competitive-analysis.md).
 
-| Code | Assumption in Project2.md | Question for each tool |
+****# | Code | Assumption in Project2.md | Question for each tool |
 |---|---|---|
 | B1 | Planners calculate the route once, at departure, and do not follow the user during the trip | Does it follow the trip after departure and notice that a connection is at risk? |
 | B2 | Real-time information is split between operators and apps | Does it show real-time delays for all the operators of the trip (ATM and Trenord) in one place? |
 | B3 | Delay notifications describe the single service, not the consequence for the user's trip | When a leg is late, does it tell the user what this means for the next connection and for the arrival time? |
-| B4 | The alternatives are not offered: the user has to start a new search | Does it propose an alternative by itself, from where the user is, before the connection is missed? |
+| B4 | The alternatives are not offered: the user has to start a new search | Does it propose an alternative by itself, from where the user is, before the connection is missed? |****
 
 # Summary
 The analysis compares each tool against the four "Why now" assumptions in Project2.md:
