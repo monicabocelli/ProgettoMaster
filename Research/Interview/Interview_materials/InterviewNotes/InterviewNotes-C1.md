@@ -1,26 +1,3 @@
-# Dopo l'intervista
-
-## Entro 15 minuti, scrivere le tre cose che mi hanno sorpreso di più, finché sono fresche.
-- utilizzo di una sola app anche se prende anche la metro (solo Trenord)
-calcolo mentale dei tempi e coincidenze per partenza treno
-senso di frustrazione e disagio per non sapere quando arriverà a destinazione 
-senso di inaffidabilità delle informazioni comunicate
-non riuscire a salire sul mezzo a causa dell’affollamento
-
-## Salvare gli appunti con il codice del partecipante, la data e l'ora.
-C1-0810-14:30
-
-## Per ogni ipotesi (B1, B2, B3, B4), segnare che cosa ha detto questa intervista: la sostiene, la contraddice o non dice niente.
-| B1 | No, non usa pianificatore, conosce a memoria il tragitto
-| B2 | Sì, informazioni frammentate anche tra app e tabellone
-| B3 | No, non vede/riceve notifiche
-| B4 | Non vengono proposte alternative, attende il mezzo successivo
-
-## Scrivere l'ordine delle app e delle fonti usate durante il ritardo come una sequenza semplice (per esempio: tabellone → app 1 → app 2).
-
-Andata: App Trenord > Tabellone 
-Ritorno: Tabellone ATM > Tabellone Trenord
-
 # Note
 
 ## Riepilogo
@@ -53,3 +30,27 @@ Subire disservizi e ritardi comporta per C1 un accumulo di tempo perso che si ri
 
 ### Strategie alternative e considerazioni sui disservizi 
 Quando le previsioni ferroviarie o le condizioni meteorologiche (come temporali notturni) fanno presagire problemi, C1 adotta una soluzione di riserva optando per l'utilizzo dell'automobile o di una linea metropolitana esclusiva (00:17:12). Interrogata sui miglioramenti auspicabili, C1 richiede informazioni sui ritardi molto più chiare e affidabili, prive di stime di minutaggio imprecise o soggette a continue variazioni (00:19:51). L'esperienza complessiva viene definita frustrante a causa della totale incertezza sugli orari di arrivo (00:21:10).
+
+## Le tre cose che mi hanno sorpreso di più
+- senso di frustrazione e disagio per non sapere quando arriverà a destinazione 
+- senso di inaffidabilità delle informazioni comunicate
+- non riuscire a salire sul mezzo a causa dell’affollamento
+
+## Per ogni ipotesi (B1, B2, B3, B4), segnare che cosa ha detto questa intervista: la sostiene, la contraddice o non dice niente.
+
+| B1 | I pianificatori calcolano il percorso una sola volta, alla partenza, e non monitorano l'utente durante il viaggio | Non usa pianificatore, conosce a memoria il tragitto
+| B2 | Le informazioni in tempo reale sono frammentate tra diversi operatori e app | Si riscontrano incongurenze tra l'informazione presente in app e l'informazione nel tabellone della stazione
+| B3 | Le notifiche di ritardo riguardano il singolo servizio, non le conseguenze per il viaggio dell'utente | Non vengono fornite informazioni sulle ripercussioni per la coincidenza successiva e neanche un ricalcolo degli orari
+| B4 | Non vengono proposte alternative: l'utente deve avviare una nuova ricerca | | B1 | I pianificatori calcolano il percorso una sola volta, alla partenza, e non monitorano l'utente durante il viaggio | Non viene monitorato il percorso
+| B2 | Le informazioni in tempo reale sono frammentate tra diversi operatori e app | informazioni frammentate anche tra app e tabellone
+| B3 | Le notifiche di ritardo riguardano il singolo servizio, non le conseguenze per il viaggio dell'utente | No, non vede/riceve notifiche
+| B4 | Non vengono proposte alternative: l'utente deve avviare una nuova ricerca |
+| B1 | No, non usa pianificatore, conosce a memoria il tragitto
+| B2 | Sì, informazioni frammentate anche tra app e tabellone
+| B3 | No, non vede/riceve notifiche
+| B4 | Non vengono proposte alternative, attende il mezzo successivo
+
+## Scrivere l'ordine delle app e delle fonti usate durante il ritardo come una sequenza semplice (per esempio: tabellone → app 1 → app 2).
+
+Andata: App Trenord > Tabellone 
+Ritorno: Tabellone ATM > Tabellone Trenord

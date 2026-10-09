@@ -1,24 +1,3 @@
-# Dopo l'intervista
-
-## Entro 15 minuti, scrivere le tre cose che mi hanno sorpreso di più, finché sono fresche.
-- Vuoto di informazioni sulle linee di autobus fuori Milano
-- Conoscenza di tutti i treni e coincidenze con mezzi diversi per arrivare vicino a dove abita
-- Valutazione estemporanea se andare con tram/navetta o a piedi in stazione in base al tempo di attesa 
-
-## Per ogni ipotesi (B1, B2, B3, B4), segnare che cosa ha detto questa intervista: la sostiene, la contraddice o non dice niente.
-
-| B1 | No
-| B2 | No
-| B3 | No 
-| B4 | Non in app, suggerimento tramite voce assistenza o tabellone di autobus alternativi in stazione 
-
-
-## Scrivere l'ordine delle app e delle fonti usate durante il ritardo come una sequenza semplice (per esempio: tabellone → app 1 → app 2).
-
-Andata: Trenord → tabellone/voce assistenza
-Ritorno: Trenord → tabellone/voce assistenza
-
-
 # Note
 
 ## Riepilogo
@@ -58,3 +37,23 @@ C3 subisce ritardi minori di circa mezz'ora un paio di volte al mese, mentre rit
 
 ### Conclusioni e chiusura dell'intervista 
 monica bocelli ringrazia C3 per la disponibilità e la conclusione dell'intervista, concordando sulla possibilità di un contatto futuro in caso di eventuali dubbi sugli appunti presi (00:25:44).
+
+## Le tre cose che mi hanno sorpreso di più
+- Vuoto di informazioni sulle linee di autobus fuori Milano
+- Conoscenza di tutti i treni e coincidenze con mezzi diversi per arrivare vicino a dove abita
+- Valutazione estemporanea se andare con tram/navetta o a piedi in stazione in base al tempo di attesa 
+
+## Per ogni ipotesi (B1, B2, B3, B4), segnare che cosa ha detto questa intervista: la sostiene, la contraddice o non dice niente.
+
+| Code | Assumption in Project2.md | Insight from interview | 
+
+| B1 | I pianificatori calcolano il percorso una sola volta, alla partenza, e non monitorano l'utente durante il viaggio | Non viene monitorato il percorso, verifica solo lo stato del treno prima di prenderlo per sapere quando uscire di casa
+| B2 | Le informazioni in tempo reale sono frammentate tra diversi operatori e app | Si riscontrano incongurenze tra l'informazione presente in app e l'informazione nel tabellone della stazione
+| B3 | Le notifiche di ritardo riguardano il singolo servizio, non le conseguenze per il viaggio dell'utente | Non vengono fornite informazioni sulle ripercussioni per la coincidenza successiva e neanche un ricalcolo degli orari
+| B4 | Non vengono proposte alternative: l'utente deve avviare una nuova ricerca | Non in app, riceve suggerimento per alternativa tramite voce assistenza o tabellone riguardo a autobus alternativi da prendere vicino alla stazione 
+
+
+## Scrivere l'ordine delle app e delle fonti usate durante il ritardo come una sequenza semplice (per esempio: tabellone → app 1 → app 2).
+
+Andata: Trenord → tabellone/voce assistenza
+Ritorno: Trenord → tabellone/voce assistenza
