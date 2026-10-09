@@ -65,10 +65,10 @@ C2 conclude spiegando che utilizza Google Maps solo come extrema ratio per tragi
 
 ## Per ogni ipotesi (B1, B2, B3, B4), segnare che cosa ha detto questa intervista: la sostiene, la contraddice o non dice niente.
 
-| B1 | I pianificatori calcolano il percorso una sola volta, alla partenza, e non monitorano l'utente durante il viaggio | Non viene monitorato il percorso
-| B2 | Le informazioni in tempo reale sono frammentate tra diversi operatori e app | Si riscontrano incongurenze tra l'informazione presente in app e l'informazione nel tabellone della stazione
+| B1 | I pianificatori calcolano il percorso una sola volta, alla partenza, e non monitorano l'utente durante il viaggio | Non viene monitorato il percorso nel suo complessivo
+| B2 | Le informazioni in tempo reale sono frammentate tra diversi operatori e app | Si riscontrano incongurenze tra l'informazione presente in app e l'informazione nel tabellone della stazione. In certi casi sono addirittura assenti.
 | B3 | Le notifiche di ritardo riguardano il singolo servizio, non le conseguenze per il viaggio dell'utente | Non vengono fornite informazioni sulle ripercussioni per la coincidenza successiva e neanche un ricalcolo degli orari
-| B4 | Non vengono proposte alternative: l'utente deve avviare una nuova ricerca | No 
+| B4 | Non vengono proposte alternative: l'utente deve avviare una nuova ricerca | Cerca alternative con Google Maps, non con App Trenord
 
 
 ## Scrivere l'ordine delle app e delle fonti usate durante il ritardo come una sequenza semplice (per esempio: tabellone → app 1 → app 2).
