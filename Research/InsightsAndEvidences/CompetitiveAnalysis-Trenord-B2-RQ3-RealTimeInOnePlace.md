@@ -1,0 +1,44 @@
+| Field | Value |
+|---|---|
+| Source | [Competitive-analysis2.md](../DeskResearch/Competitive-analysis2.md) |
+| Date | 2026-10-08 |
+| Channel | Desk research |
+| Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
+| Confidence | Medium — it follows from the app being the operator's app; not observed on the scenario trip |
+| Tags | competitive-analysis, trenord, operator-app, B2, RQ3, real-time, train-delays, cancellations, platform, own-network-only, tickets |
+| Subject | Trenord — official operator app (regional and suburban trains in Lombardy) |
+| Assumption | B2 — Real-time information is split between operators and apps |
+| Research question | RQ3 — Do they have to combine information from several operators and apps? (tool side) |
+| Reading | Supports — official real-time data, for trains only |
+
+# Trenord — B2, real time in one place
+
+## Answer from the source: only Trenord
+
+> "Real-time train status and delay, notifications on chosen trains or lines"
+
+Source: comparison table, row Trenord, column B2.
+
+## The official source for the train leg
+
+Trenord is the "official source for train delays, cancellations and platform". It owns the data that the aggregators may show late or not at all.
+
+Source: "Tool by tool", Trenord, strengths; comparison table, row Google Maps.
+
+## Nothing about the city leg
+
+The app covers "regional and suburban trains in Lombardy only". Metro, tram and bus are not there.
+
+Source: "The six tools".
+
+## Tickets keep it on the phone
+
+Tickets and passes are in the app. The commuter has it even when the information is looked for elsewhere.
+
+Source: "Tool by tool", Trenord, strengths.
+
+## A structural dependency for the project
+
+The solution "depends on real-time data from ATM and Trenord. If the delay data arrive late or are wrong, the warning arrives late or is wrong too."
+
+Source: "Risks to keep in mind".

@@ -1,0 +1,45 @@
+# Prompt 
+I need to collect in the folder "Insights2" all the relevant insights and evidences - according to research questions and assumptions in "Plan2.md" and according to "Project2.md" and "Brief2.md" - those can be extracted from "Competitive-analysis2.md","InterviewNotes" and "Transcripts". Each insight or evidence must be a mardown file and must have a common format name made of metadata to identify it -The name carries the metadata that matters most-and must be structured with a header -A metadata block — source, date, channel, method, confidence, tags. Non-negotiable, first thing in the file- and body -Plain prose, organised into distinct units — each with its own heading. One unit, one complete meaning-. Whatever the origin, what gets archived must have the same structure.
+
+# Name format
+Method-Source-Assumption-ResearchQuestion-Topic.md
+
+## Method 
+Interview or CompetitiveAnalysis.
+## Source 
+the participant code (C1–C4) or the tool (GoogleMaps, Moovit, Citymapper, ATMMilano, Trenord, Treninoo, AllTools).
+
+## Assumption and research question
+paired as B1 with RQ1, B2 with RQ3, B3 with RQ2, B4 with RQ4. RQ5 (cost and protection) has no matching assumption, so its files use NA-RQ5.
+
+## Topic
+the finding in a few words, for example Interview-C4-B1-RQ1-FoundOutOnThePlatformTooLate.md.
+
+## Structure of every file
+### Header: 
+a table with Source, Date, Channel, Method, Confidence, Tags, as you asked. I added four fields: Subject, Assumption, Research question, and Reading (supports, contradicts or mixed, with one line of reason).
+### Body
+one title, then units with their own heading. Each unit is one meaning in plain prose, with the original Italian quote where there is one, and ends with a Source: line (transcript timestamp or section of the analysis).
+
+## What is in the folder
+20 interview files: five for each of C1–C4 (B1 to B4, plus RQ5).
+24 competitive-analysis files: six tools by four assumptions.
+1 cross-tool file: the gap, the risks and the open checks, in CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md.
+
+## Points to check
+
+C1, two episodes merged: the notes describe one summer episode; in the transcript the storm on the way to work and the metro problem on the way home are two separate events.
+
+C1, car backup: the notes say Cascina Gobba or Maciachini; the garbled transcript seems to say Comasina, Affori or Maciachini.
+
+C3, source of the alternative: your B4 note says the bus suggestion came from the station voice or board; in the transcript it comes from a colleague.
+
+C2, inclusion criterion: C2 has never actually missed a connection, only nearly, by running.
+
+Competitive analysis: all those files are Low or Medium confidence, because the analysis is a desk review that was never tested hands-on.
+
+## What the evidence points to
+B1: none of the four uses a journey planner on the usual trip. Nothing follows them, but the stated cause ("calculated once at departure") does not describe what happens.
+B2: for C1 and C4 the split is not between operators but between the Trenord app and the station board, and the board is trusted more. C2 and C3 do support the assumption as written.
+B3: supported by all four. Each one works out the consequence in their head, and no notification reaches them.
+B4: nothing offers an alternative, but several participants already know theirs. What they lack is knowing early enough, before leaving home, the office or the metro.
