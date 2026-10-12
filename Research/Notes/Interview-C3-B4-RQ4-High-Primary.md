@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C3.md](../Interview/Interview_materials/Transcripts/Transcript-C3.md), [InterviewNotes-C3.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C3.md) |
+| Source | [Transcript-C3.md](../Interviews/Transcripts/Transcript-C3.md), [InterviewNotes-C3.md](../Interviews/InterviewNotes/InterviewNotes-C3.md) |
 | Date | 2026-10-09 |
 | Channel | Interview — remote video call, about 27 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — the account is clear, but the notes and the transcript differ on where the suggestion came from |
 | Tags | interview, C3, B4, RQ4, alternatives, known-backup-route, colleague, bus, monza, sesto-san-giovanni, google-maps, lift-by-car, decision-on-the-spot |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md), [CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md) |
 | Subject | C3 — commuter, Lissone → Milano viale Bodio, train to Garibaldi + passante to Lancetti + tram or walk (company shuttle on the return), about 3 days a week |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do (wait, change mode, change route), with which tools, time and attention? |
@@ -64,3 +65,17 @@ The researcher's annotation for B4 says the suggestion came "tramite voce assist
 To confirm with C3, who agreed to follow-up questions.
 
 Source: notes, B4 row; transcript 00:15:31.
+
+## Signals
+
+Same pain point, no tool offers an alternative when the trip breaks: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).
+
+Same pain point, there is no usable information on buses when the train fails: see [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md).
+
+Same pain point, a lift by car is the fallback when public transport gives no way home: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md).
+
+Same pain point, commuters already know a backup route before any tool proposes one: see [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).
+
+Same pain point, Google Maps gives an alternative only after a search made by the commuter, seen from the tool and from its users: see [CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md).
+
+Same pain point, the Trenord app stops at the information and proposes no other route, seen from the tool and from its users: see [CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).

@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C2.md](../Interview/Interview_materials/Transcripts/Transcript-C2.md), [InterviewNotes-C2.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C2.md) |
+| Source | [Transcript-C2.md](../Interviews/Transcripts/Transcript-C2.md), [InterviewNotes-C2.md](../Interviews/InterviewNotes/InterviewNotes-C2.md) |
 | Date | 2026-10-08 |
 | Channel | Interview — remote video call, about 35 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — times are precise and consistent, but the main episode is an exceptional event; the train frequency is garbled in the transcript |
 | Tags | interview, C2, RQ5, cost-of-delay, return-trip, strict-exit-time, running, crowding, work-impact, sensitive-data, protection, rho-fiera, low-frequency |
+| Related | [Plan2.md](../Plan2.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
 | Subject | C2 — commuter, Somma Lombardo → Milano Bonola, regional train (Trenord) to Rho Fiera + metro M1 + walk, 3 days a week |
 | Assumption | None — RQ5 has no matching assumption in Project2.md |
 | Research question | RQ5 — What is the real cost of a delay, and what do they do to protect themselves? |
@@ -61,3 +62,13 @@ The crowd on days with events at the fair, queues at the ticket machines, escala
 None of these is a delay of a service, and each can make C2 miss the train.
 
 Source: transcript 00:11:07, 00:14:10–00:16:55.
+
+## Signals
+
+Same pain point, the cost of a delay at home and the habits built to avoid it: see [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md).
+
+Same pain point, crowding in stations and on vehicles breaks a connection even without a delay: see [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md).
+
+Same pain point, a missed low-frequency train turns a few minutes into a long wait: see [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md).
+
+Same pain point, a lift by car is the fallback when public transport gives no way home: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md).

@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C1.md](../Interview/Interview_materials/Transcripts/Transcript-C1.md), [InterviewNotes-C1.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C1.md) |
+| Source | [Transcript-C1.md](../Interviews/Transcripts/Transcript-C1.md), [InterviewNotes-C1.md](../Interviews/InterviewNotes/InterviewNotes-C1.md) |
 | Date | 2026-10-08 |
 | Channel | Interview — remote video call, about 22 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — repeated, explicit statements in the participant's own words; one participant |
-| **Tags** | interview, C1, B2, RQ3, real-time, trenord-app, station-board, data-reliability, changing-estimates, sources-sequence |
+| Tags | interview, C1, B2, RQ3, real-time, trenord, station-board, data-reliability, changing-estimates, sources-sequence, contradiction |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md) |
 | Subject | C1 — commuter, Meda → Milano Moscova, train (Trenord) + metro M2, 3 days a week |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps, and with how much effort? |
@@ -58,3 +59,11 @@ It is split between two channels of the same operator, and the one that can be r
 A warning built on the app's data would inherit this problem. It matches a risk already listed in the competitive analysis: if the delay data arrive late or are wrong, the warning is late or wrong too.
 
 Source: reading of the transcript as a whole; [Competitive-analysis2.md](../DeskResearch/Competitive-analysis2.md), "Risks to keep in mind".
+
+## Signals
+
+Same pain point, the sources of delay information do not agree or do not cover the trip: see [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md).
+
+Same pain point, delay data in the Trenord app can be late or wrong, and a warning built on them would be too: see [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md).
+
+Contradiction on a fact, which source has the delay first: [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md) says the Trenord app is probably the first and earliest place, while this note and [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md) report that the station board is more up to date than the app. Both versions are kept.

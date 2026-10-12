@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C3.md](../Interview/Interview_materials/Transcripts/Transcript-C3.md), [InterviewNotes-C3.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C3.md) |
+| Source | [Transcript-C3.md](../Interviews/Transcripts/Transcript-C3.md), [InterviewNotes-C3.md](../Interviews/InterviewNotes/InterviewNotes-C3.md) |
 | Date | 2026-10-09 |
 | Channel | Interview — remote video call, about 27 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — explicit statements in the participant's own words; the point on train position refers to a previous commute |
-| Tags | interview, C3, B2, RQ3, real-time, fragmentation, trenord-app, buses-outside-milan, monza, integrated-ticket, train-position, station-board, google-maps, sources-sequence |
+| Tags | interview, C3, B2, RQ3, real-time, split-information, trenord, buses-outside-milan, monza, integrated-ticket, train-position, station-board, google-maps, sources-sequence |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md) |
 | Subject | C3 — commuter, Lissone → Milano viale Bodio, train to Garibaldi + passante to Lancetti + tram or walk (company shuttle on the return), about 3 days a week |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps, and with how much effort? |
@@ -62,3 +63,13 @@ In the notes: Trenord → board / voice announcement, in both directions.
 In the transcript, during the disruption: other passengers → Trenord app → the crowd seen at Monza → a colleague → Google Maps.
 
 Source: notes, final section; transcript 00:11:36–00:15:31.
+
+## Signals
+
+Same pain point, the sources of delay information do not agree or do not cover the trip: see [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md).
+
+Same pain point, there is no usable information on buses when the train fails: see [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md).
+
+Same pain point, delay data in the Trenord app can be late or wrong, and a warning built on them would be too: see [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md).
+
+Same pain point, Google Maps is the one tool that lines up all the legs, seen from the tool and from its users: see [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md).

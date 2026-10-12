@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C1.md](../Interview/Interview_materials/Transcripts/Transcript-C1.md), [InterviewNotes-C1.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C1.md) |
+| Source | [Transcript-C1.md](../Interviews/Transcripts/Transcript-C1.md), [InterviewNotes-C1.md](../Interviews/InterviewNotes/InterviewNotes-C1.md) |
 | Date | 2026-10-08 |
 | Channel | Interview — remote video call, about 22 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — clear account of what C1 does; one participant on a line with a single train route |
-| Tags | interview, C1, B4, RQ4, alternatives, waiting, car-backup, decision-at-home, single-line, asking-people, low-frequency |
+| Tags | interview, C1, B4, RQ4, alternatives, wait, car-backup, decision-at-home, single-line, asking-people, low-frequency |
+| Related | [Plan2.md](../Plan2.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
 | Subject | C1 — commuter, Meda → Milano Moscova, train (Trenord) + metro M2, 3 days a week |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do (wait, change mode, change route), with which tools, time and attention? |
@@ -57,3 +58,13 @@ For C1 the decision is taken at home in the morning, not during the trip. After 
 An alternative offered on the platform would have little to offer on this line. The useful moment is earlier: before leaving home, or before leaving the office.
 
 Source: reading of the transcript as a whole.
+
+## Signals
+
+Same pain point, no tool offers an alternative when the trip breaks: see [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).
+
+Same pain point, the information arrives after the moment when it could change the choice: see [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).
+
+Same pain point, a missed low-frequency train turns a few minutes into a long wait: see [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md).
+
+Same pain point, a lift by car is the fallback when public transport gives no way home: see [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md).

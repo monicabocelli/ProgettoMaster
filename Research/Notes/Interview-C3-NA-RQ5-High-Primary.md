@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C3.md](../Interview/Interview_materials/Transcripts/Transcript-C3.md), [InterviewNotes-C3.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C3.md) |
+| Source | [Transcript-C3.md](../Interviews/Transcripts/Transcript-C3.md), [InterviewNotes-C3.md](../Interviews/InterviewNotes/InterviewNotes-C3.md) |
 | Date | 2026-10-09 |
 | Channel | Interview — remote video call, about 27 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — figures are the participant's estimates ("non ricordo di preciso") |
-| Tags | interview, C3, RQ5, cost-of-delay, frequency, flexible-hours, personal-time, buffer, earlier-train, smart-working, return-trip |
+| Tags | interview, C3, RQ5, cost-of-delay, frequency, flexible-hours, personal-time, buffer, leaving-earlier, smart-working, return-trip |
+| Related | [Plan2.md](../Plan2.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
 | Subject | C3 — commuter, Lissone → Milano viale Bodio, train to Garibaldi + passante to Lancetti + tram or walk (company shuttle on the return), about 3 days a week |
 | Assumption | None — RQ5 has no matching assumption in Project2.md |
 | Research question | RQ5 — What is the real cost of a delay, and what do they do to protect themselves? |
@@ -58,3 +59,9 @@ Source: transcript 00:06:30.
 C3 sits at the head of the train to get off next to a staircase at Garibaldi that leads only to the passante and that few people use. It is a way to protect the change from the crowd.
 
 Source: transcript 00:03:12–00:04:56.
+
+## Signals
+
+Same pain point, the cost of a delay at home and the habits built to avoid it: see [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md).
+
+Same pain point, crowding in stations and on vehicles breaks a connection even without a delay: see [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md).

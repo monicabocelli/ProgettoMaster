@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C4.md](../Interview/Interview_materials/Transcripts/Transcript-C4.md), [InterviewNotes-C4.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C4.md) |
+| Source | [Transcript-C4.md](../Interviews/Transcripts/Transcript-C4.md), [InterviewNotes-C4.md](../Interviews/InterviewNotes/InterviewNotes-C4.md) |
 | Date | 2026-10-09 |
 | Channel | Interview — remote call, about 21 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — clear description of the two routes and of the choice between them; one participant |
-| Tags | interview, C4, B4, RQ4, alternatives, known-backup-route, cadorna, porta-venezia, bovisa, waiting, decision-point, trenord-app, timing |
+| Tags | interview, C4, B4, RQ4, alternatives, known-backup-route, cadorna, porta-venezia, bovisa, wait, decision-point, trenord, timing |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
 | Subject | C4 — commuter, Garbagnate Milanese → Sesto San Giovanni (Sesto Marelli), passante (Trenord) to Porta Venezia + metro M1 + walk, 3 days a week |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do (wait, change mode, change route), with which tools, time and attention? |
@@ -54,3 +55,13 @@ For a commuter with a known second route, the search is not the problem. The pro
 After that point an alternative offered by a tool would have had nothing to propose.
 
 Source: reading of the transcript as a whole.
+
+## Signals
+
+Same pain point, no tool offers an alternative when the trip breaks: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md).
+
+Same pain point, the information arrives after the moment when it could change the choice: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md).
+
+Same pain point, commuters already know a backup route before any tool proposes one: see [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md).
+
+Same pain point, the Trenord app stops at the information and proposes no other route, seen from the tool and from its users: see [CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md).

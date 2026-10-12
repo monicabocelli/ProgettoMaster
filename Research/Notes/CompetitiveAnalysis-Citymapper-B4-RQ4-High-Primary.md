@@ -5,7 +5,8 @@
 | Channel | Desk research |
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
-| Tags | competitive-analysis, citymapper, aggregator, B4, RQ4, alternatives, go-mode, re-routing, shared-mobility, before-or-after |
+| Tags | competitive-analysis, citymapper, aggregator, B4, RQ4, alternatives, go-mode, re-planning, shared-mobility, before-or-after |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Citymapper-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Citymapper-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Citymapper-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Citymapper-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Citymapper-B3-RQ2-High-Primary.md](CompetitiveAnalysis-Citymapper-B3-RQ2-High-Primary.md) |
 | Subject | Citymapper — urban multimodal planner (aggregator) |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do, and with which tools? (tool side) |

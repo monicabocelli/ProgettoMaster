@@ -6,6 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, citymapper, aggregator, B1, RQ1, follows-the-trip, go-mode, leg-by-leg, arrival-time, navigation-mode |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Citymapper-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Citymapper-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Citymapper-B3-RQ2-High-Primary.md](CompetitiveAnalysis-Citymapper-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-Citymapper-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Citymapper-B4-RQ4-High-Primary.md) |
 | Subject | Citymapper — urban multimodal planner (aggregator) |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, and which tool or signal tells them? (tool side) |

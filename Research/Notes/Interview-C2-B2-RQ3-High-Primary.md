@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C2.md](../Interview/Interview_materials/Transcripts/Transcript-C2.md), [InterviewNotes-C2.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C2.md) |
+| Source | [Transcript-C2.md](../Interviews/Transcripts/Transcript-C2.md), [InterviewNotes-C2.md](../Interviews/InterviewNotes/InterviewNotes-C2.md) |
 | Date | 2026-10-08 |
 | Channel | Interview — remote video call, about 35 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — explicit, detailed and unprompted in the key part; one participant |
-| Tags | interview, C2, B2, RQ3, real-time, fragmentation, trenord-app, treninoo, trenitalia, atm-app, google-maps, contradictory-information, buses, season-pass, sources-sequence |
+| Tags | interview, C2, B2, RQ3, real-time, split-information, trenord, treninoo, trenitalia, atm, google-maps, contradictory-information, bus, season-pass, sources-sequence, contradiction |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-ATMMilano-B2-RQ3-High-Primary.md](CompetitiveAnalysis-ATMMilano-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md) |
 | Subject | C2 — commuter, Somma Lombardo → Milano Bonola, regional train (Trenord) to Rho Fiera + metro M1 + walk, 3 days a week |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps, and with how much effort? |
@@ -75,3 +76,19 @@ In the notes: board → Treninoo, in both directions.
 In the transcript, during the disruption: Treninoo, checked "ossessivamente" → Trenord → Trenitalia → web search, with boards and loudspeaker all the time.
 
 Source: notes, final section; transcript 00:25:13–00:26:20.
+
+## Signals
+
+Same pain point, the sources of delay information do not agree or do not cover the trip: see [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md).
+
+Same pain point, there is no usable information on buses when the train fails: see [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md).
+
+Same pain point, delay data in the Trenord app can be late or wrong, and a warning built on them would be too: see [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md).
+
+Same pain point, Treninoo is one more place to look for train delays, seen from the tool and from its user: see [CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md).
+
+Same pain point, the ATM app covers only the city leg, seen from the tool and from its user: see [CompetitiveAnalysis-ATMMilano-B2-RQ3-High-Primary.md](CompetitiveAnalysis-ATMMilano-B2-RQ3-High-Primary.md).
+
+Same pain point, Google Maps is the one tool that lines up all the legs, seen from the tool and from its users: see [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md).
+
+Contradiction on a fact, whether the Trenord app shows delay information: this note reports that it showed nothing about a late train, while [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md) and [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md) report real-time delays on specific trains. Both versions are kept.

@@ -5,7 +5,8 @@
 | Channel | Desk research |
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; Trenord coverage is marked *(to verify)* in the source |
-| Tags | competitive-analysis, citymapper, aggregator, B2, RQ3, real-time, disruption-notices, shared-mobility, hinterland-coverage |
+| Tags | competitive-analysis, citymapper, aggregator, B2, RQ3, real-time, disruption-news, shared-mobility, hinterland-coverage |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Citymapper-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Citymapper-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Citymapper-B3-RQ2-High-Primary.md](CompetitiveAnalysis-Citymapper-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-Citymapper-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Citymapper-B4-RQ4-High-Primary.md) |
 | Subject | Citymapper — urban multimodal planner (aggregator) |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps? (tool side) |

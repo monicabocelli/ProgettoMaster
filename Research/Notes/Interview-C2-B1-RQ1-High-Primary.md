@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C2.md](../Interview/Interview_materials/Transcripts/Transcript-C2.md), [InterviewNotes-C2.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C2.md) |
+| Source | [Transcript-C2.md](../Interviews/Transcripts/Transcript-C2.md), [InterviewNotes-C2.md](../Interviews/InterviewNotes/InterviewNotes-C2.md) |
 | Date | 2026-10-08 |
 | Channel | Interview — remote video call, about 35 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — detailed and consistent first-person account, with an explicit answer on notifications; one participant |
-| Tags | interview, C2, B1, RQ1, finding-out, no-planner, no-notifications, push-wanted, loudspeaker, station-board, treninoo, google-maps, before-leaving-work |
+| Tags | interview, C2, B1, RQ1, find-out, no-planner, no-notifications, push-wanted, loudspeaker, station-board, treninoo, google-maps, before-leaving-work |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md) |
 | Subject | C2 — commuter, Somma Lombardo → Milano Bonola, regional train (Trenord) to Rho Fiera + metro M1 + walk, 3 days a week |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, where are they, and which tool or signal tells them? |
@@ -67,3 +68,13 @@ The cause is not a planner that stops at departure. The trip is known by heart a
 C2 describes the missing piece without being asked: a tool that knows the usual time of the trip and speaks first.
 
 Source: reading of the transcript as a whole.
+
+## Signals
+
+Same pain point, the delay is found only by looking, with no tool speaking first: see [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md).
+
+Same pain point, the information arrives after the moment when it could change the choice: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).
+
+Same pain point, Treninoo shows a delay only when the commuter opens it, seen from the tool and from its user: see [CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md).
+
+Same pain point, Google Maps is not used to follow the usual commute, seen from the tool and from its users: see [CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md).

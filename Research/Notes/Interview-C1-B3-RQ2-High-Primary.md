@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C1.md](../Interview/Interview_materials/Transcripts/Transcript-C1.md), [InterviewNotes-C1.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C1.md) |
+| Source | [Transcript-C1.md](../Interviews/Transcripts/Transcript-C1.md), [InterviewNotes-C1.md](../Interviews/InterviewNotes/InterviewNotes-C1.md) |
 | Date | 2026-10-08 |
 | Channel | Interview — remote video call, about 22 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — the episode is real but not recent and recalled with gaps ("non mi ricordo esattamente"); the transcript is garbled in the key answer |
 | Tags | interview, C1, B3, RQ2, consequence, mental-calculation, crowding, missed-connection, metro-to-train, uncertainty, no-notifications |
+| Related | [Plan2.md](../Plan2.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md) |
 | Subject | C1 — commuter, Meda → Milano Moscova, train (Trenord) + metro M2, 3 days a week |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? |
@@ -58,3 +59,9 @@ Source: notes, B3 row; transcript as a whole.
 The notes describe one summer episode with storms and metro faults. In the transcript they are two: a summer storm on the way to work (left home at 8:00, entered the office at almost 10:00) and a separate metro problem on the way home, which caused the missed train.
 
 Source: transcript 00:09:00–00:10:20; notes, "Gestione dei ritardi e delle coincidenze perse".
+
+## Signals
+
+Same pain point, the consequence for the connection is worked out by the commuter alone: see [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md).
+
+Same pain point, crowding in stations and on vehicles breaks a connection even without a delay: see [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md).

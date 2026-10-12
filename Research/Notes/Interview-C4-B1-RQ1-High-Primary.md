@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C4.md](../Interview/Interview_materials/Transcripts/Transcript-C4.md), [InterviewNotes-C4.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C4.md) |
+| Source | [Transcript-C4.md](../Interviews/Transcripts/Transcript-C4.md), [InterviewNotes-C4.md](../Interviews/InterviewNotes/InterviewNotes-C4.md) |
 | Date | 2026-10-09 |
 | Channel | Interview — remote call, about 21 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — the episode happened about a week before the interview and is told step by step; one participant |
-| Tags | interview, C4, B1, RQ1, finding-out, platform, station-board, onboard-announcement, trenord-app, decision-point, skipped-check, no-planner |
+| Tags | interview, C4, B1, RQ1, find-out, platform, station-board, onboard-announcement, trenord, decision-point, skipped-check, no-planner |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
 | Subject | C4 — commuter, Garbagnate Milanese → Sesto San Giovanni (Sesto Marelli), passante (Trenord) to Porta Venezia + metro M1 + walk, 3 days a week |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, where are they, and which tool or signal tells them? |
@@ -52,3 +53,11 @@ C4 has the tool and the knowledge to avoid the problem, and still found out too 
 Nothing follows the trip and says "look now". No planner is used: the researcher's annotation is "Non viene monitorato il percorso".
 
 Source: reading of the transcript as a whole; notes, B1 row.
+
+## Signals
+
+Same pain point, the delay is found only by looking, with no tool speaking first: see [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md).
+
+Same pain point, the information arrives after the moment when it could change the choice: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).
+
+Same pain point, the Trenord app follows a train and is opened by the commuter, seen from the tool and from its users: see [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md).

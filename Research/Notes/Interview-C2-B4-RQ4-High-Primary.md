@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C2.md](../Interview/Interview_materials/Transcripts/Transcript-C2.md), [InterviewNotes-C2.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C2.md) |
+| Source | [Transcript-C2.md](../Interviews/Transcripts/Transcript-C2.md), [InterviewNotes-C2.md](../Interviews/InterviewNotes/InterviewNotes-C2.md) |
 | Date | 2026-10-08 |
 | Channel | Interview — remote video call, about 35 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High for what C2 did; Medium as general evidence — the episode is an exceptional disruption, not an ordinary delay |
-| Tags | interview, C2, B4, RQ4, alternatives, waiting, google-maps, buses, lift-by-car, reason-for-delay, hub-station, low-frequency, exceptional-disruption |
+| Tags | interview, C2, B4, RQ4, alternatives, wait, google-maps, bus, lift-by-car, reason-for-delay, hub-station, low-frequency, exceptional-disruption |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md) |
 | Subject | C2 — commuter, Somma Lombardo → Milano Bonola, regional train (Trenord) to Rho Fiera + metro M1 + walk, 3 days a week |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do (wait, change mode, change route), with which tools, time and attention? |
@@ -66,3 +67,15 @@ B4 is supported: no tool offered an alternative, and the search was started by C
 It also shows a limit for the project. On a line from the hinterland with few trains there may be no second route by public transport. For C2 the value is in knowing early and knowing why, in time to decide before going to the station.
 
 Source: reading of the transcript as a whole.
+
+## Signals
+
+Same pain point, no tool offers an alternative when the trip breaks: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).
+
+Same pain point, the information arrives after the moment when it could change the choice: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B4-RQ4-High-Primary.md](Interview-C4-B4-RQ4-High-Primary.md).
+
+Same pain point, there is no usable information on buses when the train fails: see [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md).
+
+Same pain point, a lift by car is the fallback when public transport gives no way home: see [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md).
+
+Same pain point, Google Maps gives an alternative only after a search made by the commuter, seen from the tool and from its users: see [CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md).

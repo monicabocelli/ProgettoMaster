@@ -1,11 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Transcript-C3.md](../Interview/Interview_materials/Transcripts/Transcript-C3.md), [InterviewNotes-C3.md](../Interview/Interview_materials/InterviewNotes/InterviewNotes-C3.md) |
+| Source | [Transcript-C3.md](../Interviews/Transcripts/Transcript-C3.md), [InterviewNotes-C3.md](../Interviews/InterviewNotes/InterviewNotes-C3.md) |
 | Date | 2026-10-09 |
 | Channel | Interview — remote video call, about 27 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — habits are described clearly; the disruption episode is from the summer and its date is not remembered |
-| Tags | interview, C3, B1, RQ1, finding-out, trenord-app, train-position, no-planner, pull-not-push, low-frequency-leg, other-passengers, google-maps |
+| Tags | interview, C3, B1, RQ1, find-out, trenord, train-position, no-planner, pull-not-push, low-frequency, other-passengers, google-maps |
+| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
 | Subject | C3 — commuter, Lissone → Milano viale Bodio, train to Garibaldi + passante to Lancetti + tram or walk (company shuttle on the return), about 3 days a week |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, where are they, and which tool or signal tells them? |
@@ -53,3 +54,13 @@ C3 does by hand what a tool could do: watches the one train that matters, before
 No planner is involved. Google Maps appears once, to read the route of a bus C3 had already boarded. The researcher's annotation: "Non viene monitorato il percorso, verifica solo lo stato del treno prima di prenderlo per sapere quando uscire di casa".
 
 Source: transcript 00:09:35–00:11:36; notes, B1 row.
+
+## Signals
+
+Same pain point, the delay is found only by looking, with no tool speaking first: see [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md).
+
+Same pain point, a missed low-frequency train turns a few minutes into a long wait: see [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md).
+
+Same pain point, the Trenord app follows a train and is opened by the commuter, seen from the tool and from its users: see [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md).
+
+Same pain point, Google Maps is not used to follow the usual commute, seen from the tool and from its users: see [CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md).
