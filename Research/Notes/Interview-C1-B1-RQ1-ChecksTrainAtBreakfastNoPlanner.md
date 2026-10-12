@@ -5,7 +5,7 @@
 | Channel | Interview — remote video call, about 22 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — first-person account of habits, one participant; the missed-connection episode is recalled with gaps |
-| Tags | interview, C1, B1, RQ1, finding-out, trenord-app, no-planner, pull-not-push, morning-check, station-board |
+| **Tags** | interview, C1, B1, RQ1, finding-out, trenord-app, no-planner, pull-not-push, morning-check, station-board |
 | Subject | C1 — commuter, Meda → Milano Moscova, train (Trenord) + metro M2, 3 days a week |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, where are they, and which tool or signal tells them? |
@@ -25,7 +25,7 @@ Source: transcript 00:06:16–00:07:46, 00:14:16; notes, B1 row.
 > "spesso io la mattina mentre faccio colazione guardo il tragitto del treno, vedo se c'è qualche ritardo, così un po' mi regolo anche su cosa fare"
 
 The check decides two things: leaving a couple of minutes later because the train is late, or organising the trip in another way because the train is cancelled.
-C1 learned to check at home because checking at the station is too late: "mi rendo conto che perdo tempo".
+C1 learned to check at home because C1 decide to reach the metro by train or by car.
 
 Source: transcript 00:06:16–00:07:46.
 

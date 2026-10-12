@@ -5,7 +5,7 @@
 | Channel | Interview — remote video call, about 22 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — repeated, explicit statements in the participant's own words; one participant |
-| Tags | interview, C1, B2, RQ3, real-time, trenord-app, station-board, data-reliability, changing-estimates, sources-sequence |
+| **Tags** | interview, C1, B2, RQ3, real-time, trenord-app, station-board, data-reliability, changing-estimates, sources-sequence |
 | Subject | C1 — commuter, Meda → Milano Moscova, train (Trenord) + metro M2, 3 days a week |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps, and with how much effort? |
@@ -16,7 +16,7 @@
 ## One app, by choice
 
 C1 uses only the Trenord app and does not use the ATM app. The metro is not checked because it is trusted: "la metropolitana è in genere un po' più affidabile".
-For C1 the difficult leg is the first one, the train.
+For C1 the difficult leg is the train.
 
 Source: transcript 00:06:16, 00:14:16.
 

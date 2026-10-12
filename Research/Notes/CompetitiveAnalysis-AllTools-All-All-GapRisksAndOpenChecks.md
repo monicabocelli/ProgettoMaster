@@ -1,3 +1,4 @@
+
 | Field | Value |
 |---|---|
 | Source | [Competitive-analysis2.md](../DeskResearch/Competitive-analysis2.md) |

@@ -5,7 +5,7 @@
 | Channel | Interview — remote video call, about 35 minutes, recorded with consent |
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — C2 recalls the wording of the announcement and describes the calculation step by step; one participant |
-| Tags | interview, C2, B3, RQ2, consequence, announcement, train-number, mental-calculation, reason-for-delay, platform-change, crowding, late-train-saves-connection |
+| **Tags** | interview, C2, B3, RQ2, consequence, announcement, train-number, mental-calculation, reason-for-delay, platform-change, crowding, late-train-saves-connection |
 | Subject | C2 — commuter, Somma Lombardo → Milano Bonola, regional train (Trenord) to Rho Fiera + metro M1 + walk, 3 days a week |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? |
