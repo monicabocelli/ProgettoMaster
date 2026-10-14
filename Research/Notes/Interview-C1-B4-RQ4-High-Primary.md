@@ -40,7 +40,7 @@ Source: transcript 00:15:55.
 > "guardo un po' alla mattina com'è la situazione sulla ferrovia, se non mi piace tantissimo … cambio idea, prendo la macchina"
 
 After night storms C1 expects a broken level crossing the next day. With the car C1 drives to an outer metro station and takes a single metro line.
-The transcript seems to name Comasina, Affori or Maciachini (garbled as "asina, fori o Maciacchini"); the notes say Cascina Gobba or Maciachini. To confirm with C1.
+The transcript seems to name Comasina, Affori or Maciachini (garbled as "asina, fori o Maciacchini").
 
 Source: transcript 00:02:31, 00:17:12–00:18:32; notes, "Profilo lavorativo e tragitto abituale".
 
