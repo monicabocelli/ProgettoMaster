@@ -1,0 +1,38 @@
+| Field | Value |
+|---|---|
+| Source | [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md) |
+| Date | 2026-10-08 |
+| Channel | Desk research |
+| Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
+| Confidence | Low — based on general knowledge of the app; Trenord coverage is marked *(to verify)* in the source |
+| Tags | competitive-analysis, citymapper, aggregator, B2, RQ3, real-time, disruption-news, shared-mobility, hinterland-coverage |
+| Subject | Citymapper — urban multimodal planner (aggregator) |
+| Assumption | B2 — Real-time information is split between operators and apps |
+| Research question | RQ3 — Do they have to combine information from several operators and apps? (tool side) |
+| Reading | Contradicts in part — real time and disruptions inside the route results; trains from the hinterland not checked |
+
+# Citymapper — B2, real time in one place
+
+## Answer from the source: partial to good
+
+> "Real-time departures and disruption notices in the route results *(to verify for Trenord)*"
+
+Source: comparison table, row Citymapper, column B2.
+
+## More modes than the other tools
+
+Citymapper covers public transport "plus shared bikes, scooters and taxis", as part of a mixed route. The source sees them as "useful as a plan B".
+
+Source: "The six tools"; "Tool by tool", Citymapper, strengths.
+
+## The weak point is outside the city
+
+Coverage and real-time data for trains from the hinterland "need checking". The leg where the delay of the commuter in Project.md usually starts is the one least sure to be covered.
+
+Source: "Tool by tool", Citymapper, weaknesses.
+
+## To verify
+
+Are Trenord delays shown in real time on the scenario trip, and how long after the Trenord app?
+
+Source: "To verify in the hands-on review".

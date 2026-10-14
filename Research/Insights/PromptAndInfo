@@ -1,16 +1,13 @@
 # Prompt 
-I need to collect in the folder "Notes" all the relevant insights and evidences - according to research questions in "Plan.md" and according to "Project.md" and "Brief.md" - those can be extracted from "Competitive-analysis.md","RatingReviews-analysis.md", "InterviewNotes" and "Transcripts". Each insight or evidence must be a mardown file and must have a common format name made of metadata to identify it -The name carries the metadata that matters most-and must be structured with a header -A metadata block — source, date, channel, method, confidence, tags. Non-negotiable, first thing in the file- and body -Plain prose, organised into distinct units — each with its own heading. One unit, one complete meaning-. Whatever the origin, what gets archived must have the same structure.
+I need to collect in the folder "Insights" all the relevant insights and evidences - according to research questions in "Plan.md" and according to "Project.md" and "Brief.md" - those can be extracted from "Competitive-analysis.md","RatingReviews-analysis.md", "InterviewNotes" and "Transcripts". Each insight or evidence must be a mardown file and must have a common format name made of metadata to identify it -The name carries the metadata that matters most-and must be structured with a header -A metadata block — source, date, channel, method, confidence, tags. Non-negotiable, first thing in the file- and body -Plain prose, organised into distinct units — each with its own heading. One unit, one complete meaning-. Whatever the origin, what gets archived must have the same structure. 
 
 # Name format
-Method-Source-Assumption-ResearchQuestion-Topic.md
+Method-Source-Topic-Confidence.md
 
 ## Method 
-Interview or CompetitiveAnalysis.
+Interview,CompetitiveAnalysis or Reviews
 ## Source 
 the participant code (C1–C4) or the tool (GoogleMaps, Moovit, Citymapper, ATMMilano, Trenord, Treninoo, AllTools).
-
-## Assumption and research question
-paired as B1 with RQ1, B2 with RQ3, B3 with RQ2, B4 with RQ4. RQ5 (cost and protection) has no matching assumption, so its files use NA-RQ5.
 
 ## Topic
 the finding in a few words, for example Interview-C4-B1-RQ1-FoundOutOnThePlatformTooLate.md.

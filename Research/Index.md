@@ -1,11 +1,13 @@
 # Index
 
-Every note in [Notes/](Notes/), with its type and status. The name format and the structure of the notes are described in [PromptAndInfo](Notes/PromptAndInfo).
+Every note in [Insights/](Insights/), with its type and status. The structure of the notes is described in [PromptAndInfo](Insights/PromptAndInfo).
+Note names follow the format `Method-Source-Topic-Confidence.md`.
 
 **Type**
 - Evidence, interview: what one participant said or did, from the transcript and the interview notes.
 - Evidence, desk research: what the competitive analysis says about one tool.
-- Insight, desk research: a conclusion across all the tools.
+- Evidence, store reviews: what the written reviews of one app on Google Play and the App Store say.
+- Insight, desk research / store reviews: a conclusion across all the tools.
 
 **Status**
 - Ready: extracted and consistent with its sources.
@@ -16,53 +18,71 @@ Every note in [Notes/](Notes/), with its type and status. The name format and th
 
 | Note | Type | Status |
 |---|---|---|
-| [Interview-C1-RQ1-High-Primary](Notes/Interview-C1-RQ1-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C1-RQ3-High-Primary](Notes/Interview-C1-RQ3-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C1-RQ2-High-Primary](Notes/Interview-C1-RQ2-High-Primary.md) | Evidence, interview | To confirm with participant |
-| [Interview-C1-RQ4-High-Primary](Notes/Interview-C1-RQ4-High-Primary.md) | Evidence, interview | To confirm with participant |
-| [Interview-C1-RQ5-High-Primary](Notes/Interview-C1-RQ5-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-RQ1-High-Primary](Notes/Interview-C2-RQ1-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-RQ3-High-Primary](Notes/Interview-C2-RQ3-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-RQ2-High-Primary](Notes/Interview-C2-RQ2-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-RQ4-High-Primary](Notes/Interview-C2-RQ4-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-RQ5-High-Primary](Notes/Interview-C2-RQ5-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C3-RQ1-High-Primary](Notes/Interview-C3-RQ1-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C3-RQ3-High-Primary](Notes/Interview-C3-RQ3-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C3-RQ2-High-Primary](Notes/Interview-C3-RQ2-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C3-RQ4-High-Primary](Notes/Interview-C3-RQ4-High-Primary.md) | Evidence, interview | To confirm with participant |
-| [Interview-C3-RQ5-High-Primary](Notes/Interview-C3-RQ5-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-RQ1-High-Primary](Notes/Interview-C4-RQ1-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-RQ3-High-Primary](Notes/Interview-C4-RQ3-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-RQ2-High-Primary](Notes/Interview-C4-RQ2-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-RQ4-High-Primary](Notes/Interview-C4-RQ4-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-RQ5-High-Primary](Notes/Interview-C4-RQ5-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C1-AppAndStationBoardDisagree-High](Insights/Interview-C1-AppAndStationBoardDisagree-High.md) | Evidence, interview | Ready |
+| [Interview-C1-ChecksTrainAtBreakfastNoPlanner-Medium](Insights/Interview-C1-ChecksTrainAtBreakfastNoPlanner-Medium.md) | Evidence, interview | Ready |
+| [Interview-C1-FortyMinutesLateAndWeeklyDelays-Medium](Insights/Interview-C1-FortyMinutesLateAndWeeklyDelays-Medium.md) | Evidence, interview | Ready |
+| [Interview-C1-WaitsOrSwitchesToTheCar-Medium](Insights/Interview-C1-WaitsOrSwitchesToTheCar-Medium.md) | Evidence, interview | To confirm with participant |
+| [Interview-C1-WorksOutConnectionInTheHead-Medium](Insights/Interview-C1-WorksOutConnectionInTheHead-Medium.md) | Evidence, interview | To confirm with participant |
+| [Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High](Insights/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md) | Evidence, interview | Ready |
+| [Interview-C2-HomeAtElevenAndStrictExitTime-Medium](Insights/Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md) | Evidence, interview | Ready |
+| [Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium](Insights/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) | Evidence, interview | Ready |
+| [Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High](Insights/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md) | Evidence, interview | Ready |
+| [Interview-C2-SixSourcesThatDoNotAgree-High](Insights/Interview-C2-SixSourcesThatDoNotAgree-High.md) | Evidence, interview | Ready |
+| [Interview-C3-AlternativeCameFromAColleague-Medium](Insights/Interview-C3-AlternativeCameFromAColleague-Medium.md) | Evidence, interview | To confirm with participant |
+| [Interview-C3-ChecksTrainPositionBeforeLeaving-Medium](Insights/Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md) | Evidence, interview | Ready |
+| [Interview-C3-EarlierTrainAndDoubleBuffer-Medium](Insights/Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md) | Evidence, interview | Ready |
+| [Interview-C3-GenericRedBannerNoTimes-Medium](Insights/Interview-C3-GenericRedBannerNoTimes-Medium.md) | Evidence, interview | Ready |
+| [Interview-C3-ThreeAppsNeededOutsideMilan-High](Insights/Interview-C3-ThreeAppsNeededOutsideMilan-High.md) | Evidence, interview | Ready |
+| [Interview-C4-FoundOutOnThePlatformTooLate-High](Insights/Interview-C4-FoundOutOnThePlatformTooLate-High.md) | Evidence, interview | Ready |
+| [Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High](Insights/Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md) | Evidence, interview | Ready |
+| [Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High](Insights/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md) | Evidence, interview | Ready |
+| [Interview-C4-StationBoardBeatsTheApp-High](Insights/Interview-C4-StationBoardBeatsTheApp-High.md) | Evidence, interview | Ready |
+| [Interview-C4-TenMinutesLateBecameSuppressedTrain-High](Insights/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md) | Evidence, interview | Ready |
 
 ## Competitive analysis
 
 | Note | Type | Status |
 |---|---|---|
-| [CompetitiveAnalysis-ATMMilano-RQ1-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-ATMMilano-RQ3-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-ATMMilano-RQ2-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-ATMMilano-RQ4-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks](Notes/CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md) | Insight, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Citymapper-RQ1-High-Primary](Notes/CompetitiveAnalysis-Citymapper-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Citymapper-RQ3-High-Primary](Notes/CompetitiveAnalysis-Citymapper-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Citymapper-RQ2-High-Primary](Notes/CompetitiveAnalysis-Citymapper-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Citymapper-RQ4-High-Primary](Notes/CompetitiveAnalysis-Citymapper-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-GoogleMaps-RQ1-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-GoogleMaps-RQ3-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-GoogleMaps-RQ2-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-GoogleMaps-RQ4-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Moovit-RQ1-High-Primary](Notes/CompetitiveAnalysis-Moovit-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Moovit-RQ3-High-Primary](Notes/CompetitiveAnalysis-Moovit-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Moovit-RQ2-High-Primary](Notes/CompetitiveAnalysis-Moovit-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Moovit-RQ4-High-Primary](Notes/CompetitiveAnalysis-Moovit-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Treninoo-RQ1-High-Primary](Notes/CompetitiveAnalysis-Treninoo-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Treninoo-RQ3-High-Primary](Notes/CompetitiveAnalysis-Treninoo-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Treninoo-RQ2-High-Primary](Notes/CompetitiveAnalysis-Treninoo-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Treninoo-RQ4-High-Primary](Notes/CompetitiveAnalysis-Treninoo-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Trenord-RQ1-High-Primary](Notes/CompetitiveAnalysis-Trenord-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Trenord-RQ3-High-Primary](Notes/CompetitiveAnalysis-Trenord-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Trenord-RQ2-High-Primary](Notes/CompetitiveAnalysis-Trenord-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Trenord-RQ4-High-Primary](Notes/CompetitiveAnalysis-Trenord-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-ATMMilano-DisruptionNewsSeparateFromTrip-Low](Insights/CompetitiveAnalysis-ATMMilano-DisruptionNewsSeparateFromTrip-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-ATMMilano-PlannerAtDepartureOnly-Low](Insights/CompetitiveAnalysis-ATMMilano-PlannerAtDepartureOnly-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-ATMMilano-RealTimeForATMNetworkOnly-Medium](Insights/CompetitiveAnalysis-ATMMilano-RealTimeForATMNetworkOnly-Medium.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-ATMMilano-UserReadsNewsAndSearchesAgain-Low](Insights/CompetitiveAnalysis-ATMMilano-UserReadsNewsAndSearchesAgain-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low](Insights/CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md) | Insight, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Citymapper-ArrivalTimeUpdatesNoLostConnectionMessage-Low](Insights/CompetitiveAnalysis-Citymapper-ArrivalTimeUpdatesNoLostConnectionMessage-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low](Insights/CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Citymapper-MaySuggestNewRouteByItself-Low](Insights/CompetitiveAnalysis-Citymapper-MaySuggestNewRouteByItself-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Citymapper-RealTimeInRouteResultsHinterlandUnsure-Low](Insights/CompetitiveAnalysis-Citymapper-RealTimeInRouteResultsHinterlandUnsure-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-GoogleMaps-DelayDataDependOnOperatorFeeds-Low](Insights/CompetitiveAnalysis-GoogleMaps-DelayDataDependOnOperatorFeeds-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-GoogleMaps-DelayShownOnDepartureNotConnection-Low](Insights/CompetitiveAnalysis-GoogleMaps-DelayShownOnDepartureNotConnection-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-GoogleMaps-FollowsTripOnlyIfGuidanceStarted-Low](Insights/CompetitiveAnalysis-GoogleMaps-FollowsTripOnlyIfGuidanceStarted-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-GoogleMaps-UserMustSearchAgain-Low](Insights/CompetitiveAnalysis-GoogleMaps-UserMustSearchAgain-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Moovit-AlertsAboutLinesNotThisTrip-Low](Insights/CompetitiveAnalysis-Moovit-AlertsAboutLinesNotThisTrip-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Moovit-LiveDirectionsOnlyIfStarted-Low](Insights/CompetitiveAnalysis-Moovit-LiveDirectionsOnlyIfStarted-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Moovit-ReplanningStartedByUser-Low](Insights/CompetitiveAnalysis-Moovit-ReplanningStartedByUser-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low](Insights/CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Treninoo-FollowsATrainOnlyWhenOpened-Low](Insights/CompetitiveAnalysis-Treninoo-FollowsATrainOnlyWhenOpened-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Treninoo-NewSearchByTrainOnly-Low](Insights/CompetitiveAnalysis-Treninoo-NewSearchByTrainOnly-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Treninoo-OneMorePlaceForTrainsOnly-Low](Insights/CompetitiveAnalysis-Treninoo-OneMorePlaceForTrainsOnly-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Treninoo-ShowsDelayNotWhatFollows-Low](Insights/CompetitiveAnalysis-Treninoo-ShowsDelayNotWhatFollows-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Trenord-DelayWithoutTheNextLeg-Low](Insights/CompetitiveAnalysis-Trenord-DelayWithoutTheNextLeg-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Trenord-FollowsATrainNotTheTrip-Low](Insights/CompetitiveAnalysis-Trenord-FollowsATrainNotTheTrip-Low.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Trenord-RealTimeForTrainsOnly-Medium](Insights/CompetitiveAnalysis-Trenord-RealTimeForTrainsOnly-Medium.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low](Insights/CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md) | Evidence, desk research | To verify hands-on |
+
+## Store reviews
+
+| Note | Type | Status |
+|---|---|---|
+| [Reviews-ATMMilano-UpdateHidFavouriteStopsAndWaitingTimes-Medium](Insights/Reviews-ATMMilano-UpdateHidFavouriteStopsAndWaitingTimes-Medium.md) | Evidence, store reviews | Ready |
+| [Reviews-ATMMilano-WaitingTimesNotReliable-Medium](Insights/Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md) | Evidence, store reviews | Ready |
+| [Reviews-AllTools-RealTimeDataDoubtedInEveryApp-Medium](Insights/Reviews-AllTools-RealTimeDataDoubtedInEveryApp-Medium.md) | Insight, store reviews | Ready |
+| [Reviews-Citymapper-CannotReplanOnceOnBoard-Low](Insights/Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md) | Evidence, store reviews | Ready |
+| [Reviews-Citymapper-RealTimeGapsOutsideBigCities-Medium](Insights/Reviews-Citymapper-RealTimeGapsOutsideBigCities-Medium.md) | Evidence, store reviews | Ready |
+| [Reviews-GoogleMaps-TransitResultsOutOfDate-Low](Insights/Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md) | Evidence, store reviews | Ready |
+| [Reviews-Moovit-AdsCostTheBusAtTheCriticalMoment-Medium](Insights/Reviews-Moovit-AdsCostTheBusAtTheCriticalMoment-Medium.md) | Evidence, store reviews | Ready |
+| [Reviews-Moovit-LiveBusDataNotReliable-Medium](Insights/Reviews-Moovit-LiveBusDataNotReliable-Medium.md) | Evidence, store reviews | Ready |
+| [Reviews-Treninoo-CommutersAskForDelayNotifications-Medium](Insights/Reviews-Treninoo-CommutersAskForDelayNotifications-Medium.md) | Evidence, store reviews | Ready |
+| [Reviews-Treninoo-FastTrainStatusForCommuters-Medium](Insights/Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md) | Evidence, store reviews | Ready |
+| [Reviews-Trenord-AsksForConnectionsAndAlternatives-Low](Insights/Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md) | Evidence, store reviews | Ready |
+| [Reviews-Trenord-DelaysShownLateOrNotAtAll-Medium](Insights/Reviews-Trenord-DelaysShownLateOrNotAtAll-Medium.md) | Evidence, store reviews | Ready |
+| [Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium](Insights/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md) | Evidence, store reviews | Ready |
