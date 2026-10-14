@@ -6,7 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app, not observed on the scenario trip |
 | Tags | competitive-analysis, atm, operator-app, B3, RQ2, consequence, disruption-news, line-status |
-| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-ATMMilano-B1-RQ1-High-Primary.md](CompetitiveAnalysis-ATMMilano-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-ATMMilano-B2-RQ3-High-Primary.md](CompetitiveAnalysis-ATMMilano-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-ATMMilano-B4-RQ4-High-Primary.md](CompetitiveAnalysis-ATMMilano-B4-RQ4-High-Primary.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-ATMMilano-RQ1-High-Primary.md](CompetitiveAnalysis-ATMMilano-RQ1-High-Primary.md), [CompetitiveAnalysis-ATMMilano-RQ3-High-Primary.md](CompetitiveAnalysis-ATMMilano-RQ3-High-Primary.md), [CompetitiveAnalysis-ATMMilano-RQ4-High-Primary.md](CompetitiveAnalysis-ATMMilano-RQ4-High-Primary.md), [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md) |
 | Subject | ATM Milano — official operator app (metro, tram, bus) |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? (tool side) |

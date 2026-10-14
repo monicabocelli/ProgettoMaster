@@ -16,53 +16,53 @@ Every note in [Notes/](Notes/), with its type and status. The name format and th
 
 | Note | Type | Status |
 |---|---|---|
-| [Interview-C1-B1-RQ1-High-Primary](Notes/Interview-C1-B1-RQ1-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C1-B2-RQ3-High-Primary](Notes/Interview-C1-B2-RQ3-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C1-B3-RQ2-High-Primary](Notes/Interview-C1-B3-RQ2-High-Primary.md) | Evidence, interview | To confirm with participant |
-| [Interview-C1-B4-RQ4-High-Primary](Notes/Interview-C1-B4-RQ4-High-Primary.md) | Evidence, interview | To confirm with participant |
-| [Interview-C1-NA-RQ5-High-Primary](Notes/Interview-C1-NA-RQ5-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-B1-RQ1-High-Primary](Notes/Interview-C2-B1-RQ1-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-B2-RQ3-High-Primary](Notes/Interview-C2-B2-RQ3-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-B3-RQ2-High-Primary](Notes/Interview-C2-B3-RQ2-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-B4-RQ4-High-Primary](Notes/Interview-C2-B4-RQ4-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C2-NA-RQ5-High-Primary](Notes/Interview-C2-NA-RQ5-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C3-B1-RQ1-High-Primary](Notes/Interview-C3-B1-RQ1-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C3-B2-RQ3-High-Primary](Notes/Interview-C3-B2-RQ3-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C3-B3-RQ2-High-Primary](Notes/Interview-C3-B3-RQ2-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C3-B4-RQ4-High-Primary](Notes/Interview-C3-B4-RQ4-High-Primary.md) | Evidence, interview | To confirm with participant |
-| [Interview-C3-NA-RQ5-High-Primary](Notes/Interview-C3-NA-RQ5-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-B1-RQ1-High-Primary](Notes/Interview-C4-B1-RQ1-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-B2-RQ3-High-Primary](Notes/Interview-C4-B2-RQ3-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-B3-RQ2-High-Primary](Notes/Interview-C4-B3-RQ2-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-B4-RQ4-High-Primary](Notes/Interview-C4-B4-RQ4-High-Primary.md) | Evidence, interview | Ready |
-| [Interview-C4-NA-RQ5-High-Primary](Notes/Interview-C4-NA-RQ5-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C1-RQ1-High-Primary](Notes/Interview-C1-RQ1-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C1-RQ3-High-Primary](Notes/Interview-C1-RQ3-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C1-RQ2-High-Primary](Notes/Interview-C1-RQ2-High-Primary.md) | Evidence, interview | To confirm with participant |
+| [Interview-C1-RQ4-High-Primary](Notes/Interview-C1-RQ4-High-Primary.md) | Evidence, interview | To confirm with participant |
+| [Interview-C1-RQ5-High-Primary](Notes/Interview-C1-RQ5-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C2-RQ1-High-Primary](Notes/Interview-C2-RQ1-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C2-RQ3-High-Primary](Notes/Interview-C2-RQ3-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C2-RQ2-High-Primary](Notes/Interview-C2-RQ2-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C2-RQ4-High-Primary](Notes/Interview-C2-RQ4-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C2-RQ5-High-Primary](Notes/Interview-C2-RQ5-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C3-RQ1-High-Primary](Notes/Interview-C3-RQ1-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C3-RQ3-High-Primary](Notes/Interview-C3-RQ3-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C3-RQ2-High-Primary](Notes/Interview-C3-RQ2-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C3-RQ4-High-Primary](Notes/Interview-C3-RQ4-High-Primary.md) | Evidence, interview | To confirm with participant |
+| [Interview-C3-RQ5-High-Primary](Notes/Interview-C3-RQ5-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C4-RQ1-High-Primary](Notes/Interview-C4-RQ1-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C4-RQ3-High-Primary](Notes/Interview-C4-RQ3-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C4-RQ2-High-Primary](Notes/Interview-C4-RQ2-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C4-RQ4-High-Primary](Notes/Interview-C4-RQ4-High-Primary.md) | Evidence, interview | Ready |
+| [Interview-C4-RQ5-High-Primary](Notes/Interview-C4-RQ5-High-Primary.md) | Evidence, interview | Ready |
 
 ## Competitive analysis
 
 | Note | Type | Status |
 |---|---|---|
-| [CompetitiveAnalysis-ATMMilano-B1-RQ1-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-B1-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-ATMMilano-B2-RQ3-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-B2-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-ATMMilano-B3-RQ2-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-B3-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-ATMMilano-B4-RQ4-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-B4-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks](Notes/CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md) | Insight, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Citymapper-B1-RQ1-High-Primary](Notes/CompetitiveAnalysis-Citymapper-B1-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Citymapper-B2-RQ3-High-Primary](Notes/CompetitiveAnalysis-Citymapper-B2-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Citymapper-B3-RQ2-High-Primary](Notes/CompetitiveAnalysis-Citymapper-B3-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Citymapper-B4-RQ4-High-Primary](Notes/CompetitiveAnalysis-Citymapper-B4-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Moovit-B1-RQ1-High-Primary](Notes/CompetitiveAnalysis-Moovit-B1-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Moovit-B2-RQ3-High-Primary](Notes/CompetitiveAnalysis-Moovit-B2-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Moovit-B3-RQ2-High-Primary](Notes/CompetitiveAnalysis-Moovit-B3-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Moovit-B4-RQ4-High-Primary](Notes/CompetitiveAnalysis-Moovit-B4-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary](Notes/CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary](Notes/CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Treninoo-B3-RQ2-High-Primary](Notes/CompetitiveAnalysis-Treninoo-B3-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Treninoo-B4-RQ4-High-Primary](Notes/CompetitiveAnalysis-Treninoo-B4-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary](Notes/CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary](Notes/CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Trenord-B3-RQ2-High-Primary](Notes/CompetitiveAnalysis-Trenord-B3-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
-| [CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary](Notes/CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-ATMMilano-RQ1-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-ATMMilano-RQ3-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-ATMMilano-RQ2-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-ATMMilano-RQ4-High-Primary](Notes/CompetitiveAnalysis-ATMMilano-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks](Notes/CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md) | Insight, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Citymapper-RQ1-High-Primary](Notes/CompetitiveAnalysis-Citymapper-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Citymapper-RQ3-High-Primary](Notes/CompetitiveAnalysis-Citymapper-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Citymapper-RQ2-High-Primary](Notes/CompetitiveAnalysis-Citymapper-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Citymapper-RQ4-High-Primary](Notes/CompetitiveAnalysis-Citymapper-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-GoogleMaps-RQ1-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-GoogleMaps-RQ3-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-GoogleMaps-RQ2-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-GoogleMaps-RQ4-High-Primary](Notes/CompetitiveAnalysis-GoogleMaps-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Moovit-RQ1-High-Primary](Notes/CompetitiveAnalysis-Moovit-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Moovit-RQ3-High-Primary](Notes/CompetitiveAnalysis-Moovit-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Moovit-RQ2-High-Primary](Notes/CompetitiveAnalysis-Moovit-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Moovit-RQ4-High-Primary](Notes/CompetitiveAnalysis-Moovit-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Treninoo-RQ1-High-Primary](Notes/CompetitiveAnalysis-Treninoo-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Treninoo-RQ3-High-Primary](Notes/CompetitiveAnalysis-Treninoo-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Treninoo-RQ2-High-Primary](Notes/CompetitiveAnalysis-Treninoo-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Treninoo-RQ4-High-Primary](Notes/CompetitiveAnalysis-Treninoo-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Trenord-RQ1-High-Primary](Notes/CompetitiveAnalysis-Trenord-RQ1-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Trenord-RQ3-High-Primary](Notes/CompetitiveAnalysis-Trenord-RQ3-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Trenord-RQ2-High-Primary](Notes/CompetitiveAnalysis-Trenord-RQ2-High-Primary.md) | Evidence, desk research | To verify hands-on |
+| [CompetitiveAnalysis-Trenord-RQ4-High-Primary](Notes/CompetitiveAnalysis-Trenord-RQ4-High-Primary.md) | Evidence, desk research | To verify hands-on |

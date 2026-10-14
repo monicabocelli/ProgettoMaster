@@ -6,7 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, moovit, aggregator, B1, RQ1, follows-the-trip, live-directions, get-off-alerts, favourite-lines, notifications |
-| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Moovit-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Moovit-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Moovit-B3-RQ2-High-Primary.md](CompetitiveAnalysis-Moovit-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-Moovit-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Moovit-B4-RQ4-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Moovit-RQ3-High-Primary.md](CompetitiveAnalysis-Moovit-RQ3-High-Primary.md), [CompetitiveAnalysis-Moovit-RQ2-High-Primary.md](CompetitiveAnalysis-Moovit-RQ2-High-Primary.md), [CompetitiveAnalysis-Moovit-RQ4-High-Primary.md](CompetitiveAnalysis-Moovit-RQ4-High-Primary.md) |
 | Subject | Moovit — public transport planner (aggregator) |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, and which tool or signal tells them? (tool side) |

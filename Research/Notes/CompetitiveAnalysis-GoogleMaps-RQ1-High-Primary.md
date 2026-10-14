@@ -6,7 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; every point marked *(to verify)* in the source is still open |
 | Tags | competitive-analysis, google-maps, aggregator, B1, RQ1, follows-the-trip, transit-guidance, get-off-alerts, navigation-mode |
-| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-RQ3-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-RQ2-High-Primary.md](CompetitiveAnalysis-GoogleMaps-RQ2-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-RQ4-High-Primary.md](CompetitiveAnalysis-GoogleMaps-RQ4-High-Primary.md), [Interview-C2-RQ1-High-Primary.md](Interview-C2-RQ1-High-Primary.md), [Interview-C3-RQ1-High-Primary.md](Interview-C3-RQ1-High-Primary.md) |
 | Subject | Google Maps — general map app with a transit planner (aggregator) |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, and which tool or signal tells them? (tool side) |
@@ -48,4 +48,4 @@ Source: "To verify in the hands-on review".
 
 ## Signals
 
-Same pain point, Google Maps is not used to follow the usual commute, seen from the tool and from its users: see [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md).
+Same pain point, Google Maps is not used to follow the usual commute, seen from the tool and from its users: see [Interview-C2-RQ1-High-Primary.md](Interview-C2-RQ1-High-Primary.md), [Interview-C3-RQ1-High-Primary.md](Interview-C3-RQ1-High-Primary.md).

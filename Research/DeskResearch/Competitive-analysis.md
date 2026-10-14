@@ -26,7 +26,6 @@ The Treninoo parts are based on its App Store listing and on the README of its p
 ## What I compare
 
 The criteria come from the four assumptions in the "Why now" section of [Project.md](../../Project.md) and from the success scenario.
-The codes are B1–B4, to keep them separate from the A1–A4 codes of the first analysis in [Competitive-analysis.md](Competitive-analysis.md).
 
 ****# | Code | Assumption in Project.md | Question for each tool |
 |---|---|---|
@@ -39,7 +38,7 @@ The codes are B1–B4, to keep them separate from the A1–A4 codes of the first
 The analysis compares each tool against the four "Why now" assumptions in Project.md:
 
 ## Route calculated once, trip not followed: looks partly confirmed.
-The three aggregators have a mode that follows the trip, but the user has to start it, and it seems to follow the position of the user more than the delay of the next service. The two operator apps and Treninoo do not follow a trip at all: at most they follow a train.
+The three aggregators have a mode that follows the trip, but the user has to start it, and it seems to follow the position of the user more than the delay of the next service. The two operator apps (Trenord and ATM) and Treninoo do not follow a trip at all: at most they follow a train.
 ## Real-time information split: looks partly confirmed.
 Google Maps, Moovit and Citymapper cover the whole trip, but the most reliable delay data stay in the ATM and Trenord apps, each for its own network only. Treninoo adds one more place to look, for trains only.
 ## Notifications about the service, not the consequence: looks confirmed.
@@ -58,7 +57,7 @@ Citymapper's "Go" mode is the closest to proposing a new route during the trip; 
 | Citymapper | Urban multimodal planner | Citymapper (owned by Via) | Milan area, public transport plus shared bikes, scooters and taxis |
 | ATM Milano | Official operator app | ATM | ATM network: metro, tram, bus. Suburban rail only in part *(to verify)* |
 | Trenord | Official operator app | Trenord | Regional and suburban trains in Lombardy only |
-| Treninoo | Independent train tracker, free and open source | Samuele Besoli (independent developer) | Trains across Italy, Italo included. No metro, tram or bus. Coverage of Trenord suburban lines *(to verify)* |
+| Treninoo | Independent train tracker, free and open source | Samuele Besoli (independent developer) | Trains across Italy, Italo included. No metro, tram or bus. Coverage of Trenord suburban lines |
 
 Three groups appear: three **aggregators** (Google Maps, Moovit, Citymapper) that know the whole trip, two **operator apps** (ATM Milano, Trenord) that know the delay first but only for their own network, and one **independent train tracker** (Treninoo) that does not own the data or sell tickets, and whose aim is to show the status of a train faster than the other train apps. The delay and the trip are known by different tools.
 
@@ -66,7 +65,8 @@ Three groups appear: three **aggregators** (Google Maps, Moovit, Citymapper) tha
 
 | Tool | B1 — follows the trip | B2 — real time in one place | B3 — consequence for the trip | B4 — offers an alternative |
 |---|---|---|---|---|
-| Google Maps | Partial. Step-by-step transit guidance with alerts to get off, if the user starts it. Not known if it watches the next connection *(to verify)* | Partial. Real-time departures depend on the feed of each operator; Trenord delays may be missing or late *(to verify)* | Weak. Delay shown on the single departure; the arrival time may update, but no message about the missed connection *(to verify)* | No. The user has to search again after a missed connection *(to verify)* |
+| Google Maps | Partial. Step-by-step transit guidance with alerts to get off, if the user starts it. Not known if it watches the next connection *(to verify)* | Partial. Real-time departures depend on the feed of each operator; Trenord delays may be missing or late  | Weak. Delay shown on the single departure; the arrival time may update, but no message about the missed connection *(to verify)* | No. The user has to search again after a missed connection *(to verify)*
+ |
 | Moovit | Partial. "Live Directions" follows the trip with get-off alerts, if the user starts it *(to verify)* | Partial to good. Real-time arrivals and service alerts for several operators, plus reports from users *(to verify for Trenord)* | Weak. Alerts are about lines, not about this trip and this connection *(to verify)* | No. Re-planning is started by the user *(to verify)* |
 | Citymapper | Best of the six. "Go" mode follows the trip leg by leg and updates the arrival time *(to verify)* | Partial to good. Real-time departures and disruption notices in the route results *(to verify for Trenord)* | Partial. In "Go" mode the arrival time changes; not known if it says that the connection is lost *(to verify)* | Partial. "Go" mode can suggest a new route when the user is off plan or late *(to verify how it reacts to a delayed train, and if before or after the missed connection)* |
 | ATM Milano | No. Planner gives a route at departure; nothing follows the trip | Only ATM. Waiting times at stops and line status; no train delays | No. Disruption news is a list about lines, separate from the planned trip | No. The user reads the news and searches again |

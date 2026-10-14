@@ -6,7 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code) from the App Store listing and the public repository README, not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on the store listing and the README, not observed on the scenario trip |
 | Tags | competitive-analysis, treninoo, train-tracker, B4, RQ4, alternatives, trains-only, new-search, faster-not-actionable |
-| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Treninoo-B3-RQ2-High-Primary.md](CompetitiveAnalysis-Treninoo-B3-RQ2-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Treninoo-RQ1-High-Primary.md](CompetitiveAnalysis-Treninoo-RQ1-High-Primary.md), [CompetitiveAnalysis-Treninoo-RQ3-High-Primary.md](CompetitiveAnalysis-Treninoo-RQ3-High-Primary.md), [CompetitiveAnalysis-Treninoo-RQ2-High-Primary.md](CompetitiveAnalysis-Treninoo-RQ2-High-Primary.md) |
 | Subject | Treninoo — independent train tracker, free and open source |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do, and with which tools? (tool side) |

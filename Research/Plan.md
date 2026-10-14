@@ -42,13 +42,10 @@ The focus is on what each tool does during the trip, when a delay puts a connect
 Remote video call or in person, 30 minutes, one participant at a time. Recorded only with consent. No incentive.
 The interview is built around the last time a delay made the participant miss, or nearly miss, a connection.
 
-### Sample size: 5 people
-Participants are identified by codes in all notes and outputs: C1–C5 for commuters
-C1 - *(to confirm)*
-C2 - *(to confirm)*
-C3 - *(to confirm)*
-C4 -
-C5 -
+### Sample size: 4 people
+Participants are identified by codes in all notes and outputs: C1–C4 for commuters
+
+
 
 #### Inclusion criteria
 - Works in Milan and commutes at least 2 days a week
@@ -70,23 +67,9 @@ C5 -
 | 1 | Make competitive analysis, write interview script and recruit. | Competitive analysis and interview script done |
 | 2 | Commuter interviews C1 and C2. | Transcript and derived notes |
 | 3 | Commuter interview C3. | Transcript and derived notes |
-| 4 | Commuter interviews C4 and C5. | Transcript and derived notes |
+| 4 | Commuter interviews C4. | Transcript and derived notes |
 | 5 | Collect insights and evidence from the competitive analysis and the interview notes. Update Project.md. Update this plan with what really happened. | Findings, decision on the idea |
 
 
-## Relevant documents
 
-To be created or adapted on Day 1:
-- `screener.md` — screening questions, with the new criterion on a recent missed connection
-- `consent.md` — consent form for the interviews and the recording
-- `interview-guide-commuter.md` — interview guide, focused on the last delay
-- `Competitive-analysis.md` — review of existing tools against the four assumptions
-- `findings.md` — written on Day 5
 
-Existing documents:
-- [Brief.md](../Brief.md)
-- [Project.md](../Project.md)
-- [Plan.md](Plan.md) — research plan for the first version of the idea
-- [Competitive-analysis.md](DeskResearch/Competitive-analysis.md) and [Insights/](Insights/) — competitive analysis made for [Plan.md](Plan.md); the parts on real-time information (A1) and on following the trip and re-planning (A2) can be reused here
-- [Interview_materials/](Interviews/) — screener, consent form, interview guide and scripts made for [Plan.md](Plan.md), to adapt
-- [Research Plans: Organize, Document, Inform — NN/g](Research%20Plans_%20Organize,%20Document,%20Inform%20-%20NN_G.html)

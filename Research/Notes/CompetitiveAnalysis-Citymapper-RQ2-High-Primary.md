@@ -6,7 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, citymapper, aggregator, B3, RQ2, consequence, go-mode, arrival-time, missed-connection |
-| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Citymapper-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Citymapper-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Citymapper-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Citymapper-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Citymapper-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Citymapper-B4-RQ4-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Citymapper-RQ1-High-Primary.md](CompetitiveAnalysis-Citymapper-RQ1-High-Primary.md), [CompetitiveAnalysis-Citymapper-RQ3-High-Primary.md](CompetitiveAnalysis-Citymapper-RQ3-High-Primary.md), [CompetitiveAnalysis-Citymapper-RQ4-High-Primary.md](CompetitiveAnalysis-Citymapper-RQ4-High-Primary.md) |
 | Subject | Citymapper — urban multimodal planner (aggregator) |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? (tool side) |

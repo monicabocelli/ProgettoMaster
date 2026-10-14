@@ -6,7 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Medium — it follows from the app being the operator's app; not observed on the scenario trip |
 | Tags | competitive-analysis, atm, operator-app, B2, RQ3, real-time, waiting-time, line-status, own-network-only |
-| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-ATMMilano-B1-RQ1-High-Primary.md](CompetitiveAnalysis-ATMMilano-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-ATMMilano-B3-RQ2-High-Primary.md](CompetitiveAnalysis-ATMMilano-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-ATMMilano-B4-RQ4-High-Primary.md](CompetitiveAnalysis-ATMMilano-B4-RQ4-High-Primary.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-ATMMilano-RQ1-High-Primary.md](CompetitiveAnalysis-ATMMilano-RQ1-High-Primary.md), [CompetitiveAnalysis-ATMMilano-RQ2-High-Primary.md](CompetitiveAnalysis-ATMMilano-RQ2-High-Primary.md), [CompetitiveAnalysis-ATMMilano-RQ4-High-Primary.md](CompetitiveAnalysis-ATMMilano-RQ4-High-Primary.md), [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md), [Interview-C2-RQ3-High-Primary.md](Interview-C2-RQ3-High-Primary.md) |
 | Subject | ATM Milano — official operator app (metro, tram, bus) |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps? (tool side) |
@@ -42,4 +42,4 @@ Source: "Risks to keep in mind".
 
 ## Signals
 
-Same pain point, the ATM app covers only the city leg, seen from the tool and from its user: see [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md).
+Same pain point, the ATM app covers only the city leg, seen from the tool and from its user: see [Interview-C2-RQ3-High-Primary.md](Interview-C2-RQ3-High-Primary.md).

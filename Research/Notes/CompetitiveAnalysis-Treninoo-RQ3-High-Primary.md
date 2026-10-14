@@ -6,7 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code) from the App Store listing and the public repository README, not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on the store listing and the README; coverage of Trenord lines and data source are marked *(to verify)* in the source |
 | Tags | competitive-analysis, treninoo, train-tracker, B2, RQ3, real-time, trains-only, platform, italo, strikes, data-source, one-more-app |
-| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Treninoo-B3-RQ2-High-Primary.md](CompetitiveAnalysis-Treninoo-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-Treninoo-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Treninoo-B4-RQ4-High-Primary.md), [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Treninoo-RQ1-High-Primary.md](CompetitiveAnalysis-Treninoo-RQ1-High-Primary.md), [CompetitiveAnalysis-Treninoo-RQ2-High-Primary.md](CompetitiveAnalysis-Treninoo-RQ2-High-Primary.md), [CompetitiveAnalysis-Treninoo-RQ4-High-Primary.md](CompetitiveAnalysis-Treninoo-RQ4-High-Primary.md), [Interview-C2-RQ3-High-Primary.md](Interview-C2-RQ3-High-Primary.md) |
 | Subject | Treninoo — independent train tracker, free and open source |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps? (tool side) |
@@ -46,4 +46,4 @@ Source: "To verify in the hands-on review".
 
 ## Signals
 
-Same pain point, Treninoo is one more place to look for train delays, seen from the tool and from its user: see [Interview-C2-B2-RQ3-High-Primary.md](Interview-C2-B2-RQ3-High-Primary.md).
+Same pain point, Treninoo is one more place to look for train delays, seen from the tool and from its user: see [Interview-C2-RQ3-High-Primary.md](Interview-C2-RQ3-High-Primary.md).
