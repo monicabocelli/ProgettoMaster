@@ -6,6 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app, not observed on the scenario trip |
 | Tags | competitive-analysis, atm, operator-app, B4, RQ4, alternatives, new-search, disruption-news |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-ATMMilano-DisruptionNewsSeparateFromTrip-Low.md](CompetitiveAnalysis-ATMMilano-DisruptionNewsSeparateFromTrip-Low.md), [CompetitiveAnalysis-ATMMilano-PlannerAtDepartureOnly-Low.md](CompetitiveAnalysis-ATMMilano-PlannerAtDepartureOnly-Low.md), [CompetitiveAnalysis-ATMMilano-RealTimeForATMNetworkOnly-Medium.md](CompetitiveAnalysis-ATMMilano-RealTimeForATMNetworkOnly-Medium.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md) |
 | Subject | ATM Milano — official operator app (metro, tram, bus) |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do, and with which tools? (tool side) |

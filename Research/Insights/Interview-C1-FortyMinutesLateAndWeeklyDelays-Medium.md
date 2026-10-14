@@ -6,6 +6,7 @@
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — figures are the participant's own estimates from memory |
 | Tags | interview, C1, RQ5, cost-of-delay, frequency, wasted-time, personal-time, buffer, car-backup, low-frequency, frustration |
+| Related | [Plan.md](../Plan.md), [Interview-C1-AppAndStationBoardDisagree-High.md](Interview-C1-AppAndStationBoardDisagree-High.md), [Interview-C1-ChecksTrainAtBreakfastNoPlanner-Medium.md](Interview-C1-ChecksTrainAtBreakfastNoPlanner-Medium.md), [Interview-C1-WaitsOrSwitchesToTheCar-Medium.md](Interview-C1-WaitsOrSwitchesToTheCar-Medium.md), [Interview-C1-WorksOutConnectionInTheHead-Medium.md](Interview-C1-WorksOutConnectionInTheHead-Medium.md), [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md](Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md), [Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md](Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md), [Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md](Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md) |
 | Subject | C1 — commuter, Meda → Milano Moscova, train (Trenord) + metro M2, 3 days a week |
 | Assumption | None — RQ5 has no matching assumption in Project.md |
 | Research question | RQ5 — What is the real cost of a delay, and what do they do to protect themselves? |
@@ -56,3 +57,9 @@ C1 checks the train at breakfast, leaves the office about 15 minutes before the 
 Thinking back, C1 would reach the metro a few minutes earlier: "avere sempre un po' di cuscinetto di tempo fa bene". C1 adds that it is "non sempre fattibile".
 
 Source: transcript 00:06:16, 00:17:12–00:18:32.
+
+## Signals
+
+Same pain point, the cost of a delay at home and the habits built to avoid it: see [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md](Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md), [Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md](Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md).
+
+Same pain point, a missed low-frequency train turns a few minutes into a long wait: see [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md](Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md), [Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md](Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md), [Interview-C1-WaitsOrSwitchesToTheCar-Medium.md](Interview-C1-WaitsOrSwitchesToTheCar-Medium.md).

@@ -6,6 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, citymapper, aggregator, B4, RQ4, alternatives, go-mode, re-planning, shared-mobility, before-or-after |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Citymapper-ArrivalTimeUpdatesNoLostConnectionMessage-Low.md](CompetitiveAnalysis-Citymapper-ArrivalTimeUpdatesNoLostConnectionMessage-Low.md), [CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md](CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md), [CompetitiveAnalysis-Citymapper-RealTimeInRouteResultsHinterlandUnsure-Low.md](CompetitiveAnalysis-Citymapper-RealTimeInRouteResultsHinterlandUnsure-Low.md), [Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md](Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md) |
 | Subject | Citymapper — urban multimodal planner (aggregator) |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do, and with which tools? (tool side) |
@@ -44,3 +45,7 @@ Source: "Tool by tool", Citymapper, strengths.
 Does "Go" mode react to a delayed train when the user is still on plan, and when does the new route appear?
 
 Source: "To verify in the hands-on review".
+
+## Signals
+
+Same pain point, Citymapper cannot be told that the user is already on a late train: see [CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md](CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md), [Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md](Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md).

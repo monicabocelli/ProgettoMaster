@@ -6,6 +6,7 @@
 | Method | Reading of written reviews (Google Play: 40 most relevant; App Store: 50 most recent); quotes verbatim; insights extracted by Claude Code |
 | Confidence | Low — two reviews; both are precise and first-hand |
 | Tags | reviews, citymapper, aggregator, B1, B4, RQ2, RQ4, follows-the-trip, re-planning, connection, on-board, gps |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md](CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md), [CompetitiveAnalysis-Citymapper-MaySuggestNewRouteByItself-Low.md](CompetitiveAnalysis-Citymapper-MaySuggestNewRouteByItself-Low.md), [CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md](CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md), [Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md](Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md), [Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md](Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md), [Reviews-AllTools-RealTimeDataDoubtedInEveryApp-Medium.md](Reviews-AllTools-RealTimeDataDoubtedInEveryApp-Medium.md), [Reviews-Citymapper-RealTimeGapsOutsideBigCities-Medium.md](Reviews-Citymapper-RealTimeGapsOutsideBigCities-Medium.md), [Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md](Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md) |
 | Subject | Citymapper — urban multimodal planner (aggregator) |
 | Assumption | B1 — Planners do not follow the user during the trip; B4 — The alternatives are not offered |
 | Research question | RQ2 — How do they understand what the delay means for the next connection?; RQ4 — How do they decide what to do? |
@@ -26,3 +27,9 @@ Source: Google Play, 4★, 2026-04-19.
 > "se sei in metro, o non prende il gps, non sa dove ti trovi. Quindi possono passare parecchi minuti e non ti da le indicazioni corrette. Quando hai delle coincidenze e/o cambi da prendere questo diventa molto limitante e pericoloso."
 
 Source: App Store, 3★, 2026-08-23.
+
+## Signals
+
+Same pain point, no tool offers connections and alternatives once the trip has broken: see [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md](CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md), [Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md](Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md), [Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md](Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md), [Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md](Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md).
+
+Same pain point, Citymapper cannot be told that the user is already on a late train: see [CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md](CompetitiveAnalysis-Citymapper-GoModeFollowsTripLegByLeg-Low.md), [CompetitiveAnalysis-Citymapper-MaySuggestNewRouteByItself-Low.md](CompetitiveAnalysis-Citymapper-MaySuggestNewRouteByItself-Low.md).

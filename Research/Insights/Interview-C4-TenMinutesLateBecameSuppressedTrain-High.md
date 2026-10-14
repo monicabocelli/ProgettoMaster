@@ -6,6 +6,7 @@
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — recent episode, with the wording on the board and each step of the calculation; one participant |
 | Tags | interview, C4, B3, RQ2, consequence, rit-10, suppressed-train, bovisa, mental-calculation, crowding, running, chain-of-delays, missed-connection |
+| Related | [Plan.md](../Plan.md), [Interview-C1-WorksOutConnectionInTheHead-Medium.md](Interview-C1-WorksOutConnectionInTheHead-Medium.md), [Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md](Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md), [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md](Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md), [Interview-C3-GenericRedBannerNoTimes-Medium.md](Interview-C3-GenericRedBannerNoTimes-Medium.md), [Interview-C4-FoundOutOnThePlatformTooLate-High.md](Interview-C4-FoundOutOnThePlatformTooLate-High.md), [Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md](Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md), [Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md](Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md), [Interview-C4-StationBoardBeatsTheApp-High.md](Interview-C4-StationBoardBeatsTheApp-High.md) |
 | Subject | C4 — commuter, Garbagnate Milanese → Sesto San Giovanni (Sesto Marelli), passante (Trenord) to Porta Venezia + metro M1 + walk, 3 days a week |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? |
@@ -58,3 +59,9 @@ Source: transcript 00:08:08, 00:11:38–00:13:27.
 That a delay "non vada poi a ripercuotersi su tutte le altre coincidenze". C4 names the consequence for the connections as the real problem, more than the delay.
 
 Source: transcript 00:17:39.
+
+## Signals
+
+Same pain point, the consequence for the connection is worked out by the commuter alone: see [Interview-C1-WorksOutConnectionInTheHead-Medium.md](Interview-C1-WorksOutConnectionInTheHead-Medium.md), [Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md](Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md), [Interview-C3-GenericRedBannerNoTimes-Medium.md](Interview-C3-GenericRedBannerNoTimes-Medium.md).
+
+Same pain point, crowding in stations and on vehicles breaks a connection even without a delay: see [Interview-C1-WorksOutConnectionInTheHead-Medium.md](Interview-C1-WorksOutConnectionInTheHead-Medium.md), [Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md](Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md), [Interview-C3-GenericRedBannerNoTimes-Medium.md](Interview-C3-GenericRedBannerNoTimes-Medium.md), [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md](Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md).

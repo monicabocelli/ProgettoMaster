@@ -6,6 +6,7 @@
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — recent episode with precise times; frequency is the participant's estimate for the last period |
 | Tags | interview, C4, RQ5, cost-of-delay, frequency, family, return-trip, leaving-earlier, evening-trains, walking-time, stress |
+| Related | [Plan.md](../Plan.md), [Interview-C1-FortyMinutesLateAndWeeklyDelays-Medium.md](Interview-C1-FortyMinutesLateAndWeeklyDelays-Medium.md), [Interview-C1-WaitsOrSwitchesToTheCar-Medium.md](Interview-C1-WaitsOrSwitchesToTheCar-Medium.md), [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md](Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md), [Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md](Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md), [Interview-C4-FoundOutOnThePlatformTooLate-High.md](Interview-C4-FoundOutOnThePlatformTooLate-High.md), [Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md](Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md), [Interview-C4-StationBoardBeatsTheApp-High.md](Interview-C4-StationBoardBeatsTheApp-High.md), [Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md](Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md) |
 | Subject | C4 — commuter, Garbagnate Milanese → Sesto San Giovanni (Sesto Marelli), passante (Trenord) to Porta Venezia + metro M1 + walk, 3 days a week |
 | Assumption | None — RQ5 has no matching assumption in Project.md |
 | Research question | RQ5 — What is the real cost of a delay, and what do they do to protect themselves? |
@@ -57,3 +58,9 @@ Source: transcript 00:04:02; notes, surprises.
 C4 points out that their own walks are short. For people who live or work farther from the station, and depending on how fast someone wants or is able to walk that day, the same delay has a different result.
 
 Source: transcript 00:19:27.
+
+## Signals
+
+Same pain point, the cost of a delay at home and the habits built to avoid it: see [Interview-C1-FortyMinutesLateAndWeeklyDelays-Medium.md](Interview-C1-FortyMinutesLateAndWeeklyDelays-Medium.md), [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md](Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md).
+
+Same pain point, a missed low-frequency train turns a few minutes into a long wait: see [Interview-C1-FortyMinutesLateAndWeeklyDelays-Medium.md](Interview-C1-FortyMinutesLateAndWeeklyDelays-Medium.md), [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md](Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md), [Interview-C1-WaitsOrSwitchesToTheCar-Medium.md](Interview-C1-WaitsOrSwitchesToTheCar-Medium.md).

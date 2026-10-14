@@ -6,6 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, google-maps, aggregator, B3, RQ2, consequence, delay-on-departure, arrival-time, missed-connection |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-GoogleMaps-DelayDataDependOnOperatorFeeds-Low.md](CompetitiveAnalysis-GoogleMaps-DelayDataDependOnOperatorFeeds-Low.md), [CompetitiveAnalysis-GoogleMaps-FollowsTripOnlyIfGuidanceStarted-Low.md](CompetitiveAnalysis-GoogleMaps-FollowsTripOnlyIfGuidanceStarted-Low.md), [CompetitiveAnalysis-GoogleMaps-UserMustSearchAgain-Low.md](CompetitiveAnalysis-GoogleMaps-UserMustSearchAgain-Low.md) |
 | Subject | Google Maps — general map app with a transit planner (aggregator) |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? (tool side) |

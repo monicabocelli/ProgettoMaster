@@ -6,6 +6,7 @@
 | Method | Reading of written reviews (Google Play: 40 most relevant; App Store: 50 most recent); quotes verbatim; insights extracted by Claude Code |
 | Confidence | Medium — several reviews on both stores; most praise for precision comes from trips in large foreign cities, not from Italian commuters |
 | Tags | reviews, citymapper, aggregator, B2, RQ3, real-time, hinterland-coverage, monza, data-reliability, travel |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-ATMMilano-RealTimeForATMNetworkOnly-Medium.md](CompetitiveAnalysis-ATMMilano-RealTimeForATMNetworkOnly-Medium.md), [CompetitiveAnalysis-Citymapper-RealTimeInRouteResultsHinterlandUnsure-Low.md](CompetitiveAnalysis-Citymapper-RealTimeInRouteResultsHinterlandUnsure-Low.md), [CompetitiveAnalysis-GoogleMaps-DelayDataDependOnOperatorFeeds-Low.md](CompetitiveAnalysis-GoogleMaps-DelayDataDependOnOperatorFeeds-Low.md), [CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md](CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md), [Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md](Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md), [Reviews-AllTools-RealTimeDataDoubtedInEveryApp-Medium.md](Reviews-AllTools-RealTimeDataDoubtedInEveryApp-Medium.md), [Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md](Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md), [Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md](Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md), [Reviews-Moovit-LiveBusDataNotReliable-Medium.md](Reviews-Moovit-LiveBusDataNotReliable-Medium.md) |
 | Subject | Citymapper — urban multimodal planner (aggregator) |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps? |
@@ -40,3 +41,7 @@ Source: Google Play, 2★, 2026-04-22; App Store, 2★, 2026-08-27.
 > "spesso mostra ad esempio che un autobus è in arrivo e invece non lo è."
 
 Source: Google Play, 4★, 2026-05-05.
+
+## Signals
+
+Same pain point, bus and metro real-time data are not trusted, especially outside big cities: see [Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md](Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md), [Reviews-Moovit-LiveBusDataNotReliable-Medium.md](Reviews-Moovit-LiveBusDataNotReliable-Medium.md), [Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md](Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md), [Reviews-AllTools-RealTimeDataDoubtedInEveryApp-Medium.md](Reviews-AllTools-RealTimeDataDoubtedInEveryApp-Medium.md), [CompetitiveAnalysis-GoogleMaps-DelayDataDependOnOperatorFeeds-Low.md](CompetitiveAnalysis-GoogleMaps-DelayDataDependOnOperatorFeeds-Low.md), [CompetitiveAnalysis-Citymapper-RealTimeInRouteResultsHinterlandUnsure-Low.md](CompetitiveAnalysis-Citymapper-RealTimeInRouteResultsHinterlandUnsure-Low.md), [CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md](CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md), [CompetitiveAnalysis-ATMMilano-RealTimeForATMNetworkOnly-Medium.md](CompetitiveAnalysis-ATMMilano-RealTimeForATMNetworkOnly-Medium.md).

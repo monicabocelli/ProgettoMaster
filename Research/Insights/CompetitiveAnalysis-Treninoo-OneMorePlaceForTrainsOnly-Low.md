@@ -6,6 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code) from the App Store listing and the public repository README, not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on the store listing and the README; coverage of Trenord lines and data source are marked *(to verify)* in the source |
 | Tags | competitive-analysis, treninoo, train-tracker, B2, RQ3, real-time, trains-only, platform, italo, strikes, data-source, one-more-app |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Treninoo-FollowsATrainOnlyWhenOpened-Low.md](CompetitiveAnalysis-Treninoo-FollowsATrainOnlyWhenOpened-Low.md), [CompetitiveAnalysis-Treninoo-NewSearchByTrainOnly-Low.md](CompetitiveAnalysis-Treninoo-NewSearchByTrainOnly-Low.md), [CompetitiveAnalysis-Treninoo-ShowsDelayNotWhatFollows-Low.md](CompetitiveAnalysis-Treninoo-ShowsDelayNotWhatFollows-Low.md), [Interview-C2-SixSourcesThatDoNotAgree-High.md](Interview-C2-SixSourcesThatDoNotAgree-High.md), [Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md](Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md) |
 | Subject | Treninoo — independent train tracker, free and open source |
 | Assumption | B2 — Real-time information is split between operators and apps |
 | Research question | RQ3 — Do they have to combine information from several operators and apps? (tool side) |
@@ -42,3 +43,7 @@ Source: "Tool by tool", Treninoo, weaknesses.
 Does it show the trains of the scenario trip (Trenord suburban and regional lines), and is the delay the same as in the Trenord app and on the station display?
 
 Source: "To verify in the hands-on review".
+
+## Signals
+
+Same pain point, Treninoo is one more place to look for train delays, seen from the tool and from its users: see [Interview-C2-SixSourcesThatDoNotAgree-High.md](Interview-C2-SixSourcesThatDoNotAgree-High.md), [Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md](Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md).

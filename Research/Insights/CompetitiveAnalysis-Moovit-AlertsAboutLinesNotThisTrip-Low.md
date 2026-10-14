@@ -6,6 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, moovit, aggregator, B3, RQ2, consequence, line-alerts, notifications, this-trip |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Moovit-LiveDirectionsOnlyIfStarted-Low.md](CompetitiveAnalysis-Moovit-LiveDirectionsOnlyIfStarted-Low.md), [CompetitiveAnalysis-Moovit-ReplanningStartedByUser-Low.md](CompetitiveAnalysis-Moovit-ReplanningStartedByUser-Low.md), [CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md](CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md) |
 | Subject | Moovit — public transport planner (aggregator) |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? (tool side) |

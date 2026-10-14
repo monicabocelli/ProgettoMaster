@@ -6,6 +6,7 @@
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — clear description of the two routes and of the choice between them; one participant |
 | Tags | interview, C4, B4, RQ4, alternatives, known-backup-route, cadorna, porta-venezia, bovisa, wait, decision-point, trenord, timing |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md](CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md), [Interview-C1-WaitsOrSwitchesToTheCar-Medium.md](Interview-C1-WaitsOrSwitchesToTheCar-Medium.md), [Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md](Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md), [Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md](Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md), [Interview-C3-AlternativeCameFromAColleague-Medium.md](Interview-C3-AlternativeCameFromAColleague-Medium.md), [Interview-C3-GenericRedBannerNoTimes-Medium.md](Interview-C3-GenericRedBannerNoTimes-Medium.md), [Interview-C4-FoundOutOnThePlatformTooLate-High.md](Interview-C4-FoundOutOnThePlatformTooLate-High.md), [Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md](Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md), [Interview-C4-StationBoardBeatsTheApp-High.md](Interview-C4-StationBoardBeatsTheApp-High.md), [Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md](Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md), [Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md](Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md) |
 | Subject | C4 — commuter, Garbagnate Milanese → Sesto San Giovanni (Sesto Marelli), passante (Trenord) to Porta Venezia + metro M1 + walk, 3 days a week |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do (wait, change mode, change route), with which tools, time and attention? |
@@ -54,3 +55,13 @@ For a commuter with a known second route, the search is not the problem. The pro
 After that point an alternative offered by a tool would have had nothing to propose.
 
 Source: reading of the transcript as a whole.
+
+## Signals
+
+Same pain point, no tool offers an alternative when the trip breaks: see [Interview-C1-WaitsOrSwitchesToTheCar-Medium.md](Interview-C1-WaitsOrSwitchesToTheCar-Medium.md), [Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md](Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md), [Interview-C3-AlternativeCameFromAColleague-Medium.md](Interview-C3-AlternativeCameFromAColleague-Medium.md).
+
+Same pain point, the information arrives after the moment when it could change the choice: see [Interview-C1-WaitsOrSwitchesToTheCar-Medium.md](Interview-C1-WaitsOrSwitchesToTheCar-Medium.md), [Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md](Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md), [Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md](Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md), [Interview-C3-GenericRedBannerNoTimes-Medium.md](Interview-C3-GenericRedBannerNoTimes-Medium.md), [Interview-C4-FoundOutOnThePlatformTooLate-High.md](Interview-C4-FoundOutOnThePlatformTooLate-High.md).
+
+Same pain point, commuters already know a backup route before any tool proposes one: see [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [Interview-C3-AlternativeCameFromAColleague-Medium.md](Interview-C3-AlternativeCameFromAColleague-Medium.md).
+
+Same pain point, the Trenord app stops at the information and proposes no other route, seen from the tool and from its users: see [CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md](CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md), [Interview-C3-AlternativeCameFromAColleague-Medium.md](Interview-C3-AlternativeCameFromAColleague-Medium.md), [Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md](Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md).

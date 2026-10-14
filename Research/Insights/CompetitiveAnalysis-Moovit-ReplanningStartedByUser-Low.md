@@ -6,6 +6,7 @@
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, moovit, aggregator, B4, RQ4, alternatives, re-planning, new-search |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Moovit-AlertsAboutLinesNotThisTrip-Low.md](CompetitiveAnalysis-Moovit-AlertsAboutLinesNotThisTrip-Low.md), [CompetitiveAnalysis-Moovit-LiveDirectionsOnlyIfStarted-Low.md](CompetitiveAnalysis-Moovit-LiveDirectionsOnlyIfStarted-Low.md), [CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md](CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md) |
 | Subject | Moovit — public transport planner (aggregator) |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do, and with which tools? (tool side) |

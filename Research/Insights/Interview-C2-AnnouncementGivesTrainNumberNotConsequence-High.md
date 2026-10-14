@@ -6,6 +6,7 @@
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | High — C2 recalls the wording of the announcement and describes the calculation step by step; one participant |
 | Tags | interview, C2, B3, RQ2, consequence, announcement, train-number, mental-calculation, reason-for-delay, platform-change, crowding, late-train-saves-connection |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-Treninoo-ShowsDelayNotWhatFollows-Low.md](CompetitiveAnalysis-Treninoo-ShowsDelayNotWhatFollows-Low.md), [Interview-C1-WorksOutConnectionInTheHead-Medium.md](Interview-C1-WorksOutConnectionInTheHead-Medium.md), [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md](Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md), [Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md](Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md), [Interview-C2-SixSourcesThatDoNotAgree-High.md](Interview-C2-SixSourcesThatDoNotAgree-High.md), [Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md](Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md), [Interview-C3-GenericRedBannerNoTimes-Medium.md](Interview-C3-GenericRedBannerNoTimes-Medium.md), [Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md](Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md) |
 | Subject | C2 — commuter, Somma Lombardo → Milano Bonola, regional train (Trenord) to Rho Fiera + metro M1 + walk, 3 days a week |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? |
@@ -60,3 +61,11 @@ Source: transcript 00:30:44, 00:34:43–00:36:21.
 From the window C2 hears that the train before is cancelled and concludes that their own train will be full, even if on time. No source says this; C2 deduces it.
 
 Source: transcript 00:33:20.
+
+## Signals
+
+Same pain point, the consequence for the connection is worked out by the commuter alone: see [Interview-C1-WorksOutConnectionInTheHead-Medium.md](Interview-C1-WorksOutConnectionInTheHead-Medium.md), [Interview-C3-GenericRedBannerNoTimes-Medium.md](Interview-C3-GenericRedBannerNoTimes-Medium.md), [Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md](Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md).
+
+Same pain point, crowding in stations and on vehicles breaks a connection even without a delay: see [Interview-C1-WorksOutConnectionInTheHead-Medium.md](Interview-C1-WorksOutConnectionInTheHead-Medium.md), [Interview-C3-GenericRedBannerNoTimes-Medium.md](Interview-C3-GenericRedBannerNoTimes-Medium.md), [Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md](Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md), [Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md](Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md](Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md).
+
+Same pain point, Treninoo shows the delay of a train and leaves the connection to the commuter, seen from the tool and from its user: see [CompetitiveAnalysis-Treninoo-ShowsDelayNotWhatFollows-Low.md](CompetitiveAnalysis-Treninoo-ShowsDelayNotWhatFollows-Low.md).
