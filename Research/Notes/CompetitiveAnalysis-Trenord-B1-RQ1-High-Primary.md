@@ -1,12 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Competitive-analysis2.md](../DeskResearch/Competitive-analysis2.md) |
+| Source | [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md) |
 | Date | 2026-10-08 |
 | Channel | Desk research |
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app, not observed on the scenario trip |
 | Tags | competitive-analysis, trenord, operator-app, B1, RQ1, follows-the-trip, follows-a-train, notifications, first-to-know, contradiction |
-| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Trenord-B3-RQ2-High-Primary.md](CompetitiveAnalysis-Trenord-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Trenord-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Trenord-B3-RQ2-High-Primary.md](CompetitiveAnalysis-Trenord-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Trenord-B4-RQ4-High-Primary.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md), [Interview-C4-B2-RQ3-High-Primary.md](Interview-C4-B2-RQ3-High-Primary.md) |
 | Subject | Trenord — official operator app (regional and suburban trains in Lombardy) |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, and which tool or signal tells them? (tool side) |

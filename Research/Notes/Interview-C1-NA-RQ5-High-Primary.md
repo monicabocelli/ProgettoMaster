@@ -6,11 +6,11 @@
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — figures are the participant's own estimates from memory |
 | Tags | interview, C1, RQ5, cost-of-delay, frequency, wasted-time, personal-time, buffer, car-backup, low-frequency, frustration |
-| Related | [Plan2.md](../Plan2.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [Interview-C1-B1-RQ1-High-Primary.md](Interview-C1-B1-RQ1-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-NA-RQ5-High-Primary.md](Interview-C3-NA-RQ5-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
 | Subject | C1 — commuter, Meda → Milano Moscova, train (Trenord) + metro M2, 3 days a week |
-| Assumption | None — RQ5 has no matching assumption in Project2.md |
+| Assumption | None — RQ5 has no matching assumption in Project.md |
 | Research question | RQ5 — What is the real cost of a delay, and what do they do to protect themselves? |
-| Reading | Confirms the "What" in Project2.md — a few minutes lost on one leg became 40–45 minutes at home |
+| Reading | Confirms the "What" in Project.md — a few minutes lost on one leg became 40–45 minutes at home |
 
 # C1 — a few minutes on the metro, 40–45 minutes at home
 
@@ -25,7 +25,7 @@ Source: transcript 00:14:16.
 ## The missed train costs half an hour, whatever the delay
 
 The trains from Cadorna run every half hour. A metro that was a few minutes slow led to a wait of more than 20 minutes in the station.
-This is the mechanism written in Project2.md: a small delay on one leg becomes a much longer delay at the destination because the missed service does not run again for some time.
+This is the mechanism written in Project.md: a small delay on one leg becomes a much longer delay at the destination because the missed service does not run again for some time.
 
 Source: transcript 00:03:49, 00:12:44.
 

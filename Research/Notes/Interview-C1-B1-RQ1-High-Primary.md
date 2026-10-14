@@ -6,7 +6,7 @@
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — first-person account of habits, one participant; the missed-connection episode is recalled with gaps |
 | **Tags** | interview, C1, B1, RQ1, find-out, trenord, no-planner, pull-not-push, morning-check, station-board |
-| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Trenord-B1-RQ1-High-Primary.md), [Interview-C1-B2-RQ3-High-Primary.md](Interview-C1-B2-RQ3-High-Primary.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-B4-RQ4-High-Primary.md](Interview-C1-B4-RQ4-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C4-B1-RQ1-High-Primary.md](Interview-C4-B1-RQ1-High-Primary.md) |
 | Subject | C1 — commuter, Meda → Milano Moscova, train (Trenord) + metro M2, 3 days a week |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, where are they, and which tool or signal tells them? |
@@ -49,7 +49,7 @@ The effect described in B1 is there: no tool follows C1 during the trip, and the
 The cause is different: there is no planner that calculated a route. The trip that should be followed was never entered in any app.
 This also answers a check left open in the competitive analysis: a commuter on the usual route does not start a navigation mode.
 
-Source: reading of the transcript as a whole; [Competitive-analysis2.md](../DeskResearch/Competitive-analysis2.md), "What this means for the project", point 1.
+Source: reading of the transcript as a whole; [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md), "What this means for the project", point 1.
 
 ## Signals
 

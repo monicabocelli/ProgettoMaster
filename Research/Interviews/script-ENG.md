@@ -1,6 +1,6 @@
 ## Prompt used
 
-Tool: Claude Code (Claude Opus 5.5), with [Plan2.md](../../Plan2.md) and [Competitive-analysis2.md](../../DeskResearch/Competitive-analysis2.md) as input.
+Tool: Claude Code (Claude Opus 5.5), with [Plan.md](../Plan.md) and [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md) as input.
 
 ```text
 considering the plan2.md file and the Competitive-analysis2.md file , create a new mardown file called script2-ENG.md with a script for an interview of 30 minutes. Include the prompt on top of the text
@@ -10,8 +10,8 @@ considering the plan2.md file and the Competitive-analysis2.md file , create a n
 
 # Interview script — commuters
 
-A script for the commuter interviews (C1–C5) described in [Plan2.md](../../Plan2.md): 30 minutes, one participant at a time, remote video call or in person.
-The questions cover the five research questions (RQ1–RQ5) of the plan and the four assumptions (B1–B4) as coded in [Competitive-analysis2.md](../../DeskResearch/Competitive-analysis2.md). They also pick up the points that the competitive analysis leaves to the interviews: whether commuters start a navigation mode on a trip they know by heart, and how many apps they use to understand a delay, and in which order.
+A script for the commuter interviews (C1–C5) described in [Plan.md](../Plan.md): 30 minutes, one participant at a time, remote video call or in person.
+The questions cover the five research questions (RQ1–RQ5) of the plan and the four assumptions (B1–B4) as coded in [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md). They also pick up the points that the competitive analysis leaves to the interviews: whether commuters start a navigation mode on a trip they know by heart, and how many apps they use to understand a delay, and in which order.
 
 **How to read this script**
 - Text in quotation marks is what I say. I can change the words, not the meaning.

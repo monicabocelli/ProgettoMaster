@@ -1,6 +1,6 @@
 # Research plan
 
-A 5-day research plan for the idea in [Brief2.md](../Brief2.md), framed in [Project2.md](../Project2.md).
+A 5-day research plan for the idea in [Brief.md](../Brief.md), framed in [Project.md](../Project.md).
 The structure follows the NN/g article [Research Plans: Organize, Document, Inform](Research%20Plans_%20Organize,%20Document,%20Inform%20-%20NN_G.html): purpose and goals, participants, method and procedure, logistics, relevant documents.
 Points marked *(to confirm)* are proposals that depend on my availability and on who I manage to recruit.
 
@@ -10,7 +10,7 @@ Points marked *(to confirm)* are proposals that depend on my availability and on
 How workers with a multimodal commute around Milan recover from a delay during the trip: how they find out, what they understand about the consequences, and how they decide what to do.
 
 **Why this study**
-The "Why now" section of [Project2.md](../Project2.md) is made of assumptions. This study checks them with real users before any design work starts.
+The "Why now" section of [Project.md](../Project.md) is made of assumptions. This study checks them with real users before any design work starts.
 # *(assumptions, to be verified)*
 - Journey planners calculate the route once, at departure, and do not follow the user during the trip, so they do not notice when a connection is at risk.
 - Real-time information is split between different operators and apps, so the user has to put it together themselves to understand what the delay means for the rest of the trip.
@@ -29,7 +29,7 @@ The "Why now" section of [Project2.md](../Project2.md) is made of assumptions. T
 
 
 **Outcome**
-For each assumption: confirmed, rejected or still open, with the evidence behind it. From this, a decision on whether to continue with this idea and an updated [Project2.md](../Project2.md).
+For each assumption: confirmed, rejected or still open, with the evidence behind it. From this, a decision on whether to continue with this idea and an updated [Project.md](../Project.md).
 
 
 # Method and procedure
@@ -71,7 +71,7 @@ C5 -
 | 2 | Commuter interviews C1 and C2. | Transcript and derived notes |
 | 3 | Commuter interview C3. | Transcript and derived notes |
 | 4 | Commuter interviews C4 and C5. | Transcript and derived notes |
-| 5 | Collect insights and evidence from the competitive analysis and the interview notes. Update Project2.md. Update this plan with what really happened. | Findings, decision on the idea |
+| 5 | Collect insights and evidence from the competitive analysis and the interview notes. Update Project.md. Update this plan with what really happened. | Findings, decision on the idea |
 
 
 ## Relevant documents
@@ -84,9 +84,9 @@ To be created or adapted on Day 1:
 - `findings.md` — written on Day 5
 
 Existing documents:
-- [Brief2.md](../Brief2.md)
-- [Project2.md](../Project2.md)
+- [Brief.md](../Brief.md)
+- [Project.md](../Project.md)
 - [Plan.md](Plan.md) — research plan for the first version of the idea
 - [Competitive-analysis.md](DeskResearch/Competitive-analysis.md) and [Insights/](Insights/) — competitive analysis made for [Plan.md](Plan.md); the parts on real-time information (A1) and on following the trip and re-planning (A2) can be reused here
-- [Interview_materials/](Interview/Interview_materials/) — screener, consent form, interview guide and scripts made for [Plan.md](Plan.md), to adapt
+- [Interview_materials/](Interviews/) — screener, consent form, interview guide and scripts made for [Plan.md](Plan.md), to adapt
 - [Research Plans: Organize, Document, Inform — NN/g](Research%20Plans_%20Organize,%20Document,%20Inform%20-%20NN_G.html)

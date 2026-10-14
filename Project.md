@@ -39,7 +39,7 @@ A worker travelling from the outskirts of Milan to their workplace is told, whil
 
 ## Prompt used
 
-Tool: Claude Code (Claude Opus 5.5), with [Brief2.md](Brief2.md) as input.
+Tool: Claude Code (Claude Opus 5.5), with [Brief.md](Brief.md) as input.
 
 ```text
 create a markdown file called Project2.md considering Brief2.md with these following questions:

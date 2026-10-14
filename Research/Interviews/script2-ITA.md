@@ -1,6 +1,6 @@
 ## Prompt utilizzato
 
-Strumento: Claude Code (Claude Opus 5.5), con [Plan2.md](../../Plan2.md) e [Competitive-analysis2.md](../../DeskResearch/Competitive-analysis2.md) come input per la traccia in inglese, e [script2-ENG.md](script2-ENG.md) come input per la traduzione.
+Strumento: Claude Code (Claude Opus 5.5), con [Plan.md](../Plan.md) e [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md) come input per la traccia in inglese, e [script-ENG.md](script-ENG.md) come input per la traduzione.
 
 ```text
 considering the plan2.md file and the Competitive-analysis2.md file , create a new mardown file called script2-ENG.md with a script for an interview of 30 minutes. Include the prompt on top of the text
@@ -14,8 +14,8 @@ Create a new mardown file called script2-ITA.md with the translation of script-E
 
 # Traccia dell'intervista — pendolari
 
-Una traccia per le interviste ai pendolari (C1–C5) descritte in [Plan2.md](../../Plan2.md): 30 minuti, un partecipante alla volta, in videochiamata da remoto o di persona.
-Le domande coprono le cinque domande di ricerca (RQ1–RQ5) del piano e le quattro ipotesi (B1–B4) secondo i codici di [Competitive-analysis2.md](../../DeskResearch/Competitive-analysis2.md). Riprendono anche i punti che l'analisi competitiva lascia alle interviste: se i pendolari avviano una modalità di navigazione su un tragitto che conoscono a memoria, e quante app usano per capire un ritardo, e in quale ordine.
+Una traccia per le interviste ai pendolari (C1–C5) descritte in [Plan.md](../Plan.md): 30 minuti, un partecipante alla volta, in videochiamata da remoto o di persona.
+Le domande coprono le cinque domande di ricerca (RQ1–RQ5) del piano e le quattro ipotesi (B1–B4) secondo i codici di [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md). Riprendono anche i punti che l'analisi competitiva lascia alle interviste: se i pendolari avviano una modalità di navigazione su un tragitto che conoscono a memoria, e quante app usano per capire un ritardo, e in quale ordine.
 
 **Come leggere questa traccia**
 - Il testo tra virgolette è quello che dico. Posso cambiare le parole, non il significato.

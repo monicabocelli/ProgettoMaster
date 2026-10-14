@@ -1,12 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Competitive-analysis2.md](../DeskResearch/Competitive-analysis2.md) |
+| Source | [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md) |
 | Date | 2026-10-09 |
 | Channel | Desk research |
 | Method | AI-generated competitive analysis (Claude Code) from the App Store listing and the public repository README, not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on the store listing and the README; marked *(to verify)* in the source |
 | Tags | competitive-analysis, treninoo, train-tracker, B3, RQ2, consequence, train-delay, multi-train-solutions, waiting-time |
-| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Treninoo-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Treninoo-B4-RQ4-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md](CompetitiveAnalysis-Treninoo-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md](CompetitiveAnalysis-Treninoo-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-Treninoo-B4-RQ4-High-Primary.md](CompetitiveAnalysis-Treninoo-B4-RQ4-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md) |
 | Subject | Treninoo — independent train tracker, free and open source |
 | Assumption | B3 — Delay notifications describe the single service, not the consequence for the user's trip |
 | Research question | RQ2 — How do they understand what the delay means for the rest of the trip and the next connection? (tool side) |

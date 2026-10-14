@@ -1,6 +1,6 @@
 ## Prompt used
 
-Tool: Claude Code (Claude Opus 5.5), with [Brief2.md](../../Brief2.md) and [Project2.md](../../Project2.md) as input.
+Tool: Claude Code (Claude Opus 5.5), with [Brief.md](../../Brief.md) and [Project.md](../../Project.md) as input.
 
 ```text
 create a new markdown file called competitive analysis2.md and write the competitive analysis of existing tools to commute considering Brief2.md and Project2.md: Google Maps, Moovit, Citymapper, ATM Milano, Trenord. Include in the file the prompt and put it on top of the entire text
@@ -17,18 +17,18 @@ add Treninoo app in the competitiveanalysis2.md and update the file
 # Competitive analysis
 
 An analysis of six tools that a commuter around Milan can use today: Google Maps, Moovit, Citymapper, ATM Milano, Trenord, Treninoo.
-It covers the idea in [Brief2.md](../../Brief2.md) (recovering from a delay during a multimodal commute), as framed in [Project2.md](../../Project2.md).
+It covers the idea in [Brief.md](../../Brief.md) (recovering from a delay during a multimodal commute), as framed in [Project.md](../../Project.md).
 
 **Status: desk analysis, not yet tested.**
-This file is based on what is generally known about each app, not on a hands-on test. Apps change often and features differ from city to city, so every cell marked *(to verify)* must be checked during the tool review in [Plan2.md](../Plan2.md), on the fixed scenario: a trip from the outskirts of Milan to a workplace in the centre at rush hour, with a train leg that arrives late and a metro connection at risk.
+This file is based on what is generally known about each app, not on a hands-on test. Apps change often and features differ from city to city, so every cell marked *(to verify)* must be checked during the tool review in [Plan.md](../Plan.md), on the fixed scenario: a trip from the outskirts of Milan to a workplace in the centre at rush hour, with a train leg that arrives late and a metro connection at risk.
 The Treninoo parts are based on its App Store listing and on the README of its public repository, read on 2026-10-09 (see [Sources for Treninoo](#sources-for-treninoo)); the app itself was not tested.
 
 ## What I compare
 
-The criteria come from the four assumptions in the "Why now" section of [Project2.md](../../Project2.md) and from the success scenario.
+The criteria come from the four assumptions in the "Why now" section of [Project.md](../../Project.md) and from the success scenario.
 The codes are B1–B4, to keep them separate from the A1–A4 codes of the first analysis in [Competitive-analysis.md](Competitive-analysis.md).
 
-****# | Code | Assumption in Project2.md | Question for each tool |
+****# | Code | Assumption in Project.md | Question for each tool |
 |---|---|---|
 | B1 | Planners calculate the route once, at departure, and do not follow the user during the trip | Does it follow the trip after departure and notice that a connection is at risk? |
 | B2 | Real-time information is split between operators and apps | Does it show real-time delays for all the operators of the trip (ATM and Trenord) in one place? |
@@ -36,7 +36,7 @@ The codes are B1–B4, to keep them separate from the A1–A4 codes of the first
 | B4 | The alternatives are not offered: the user has to start a new search | Does it propose an alternative by itself, from where the user is, before the connection is missed? |****
 
 # Summary
-The analysis compares each tool against the four "Why now" assumptions in Project2.md:
+The analysis compares each tool against the four "Why now" assumptions in Project.md:
 
 ## Route calculated once, trip not followed: looks partly confirmed.
 The three aggregators have a mode that follows the trip, but the user has to start it, and it seems to follow the position of the user more than the delay of the next service. The two operator apps and Treninoo do not follow a trip at all: at most they follow a train.
@@ -82,42 +82,42 @@ Across the six tools, the moment of the delay is handled in pieces. The operator
 - **Strengths:** already on almost every phone; one planner for the whole trip; real-time departures where the operator publishes them; transit guidance with get-off alerts; easy to search again from the current position.
 - **Weaknesses:** the quality of delay data depends on what each operator publishes; the route is calculated at departure; a delay is shown on the departure, not as a risk for the connection; the alternative is a new search made by the user.
 - **In the moment of the delay:** the user sees that the train is late only if they open the app and look; what to do next is up to them.
-- **For the commuter in Project2.md:** good for searching a new route quickly, but it does not tell them that they need one.
+- **For the commuter in Project.md:** good for searching a new route quickly, but it does not tell them that they need one.
 
 ### Moovit
 
 - **Strengths:** built only for public transport; wide coverage of local operators; real-time arrivals, service alerts and user reports; Live Directions with get-off alerts; favourite lines with notifications.
 - **Weaknesses:** advertising in the free version; alerts are about lines, not about the effect on *this* trip and *this* connection; re-planning is manual.
 - **In the moment of the delay:** an alert on a favourite line can arrive in time, but it is general, and the user has to work out if it touches their connection.
-- **For the commuter in Project2.md:** it tells them something is wrong, but they still have to understand the consequence and find the alternative.
+- **For the commuter in Project.md:** it tells them something is wrong, but they still have to understand the consequence and find the alternative.
 
 ### Citymapper
 
 - **Strengths:** "Go" mode follows the trip leg by leg, updates the arrival time and can suggest a new route; includes shared bikes, scooters and taxis as part of a mixed route, useful as a plan B; detailed guidance (where to board, which exit).
 - **Weaknesses:** designed for moving inside the city, so coverage and real-time data for trains from the hinterland need checking; "Go" mode has to be started for every trip; it is described as reacting when the user is off plan or late, and it is not known if it reacts when the train is late and the user is still on plan.
 - **In the moment of the delay:** the only tool where the app, not the user, may take the first step *(to verify)*.
-- **For the commuter in Project2.md:** the closest existing tool to the design challenge, and the main reference to study.
+- **For the commuter in Project.md:** the closest existing tool to the design challenge, and the main reference to study.
 
 ### ATM Milano
 
 - **Strengths:** official source for metro, tram and bus; waiting times at stops; line status; tickets and season passes in the same app.
 - **Weaknesses:** limited to the ATM network, so the train leg of the commute is missing or incomplete; disruption news is a list the user has to read and interpret; no link between a disruption and a planned trip.
 - **In the moment of the delay:** useful to check when the next metro or bus leaves, once the user already knows they have missed the first one.
-- **For the commuter in Project2.md:** it covers the connection, not the leg where the delay usually starts.
+- **For the commuter in Project.md:** it covers the connection, not the leg where the delay usually starts.
 
 ### Trenord
 
 - **Strengths:** official source for train delays, cancellations and platform; notifications on chosen trains or lines; tickets and passes.
 - **Weaknesses:** limited to trains; when the train is late the app stops at the information and gives no alternative with metro, bus or tram; nothing links the delay to the next connection.
 - **In the moment of the delay:** probably the first place where the user learns about the delay, and the earliest.
-- **For the commuter in Project2.md:** the place where the problem in the success scenario starts, and where it is left unsolved.
+- **For the commuter in Project.md:** the place where the problem in the success scenario starts, and where it is left unsolved.
 
 ### Treninoo
 
 - **Strengths:** made to be fast and simple, as an answer to train apps that the developer found slow; train status by train number; favourite trains, so the usual train is one tap away; real-time delays and departure and arrival platforms; station departures and arrivals; search for solutions between two stations, including trips with more than one train; covers Italo as well; notices about strikes; free and open source.
 - **Weaknesses:** trains only, so the metro, tram or bus leg of the commute is missing; it follows a train, not the user's trip; the store listing does not mention notifications about delays, so the user probably has to open the app to see one *(to verify)*; no alternative with other means of transport; where its data come from, and how fresh they are compared with the Trenord app, is not stated *(to verify)*.
 - **In the moment of the delay:** a quick way to check how late the usual train is and from which platform it leaves, if the user thinks of opening it.
-- **For the commuter in Project2.md:** it shortens the step "is my train late?", but leaves the two steps that follow, "will I miss my connection?" and "what do I do now?", to the user.
+- **For the commuter in Project.md:** it shortens the step "is my train late?", but leaves the two steps that follow, "will I miss my connection?" and "what do I do now?", to the user.
 
 ## What this means for the project
 
@@ -130,7 +130,7 @@ Across the six tools, the moment of the delay is handled in pieces. The operator
 4. **B4 looks confirmed for five tools out of six.** Only Citymapper may suggest a new route by itself. Treninoo shows the same pattern from another side: an app built to fix slow train apps makes the delay faster to read, not easier to act on. **No tool seems to warn the user *before* the connection is missed and propose an alternative for the rest of the trip. This is the gap described in the success scenario.**
 
 # **Opportunity.**
-**The space that none of the six tools covers is the link between the delay and the trip: knowing the user's usual trip without asking them to start a navigation, reading the delay from the operator that has it first, telling the user in time that their connection is at risk, and putting the alternative in the same message. This matches the design challenge in [Project2.md](../../Project2.md).**
+**The space that none of the six tools covers is the link between the delay and the trip: knowing the user's usual trip without asking them to start a navigation, reading the delay from the operator that has it first, telling the user in time that their connection is at risk, and putting the alternative in the same message. This matches the design challenge in [Project.md](../../Project.md).**
 
 # **Risks to keep in mind.**
 - The aggregators already have the users and the data; a new feature from Google Maps or Citymapper could close part of the gap.

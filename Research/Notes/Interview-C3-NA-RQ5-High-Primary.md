@@ -6,11 +6,11 @@
 | Method | Semi-structured interview on the last delay; machine-generated transcript and AI-generated notes with the researcher's annotations; insights extracted by Claude Code, quotes lightly cleaned of transcription errors |
 | Confidence | Medium — figures are the participant's estimates ("non ricordo di preciso") |
 | Tags | interview, C3, RQ5, cost-of-delay, frequency, flexible-hours, personal-time, buffer, leaving-earlier, smart-working, return-trip |
-| Related | [Plan2.md](../Plan2.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [Interview-C1-B3-RQ2-High-Primary.md](Interview-C1-B3-RQ2-High-Primary.md), [Interview-C1-NA-RQ5-High-Primary.md](Interview-C1-NA-RQ5-High-Primary.md), [Interview-C2-B3-RQ2-High-Primary.md](Interview-C2-B3-RQ2-High-Primary.md), [Interview-C2-NA-RQ5-High-Primary.md](Interview-C2-NA-RQ5-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md), [Interview-C3-B2-RQ3-High-Primary.md](Interview-C3-B2-RQ3-High-Primary.md), [Interview-C3-B3-RQ2-High-Primary.md](Interview-C3-B3-RQ2-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md), [Interview-C4-B3-RQ2-High-Primary.md](Interview-C4-B3-RQ2-High-Primary.md), [Interview-C4-NA-RQ5-High-Primary.md](Interview-C4-NA-RQ5-High-Primary.md) |
 | Subject | C3 — commuter, Lissone → Milano viale Bodio, train to Garibaldi + passante to Lancetti + tram or walk (company shuttle on the return), about 3 days a week |
-| Assumption | None — RQ5 has no matching assumption in Project2.md |
+| Assumption | None — RQ5 has no matching assumption in Project.md |
 | Research question | RQ5 — What is the real cost of a delay, and what do they do to protect themselves? |
-| Reading | Softens the "Who" in Project2.md — C3 has no fixed arrival hour; the cost appears only on days with a commitment, and C3 pays it in advance with a buffer |
+| Reading | Softens the "Who" in Project.md — C3 has no fixed arrival hour; the cost appears only on days with a commitment, and C3 pays it in advance with a buffer |
 
 # C3 — flexible hours absorb the delay; the buffer doubles when something is at stake
 
@@ -29,7 +29,7 @@ Source: transcript 00:18:59.
 ## Flexible working hours take away most of the cost
 
 C3 could work fully remote by contract and has flexible hours, so a delay rarely becomes a problem at work.
-This is different from the user in Project2.md, who has to arrive by a fixed hour.
+This is different from the user in Project.md, who has to arrive by a fixed hour.
 
 Source: transcript 00:01:29, 00:18:59.
 

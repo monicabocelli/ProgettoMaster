@@ -36,7 +36,7 @@ Ripensando all'episodio critico, C4 valuta che avrebbe potuto correre più veloc
 
 ## Per ogni ipotesi (B1, B2, B3, B4), segnare che cosa ha detto questa intervista: la sostiene, la contraddice o non dice niente.
 
-| Code | Assumption in Project2.md | Insight from interview | 
+| Code | Assumption in Project.md | Insight from interview | 
 
 | B1 | I pianificatori calcolano il percorso una sola volta, alla partenza, e non monitorano l'utente durante il viaggio | Non viene monitorato il percorso
 | B2 | Le informazioni in tempo reale sono frammentate tra diversi operatori e app | Si riscontrano incongurenze tra l'informazione presente in app e l'informazione nel tabellone della stazione

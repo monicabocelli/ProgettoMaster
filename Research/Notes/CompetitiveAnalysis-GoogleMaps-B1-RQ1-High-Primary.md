@@ -1,12 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Competitive-analysis2.md](../DeskResearch/Competitive-analysis2.md) |
+| Source | [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md) |
 | Date | 2026-10-08 |
 | Channel | Desk research |
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; every point marked *(to verify)* in the source is still open |
 | Tags | competitive-analysis, google-maps, aggregator, B1, RQ1, follows-the-trip, transit-guidance, get-off-alerts, navigation-mode |
-| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B4-RQ4-High-Primary.md), [Interview-C2-B1-RQ1-High-Primary.md](Interview-C2-B1-RQ1-High-Primary.md), [Interview-C3-B1-RQ1-High-Primary.md](Interview-C3-B1-RQ1-High-Primary.md) |
 | Subject | Google Maps — general map app with a transit planner (aggregator) |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, and which tool or signal tells them? (tool side) |

@@ -45,7 +45,7 @@ monica bocelli ringrazia C3 per la disponibilità e la conclusione dell'intervis
 
 ## Per ogni ipotesi (B1, B2, B3, B4), segnare che cosa ha detto questa intervista: la sostiene, la contraddice o non dice niente.
 
-| Code | Assumption in Project2.md | Insight from interview | 
+| Code | Assumption in Project.md | Insight from interview | 
 
 | B1 | I pianificatori calcolano il percorso una sola volta, alla partenza, e non monitorano l'utente durante il viaggio | Non viene monitorato il percorso, verifica solo lo stato del treno prima di prenderlo per sapere quando uscire di casa
 | B2 | Le informazioni in tempo reale sono frammentate tra diversi operatori e app | Si riscontrano incongurenze tra l'informazione presente in app e l'informazione nel tabellone della stazione

@@ -1,12 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Competitive-analysis2.md](../DeskResearch/Competitive-analysis2.md) |
+| Source | [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md) |
 | Date | 2026-10-08 |
 | Channel | Desk research |
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, google-maps, aggregator, B4, RQ4, alternatives, new-search, re-planning |
-| Related | [Plan2.md](../Plan2.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md) |
+| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md](CompetitiveAnalysis-AllTools-All-All-GapRisksAndOpenChecks.md), [CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B1-RQ1-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B2-RQ3-High-Primary.md), [CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md](CompetitiveAnalysis-GoogleMaps-B3-RQ2-High-Primary.md), [Interview-C2-B4-RQ4-High-Primary.md](Interview-C2-B4-RQ4-High-Primary.md), [Interview-C3-B4-RQ4-High-Primary.md](Interview-C3-B4-RQ4-High-Primary.md) |
 | Subject | Google Maps — general map app with a transit planner (aggregator) |
 | Assumption | B4 — The alternatives are not offered: the user has to start a new search |
 | Research question | RQ4 — How do they decide what to do, and with which tools? (tool side) |
