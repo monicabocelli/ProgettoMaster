@@ -1,12 +1,12 @@
 | Field | Value |
 |---|---|
-| Source | [Competitive-analysis.md](../DeskResearch/Competitive-analysis.md) |
+| Source | [Competitive-analysis.md](../../DeskResearch/Competitive-analysis.md) |
 | Date | 2026-10-08 |
 | Channel | Desk research |
 | Method | AI-generated competitive analysis (Claude Code), not tested hands-on; insights extracted by Claude Code |
 | Confidence | Low — based on general knowledge of the app; marked *(to verify)* in the source |
 | Tags | competitive-analysis, moovit, aggregator, B1, RQ1, follows-the-trip, live-directions, get-off-alerts, favourite-lines, notifications |
-| Related | [Plan.md](../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Moovit-AlertsAboutLinesNotThisTrip-Low.md](CompetitiveAnalysis-Moovit-AlertsAboutLinesNotThisTrip-Low.md), [CompetitiveAnalysis-Moovit-ReplanningStartedByUser-Low.md](CompetitiveAnalysis-Moovit-ReplanningStartedByUser-Low.md), [CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md](CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md) |
+| Related | [Plan.md](../../Plan.md), [CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md](../CompetitiveAnalysis-AllTools-GapRisksAndOpenChecks-Low.md), [CompetitiveAnalysis-Moovit-AlertsAboutLinesNotThisTrip-Low.md](CompetitiveAnalysis-Moovit-AlertsAboutLinesNotThisTrip-Low.md), [CompetitiveAnalysis-Moovit-ReplanningStartedByUser-Low.md](CompetitiveAnalysis-Moovit-ReplanningStartedByUser-Low.md), [CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md](CompetitiveAnalysis-Moovit-SeveralOperatorsAndUserReports-Low.md) |
 | Subject | Moovit — public transport planner (aggregator) |
 | Assumption | B1 — Planners calculate the route once, at departure, and do not follow the user during the trip |
 | Research question | RQ1 — How do commuters find out that a leg is delayed, and which tool or signal tells them? (tool side) |
