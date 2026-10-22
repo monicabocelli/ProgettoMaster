@@ -11,10 +11,12 @@
 # Estimation of the necessary time to don't miss the connection (calcolo mentale del tempo necessario a prendere il treno)
 | [Interview-C1-WorksOutConnectionInTheHead-Medium](Insights/Interview-C1/Interview-C1-WorksOutConnectionInTheHead-Medium.md) | Evidence, interview | To confirm with participant |
 
-# Valutazione del percorso alternativo basata sulla propria esperienza/conoscenza
+# Estimation of an alternative path based on experience/knowledge
 
 # Look the train status on the station board 
 
 # Listen to the assistance voice on the train about a delay
 
 # Listen to assistance voice about alternatives leg from the station
+
+# Lack of information about bus lines out of the centre of Milan
