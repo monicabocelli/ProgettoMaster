@@ -32,27 +32,30 @@ The flag column marks **⚠ conflict** (the same moment described in opposite wa
 | 21 | Receiving a delay or cancellation notification from the Trenord app |  | During the trip, in the app | During the trip; the reviewer says it matters most at the change | 1 note | [Trenord reviews](Insights/Reviews-Trenord/Reviews-Trenord-DelaysShownLateOrNotAtAll-Medium.md) · [quotes](#q21) | ⚠ conflict with #22 |
 | 22 | No notification from any app |  | During the trip, in the app | At no point of the trip; C2 learns about a delay only by checking | 1 note | [C2](Insights/Interview-C2/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md) · [quotes](#q22) | ⚠ conflict with #21 |
 | 23 | Running through the station from the metro to the train platform |  | At the change | During the change, with escalators or lifts out of order and the crowd in the way | 3 notes | [C2](Insights/Interview-C2/Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md), [C2](Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md), [C4](Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md) · [quotes](#q23) | — |
-| 24 | Checking the Trenord app on the metro to choose the station for the train home |  | At the change | On the metro, before reaching Porta Venezia, while the choice between Porta Venezia and Cadorna is still open | 2 notes | [C4](Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md), [C4](Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md) · [quotes](#q24) | — |
-| 25 | Opening Treninoo just outside the metro to see if the train has left its first station |  | At the change | Coming out of the metro gates at Rho Fiera, with a tight change | 2 notes | [C2](Insights/Interview-C2/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md), [C2](Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md) · [quotes](#q25) | — |
-| 26 | Reaching the platform: the board still shows the train arriving, the train has left |  | At the change | At Bovisa, after running down to the platform of the connection | 2 notes | [C4](Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md), [C4](Insights/Interview-C4/Interview-C4-StationBoardBeatsTheApp-High.md) · [quotes](#q26) | — |
-| 27 | The app losing the user's position underground during a change |  | At the change | In the metro, without GPS, while connections or changes are ahead | 1 note | [Citymapper reviews](Insights/Reviews-Citymapper/Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md) · [quotes](#q27) | — |
-| 28 | Reading "RIT 10" on the platform board at the change |  | At the change | Arriving from the metro on the passante platform at Porta Venezia, when going back to the metro is no longer worth it | 1 note | [C4](Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md) · [quotes](#q28) | — |
-| 29 | Reading the tram or shuttle waiting time and deciding whether to walk |  | On the last leg | Coming out of the station at Lancetti, or leaving the office for the shuttle | 2 notes | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md), [C3](Insights/Interview-C3/Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md) · [quotes](#q29) | — |
-| 30 | Opening the Trenord app after hearing passengers complain, and seeing a generic red banner |  | During a disruption | On the passante towards Garibaldi, during a line fault | 2 notes | [C3](Insights/Interview-C3/Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md), [C3](Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md) · [quotes](#q30) | — |
-| 31 | Boarding a bus outside the station and reading its route in Google Maps |  | During a disruption | In front of Monza station, during the line fault | 2 notes | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md), [C3](Insights/Interview-C3/Interview-C3-ThreeAppsNeededOutsideMilan-High.md) · [quotes](#q31) | — |
-| 32 | Arriving at the station during a blockage and finding no notice anywhere |  | During a disruption | Arriving at Rho Fiera for the evening train, on the day of the Vanzago accident | 1 note | [C2](Insights/Interview-C2/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md) · [quotes](#q32) | — |
-| 33 | Boards and loudspeaker contradicting each other during a blockage |  | During a disruption | In the station at Rho Fiera, during two hours of waiting | 1 note | [C2](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md) · [quotes](#q33) | — |
-| 34 | Checking one app after another during a blockage |  | During a disruption | In the station, while waiting with no information | 1 note | [C2](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md) · [quotes](#q34) | — |
-| 35 | Trains reappearing on the board after the blockage |  | During a disruption | In the station, after about two hours; C2 then takes the first train in the right direction | 1 note | [C2](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) · [quotes](#q35) | — |
-| 36 | Searching Google Maps for an alternative as a last resort |  | During a disruption | When the usual trip has problems | 1 note | [C2](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) · [quotes](#q36) | — |
-| 37 | Boarding any train going in the right direction, without a plan |  | During a disruption | At Garibaldi, during the line fault | 1 note | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md) · [quotes](#q37) | — |
-| 38 | Learning that a bus runs near Monza station |  | During a disruption | At Monza, after deciding not to wait for a train | 1 note | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md) · [quotes](#q38) | ? ambiguous — the notes and the transcript disagree on who said it |
-| 39 | Opening train information during a strike and being offered tickets for cancelled trains |  | During a disruption | During a strike, when looking up trains in the "infotreno" screen | 1 note | [Trenord reviews](Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md) · [quotes](#q39) | — |
-| 40 | Getting a strike notice in the ATM app while the route ignores it |  | During a disruption | On strike days, when planning a trip in the app | 1 note | [ATMMilano reviews](Insights/Reviews-ATMMilano/Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md) · [quotes](#q40) | — |
-| 41 | Opening the favourite station's departure board in the app to see if my train is on time |  | Time not stated | Each time the commuter wants to know if their train is on time; after the August–September 2026 update it takes several taps | 2 notes | [Trenord reviews](Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md), [Treninoo reviews](Insights/Reviews-Treninoo/Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md) · [quotes](#q41) | ? ambiguous — the reviews do not say where the person is |
-| 42 | Searching a train in Treninoo and getting an empty page |  | Time not stated | When searching a train; the note gives no moment | 1 note | [Treninoo reviews](Insights/Reviews-Treninoo/Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md) · [quotes](#q42) | ? ambiguous — the review does not say when |
-| 43 | Checking a diverted line in the ATM app |  | Time not stated | When a line is diverted; the note gives no moment | 1 note | [ATMMilano reviews](Insights/Reviews-ATMMilano/Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md) · [quotes](#q43) | ? ambiguous — the review does not say when |
-| 44 | Seeing cancelled services offered as valid in a Google Maps route |  | Time not stated | When planning a public-transport trip; the note gives no moment | 1 note | [GoogleMaps reviews](Insights/Reviews-GoogleMaps/Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md) · [quotes](#q44) | ? ambiguous — the reviews do not say when |
+| 24 | Working out in the head whether there is time to catch the connection |  | At the change | During the change, while the next leg is at risk: on the metro platform, coming out of the metro, or on board just before the station of the change | 3 notes | [C1](Insights/Interview-C1/Interview-C1-WorksOutConnectionInTheHead-Medium.md), [C2](Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md), [C4](Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md) · [quotes](#q24) | — |
+| 25 | Checking the Trenord app on the metro to choose the station for the train home |  | At the change | On the metro, before reaching Porta Venezia, while the choice between Porta Venezia and Cadorna is still open | 2 notes | [C4](Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md), [C4](Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md) · [quotes](#q25) | — |
+| 26 | Opening Treninoo just outside the metro to see if the train has left its first station |  | At the change | Coming out of the metro gates at Rho Fiera, with a tight change | 2 notes | [C2](Insights/Interview-C2/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md), [C2](Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md) · [quotes](#q26) | — |
+| 27 | Reaching the platform: the board still shows the train arriving, the train has left |  | At the change | At Bovisa, after running down to the platform of the connection | 2 notes | [C4](Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md), [C4](Insights/Interview-C4/Interview-C4-StationBoardBeatsTheApp-High.md) · [quotes](#q27) | — |
+| 28 | The app losing the user's position underground during a change |  | At the change | In the metro, without GPS, while connections or changes are ahead | 1 note | [Citymapper reviews](Insights/Reviews-Citymapper/Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md) · [quotes](#q28) | — |
+| 29 | Reading "RIT 10" on the platform board at the change |  | At the change | Arriving from the metro on the passante platform at Porta Venezia, when going back to the metro is no longer worth it | 1 note | [C4](Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md) · [quotes](#q29) | — |
+| 30 | Working out an alternative trip from own experience and knowledge of the network |  | After a missed connection | When the usual connection is lost or at risk, or the line is blocked: choosing another train, station or route without any app proposing it | 4 notes | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md), [C3](Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md), [C4](Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md), [C2](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) · [quotes](#q30) | — |
+| 31 | Reading the tram or shuttle waiting time and deciding whether to walk |  | On the last leg | Coming out of the station at Lancetti, or leaving the office for the shuttle | 2 notes | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md), [C3](Insights/Interview-C3/Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md) · [quotes](#q31) | — |
+| 32 | Searching for information about bus lines outside the centre of Milan |  | During a disruption | When the train fails and a bus could be the way home: in front of a station outside Milan (Monza), or stuck at Rho Fiera | 4 notes | [C3](Insights/Interview-C3/Interview-C3-ThreeAppsNeededOutsideMilan-High.md), [C2](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md), [C2](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md), [Reviews](Insights/Reviews-Citymapper/Reviews-Citymapper-RealTimeGapsOutsideBigCities-Medium.md) · [quotes](#q32) | — |
+| 33 | Opening the Trenord app after hearing passengers complain, and seeing a generic red banner |  | During a disruption | On the passante towards Garibaldi, during a line fault | 2 notes | [C3](Insights/Interview-C3/Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md), [C3](Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md) · [quotes](#q33) | — |
+| 34 | Boarding a bus outside the station and reading its route in Google Maps |  | During a disruption | In front of Monza station, during the line fault | 2 notes | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md), [C3](Insights/Interview-C3/Interview-C3-ThreeAppsNeededOutsideMilan-High.md) · [quotes](#q34) | — |
+| 35 | Checking for an alternative route in Google Maps, as a last resort |  | During a disruption | When the usual trip has problems, to see the legs lined up and whether a service is no longer proposed | 2 notes | [C2](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md), [C2](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md) · [quotes](#q35) | — |
+| 36 | Arriving at the station during a blockage and finding no notice anywhere |  | During a disruption | Arriving at Rho Fiera for the evening train, on the day of the Vanzago accident | 1 note | [C2](Insights/Interview-C2/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md) · [quotes](#q36) | — |
+| 37 | Boards and loudspeaker contradicting each other during a blockage |  | During a disruption | In the station at Rho Fiera, during two hours of waiting | 1 note | [C2](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md) · [quotes](#q37) | — |
+| 38 | Checking one app after another during a blockage |  | During a disruption | In the station, while waiting with no information | 1 note | [C2](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md) · [quotes](#q38) | — |
+| 39 | Trains reappearing on the board after the blockage |  | During a disruption | In the station, after about two hours; C2 then takes the first train in the right direction | 1 note | [C2](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) · [quotes](#q39) | — |
+| 40 | Boarding any train going in the right direction, without a plan |  | During a disruption | At Garibaldi, during the line fault | 1 note | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md) · [quotes](#q40) | — |
+| 41 | Learning that a bus runs near Monza station |  | During a disruption | At Monza, after deciding not to wait for a train | 1 note | [C3](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md) · [quotes](#q41) | ? ambiguous — the notes and the transcript disagree on who said it |
+| 42 | Opening train information during a strike and being offered tickets for cancelled trains |  | During a disruption | During a strike, when looking up trains in the "infotreno" screen | 1 note | [Trenord reviews](Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md) · [quotes](#q42) | — |
+| 43 | Getting a strike notice in the ATM app while the route ignores it |  | During a disruption | On strike days, when planning a trip in the app | 1 note | [ATMMilano reviews](Insights/Reviews-ATMMilano/Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md) · [quotes](#q43) | — |
+| 44 | Opening the favourite station's departure board in the app to see if my train is on time |  | Time not stated | Each time the commuter wants to know if their train is on time; after the August–September 2026 update it takes several taps | 2 notes | [Trenord reviews](Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md), [Treninoo reviews](Insights/Reviews-Treninoo/Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md) · [quotes](#q44) | ? ambiguous — the reviews do not say where the person is |
+| 45 | Searching a train in Treninoo and getting an empty page |  | Time not stated | When searching a train; the note gives no moment | 1 note | [Treninoo reviews](Insights/Reviews-Treninoo/Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md) · [quotes](#q45) | ? ambiguous — the review does not say when |
+| 46 | Checking a diverted line in the ATM app |  | Time not stated | When a line is diverted; the note gives no moment | 1 note | [ATMMilano reviews](Insights/Reviews-ATMMilano/Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md) · [quotes](#q46) | ? ambiguous — the review does not say when |
+| 47 | Seeing cancelled services offered as valid in a Google Maps route |  | Time not stated | When planning a public-transport trip; the note gives no moment | 1 note | [GoogleMaps reviews](Insights/Reviews-GoogleMaps/Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md) · [quotes](#q47) | ? ambiguous — the reviews do not say when |
 
 ## Contradictions
 
@@ -64,8 +67,8 @@ Each line describes the same moment in two conflicting ways. Both versions are k
 | 2 | Delay notifications | #21 — a Trenord review says notifications about late or cancelled trains arrive, minutes late | #22 — C2 says no app sends any alert; the two may use different settings, the notes do not say |
 | 3 | Expected arrival of a bus at the stop | #4 — ATM, Moovit, Citymapper and Google Maps reviews describe buses shown as arriving that do not come | #4 — one Moovit review and one ATM review say the time was right (both sides are now in the same row) |
 | 4 | App against board | #10 — C1, C3 and C4 all describe the app as behind the board | [CompetitiveAnalysis · Trenord · FollowsATrainNotTheTrip](Insights/CompetitiveAnalysis-Trenord/CompetitiveAnalysis-Trenord-FollowsATrainNotTheTrip-Low.md) says the app is "probably the first place where the user learns about the delay, and the earliest"; a desk claim, not a lived moment, so it has no row |
-| 5 | Two boards in the same station | #26 — the board under the platform at Bovisa still showed the train arriving | #9 — the boards upstairs showed which train came next and from which platform (both C4) |
-| 6 | Who suggested the bus at Monza | #38 — the interview notes say the station voice or board | #38 — the transcript says a colleague |
+| 5 | Two boards in the same station | #27 — the board under the platform at Bovisa still showed the train arriving | #9 — the boards upstairs showed which train came next and from which platform (both C4) |
+| 6 | Who suggested the bus at Monza | #41 — the interview notes say the station voice or board | #41 — the transcript says a colleague |
 
 ## Count
 
@@ -73,7 +76,7 @@ Each line describes the same moment in two conflicting ways. Both versions are k
 |---|---|
 | Notes read | 58 (20 interview, 25 competitive analysis, 13 store reviews), plus Index.md |
 | Notes that give touchpoints | 33 (20 interview, 13 store reviews) |
-| Touchpoints | 44 rows; 42 distinct moments once each remaining conflict pair is counted as one moment |
+| Touchpoints | 47 rows; 45 distinct moments once each remaining conflict pair is counted as one moment |
 | Rows marked ⚠ conflict | 5 (2 pairs, and #4, which holds both sides of the third) |
 | Rows marked ? ambiguous | 7 |
 | Rows dropped for missing citation | 0 — every row was written from a quote in a note |
@@ -84,14 +87,14 @@ Not turned into rows:
 |---|---|
 | The 25 competitive-analysis notes | They describe what each app is said to do, in the form "the user has to…", from a desk review never tested on the apps. None describes a moment a person lived. |
 | Wishes | They describe something wanted, not a moment that happened: C2's push notification before leaving work, C3's "percorso migliore", a Trenord review asking for connections and alternatives, Treninoo reviews asking for notifications and a widget. |
-| Contacts with people outside the service | Phone calls, lifts by car, a colleague, other passengers. Other passengers appear only where they lead to a service touchpoint (#30). |
+| Contacts with people outside the service | Phone calls, lifts by car, a colleague, other passengers. Other passengers appear only where they lead to a service touchpoint (#33). |
 | Habits without a moment of contact | Leaving the office at a fixed time, taking an earlier train, keeping a time buffer. |
 
 ## Quotes
 
 The quote behind each touchpoint, with its note. Numbers match the table.
 
-### <a id="q1"></a>1. Checking the operator app (Trenord or ATM) before leaving: the train's delay and position, or the next tram, bus or metro
+### <a id="q1"></a>1. Checking the operator app (Trenord or ATM) before leaving: the train's or metro's delay and position
 
 - [C1 · ChecksTrainAtBreakfastNoPlanner](Insights/Interview-C1/Interview-C1-ChecksTrainAtBreakfastNoPlanner-Medium.md): "spesso io la mattina mentre faccio colazione guardo il tragitto del treno, vedo se c'è qualche ritardo, così un po' mi regolo anche su cosa fare" (00:06:16–00:07:46)
 - [C1 · WaitsOrSwitchesToTheCar](Insights/Interview-C1/Interview-C1-WaitsOrSwitchesToTheCar-Medium.md): "guardo un po' alla mattina com'è la situazione sulla ferrovia, se non mi piace tantissimo … cambio idea, prendo la macchina" (00:17:12–00:18:32)
@@ -214,93 +217,114 @@ The quote behind each touchpoint, with its note. Numbers match the table.
 - [C2 · AnnouncementGivesTrainNumberNotConsequence](Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md): "8 minutes from metro to platform 3 if running, the stairs because escalators and lifts are out of order" (00:15:25–00:16:55)
 - [C4 · TenMinutesLateBecameSuppressedTrain](Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md): notes: "Affrettarsi nel cambiare treno da un binario all'altro senza avere certezza di riuscire a prenderlo"
 
-### <a id="q24"></a>24. Checking the Trenord app on the metro to choose the station for the train home
+### <a id="q24"></a>24. Working out in the head whether there is time to catch the connection
+
+- [C1 · WorksOutConnectionInTheHead](Insights/Interview-C1/Interview-C1-WorksOutConnectionInTheHead-Medium.md): "Asked how they understood whether the train could still be caught, C1 confirms a mental calculation and that it was very tight ('un bel po' al pelo')" (00:11:23–00:12:44)
+- [C2 · AnnouncementGivesTrainNumberNotConsequence](Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md): "Asked how they knew the connection was still possible, C2 confirms 'un conto a mente': the delay was long enough to reach the platform" (00:15:25–00:16:55, 00:23:58)
+- [C4 · TenMinutesLateBecameSuppressedTrain](Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md): "C4 knew that the next train was due just after their arrival, and added up: the time for the train to stop and open the doors, the number of people on board, the way up from the lower level and down again to the other platform"; "ci avrei messo troppo tempo" (00:09:42–00:11:38)
+
+### <a id="q25"></a>25. Checking the Trenord app on the metro to choose the station for the train home
 
 - [C4 · FoundOutOnThePlatformTooLate](Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md): "If the 17:39 train shows 10 minutes of delay while C4 is still on the metro, C4 stays on the metro to Cadorna and takes the 18:00 train" (00:06:49)
 - [C4 · KnowsTheAlternativesNeedsThemEarlier](Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md): "almeno sono sicuro che quello è in orario, sempre controllando con l'app" (00:06:49)
 
-### <a id="q25"></a>25. Opening Treninoo just outside the metro to see if the train has left its first station
+### <a id="q26"></a>26. Opening Treninoo just outside the metro to see if the train has left its first station
 
 - [C2 · OpensAppsOnlyWhenSomethingLooksWrong](Insights/Interview-C2/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md): "Coming out of the metro at Rho Fiera and knowing the change was tight, C2 opened Treninoo to see if the train had left Garibaldi" (00:21:07)
 - [C2 · AnnouncementGivesTrainNumberNotConsequence](Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md): "C2 opens Treninoo to see if the train has left Garibaldi. If it has not, there is time" (00:21:07)
 
-### <a id="q26"></a>26. Reaching the platform: the board still shows the train arriving, the train has left
+### <a id="q27"></a>27. Reaching the platform: the board still shows the train arriving, the train has left
 
 - [C4 · TenMinutesLateBecameSuppressedTrain](Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md): "era chiaro che avevo perso il treno, ma l'ho saputo solamente in quel momento esatto"; "The board under the platform still showed the train as arriving" (00:11:38)
 - [C4 · StationBoardBeatsTheApp](Insights/Interview-C4/Interview-C4-StationBoardBeatsTheApp-High.md): "the board under the platform still showed the two flashing dots of an arriving train when the train had already left" (00:11:38–00:13:27)
 
-### <a id="q27"></a>27. The app losing the user's position underground during a change
+### <a id="q28"></a>28. The app losing the user's position underground during a change
 
 - [Reviews · Citymapper · CannotReplanOnceOnBoard](Insights/Reviews-Citymapper/Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md): "se sei in metro, o non prende il gps, non sa dove ti trovi. Quindi possono passare parecchi minuti e non ti da le indicazioni corrette" (App Store, 2026-08-23)
 
-### <a id="q28"></a>28. Reading "RIT 10" on the platform board at the change
+### <a id="q29"></a>29. Reading "RIT 10" on the platform board at the change
 
 - [C4 · FoundOutOnThePlatformTooLate](Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md): "C4 read the delay on the board at the platform of the passante: the line, the scheduled time and, in a corner, 'RIT 10'"; "era tardi per fare il tragitto per prendere la metro e andare a Cadorna" (00:08:08–00:09:42)
 
-### <a id="q29"></a>29. Reading the tram or shuttle waiting time and deciding whether to walk
+### <a id="q30"></a>30. Working out an alternative trip from own experience and knowledge of the network
+
+- [C3 · AlternativeCameFromAColleague](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md): "If the train at Garibaldi is lost or very late (one every half hour), C3 takes any train that stops at Monza or Sesto San Giovanni and changes there for a train to Lissone that runs every quarter of an hour" (00:06:30–00:08:05)
+- [C3 · GenericRedBannerNoTimes](Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md): "ho capito che la situazione non si sarebbe risolta presto più per esperienza, perché è tanti anni che prendo i mezzi, che perché me l'hanno detto" (00:17:20)
+- [C4 · KnowsTheAlternativesNeedsThemEarlier](Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md): "From Porta Venezia the passante runs every quarter of an hour: one train towards Garbagnate, faster after Bovisa, and one towards Saronno that stops everywhere"; "From Cadorna a train runs every half hour and is usually more punctual"; notes: "Conosce già le alternative plausibili e attende il treno successivo" (00:05:40–00:06:49)
+- [C2 · NoAlternativeFoundWaitedTwoHours](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md): "C2 thought of taking the metro back towards Centrale or Garibaldi and looking for a train from there. The idea was dropped because every train home passes through Rho Fiera: 'uno snodo imprescindibile'" (00:26:20–00:27:51)
+
+### <a id="q31"></a>31. Reading the tram or shuttle waiting time and deciding whether to walk
 
 - [C3 · AlternativeCameFromAColleague](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md): "For the tram: less than 5 minutes, C3 waits; more, C3 walks. If the shuttle is lost, C3 walks" (00:08:05)
 - [C3 · ChecksTrainPositionBeforeLeaving](Insights/Interview-C3/Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md): "for the tram looks at the waiting time on the spot" (00:04:56–00:09:35)
 
-### <a id="q30"></a>30. Opening the Trenord app after hearing passengers complain, and seeing a generic red banner
+### <a id="q32"></a>32. Searching for information about bus lines outside the centre of Milan
+
+- [C3 · ThreeAppsNeededOutsideMilan](Insights/Interview-C3/Interview-C3-ThreeAppsNeededOutsideMilan-High.md): "The urban buses of Monza are included in the integrated Milan and province ticket that C3 already has. C3 can ride them, but no app in use shows them"; notes: "Vuoto di informazioni sulle linee di autobus fuori Milano" (00:11:36, 00:24:09)
+- [C2 · SixSourcesThatDoNotAgree](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md): "sul mondo autobus non so cosa guardare come applicazioni" (00:27:51)
+- [C2 · NoAlternativeFoundWaitedTwoHours](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md): "C2 did not look for a bus because they do not know where to look" (00:27:51)
+- [Reviews · Citymapper · RealTimeGapsOutsideBigCities](Insights/Reviews-Citymapper/Reviews-Citymapper-RealTimeGapsOutsideBigCities-Medium.md): "hinterland di Monza, mi sono trovato alla fermata dell'autobus ad aspettare una corsa che non esisteva (linea Z315) mentre non mi proponeva un'altra soluzione (linea Z307) che era analoga" (Google Play, 2025-08-03)
+
+### <a id="q33"></a>33. Opening the Trenord app after hearing passengers complain, and seeing a generic red banner
 
 - [C3 · ChecksTrainPositionBeforeLeaving](Insights/Interview-C3/Interview-C3-ChecksTrainPositionBeforeLeaving-Medium.md): "People on the passante were complaining about delays and cancellations; C3 then opened the Trenord app and saw the notice about the faults" (00:11:36)
 - [C3 · GenericRedBannerNoTimes](Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md): "Io ricordo che fosse molto generico" (00:13:19)
 
-### <a id="q31"></a>31. Boarding a bus outside the station and reading its route in Google Maps
+### <a id="q34"></a>34. Boarding a bus outside the station and reading its route in Google Maps
 
 - [C3 · AlternativeCameFromAColleague](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md): "C3 boarded a bus going towards home and then checked its route on Google Maps to choose where to get off" (00:11:36)
 - [C3 · ThreeAppsNeededOutsideMilan](Insights/Interview-C3/Interview-C3-ThreeAppsNeededOutsideMilan-High.md): "C3 took 'un pullman a caso' in front of Monza station and then opened Google Maps to see where that bus was going" (00:09:35–00:11:36)
 
-### <a id="q32"></a>32. Arriving at the station during a blockage and finding no notice anywhere
+### <a id="q35"></a>35. Checking for an alternative route in Google Maps, as a last resort
+
+- [C2 · NoAlternativeFoundWaitedTwoHours](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md): "provo come estrema cosa quello, ma ormai ho abbandonato perché non esistono alternative" (00:39:03)
+- [C2 · SixSourcesThatDoNotAgree](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md): "è l'unico che mi mette in fila i mezzi"; "C2 reads a problem from it in an indirect way: a service that is no longer proposed probably has a problem" (00:37:32)
+
+### <a id="q36"></a>36. Arriving at the station during a blockage and finding no notice anywhere
 
 - [C2 · OpensAppsOnlyWhenSomethingLooksWrong](Insights/Interview-C2/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md): "arrivassi in stazione, non c'erano avvisi da nessuna parte" (00:23:58)
 
-### <a id="q33"></a>33. Boards and loudspeaker contradicting each other during a blockage
+### <a id="q37"></a>37. Boards and loudspeaker contradicting each other during a blockage
 
 - [C2 · SixSourcesThatDoNotAgree](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md): "The boards showed times, the loudspeaker said the train was arriving, and then trains turned to cancelled or 40 minutes late. C2's own train was neither late nor cancelled: 'è rimasto in un limbo'" (00:23:58–00:25:13)
 
-### <a id="q34"></a>34. Checking one app after another during a blockage
+### <a id="q38"></a>38. Checking one app after another during a blockage
 
 - [C2 · SixSourcesThatDoNotAgree](Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md): "Treninoo, checked 'ossessivamente' → Trenord → Trenitalia → web search, with boards and loudspeaker all the time" (00:25:13–00:26:20)
 
-### <a id="q35"></a>35. Trains reappearing on the board after the blockage
+### <a id="q39"></a>39. Trains reappearing on the board after the blockage
 
 - [C2 · NoAlternativeFoundWaitedTwoHours](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md): "C2 thought of asking someone to come by car, then waited because trains started to appear on the boards again. C2 took the first train going in the right direction, as far as Gallarate" (00:27:51–00:30:44)
 
-### <a id="q36"></a>36. Searching Google Maps for an alternative as a last resort
-
-- [C2 · NoAlternativeFoundWaitedTwoHours](Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md): "provo come estrema cosa quello, ma ormai ho abbandonato perché non esistono alternative" (00:39:03)
-
-### <a id="q37"></a>37. Boarding any train going in the right direction, without a plan
+### <a id="q40"></a>40. Boarding any train going in the right direction, without a plan
 
 - [C3 · AlternativeCameFromAColleague](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md): "At Garibaldi, 'senza sapere bene cosa fare', C3 got on a train going to Monza: 'inizio ad avvicinarmi e poi vedo cosa fare'" (00:11:36)
 
-### <a id="q38"></a>38. Learning that a bus runs near Monza station
+### <a id="q41"></a>41. Learning that a bus runs near Monza station
 
 - [C3 · AlternativeCameFromAColleague](Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md): "The researcher's annotation for B4 says the suggestion came 'tramite voce assistenza o tabellone riguardo a autobus alternativi da prendere vicino alla stazione'. In the transcript the suggestion comes from the colleague" (00:15:31)
 
-### <a id="q39"></a>39. Opening train information during a strike and being offered tickets for cancelled trains
+### <a id="q42"></a>42. Opening train information during a strike and being offered tickets for cancelled trains
 
 - [Reviews · Trenord · UpdateBuriedTheFavouriteStationBoard](Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md): "la schermata di informazioni presenta i treni e consente l'acquisto di treni che sono già stati soppressi" (App Store, 2026-06-10)
 
-### <a id="q40"></a>40. Getting a strike notice in the ATM app while the route ignores it
+### <a id="q43"></a>43. Getting a strike notice in the ATM app while the route ignores it
 
 - [Reviews · ATMMilano · WaitingTimesNotReliable](Insights/Reviews-ATMMilano/Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md): "The same reviewer says the app notifies that metro lines are stopped 'ma non considera ció nel calcolo di percorsi alternativi'" (App Store, 2026-06-26)
 
-### <a id="q41"></a>41. Opening the favourite station's departure board in the app to see if my train is on time
+### <a id="q44"></a>44. Opening the favourite station's departure board in the app to see if my train is on time
 
 - [Reviews · Trenord · UpdateBuriedTheFavouriteStationBoard](Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md): "mi servono tre clic, a volte uno slide verso sinistra e sempre una rotellina di attesa che gira per sapere se il treno che devo prendere è in orario" (Google Play, 2026-09-02)
 - [Reviews · Treninoo · FastTrainStatusForCommuters](Insights/Reviews-Treninoo/Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md): "con al massimo tre tocchi di pollice (letteralmente, digitazione esclusa) raggiungi l'informazione che ti serve" (Google Play, 2026-04-01)
 
-### <a id="q42"></a>42. Searching a train in Treninoo and getting an empty page
+### <a id="q45"></a>45. Searching a train in Treninoo and getting an empty page
 
 - [Reviews · Treninoo · FastTrainStatusForCommuters](Insights/Reviews-Treninoo/Reviews-Treninoo-FastTrainStatusForCommuters-Medium.md): "At the end of March 2026 searches returned no trains, and many 1-star reviews were written in those days" (Google Play, 2026-03-30)
 
-### <a id="q43"></a>43. Checking a diverted line in the ATM app
+### <a id="q46"></a>46. Checking a diverted line in the ATM app
 
 - [Reviews · ATMMilano · WaitingTimesNotReliable](Insights/Reviews-ATMMilano/Reviews-ATMMilano-WaitingTimesNotReliable-Medium.md): "perché non fornisce indicazioni aggiornate né per pianificare il percorso, né per avere orari aggiornati" (Google Play, 2026-06-16)
 
-### <a id="q44"></a>44. Seeing cancelled services offered as valid in a Google Maps route
+### <a id="q47"></a>47. Seeing cancelled services offered as valid in a Google Maps route
 
 - [Reviews · GoogleMaps · TransitResultsOutOfDate](Insights/Reviews-GoogleMaps/Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md): "fa vedere corse cancellate e percorsi strani con i mezzi" (App Store, 2026-09-26)
