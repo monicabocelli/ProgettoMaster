@@ -1,6 +1,6 @@
 # User stories
 
-One user story for each feature in the first list of [Features.md](Features.md) (the main table): F1, F2, F3, F4, F5, F6, F9, F13, F14, F15, F23, F26, F27 and F28. The features in the "Set aside" list have no story here. The person, the moment and the value come from the notes; each story is followed by its source line: feature · note · quote.
+One user story for each feature in the first list of [Features.md](Features.md) (the main table): F1, F2, F3, F4, F5, F6, F9, F13, F14, F15, F23, F26, F27 and F28. The features in the "Set aside" list of Features.md have no story here. The F28 stories are kept apart, in "Set aside" at the end, at your request. The person, the moment and the value come from the notes; each story is followed by its source line: feature · note · quote.
 Strength ([strong] / [weak]) is carried over from Features.md.
 
 ## Who the stories are about
@@ -56,16 +56,6 @@ Source: F26 · [C2 · HomeAtElevenAndStrictExitTime](Insights/Interview-C2/Inter
 As **the Garbagnate passante rider home for the son's dinner**, in **the morning of a day in the office, when I choose which train to take**, I want **to know when to leave, or which earlier train to take, to keep a time margin**, so that **I can leave work early and catch evening trains whose delay is usually small, avoiding the trains from 18:00 on**.
 Source: F27 · [C4 · HalfHourLateAndEarlyTrainToAvoidEvening](Insights/Interview-C4/Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md) · "C4 takes the 6:48 in the morning and is in the office before 8:00, to leave at 17:00 and catch trains whose delay is usually small"; "The trains from 18:00 on have longer delays"
 
-**F28 · [weak] Guidance to the right boarding point: where my train leaves, and where to stand on it for the change** — two stories, one per part (see below)
-
-*Part 1, where my train leaves.*
-As **a Google Maps reviewer travelling to a train**, in **the walk to the train, following the app's public-transport directions**, I want **to be brought to the place where my train actually leaves**, so that **I do not miss the train**.
-Source: F28 · [Reviews · GoogleMaps · TransitResultsOutOfDate](Insights/Reviews-GoogleMaps/Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md) · "missed the most important train of my life. i ran for 20 mins just to arrive to the wrong location"
-
-*Part 2, where to stand for the change.*
-As **the Lissone rider with flexible hours**, in **the moment on the train to Garibaldi when I choose where to sit before the change to the passante**, I want **to know which part of the train is closest to the way out for my change**, so that **I avoid the crowd at the change**.
-Source: F28 · [C3 · EarlierTrainAndDoubleBuffer](Insights/Interview-C3/Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md) · "It is a way to protect the change from the crowd"
-
 ## Back on the list — value not traced
 
 These features stay in the main list of Features.md. They did not become stories, because the notes show the moment but not the outcome the person seeks.
@@ -78,7 +68,6 @@ These features stay in the main list of Features.md. They did not become stories
 
 ## Notes on the stories
 
-- **F28 needs two stories.** It joins two features with two different people and moments (a Google Maps reviewer on the way to the train, C3 on board before the change), so one story cannot carry both. The rule says to split such a feature; since you merged it, I kept it as one feature with one story per part. Splitting it back into F18 and F25 would give one story each.
 - **F5's value comes from a note that is no longer in F5's evidence.** The Citymapper review belongs to #17, which is not rated High; F5 now cites only #15. The notes behind #15 (C1, Treninoo reviews) show people following the train, but not what they would do next.
 - **F26 and F27 have no touchpoint in Touchpoint.md**, as noted in Features.md. Their stories rest on the interview notes alone.
 
@@ -87,7 +76,23 @@ These features stay in the main list of Features.md. They did not become stories
 | | Number |
 |---|---|
 | Features in the main list | 14 |
-| Stories written | 12, for 11 features (F28 has two) |
-| Features split | 0 — F28 carries two stories instead (see notes) |
+| Stories in the main list | 10, for 10 features |
+| Stories set aside | 2, for F28 (one per part), at your request |
 | Back on the list, value not traced | 3 (F6, F15, F23) |
 | Stories removed | 11, for the features now in the "Set aside" list of Features.md (F7, F8, F10, F11, F12, F16, F17, F19, F20, F21, F22); the stories of F18 and F25 became the two parts of F28 |
+
+## Set aside
+
+Stories moved out of the main list at your request. F28 is still in the main list of [Features.md](Features.md).
+
+**F28 · [weak] Guidance to the right boarding point: where my train leaves, and where to stand on it for the change** — two stories, one per part
+
+*Part 1, where my train leaves.*
+As **a Google Maps reviewer travelling to a train**, in **the walk to the train, following the app's public-transport directions**, I want **to be brought to the place where my train actually leaves**, so that **I do not miss the train**.
+Source: F28 · [Reviews · GoogleMaps · TransitResultsOutOfDate](Insights/Reviews-GoogleMaps/Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md) · "missed the most important train of my life. i ran for 20 mins just to arrive to the wrong location"
+
+*Part 2, where to stand for the change.*
+As **the Lissone rider with flexible hours**, in **the moment on the train to Garibaldi when I choose where to sit before the change to the passante**, I want **to know which part of the train is closest to the way out for my change**, so that **I avoid the crowd at the change**.
+Source: F28 · [C3 · EarlierTrainAndDoubleBuffer](Insights/Interview-C3/Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md) · "It is a way to protect the change from the crowd"
+
+F28 joins two features with two different people and moments (a Google Maps reviewer on the way to the train, C3 on board before the change), so one story cannot carry both; it has one story per part.
