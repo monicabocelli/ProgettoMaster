@@ -1,7 +1,7 @@
 # Concepts
 
-Twelve concepts for each How Might We question in [HowMightWe.md](HowMightWe.md), spanning several directions. A direction is a family of answers, not a variation of one answer.
-The concepts widen the range: there is no ranking and no recommendation. Concepts marked **[risky]** lean on assumptions the user stories in HowMightWe.md do not support.
+Twelve concepts for each How Might We question in [HowMightWe-Human.md](HowMightWe-Human.md), spanning several directions. A direction is a family of answers, not a variation of one answer.
+The concepts widen the range: there is no ranking and no recommendation. Concepts marked **[risky]** lean on assumptions the user stories in HowMightWe-Human.md do not support.
 
 The three questions:
 - **HMW1** — HMW warn the commuter about a delay or a cancellation of their usual train? (story F1: the Somma Lombardo rider, in the minutes before leaving the office)
@@ -94,4 +94,4 @@ Concepts I considered and did not keep, because they do not answer the question.
 | Reason and length of the disruption | HMW3 | It answers why and how long (story F9), not where and when the next train leaves. |
 | Re-planning from the train I am on | HMW3 | It answers finding an alternative route (story F5); HMW3 asks for the updated platform and departure time of the train change. |
 
-The stories F4, F5, F9, F13, F14, F26 and F27 in HowMightWe.md sit under HMW3 but have no HMW question of their own, so no concepts were written for them.
+The stories F4, F5, F9, F13, F14, F26 and F27 in HowMightWe-Human.md sit under HMW3 but have no HMW question of their own, so no concepts were written for them.
