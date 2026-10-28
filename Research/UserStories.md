@@ -77,7 +77,7 @@ These features stay in the main list of Features.md. They did not become stories
 |---|---|
 | Features in the main list | 14 |
 | Stories in the main list | 10, for 10 features |
-| Stories set aside | 2, for F28 (one per part), at your request |
+| Stories set aside | 1, for F28 (where to stand for the change), at your request |
 | Back on the list, value not traced | 3 (F6, F15, F23) |
 | Stories removed | 11, for the features now in the "Set aside" list of Features.md (F7, F8, F10, F11, F12, F16, F17, F19, F20, F21, F22); the stories of F18 and F25 became the two parts of F28 |
 
@@ -85,14 +85,9 @@ These features stay in the main list of Features.md. They did not become stories
 
 Stories moved out of the main list at your request. F28 is still in the main list of [Features.md](Features.md).
 
-**F28 · [weak] Guidance to the right boarding point: where my train leaves, and where to stand on it for the change** — two stories, one per part
+**F28 · [weak] Guidance to the right boarding point: where my train leaves, and where to stand on it for the change** — one story, for the part about where to stand on the train
 
-*Part 1, where my train leaves.*
-As **a Google Maps reviewer travelling to a train**, in **the walk to the train, following the app's public-transport directions**, I want **to be brought to the place where my train actually leaves**, so that **I do not miss the train**.
-Source: F28 · [Reviews · GoogleMaps · TransitResultsOutOfDate](Insights/Reviews-GoogleMaps/Reviews-GoogleMaps-TransitResultsOutOfDate-Low.md) · "missed the most important train of my life. i ran for 20 mins just to arrive to the wrong location"
-
-*Part 2, where to stand for the change.*
 As **the Lissone rider with flexible hours**, in **the moment on the train to Garibaldi when I choose where to sit before the change to the passante**, I want **to know which part of the train is closest to the way out for my change**, so that **I avoid the crowd at the change**.
 Source: F28 · [C3 · EarlierTrainAndDoubleBuffer](Insights/Interview-C3/Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md) · "It is a way to protect the change from the crowd"
 
-F28 joins two features with two different people and moments (a Google Maps reviewer on the way to the train, C3 on board before the change), so one story cannot carry both; it has one story per part.
+F28 joins two features. Only the story for the part about where to stand on the train (C3) is kept; the story for the part about where the train leaves (a Google Maps reviewer) was deleted at your request, so that part of F28 has no story.
