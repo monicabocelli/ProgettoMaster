@@ -1,8 +1,5 @@
 ## Concepts
 
-| ID | question | concepts |
-|---|---|---|---|---|
-
 | Q3 | How might we let the Garbagnate passante rider home for the son's dinner know, in the minutes before Porta Venezia, whether the delay still lets them catch the train from Porta Venezia, instead of finding out on the platform when it is too late to go back and go to Cadorna station to take the train from there?
 1. Trenord app alert on whether the connection can be made, based on the user's real-time position
 2. Trenord app alert on whether the connection can be made, based on the train's updated arrival time
@@ -10,6 +7,7 @@
 4. Phone alert to set off from where one is (e.g. office/home) to catch the first means of transport and then make the connection in time
 5. Suggestion to stay on the metro and get off at Cadorna, to avoid running to catch the train from Porta Venezia (a calmer journey)
 6. Suggestion to stay on the metro and get off at Cadorna when there is a risk of not catching the train from Porta Venezia, because of overcrowding on the train or service problems in reaching the platform
+7. Chat with other commuters those answers if the train in still at the platform or has left
 
 | Q5 | How might we let the Garbagnate passante rider home for the son's dinner know, in the minutes before Bovisa right after the conductor announces that the train stops there, the next train towards Garbagnate and its platform, so that they do not have to run between platforms without knowing whether they will make it? | 
 1. Conductor announcement giving the trains leaving from the station where the train stops, with their departure times and platforms
