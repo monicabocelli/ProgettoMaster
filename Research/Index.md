@@ -14,6 +14,28 @@ Note names follow the format `Method-Source-Topic-Confidence.md`.
 - To confirm with participant: the transcript and the interview notes differ on one point, described in the note.
 - To verify hands-on: comes from the desk analysis, which was not tested on the apps.
 
+## Synthesis files
+
+The files built from the notes, in the order the work went. "By hand" files are your drafts; the others were drafted by the agent. All of them are also in [research.html](research.html), with search.
+
+| File | What it holds | Written |
+|---|---|---|
+| [Plan.md](Plan.md) | The research plan: assumptions, research questions, method | — |
+| [DeskResearch/Competitive-analysis.md](DeskResearch/Competitive-analysis.md) | Competitive analysis of the commuter tools | Agent |
+| [DeskResearch/RatingReviews-analysis.md](DeskResearch/RatingReviews-analysis.md) | Analysis of the store ratings and reviews | Agent |
+| [Touchpoint.md](Touchpoint.md) | 47 touchpoints by commute phase, with importance, evidence, flags and quotes | Agent, importance by hand |
+| [TouchpointByMe.md](TouchpointByMe.md) | Your touchpoint list, with the notes behind each | By hand |
+| [Features.md](Features.md) | Features from the High touchpoints: main list, set aside, dropped | Agent, choices by hand |
+| [UserStories.md](UserStories.md) | One user story per main-list feature, with source and quote | Agent |
+| [HowMightWeByMe.md](HowMightWeByMe.md) | Your HMW template and drafts HMW1–HMW3 | By hand |
+| [HowMightWe.md](HowMightWe.md) | HMW questions Q1–Q14, one or two per story, with width and comparison to your drafts | Agent |
+| [ConceptsByMe.md](ConceptsByMe.md) | Your concepts for Q3, Q5 and Q7 | By hand |
+| [Concepts.md](Concepts.md) | Twelve concepts each for Q3, Q5 and Q7, with directions, [risky] marks and dropped concepts | Agent |
+| [ConceptsMerged.md](ConceptsMerged.md) | Your concepts and the agent's in one numbered list, with author marks | Agent |
+| [ConceptClusters.md](ConceptClusters.md) | The concepts grouped into 12 families by direction, with questions and scores | Agent |
+| [ConceptMarks.md](ConceptMarks.md) | Each concept scored 1–4 on valuable, feasible and relevant; family rankings | Agent |
+| [ConceptDocument.md](ConceptDocument.md) | Draft concept document for the chosen family, B · Name the move: concept, feature set, cut list | Agent, draft |
+
 ## Interviews
 
 | Note | Type | Status |

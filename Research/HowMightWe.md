@@ -1,7 +1,7 @@
 # How Might We
 
 One How-Might-We question for each user story in [UserStories.md](UserStories.md), in the form *how might we [capability] for [who] in [circumstance]*, carrying the story's value. The three stories with the strongest evidence get a second question at a different width.
-Your drafts are in [HowMightWe-Human.md](HowMightWe-Human.md); the comparison is at the end.
+Your drafts are in [HowMightWeByMe.md](HowMightWeByMe.md); the comparison is at the end.
 
 **Width** — how many concepts could answer the question:
 - **[narrow]** — fewer than three concepts could answer it.
@@ -41,7 +41,7 @@ Every story in UserStories.md got a question. These three are the features in it
 
 ## Compared with your drafts
 
-Your drafts in HowMightWe-Human.md have three questions, for F1, F2 and F3.
+Your drafts in HowMightWeByMe.md have three questions, for F1, F2 and F3.
 
 | ID | your draft | the difference, one line |
 |---|---|---|
