@@ -1,5 +1,19 @@
 # Concept marks
 
+## Highest family on each axis
+
+Made at your request. A family's score on an axis is the average of its concepts' scores on that axis (maximum 4).
+
+| axis | highest family | average | its concepts (score on the axis) | next |
+|---|---|---|---|---|
+| valuable | D · The next way on after a break | **4.00** | 19: 4, 20: 4, 29: 4 | A · Connection verdict 3.75, B · Name the move 3.50 |
+| feasible | B · Name the move | **3.67** | 5: 4, 6: 4, 8: 4, 26: 4, 44: 4, 45: 2 | C · Show the other ways 3.50, D · The next way on after a break 3.33 |
+| relevant | tie: A · Connection verdict, C · Show the other ways, D · The next way on after a break, E · What the delay means, I · Change the service, K · Other riders as the source | **4.00** | every concept in these families scores 4 | B, F, G, H, J, L below |
+
+- **Relevant does not separate the families:** six of the twelve score the maximum, so on this axis the choice rests on valuable and feasible.
+- **E and I hold one concept each** (39 and 17), so their relevant 4.00 rests on a single score.
+- **D leads valuable and is third on feasible**, pulled down by 19 (the conductor's announcement, feasible 2); B leads feasible but is third on valuable, pulled down by 5 (valuable 2).
+
 ## Top 3 families by score
 
 Ranking made at your request. Each concept scores valuable + feasible + relevant (maximum 12). A family's score is the average of its concepts, so large families do not win by size alone.
