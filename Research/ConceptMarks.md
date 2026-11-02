@@ -2,18 +2,13 @@
 
 ## Highest family on each axis
 
-Made at your request. A family's score on an axis is the average of its concepts' scores on that axis (maximum 4).
+Made at your request. A family's score on an axis is the average of its concepts' scores on that axis (maximum 4). Recomputed on 2 Nov, after family N · Next move took concepts 1, 2, 5, 6, 37 and 44 from A, B and C.
 
 | axis | highest family | average | its concepts (score on the axis) | next |
 |---|---|---|---|---|
-| valuable | D · The next way on after a break | **4.00** | 19: 4, 20: 4, 29: 4 | A · Connection verdict 3.75, B · Name the move 3.50 |
-| feasible | B · Name the move | **3.67** | 5: 4, 6: 4, 8: 4, 26: 4, 44: 4, 45: 2 | C · Show the other ways 3.50, D · The next way on after a break 3.33 |
-| relevant | tie: A · Connection verdict, C · Show the other ways, D · The next way on after a break, E · What the delay means, I · Change the service, K · Other riders as the source, M · Worth making a change | **4.00** | every concept in these families scores 4 | B, F, G, H, J, L below |
-
-- **M · Worth making a change** scores 3.50 on valuable and 3.25 on feasible, below the leaders on both.
-- **Relevant does not separate the families:** seven of the thirteen score the maximum, so on this axis the choice rests on valuable and feasible.
-- **E and I hold one concept each** (39 and 17), so their relevant 4.00 rests on a single score.
-- **D leads valuable and is third on feasible**, pulled down by 19 (the conductor's announcement, feasible 2); B leads feasible but is third on valuable, pulled down by 5 (valuable 2).
+| valuable | tie: B · Name the move, D · The next way on after a break | **4.00** | every concept in these families scores 4 | M · Worth making a change 3.50, A · Connection verdict 3.50 |
+| feasible | tie: C · Show the other ways, N · Next move | **3.67** | C: 38: 4, 46: 4, 47: 3 · N: 1: 3, 2: 4, 5: 4, 6: 4, 37: 3, 44: 4 | B · Name the move 3.33, D · The next way on after a break 3.33 |
+| relevant | tie: A · Connection verdict, B · Name the move, C · Show the other ways, D · The next way on after a break, E · What the delay means, I · Change the service, K · Other riders as the source, M · Worth making a change | **4.00** | every concept in these families scores 4 | N · Next move 3.83, H · Accurate raw status 3.33 |
 
 ## Top 3 families by score
 
@@ -21,18 +16,15 @@ Ranking made at your request. Each concept scores valuable + feasible + relevant
 
 | rank | family | concepts | average | total | concepts (score) |
 |---|---|---|---|---|---|
-| 1 | D · The next way on after a break | 3 | **11.33** | 34 | 20 [me]: 12, 29 [agent]: 12, 19 [me]: 10 |
-| 2 | B · Name the move | 6 | **11.00** | 66 | 8, 26, 44 [agent]: 12 · 6 [me]: 11 · 45 [agent]: 10 · 5 [me]: 9 |
-| 3 (tie) | A · Connection verdict | 4 | **10.75** | 43 | 2 [me]: 12 · 1 [me]: 11 · 25 [agent]: 11 · 10 [agent]: 9 |
-| 3 (tie) | M · Worth making a change | 4 | **10.75** | 43 | 53 [agent]: 12 · 55 [agent]: 11 · 56 [agent]: 11 · 54 [agent]: 9 |
+| 1 | B · Name the move | 3 | **11.33** | 34 | 8 [agent]: 12 · 26 [agent]: 12 · 45 [agent]: 10 |
+| 2 | D · The next way on after a break | 3 | **11.33** | 34 | 20 [me]: 12 · 29 [agent]: 12 · 19 [me]: 10 |
+| 3 | N · Next move | 6 | **10.83** | 65 | 2 [me]: 12 · 44 [agent]: 12 · 1 [me]: 11 · 6 [me]: 11 · 37 [me]: 10 · 5 [me]: 9 |
 
 Considerations:
-- **M · Worth making a change was added on 2 Nov**, with four new concepts of mine; it ties A for third, on exactly the same scores.
-- **C · Show the other ways is next**, at 10.50 on average.
-- **Ranked by total instead**, the top three would be B (66), then A and M (43 each), with D down to 34; the total rewards families with many concepts.
+- **Ranked by total instead**, the top three are N (65), M (43), B (34); the total rewards families with many concepts.
+- **B now holds three concepts** (8, 26, 45): its average rose because its weaker concepts (5, 6) moved to N.
 - **The three axes weigh the same**, so a concept with valuable 4 and feasible 2 ties with one that has valuable 2 and feasible 4.
-- **The scores are proposals** (see Marks below): changing any of them can change the ranking.
-- **Out concepts count in the averages**, but none is in the top four families.
+- **The scores are proposals** (see the marks below), and those for M (53–56) are mine for my own concepts: changing any of them can change the ranking.
 
 ## The marks
 
@@ -63,12 +55,12 @@ Relevant reads the brief in [Project.md](../Project.md): *during the trip, when 
 
 | concept | valuable | feasible | relevant | the one-line reasons |
 |---|---|---|---|---|
-| 1 Alert on the connection, from real-time position [me] · A | 4 | 3 | 4 | V: SO3, and it speaks without C4 looking ("Non viene monitorato il percorso") · F: position must be simulated · R: on the metro, connection at risk |
-| 2 Alert on the connection, from updated arrival time [me] · A | 4 | 4 | 4 | V: SO3 · F: one scripted alert · R: on the metro, connection at risk |
+| 1 Alert on the connection, from real-time position [me] · N | 4 | 3 | 4 | V: SO3, and it speaks without C4 looking ("Non viene monitorato il percorso") · F: position must be simulated · R: on the metro, connection at risk |
+| 2 Alert on the connection, from updated arrival time [me] · N | 4 | 4 | 4 | V: SO3 · F: one scripted alert · R: on the metro, connection at risk |
 | 3 ATM alert: next metros and travel time to the change [me] · H | 2 | 4 | 4 | V: gives the inputs, not whether the delay still lets C4 catch the passante (SO3); C4 already does this sum · F: scripted times · R: on the way to the connection |
 | 4 Alert to set off from office or home [me] · G | 2 | 4 | 1 | V: SO3 is on the metro; keeping a margin is Q13/F27 · F: one scripted alert · R: before the trip starts |
-| 5 Stay on to Cadorna for a calmer journey [me] · B | 2 | 4 | 3 | V: SO3 is about catching a train in time; calm is not in the story · F: scripted suggestion · R: on the metro, but without a connection at risk |
-| 6 Stay on to Cadorna when crowding or service problems put the connection at risk [me] · B | 3 | 4 | 4 | V: SO3, "stay on the metro to Cadorna in time"; its trigger is crowding, while the story's is the delay · F: scripted suggestion · R: on the metro, at the decision |
+| 5 Stay on to Cadorna for a calmer journey [me] · N | 2 | 4 | 3 | V: SO3 is about catching a train in time; calm is not in the story · F: scripted suggestion · R: on the metro, but without a connection at risk |
+| 6 Stay on to Cadorna when crowding or service problems put the connection at risk [me] · N | 3 | 4 | 4 | V: SO3, "stay on the metro to Cadorna in time"; its trigger is crowding, while the story's is the delay · F: scripted suggestion · R: on the metro, at the decision |
 | 7 Other commuters say whether the train is still there [both] · K | 3 | 2 | 4 | V: SO3 in part; it says where the train is, not whether C4 will make it · F: needs other people to take part · R: on the metro, connection at risk |
 | 8 Go or stay on [agent] · B | 4 | 4 | 4 | V: SO3, the choice between the two routes · F: scripted verdict · R: the stop before Porta Venezia |
 | 10 Passante seen from the metro carriage [agent] · A | 3 | 2 | 4 | V: SO3 in part; it shows the state, C4 still works out the connection · F: needs screens in ATM carriages · R: on the metro |
@@ -88,12 +80,12 @@ Relevant reads the brief in [Project.md](../Project.md): *during the trip, when 
 | 29 Next train before the announcement [agent] · D | 4 | 4 | 4 | V: SO5; C4 "learned it a few minutes before having to get off" · F: one scripted alert · R: on the train |
 | 30 Warn that suppression is likely [agent] · G | 2 | 2 | 4 | V: [risky]; only C4's experience ("Trenord non lo fa proseguire") · F: needs a prediction from history · R: on the trip, connection at risk |
 | 35 Path marked between platforms [agent] · J | 2 | 2 | 3 | V: C4 knows the way ("the way up from the lower level and down again"); the gap is certainty · F: station signage · R: the station, beside the connection |
-| 37 Alternative routes with all public transport [me] · C | 3 | 3 | 4 | V: SO7 in part; the bus from Sesto is among them, the stop is still C3's to find · F: one multimodal route to script · R: on the train, line fault |
+| 37 Alternative routes with all public transport [me] · N | 3 | 3 | 4 | V: SO7 in part; the bus from Sesto is among them, the stop is still C3's to find · F: one multimodal route to script · R: on the train, line fault |
 | 38 Ways home outside public transport [both] · C | 2 | 4 | 4 | V: C3's way home in the story is a bus; no taxi or lift in it · F: one scripted option · R: on the train |
 | 39 Reason and expected length, in the app and by announcement [me] · E | 3 | 2 | 4 | V: C3 asks for "un'indicazione più chiara dei tempi di attesa"; the reason is not asked for · F: the app part is scriptable; the announcements need Trenord · R: during the fault |
 | 40 Real-time map of all public transport, buses outside Milan included [me] · H | 2 | 2 | 3 | V: leaves the stop choice in SO7 to the rider · F: live feeds from several operators · R: during the fault, but not about the connection |
 | 41 Buy the ticket for buses outside Milan [me] · L | 2 | 2 | 2 | V: no ticket problem in the Q7 story · F: payment · R: not the telling or the what-to-do |
-| 44 The last good stop [agent] · B | 4 | 4 | 4 | V: SO7, "got off one stop earlier" · F: one scripted screen · R: before Sesto |
+| 44 The last good stop [agent] · N | 4 | 4 | 4 | V: SO7, "got off one stop earlier" · F: one scripted screen · R: before Sesto |
 | 45 Conductor names the bus stop [agent] · B | 4 | 2 | 4 | V: SO7 · F: Trenord staff practice · R: before Sesto |
 | 46 The bus near home, now [agent] · C | 4 | 4 | 4 | V: SO7, "taken a bus that goes near home" · F: one scripted departure · R: before Sesto |
 | 47 Ways that end at home [agent] · C | 3 | 3 | 4 | V: SO7 in part; the stop is still C3's to pick among them · F: several routes to script · R: on the train |
