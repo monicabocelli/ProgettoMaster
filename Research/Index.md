@@ -32,9 +32,9 @@ The files built from the notes, in the order the work went. "By hand" files are 
 | [ConceptsByMe.md](ConceptsByMe.md) | Your concepts for Q3, Q5 and Q7 | By hand |
 | [Concepts.md](Concepts.md) | Twelve concepts each for Q3, Q5 and Q7, with directions, [risky] marks and dropped concepts | Agent |
 | [ConceptsMerged.md](ConceptsMerged.md) | Your concepts and the agent's in one numbered list, with author marks | Agent |
-| [ConceptClusters.md](ConceptClusters.md) | The concepts grouped into 12 families by direction, with questions and scores | Agent |
-| [ConceptMarks.md](ConceptMarks.md) | Each concept scored 1–4 on valuable, feasible and relevant; family rankings | Agent |
-| [ConceptDocument.md](ConceptDocument.md) | Draft concept document for the chosen family, B · Name the move: concept, feature set, cut list | Agent, draft |
+| [ConceptClusters.md](ConceptClusters.md) | The 40 concepts grouped into 14 families by direction (N · Next move and M · Worth making a change added), ordered by total score | Agent |
+| [ConceptMarks.md](ConceptMarks.md) | Each concept scored 1–4 on valuable, feasible and relevant; family rankings, recomputed after N took concepts from A, B and C | Agent |
+| [ConceptDocument.md](ConceptDocument.md) | Draft concept document for the chosen family, N · Next move (replaces B · Name the move): concept, feature set F2 and F4, cut list | Agent, draft |
 
 ## Interviews
 
