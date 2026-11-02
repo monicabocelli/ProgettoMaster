@@ -8,9 +8,10 @@ Made at your request. A family's score on an axis is the average of its concepts
 |---|---|---|---|---|
 | valuable | D · The next way on after a break | **4.00** | 19: 4, 20: 4, 29: 4 | A · Connection verdict 3.75, B · Name the move 3.50 |
 | feasible | B · Name the move | **3.67** | 5: 4, 6: 4, 8: 4, 26: 4, 44: 4, 45: 2 | C · Show the other ways 3.50, D · The next way on after a break 3.33 |
-| relevant | tie: A · Connection verdict, C · Show the other ways, D · The next way on after a break, E · What the delay means, I · Change the service, K · Other riders as the source | **4.00** | every concept in these families scores 4 | B, F, G, H, J, L below |
+| relevant | tie: A · Connection verdict, C · Show the other ways, D · The next way on after a break, E · What the delay means, I · Change the service, K · Other riders as the source, M · Worth making a change | **4.00** | every concept in these families scores 4 | B, F, G, H, J, L below |
 
-- **Relevant does not separate the families:** six of the twelve score the maximum, so on this axis the choice rests on valuable and feasible.
+- **M · Worth making a change** scores 3.50 on valuable and 3.25 on feasible, below the leaders on both.
+- **Relevant does not separate the families:** seven of the thirteen score the maximum, so on this axis the choice rests on valuable and feasible.
 - **E and I hold one concept each** (39 and 17), so their relevant 4.00 rests on a single score.
 - **D leads valuable and is third on feasible**, pulled down by 19 (the conductor's announcement, feasible 2); B leads feasible but is third on valuable, pulled down by 5 (valuable 2).
 
@@ -22,18 +23,20 @@ Ranking made at your request. Each concept scores valuable + feasible + relevant
 |---|---|---|---|---|---|
 | 1 | D · The next way on after a break | 3 | **11.33** | 34 | 20 [me]: 12, 29 [agent]: 12, 19 [me]: 10 |
 | 2 | B · Name the move | 6 | **11.00** | 66 | 8, 26, 44 [agent]: 12 · 6 [me]: 11 · 45 [agent]: 10 · 5 [me]: 9 |
-| 3 | A · Connection verdict | 4 | **10.75** | 43 | 2 [me]: 12 · 1 [me]: 11 · 25 [agent]: 11 · 10 [agent]: 9 |
+| 3 (tie) | A · Connection verdict | 4 | **10.75** | 43 | 2 [me]: 12 · 1 [me]: 11 · 25 [agent]: 11 · 10 [agent]: 9 |
+| 3 (tie) | M · Worth making a change | 4 | **10.75** | 43 | 53 [agent]: 12 · 55 [agent]: 11 · 56 [agent]: 11 · 54 [agent]: 9 |
 
 Considerations:
-- **C · Show the other ways is fourth**, at 10.50 on average.
-- **Ranked by total instead**, the top three would be B (66), A (43) and C (42), with D down to 34; the total rewards families with many concepts.
+- **M · Worth making a change was added on 2 Nov**, with four new concepts of mine; it ties A for third, on exactly the same scores.
+- **C · Show the other ways is next**, at 10.50 on average.
+- **Ranked by total instead**, the top three would be B (66), then A and M (43 each), with D down to 34; the total rewards families with many concepts.
 - **The three axes weigh the same**, so a concept with valuable 4 and feasible 2 ties with one that has valuable 2 and feasible 4.
 - **The scores are proposals** (see Marks below): changing any of them can change the ranking.
 - **Out concepts count in the averages**, but none is in the top four families.
 
 ## The marks
 
-The 36 concepts of [ConceptClusters.md](ConceptClusters.md) (numbers and authors from [ConceptsMerged.md](ConceptsMerged.md)), each marked on three axes from **1** (weaker) to **4** (stronger). The marks are proposals; the build decision is yours.
+The 40 concepts of [ConceptClusters.md](ConceptClusters.md) (numbers and authors from [ConceptsMerged.md](ConceptsMerged.md)), each marked on three axes from **1** (weaker) to **4** (stronger). The marks are proposals; the build decision is yours.
 Removed at your request: Q3-2, Q3-5, Q3-6, Q3-7, Q3-8, Q3-9; Q5-7, Q5-8, Q5-9, Q5-10, Q5-12; Q7-1, Q7-2, Q7-8, Q7-10, Q7-11 (in this list: 9, 12, 13, 14, 15, 16, 31, 32, 33, 34, 36, 42, 43, 48, 50, 51). The other numbers are unchanged, so gaps are expected.
 
 ## How the axes are read
@@ -41,6 +44,7 @@ Removed at your request: Q3-2, Q3-5, Q3-6, Q3-7, Q3-8, Q3-9; Q5-7, Q5-8, Q5-9, Q
 **Valuable** — does it serve the "so that" of the story behind its question ([UserStories.md](UserStories.md))? Reasons trace to these:
 - **SO3** (Q3 · F2, C4): "so that I can stay on the metro to Cadorna in time, instead of finding out on the platform when it is too late to go back" — "era tardi per fare il tragitto per prendere la metro e andare a Cadorna".
 - **SO5** (Q5 · F3, C4): "so that I do not have to run between platforms without knowing whether I will make it" — "Affrettarsi nel cambiare treno da un binario all'altro senza avere certezza di riuscire a prenderlo".
+- **SO9** (Q9 · F9, C2), for the new concept 56: "so that I can take a different decision, such as asking to be collected, instead of waiting two hours".
 - **SO7** (Q7 · F4, C3): "so that I get off at the right stop for the bus near home instead of being stuck at Monza" — "Knowing it, C3 would have got off one stop earlier, at Sesto San Giovanni, and taken a bus that goes near home".
 - Other quotes from the same notes are named where used.
 
@@ -94,6 +98,10 @@ Relevant reads the brief in [Project.md](../Project.md): *during the trip, when 
 | 46 The bus near home, now [agent] · C | 4 | 4 | 4 | V: SO7, "taken a bus that goes near home" · F: one scripted departure · R: before Sesto |
 | 47 Ways that end at home [agent] · C | 3 | 3 | 4 | V: SO7 in part; the stop is still C3's to pick among them · F: several routes to script · R: on the train |
 | 49 Buses outside Milan kept at hand [agent] · G | 2 | 4 | 1 | V: C3 already knew the bus; what was missing was how bad Monza was · F: one scripted list · R: before the trip |
+| 53 Wait or switch, in minutes home [agent] · M | 4 | 4 | 4 | V: SO3; the note: "Going back to the metro and on to Cadorna would have taken longer than waiting for the late train" — the comparison C4 made too late · F: two scripted times and a verdict · R: on the metro, connection at risk |
+| 54 Wait at Bovisa or change [agent] · M | 2 | 3 | 4 | V: [risky]; the waiting cost is traced ("The total was half an hour"), but no other way towards Garbagnate is in the story, and SO5 is about not running without knowing · F: the next train's delay must be scripted as a forecast · R: at the change |
+| 55 Stay on or get off at Sesto [agent] · M | 4 | 3 | 4 | V: SO7; C3 asks for "un'indicazione più chiara dei tempi di attesa" and "would have got off one stop earlier" · F: a wait estimate and a bus route to script · R: before Sesto |
+| 56 When waiting stops paying [agent] · M | 4 | 3 | 4 | V: Q9's "so that": "take a different decision, such as asking to be collected, instead of waiting two hours"; "Knowing about Vanzago, C2 would have considered a bus more seriously, asked to be collected at Rho Fiera, or asked a colleague for a lift" · F: the disruption's length must be scripted as a forecast · R: during the blockage, at the station |
 | 52 What riders ahead or a colleague found [agent] · K | 2 | 2 | 4 | V: [risky in part]; a colleague only from the title of C3 · AlternativeCameFromAColleague · F: needs other people · R: during the fault |
 
 ## Out — a 1 on one axis
@@ -112,21 +120,21 @@ High (3–4) on one axis, low (2) on another; none is out.
 7 [both], 10 [agent], 17 [agent], 19 [me], 23 [me], 27 [agent], 28 [agent], 39 [me], 45 [agent].
 
 **Valuable low, feasible and relevant high** — buildable and on the moment, but the trace to the "so that" is thin:
-3 [me], 5 [me], 21 [me], 38 [both].
+3 [me], 5 [me], 21 [me], 38 [both], 54 [agent].
 
 **Relevant high, valuable and feasible low** — on the moment, but neither traced nor buildable here:
 18, 22 [me], 30, 35, 40 [me], 52 (all [agent] except those marked).
 
 **No axis high:** 41 [me].
 
-**No disagreement — 3 or 4 on all three:** 1, 2, 6, 20, 37 [me]; 8, 11, 25, 26, 29, 44, 46, 47 [agent]. Listed for completeness, not as a shortlist.
+**No disagreement — 3 or 4 on all three:** 1, 2, 6, 20, 37 [me]; 8, 11, 25, 26, 29, 44, 46, 47, 53, 55, 56 [agent]. Listed for completeness, not as a shortlist.
 
 ## Count
 
 | axis | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|
-| valuable | 12 | 10 | 13 | 1 |
-| feasible | 13 | 6 | 17 | 0 |
-| relevant | 26 | 6 | 2 | 2 |
+| valuable | 15 | 10 | 14 | 1 |
+| feasible | 14 | 9 | 17 | 0 |
+| relevant | 30 | 6 | 2 | 2 |
 
-36 concepts: 3 out, 19 with disagreeing axes, 1 with no axis high, 13 with 3 or 4 on all three.
+40 concepts: 3 out, 20 with disagreeing axes, 1 with no axis high, 16 with 3 or 4 on all three.

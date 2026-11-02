@@ -42,6 +42,10 @@ Removed at your request: Q3-2, Q3-5, Q3-6, Q3-7, Q3-8, Q3-9; Q5-7, Q5-8, Q5-9, Q
 | 47 | Q7 | Ways from the current position that end near home, not at a station | [agent] | Q7-6 |
 | 49 | Q7 | Bus lines near home kept ready before they are needed | [agent] | Q7-9 |
 | 52 | Q7 | What riders ahead on the line, or a colleague, saw at Monza and did | [agent] | Q7-12 [risky in part] |
+| 53 | Q3 | Wait or switch, in minutes home: on the metro before Porta Venezia, the time home waiting for the late 17:39 against the time home via Cadorna and the 18:00, and whether the switch is worth it | [agent] | new, for family M (2 Nov) |
+| 54 | Q5 | Wait at Bovisa or change: whether the next passante, likely late again, is worth waiting for, against another way towards Garbagnate [risky] | [agent] | new, for family M (2 Nov) |
+| 55 | Q7 | Stay on or get off at Sesto: the expected wait at Monza against the bus from Sesto to home, and whether getting off is worth it | [agent] | new, for family M (2 Nov) |
+| 56 | Q9 | When waiting stops paying: on arriving at Rho Fiera during a blockage, whether the wait is likely to last long enough that asking to be collected or taking a bus gets home sooner | [agent] | new, for family M (2 Nov) |
 
 ## The two [both] merges
 
@@ -55,6 +59,6 @@ Close but kept apart, because they answer in a different way: 20 and 29 (an aler
 | author | concepts |
 |---|---|
 | [me] | 16 |
-| [agent] | 18 |
+| [agent] | 22 (18 + 4 new for family M) |
 | [both] | 2 |
-| total | 36 (18 + 36, less 2 merges, less 16 removed) |
+| total | 40 (18 + 36, less 2 merges, less 16 removed, plus 4 new) |
