@@ -27,6 +27,7 @@ The files built from the notes, in the order the work went. "By hand" files are 
 | [TouchpointByMe.md](TouchpointByMe.md) | Your touchpoint list, with the notes behind each | By hand |
 | [Features.md](Features.md) | Features from the High touchpoints: main list, set aside, dropped | Agent, choices by hand |
 | [UserStories.md](UserStories.md) | One user story per main-list feature, with source and quote | Agent |
+| [UserStories/](UserStories/) | The 11 stories of UserStories.md, one file each (10 main list, F28 set aside), with persona, source, notes and a link to the specification | Agent |
 | [HowMightWeByMe.md](HowMightWeByMe.md) | Your HMW template and drafts HMW1–HMW3 | By hand |
 | [HowMightWe.md](HowMightWe.md) | HMW questions Q1–Q14, one or two per story, with width and comparison to your drafts | Agent |
 | [ConceptsByMe.md](ConceptsByMe.md) | Your concepts for Q3, Q5 and Q7 | By hand |
@@ -36,6 +37,16 @@ The files built from the notes, in the order the work went. "By hand" files are 
 | [ConceptMarks.md](ConceptMarks.md) | Each concept scored 1–4 on valuable, feasible and relevant; family rankings, recomputed after N took concepts from A, B and C | Agent |
 | [ConceptDocument.md](ConceptDocument.md) | Draft concept document for the chosen family, N · Next move (replaces B · Name the move): concept, feature set F2 and F4, cut list | Agent, draft |
 | [../Specs/SpecInstructions.md](../Specs/SpecInstructions.md) | Rules for the design specifications (R1–R11) and the template: one specification per user story of the main list, logic of the product, no technology | Agent |
+| [PromptSpecs/Spec-F1-WarningBeforeLeaving.md](PromptSpecs/Spec-F1-WarningBeforeLeaving.md) | Design specification for the user story of F1 · Warning about my usual means of transport before I leave: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F2-ConnectionCheck.md](PromptSpecs/Spec-F2-ConnectionCheck.md) | Design specification for the user story of F2 · Connection check: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F3-NextWayOnAfterASuppressedTrain.md](PromptSpecs/Spec-F3-NextWayOnAfterASuppressedTrain.md) | Design specification for the user story of F3 · Next way on after a suppressed means of transport or a missed connection: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F4-OtherWayHomeDuringADisruption.md](PromptSpecs/Spec-F4-OtherWayHomeDuringADisruption.md) | Design specification for the user story of F4 · Alternative with other modes during a disruption: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F5-FollowingTheTrainImOn.md](PromptSpecs/Spec-F5-FollowingTheTrainImOn.md) | Design specification for the user story of F5 · Following the means of transport I am already on: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F9-ReasonAndLengthOfADisruption.md](PromptSpecs/Spec-F9-ReasonAndLengthOfADisruption.md) | Design specification for the user story of F9 · Reason and expected length of a delay or disruption: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F13-CrowdingOnTheNextTrain.md](PromptSpecs/Spec-F13-CrowdingOnTheNextTrain.md) | Design specification for the user story of F13 · Crowding on the means of transport I'm going to take: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F14-ObstaclesOnTheChangePath.md](PromptSpecs/Spec-F14-ObstaclesOnTheChangePath.md) | Design specification for the user story of F14 · Obstacles on the change path: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F26-HelpArrangingALift.md](PromptSpecs/Spec-F26-HelpArrangingALift.md) | Design specification for the user story of F26 · Help arranging a lift by car: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F27-LeavingEarlierToKeepAMargin.md](PromptSpecs/Spec-F27-LeavingEarlierToKeepAMargin.md) | Design specification for the user story of F27 · Planning help for leaving earlier or keeping a buffer: logic of the product, no technology | Agent, draft |
 
 ## Interviews
 

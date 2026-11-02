@@ -13,7 +13,7 @@ Rules are numbered so they can be cited (e.g. "R4.2"). **Must** means always; **
 
 ## R2 · Files and names
 
-- **R2.1** Specifications live in `Specs/`, one Markdown file each.
+- **R2.1** Specifications live in `Research/PromptSpecs/`, one Markdown file each.
 - **R2.2** Name format: `Spec-Feature-Behaviour.md` — the feature code of the story, then the behaviour in a few words in PascalCase. Example: `Spec-F2-ConnectionCheck.md`.
 - **R2.3** Every specification is listed in [Index.md](../Research/Index.md), in the Synthesis files table.
 

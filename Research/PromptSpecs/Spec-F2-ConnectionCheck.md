@@ -1,0 +1,131 @@
+# Spec · F2 · Connection check
+
+## 1 · Header
+
+| | |
+|---|---|
+| Spec | Spec-F2-ConnectionCheck.md |
+| Feature | F2 · Connection check · [strong] |
+| Rider | The Garbagnate passante rider home for the son's dinner |
+| Moment | The minutes on the metro home, before Porta Venezia, while the 17:39 passante may be late |
+| Status | Draft |
+
+## 2 · User story
+
+As **the Garbagnate passante rider home for the son's dinner**, in **the minutes on the metro home, before Porta Venezia, while the 17:39 passante may be late**, I want **to know whether the delay still lets me catch the passante**, so that **I can stay on the metro to Cadorna in time, instead of finding out on the platform when it is too late to go back**.
+
+## 3 · Purpose
+
+While the rider can still choose between two stations, they learn whether their connection holds, so they can stay on to the other station in time.
+
+## 4 · Rider and situation
+
+The rider goes home three days a week: metro M1 from Sesto Marelli to Porta Venezia, then the passante towards Garbagnate, usually the 17:39. A delay pushes their arrival home up against their son's dinner time. They know a second way home: staying on the metro to Cadorna and taking the 18:00 train, which runs every half hour and is usually more punctual. That choice is open only while they are on the metro. One evening they read "RIT 10" on the board at the passante platform in Porta Venezia, when going back to the metro and on to Cadorna would have taken longer than waiting.
+
+> "era tardi per fare il tragitto per prendere la metro e andare a Cadorna"
+
+## 5 · What the service needs to know
+
+- **The rider's usual connection** — the station where they change (Porta Venezia) and the train they take there (the 17:39 passante).
+- **The other way from the same metro** — staying on to another station (Cadorna) and the train taken there (the 18:00).
+- **Where the rider is along the trip** — which metro they are on and how far they are from the station where they change.
+- **The expected time of the metro at the change** — when the rider will get off.
+- **The expected departure of the connection** — when the passante will actually leave the station where they change.
+- **The expected departure of the other train** — whether the train from the other station runs as planned.
+- **The walk at the change** — the time from the metro to the passante platform, for this rider **[to define]**.
+- **The rider's own delay rule** — the delay of the connection beyond which they prefer the other way (for this rider: 10 minutes).
+- **The last point to choose** — the last moment the rider can still stay on the metro: before getting off at the station where they change.
+
+## 6 · When it acts
+
+**It acts when:**
+- the rider is on the metro on their way home, before the last point to choose, and
+- the connection does not hold: the rider will reach the passante platform after the passante leaves, or the passante is late by at least the rider's own delay rule, or something known on the way to the platform makes the walk longer than usual.
+
+**It stays silent when:**
+- the connection holds;
+- the rider has passed the last point to choose;
+- it has already told the rider and nothing has changed for their trip.
+
+## 7 · Logic
+
+1. If the rider will reach the passante platform before the passante leaves, and the passante is late by less than the rider's rule, then the connection holds and the service says nothing.
+2. If the rider will reach the platform after the passante leaves, then the service tells them the passante can no longer be caught.
+3. If the passante is late by at least the rider's rule, then the service tells them the passante is too late for their usual way home.
+4. If the walk to the platform is known to be slower than usual (crowding, a station problem), and that makes the passante unreachable, then the service tells them the passante is at risk.
+5. If the connection does not hold and the other train runs as planned, then the service suggests staying on the metro to the other station, and says until which stop the choice is open.
+6. If the connection does not hold and the other train does not run as planned either, then the service says both and suggests nothing.
+7. If, after a warning, the connection holds again and the rider has not passed the last point to choose, then the service tells them once that they can get off as usual.
+8. If, after a warning, the other train becomes late or cancelled, then the service tells them once.
+9. The behaviour ends when the rider gets off the metro, or stays on past the station where they change.
+
+## 8 · What the rider is told
+
+| When | What the message says, in order | Example |
+|---|---|---|
+| The passante can no longer be caught | The connection is lost · stay on to Cadorna for the 18:00 · until Porta Venezia | "Non riesci a prendere il passante delle 17:39 a Porta Venezia. Resta sulla metro fino a Cadorna per il treno delle 18:00: puoi deciderlo fino a Porta Venezia." |
+| The passante is too late | The passante is late by X · stay on to Cadorna · until Porta Venezia | "Il passante delle 17:39 ha 10 minuti di ritardo. Il treno delle 18:00 da Cadorna è in orario: resta sulla metro fino a Cadorna." |
+| The connection holds again | The passante can be caught again · get off as usual | "Il passante è di nuovo in tempo: puoi scendere a Porta Venezia come sempre." |
+| The service is not sure | What is uncertain · the safer choice · until when | "Non è sicuro che tu riesca a prendere il passante: le informazioni sul ritardo non concordano. Il treno da Cadorna risulta in orario. Puoi decidere fino a Porta Venezia." |
+
+## 9 · Exceptions
+
+| Case | What the service does |
+|---|---|
+| Information missing or late | If the expected departure of the passante is not known, it says it cannot tell whether the connection holds, and that the train from Cadorna is the choice whose state is known, if it is. |
+| Sources disagree | Says the connection is uncertain, and names the train from Cadorna as the safer choice when that one runs as planned. |
+| The rider does not follow the suggestion | If the rider gets off at Porta Venezia anyway, the service makes no further suggestion about Cadorna. |
+| The moment to act has passed | After the last point to choose, the service does not suggest the other station. |
+| The disruption ends | If the passante is back in time before the last point to choose, rule 7 applies; after it, nothing. |
+
+## 10 · Out of this specification
+
+- **F3 · Next way on after a suppressed means of transport or a missed connection** — once the rider is on the passante, or has missed it, the next train and its platform are F3.
+- **F5 · Following the means of transport I am already on** — following the train the rider is on is F5.
+- **F13 · Crowding on the means of transport I'm going to take** — crowding as a subject of its own is F13; here it counts only when it makes the walk to the platform slower.
+- **Comparing the time home by each way** — waiting for the late passante against the time home via Cadorna (concept 53, family M) was not chosen.
+
+## 11 · Acceptance scenarios
+
+**Scenario 1 — "RIT 10" on the 17:39**
+Given the rider is on the metro towards Porta Venezia for the 17:39 passante
+And the passante is 10 minutes late, while the 18:00 from Cadorna runs as planned
+When the rider is still before Porta Venezia
+Then the rider is told that the passante is too late and that staying on to Cadorna for the 18:00 is open until Porta Venezia, so they can stay on in time instead of finding out on the platform
+
+**Scenario 2 — The connection holds**
+Given the passante is 3 minutes late and the rider will reach the platform before it leaves
+When the rider is on the metro before Porta Venezia
+Then the rider is told nothing
+
+**Scenario 3 — Sources disagree**
+Given one source shows the passante on time and another shows it 10 minutes late
+When the rider is on the metro before Porta Venezia
+Then the rider is told that the connection is uncertain and that the train from Cadorna runs as planned
+
+## 12 · Traceability
+
+| Rule | Source |
+|---|---|
+| Purpose, rider, moment | [UserStories.md](../UserStories.md), F2; [Features.md](../Features.md), F2; [#25](../Touchpoint.md#q25), [#24](../Touchpoint.md#q24) |
+| 4 · Two ways home, 18:00 from Cadorna, every half hour | [C4 · KnowsTheAlternativesNeedsThemEarlier](../Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md) |
+| 5 · Rider's delay rule, 10 minutes | [C4 · FoundOutOnThePlatformTooLate](../Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md) ("If the 17:39 train shows 10 minutes of delay … stays on the metro to Cadorna") |
+| 5 · Last point to choose | [C4 · KnowsTheAlternativesNeedsThemEarlier](../Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md) ("the choice … closes when C4 gets off the metro at Porta Venezia") |
+| 5 · Walk time varies by person | [C4 · HalfHourLateAndEarlyTrainToAvoidEvening](../Insights/Interview-C4/Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md) ("The walking parts change the picture") |
+| 6, 7.2 · From where the rider is | Concept 1, [ConceptDocument.md](../ConceptDocument.md) |
+| 6, 7.3 · From the train's expected time | Concept 2, [ConceptDocument.md](../ConceptDocument.md) |
+| 7.4 · Slower walk | Concept 6, [ConceptDocument.md](../ConceptDocument.md); [C4 · TenMinutesLateBecameSuppressedTrain](../Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md) (people on board, the way up and down) |
+| 7.5 · Suggest staying on | Concepts 5 and 6, [ConceptDocument.md](../ConceptDocument.md) — **[untraced]** (the move itself) |
+| 7.6 · Both fail | [untraced] |
+| 7.7–7.8 · Changes after the warning | R6.2; [C1 · AppAndStationBoardDisagree](../Insights/Interview-C1/Interview-C1-AppAndStationBoardDisagree-High.md) (estimates that keep changing) |
+| 9 · Cadorna as the safer choice | [C4 · KnowsTheAlternativesNeedsThemEarlier](../Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md) ("almeno sono sicuro che quello è in orario") |
+| 9 · Sources disagree | R8.4; [C4 · StationBoardBeatsTheApp](../Insights/Interview-C4/Interview-C4-StationBoardBeatsTheApp-High.md) |
+| 11 · Scenario 1 | [C4 · FoundOutOnThePlatformTooLate](../Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md) |
+
+**Open questions**
+- **The move itself is [untraced]** (ConceptDocument.md): the story asks to know whether the connection holds; suggesting to stay on rests on the brief, "what to do instead".
+- **Concept 6 borrows its trigger** (ConceptDocument.md): crowding and station problems come from Bovisa and Rho Fiera, not from the Porta Venezia episode.
+- **F2 rests on one participant** (ConceptDocument.md): the story, #25 and the quote are C4 alone.
+- **Walk time at the change [to define]**, per rider.
+- **Start of the window [to define]**: how early on the metro the service starts checking.
+- **Concept 5** ("a calmer journey") leans on no quote; it is kept in rule 5 only as part of the suggestion to stay on.
