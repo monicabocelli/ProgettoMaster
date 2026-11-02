@@ -35,6 +35,7 @@ The files built from the notes, in the order the work went. "By hand" files are 
 | [ConceptClusters.md](ConceptClusters.md) | The 40 concepts grouped into 14 families by direction (N · Next move and M · Worth making a change added), ordered by total score | Agent |
 | [ConceptMarks.md](ConceptMarks.md) | Each concept scored 1–4 on valuable, feasible and relevant; family rankings, recomputed after N took concepts from A, B and C | Agent |
 | [ConceptDocument.md](ConceptDocument.md) | Draft concept document for the chosen family, N · Next move (replaces B · Name the move): concept, feature set F2 and F4, cut list | Agent, draft |
+| [../Specs/SpecInstructions.md](../Specs/SpecInstructions.md) | Rules for the design specifications (R1–R11) and the template: one specification per user story of the main list, logic of the product, no technology | Agent |
 
 ## Interviews
 
