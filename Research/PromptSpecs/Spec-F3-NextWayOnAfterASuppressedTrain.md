@@ -1,5 +1,7 @@
 # Spec · F3 · Next way on after a suppressed train
 
+**Story:** [Story-F3-NextWayOnAfterASuppressedTrain.md](../UserStories/Story-F3-NextWayOnAfterASuppressedTrain.md)
+
 ## 1 · Header
 
 | | |

@@ -1,5 +1,7 @@
 # Spec · F14 · Obstacles on the change path
 
+**Story:** [Story-F14-ObstaclesOnTheChangePath.md](../UserStories/Story-F14-ObstaclesOnTheChangePath.md)
+
 ## 1 · Header
 
 | | |

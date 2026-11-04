@@ -1,5 +1,7 @@
 # Spec · F9 · Reason and length of a disruption
 
+**Story:** [Story-F9-ReasonAndLengthOfADisruption.md](../UserStories/Story-F9-ReasonAndLengthOfADisruption.md)
+
 ## 1 · Header
 
 | | |

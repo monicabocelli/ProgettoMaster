@@ -1,5 +1,7 @@
 # Spec · F4 · Other way home during a disruption
 
+**Story:** [Story-F4-OtherWayHomeDuringADisruption.md](../UserStories/Story-F4-OtherWayHomeDuringADisruption.md)
+
 ## 1 · Header
 
 | | |

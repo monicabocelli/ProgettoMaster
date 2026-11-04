@@ -46,9 +46,9 @@ A specification says what the product knows, decides and says, never what it is 
 | Instead of | Write |
 |---|---|
 | the app, the system | the service |
-| user, passenger, reviewer | the rider |
+| user, passenger, reviewer | the commuter |
 | notification, alert, push | warns, tells, offers |
-| real-time position, GPS | where the rider is along the trip |
+| real-time position, GPS | where the commuter is along the trip |
 | real-time data, live feed | the expected time of the train, metro or bus |
 
 - **R4.5** Operators, lines and stations (Trenord, ATM, passante, M1, Porta Venezia, Cadorna, Bovisa, Rho Fiera, Garibaldi, Sesto San Giovanni, Monza) are part of the world, not technology, and stay.

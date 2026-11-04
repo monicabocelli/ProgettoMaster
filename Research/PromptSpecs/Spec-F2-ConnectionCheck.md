@@ -1,5 +1,7 @@
 # Spec · F2 · Connection check
 
+**Story:** [Story-F2-ConnectionCheck.md](../UserStories/Story-F2-ConnectionCheck.md)
+
 ## 1 · Header
 
 | | |

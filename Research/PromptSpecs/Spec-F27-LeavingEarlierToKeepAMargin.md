@@ -1,5 +1,7 @@
 # Spec · F27 · Leaving earlier to keep a margin
 
+**Story:** [Story-F27-LeavingEarlierToKeepAMargin.md](../UserStories/Story-F27-LeavingEarlierToKeepAMargin.md)
+
 ## 1 · Header
 
 | | |

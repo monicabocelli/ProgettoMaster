@@ -1,5 +1,7 @@
 # Spec · F1 · Warning before leaving
 
+**Story:** [Story-F1-WarningBeforeLeaving.md](../UserStories/Story-F1-WarningBeforeLeaving.md)
+
 ## 1 · Header
 
 | | |
