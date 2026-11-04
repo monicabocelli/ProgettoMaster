@@ -9,7 +9,7 @@
 | Feature | F14 · Obstacles on the change path · [strong] |
 | Commuter | The Somma Lombardo commuter who must leave work by 18:15 |
 | Moment | The change at Rho Fiera, while the commuter runs from the metro to platform 3 for the evening train |
-| Status | Draft |
+| Status | Confirmed |
 
 ## 2 · User story
 

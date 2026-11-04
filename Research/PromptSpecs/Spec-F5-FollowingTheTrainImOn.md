@@ -9,7 +9,7 @@
 | Feature | F5 · Following the means of transport I am already on · [strong] |
 | Commuter | A commuter who takes the train and has a connection to make |
 | Moment | On a train already moving, when it has built up too much delay for the connection |
-| Status | Draft |
+| Status | Confirmed |
 
 ## 2 · User story
 

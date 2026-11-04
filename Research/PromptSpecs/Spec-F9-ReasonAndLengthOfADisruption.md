@@ -9,7 +9,7 @@
 | Feature | F9 · Reason and expected length of a delay or disruption · [strong] |
 | Commuter | The Somma Lombardo commuter who must leave work by 18:15 |
 | Moment | The evening of a blockage, when the commuter arrives at Rho Fiera and "non c'erano avvisi da nessuna parte" |
-| Status | Draft |
+| Status | Confirmed |
 
 ## 2 · User story
 

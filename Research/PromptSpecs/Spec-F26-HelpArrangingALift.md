@@ -9,7 +9,7 @@
 | Feature | F26 · Help arranging a lift by car · [strong] |
 | Commuter | The Somma Lombardo commuter who must leave work by 18:15 |
 | Moment | The evening of the blockage, stuck at Rho Fiera with no train leaving and no bus the commuter knows of |
-| Status | Draft |
+| Status | Confirmed |
 
 ## 2 · User story
 

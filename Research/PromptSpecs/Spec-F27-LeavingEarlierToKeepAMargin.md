@@ -9,7 +9,7 @@
 | Feature | F27 · Planning help for leaving earlier or keeping a buffer · [strong] |
 | Commuter | The Garbagnate passante commuter home for the son's dinner |
 | Moment | The morning of a day in the office, when the commuter chooses which train to take |
-| Status | Draft |
+| Status | Rejected |
 
 ## 2 · User story
 
