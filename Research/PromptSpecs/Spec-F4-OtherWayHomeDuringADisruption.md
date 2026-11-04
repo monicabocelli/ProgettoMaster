@@ -1,61 +1,60 @@
 # Spec · F4 · Other way home during a disruption
 
-**Story:** [Story-F4-OtherWayHomeDuringADisruption.md](../UserStories/Story-F4-OtherWayHomeDuringADisruption.md)
-
 ## 1 · Header
 
 | | |
 |---|---|
 | Spec | Spec-F4-OtherWayHomeDuringADisruption.md |
+| Story | [Story-F4-OtherWayHomeDuringADisruption.md](../UserStories/Story-F4-OtherWayHomeDuringADisruption.md) |
 | Feature | F4 · Alternative with other modes during a disruption · [strong] |
-| Rider | The Lissone rider with flexible hours |
-| Moment | At Garibaldi, during a line fault, when the rider gets on a train to Monza "senza sapere bene cosa fare" |
+| Commuter | The Lissone commuter with flexible hours |
+| Moment | At Garibaldi, during a line fault, when the commuter gets on a train to Monza "senza sapere bene cosa fare" |
 | Status | Draft |
 
 ## 2 · User story
 
-As **the Lissone rider with flexible hours**, in **the moment at Garibaldi, during a line fault, when I get on a train to Monza "senza sapere bene cosa fare"**, I want **to see another way home from where I am, including the buses nearby**, so that **I get off at the right stop for the bus near home instead of being stuck at Monza**.
+As **the Lissone commuter with flexible hours**, in **the moment at Garibaldi, during a line fault, when I get on a train to Monza "senza sapere bene cosa fare"**, I want **to see another way home from where I am, including the buses nearby**, so that **I get off at the right stop for the bus near home instead of being stuck at Monza**.
 
 ## 3 · Purpose
 
-During a disruption, the rider knows the other ways home from where they are, and the last stop where getting off still leads to a bus near home, before the train passes it.
+During a disruption, the commuter knows the other ways home from where they are, and the last stop where getting off still leads to a bus near home, before the train passes it.
 
-## 4 · Rider and situation
+## 4 · Commuter and situation
 
-The rider goes home from Garibaldi to Lissone by train, one every half hour. During a line fault they get on any train towards Monza, to get closer and decide later. Nothing tells them how bad it is at Monza, or which buses run near the stations on the way. At Monza the platforms are full; they take a bus at random in front of the station and only then look where it goes. Buses outside Milan are, for them, an information void, even though their ticket already covers the urban buses of Monza. Knowing how things stood, they would have got off one stop earlier, at Sesto San Giovanni, and taken a bus that goes near home.
+The commuter goes home from Garibaldi to Lissone by train, one every half hour. During a line fault they get on any train towards Monza, to get closer and decide later. Nothing tells them how bad it is at Monza, or which buses run near the stations on the way. At Monza the platforms are full; they take a bus at random in front of the station and only then look where it goes. Buses outside Milan are, for them, an information void, even though their ticket already covers the urban buses of Monza. Knowing how things stood, they would have got off one stop earlier, at Sesto San Giovanni, and taken a bus that goes near home.
 
 > "inizio ad avvicinarmi e poi vedo cosa fare"
 
 ## 5 · What the service needs to know
 
-- **The rider's usual trip and home** — the line home and the place where the rider lives (Lissone).
-- **The disruption on the rider's line** — where it is, and whether trains towards home are stopped, cancelled or turned back.
-- **Where the rider is along the trip** — the station they are at, or the train they are on and its next stops.
-- **The ways home from each place ahead** — from the station where the rider is and from each next stop: buses, trams and trains that end near home, with their next departures.
+- **The commuter's usual trip and home** — the line home and the place where the commuter lives (Lissone).
+- **The disruption on the commuter's line** — where it is, and whether trains towards home are stopped, cancelled or turned back.
+- **Where the commuter is along the trip** — the station they are at, or the train they are on and its next stops.
+- **The ways home from each place ahead** — from the station where the commuter is and from each next stop: buses, trams and trains that end near home, with their next departures.
 - **The last stop for the bus home** — the last stop ahead where getting off still leads to a bus that goes near home.
 - **Whether each way runs** — a way that is itself stopped or diverted is not offered.
 
 ## 6 · When it acts
 
 **It acts when:**
-- a disruption stops or breaks the rider's usual way home, and the rider is on the way: at a station, or on a train.
+- a disruption stops or breaks the commuter's usual way home, and the commuter is on the way: at a station, or on a train.
 
 **It stays silent when:**
-- there is no disruption on the rider's way home;
-- the usual way home still works, with no more delay than the rider's usual alternatives would add.
+- there is no disruption on the commuter's way home;
+- the usual way home still works, with no more delay than the commuter's usual alternatives would add.
 
 ## 7 · Logic
 
-1. If a disruption breaks the rider's way home, then the service gives the other ways home that start from where the rider is, including buses and trams nearby.
-2. If the rider is on a train, then the service also looks at each stop ahead and finds the last one where getting off still leads to a bus near home.
-3. If such a last stop exists, then the service tells the rider its name and the bus, before the train reaches it.
-4. If no way home exists from where the rider is or from the stops ahead, then the service says so plainly.
-5. If, after the rider has been told, a way offered stops running or its bus leaves, then the service tells them the next way that still works.
+1. If a disruption breaks the commuter's way home, then the service gives the other ways home that start from where the commuter is, including buses and trams nearby.
+2. If the commuter is on a train, then the service also looks at each stop ahead and finds the last one where getting off still leads to a bus near home.
+3. If such a last stop exists, then the service tells the commuter its name and the bus, before the train reaches it.
+4. If no way home exists from where the commuter is or from the stops ahead, then the service says so plainly.
+5. If, after the commuter has been told, a way offered stops running or its bus leaves, then the service tells them the next way that still works.
 6. If the train passes the last stop for the bus home, then the service gives the ways home from the next places ahead, if any.
-7. If the disruption ends while the rider is still on the way, then the service tells them once that the usual way home works again.
-8. The behaviour ends when the rider is on a way home that leads near home, or arrives.
+7. If the disruption ends while the commuter is still on the way, then the service tells them once that the usual way home works again.
+8. The behaviour ends when the commuter is on a way home that leads near home, or arrives.
 
-## 8 · What the rider is told
+## 8 · What the commuter is told
 
 | When | What the message says, in order | Example |
 |---|---|---|
@@ -70,7 +69,7 @@ The rider goes home from Garibaldi to Lissone by train, one every half hour. Dur
 |---|---|
 | Information missing or late | If the times of a bus are not known, it says the bus exists and that its time is unknown; it does not hide the way. |
 | Sources disagree | Says which way is uncertain and why, and keeps the ways whose state is known first. |
-| The rider does not follow the suggestion | If the rider stays on past the last stop for the bus home, rule 6 applies. |
+| The commuter does not follow the suggestion | If the commuter stays on past the last stop for the bus home, rule 6 applies. |
 | The moment to act has passed | Once the last stop is passed, it is no longer offered. |
 | The disruption ends | Rule 7. |
 
@@ -84,26 +83,26 @@ The rider goes home from Garibaldi to Lissone by train, one every half hour. Dur
 ## 11 · Acceptance scenarios
 
 **Scenario 1 — Garibaldi, train to Monza, bus from Sesto**
-Given the rider is at Garibaldi during a line fault and gets on a train towards Monza
-And a bus from Sesto San Giovanni goes near the rider's home
+Given the commuter is at Garibaldi during a line fault and gets on a train towards Monza
+And a bus from Sesto San Giovanni goes near the commuter's home
 When the train leaves Garibaldi
-Then the rider is told, before Sesto San Giovanni, that Sesto is the last stop where getting off leads to the bus near home, with its departure, so they get off there instead of being stuck at Monza
+Then the commuter is told, before Sesto San Giovanni, that Sesto is the last stop where getting off leads to the bus near home, with its departure, so they get off there instead of being stuck at Monza
 
 **Scenario 2 — No disruption**
 Given the trains to Lissone run as usual
-When the rider is at Garibaldi
-Then the rider is told nothing
+When the commuter is at Garibaldi
+Then the commuter is told nothing
 
 **Scenario 3 — No other way**
 Given the line home is blocked and no bus or train from the places ahead goes near home
-When the rider is on the way
-Then the rider is told plainly that there is no other way home by public transport
+When the commuter is on the way
+Then the commuter is told plainly that there is no other way home by public transport
 
 ## 12 · Traceability
 
 | Rule | Source |
 |---|---|
-| Purpose, rider, moment | [UserStories.md](../UserStories.md), F4; [Features.md](../Features.md), F4; [#40](../Touchpoint.md#q40), [#30](../Touchpoint.md#q30), [#32](../Touchpoint.md#q32), [#34](../Touchpoint.md#q34), [#35](../Touchpoint.md#q35), [#41](../Touchpoint.md#q41) |
+| Purpose, commuter, moment | [UserStories.md](../UserStories.md), F4; [Features.md](../Features.md), F4; [#40](../Touchpoint.md#q40), [#30](../Touchpoint.md#q30), [#32](../Touchpoint.md#q32), [#34](../Touchpoint.md#q34), [#35](../Touchpoint.md#q35), [#41](../Touchpoint.md#q41) |
 | 4 · The episode | [C3 · AlternativeCameFromAColleague](../Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md); [C3 · GenericRedBannerNoTimes](../Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md); [C3 · ThreeAppsNeededOutsideMilan](../Insights/Interview-C3/Interview-C3-ThreeAppsNeededOutsideMilan-High.md) |
 | 7.1 · Other ways with all public transport | Concept 37, [ConceptDocument.md](../ConceptDocument.md) |
 | 7.2–7.3 · Last stop for the bus home | Concept 44, [ConceptDocument.md](../ConceptDocument.md) — **[untraced]** (the move itself); the "so that" of the story |

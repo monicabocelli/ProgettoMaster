@@ -1,62 +1,61 @@
 # Spec · F5 · Following the train I'm on
 
-**Story:** [Story-F5-FollowingTheTrainImOn.md](../UserStories/Story-F5-FollowingTheTrainImOn.md)
-
 ## 1 · Header
 
 | | |
 |---|---|
 | Spec | Spec-F5-FollowingTheTrainImOn.md |
+| Story | [Story-F5-FollowingTheTrainImOn.md](../UserStories/Story-F5-FollowingTheTrainImOn.md) |
 | Feature | F5 · Following the means of transport I am already on · [strong] |
-| Rider | A rider who takes the train and has a connection to make |
+| Commuter | A commuter who takes the train and has a connection to make |
 | Moment | On a train already moving, when it has built up too much delay for the connection |
 | Status | Draft |
 
 ## 2 · User story
 
-As **a rider who takes the train**, in **the moment on a train already moving when I find out it has built up too much delay for the connection**, I want **the service to keep track of the train I am on without me starting anything**, so that **I can look for an alternative, maybe getting off at an intermediate station**.
+As **a commuter who takes the train**, in **the moment on a train already moving when I find out it has built up too much delay for the connection**, I want **the service to keep track of the train I am on without me starting anything**, so that **I can look for an alternative, maybe getting off at an intermediate station**.
 
 ## 3 · Purpose
 
-The rider learns, while intermediate stations are still ahead, that the train they are on has too much delay for their connection, so they can look for an alternative in time.
+The commuter learns, while intermediate stations are still ahead, that the train they are on has too much delay for their connection, so they can look for an alternative in time.
 
-## 4 · Rider and situation
+## 4 · Commuter and situation
 
-The rider takes a train that leads to a connection. Once the trip has started, nothing follows the train they are on unless they started it before leaving. Often, after a while on board, they discover that the train has built up too much delay for the connection, and would like to look for another way, maybe getting off at an intermediate station. By then the service does not know they are on that train. Other riders, on a late train, keep checking its delay from their seat by hand.
+The commuter takes a train that leads to a connection. Once the trip has started, nothing follows the train they are on unless they started it before leaving. Often, after a while on board, they discover that the train has built up too much delay for the connection, and would like to look for another way, maybe getting off at an intermediate station. By then the service does not know they are on that train. Other commuters, on a late train, keep checking its delay from their seat by hand.
 
 > "di voler quindi cercare un'alternativa, eventualmente scendendo a stazioni intermedie"
 
 ## 5 · What the service needs to know
 
-- **The rider's trip** — the train they take and the connection that follows (the station where they change, the train or metro they take there).
-- **That the rider is on that train** — the service knows which train the rider is on without the rider starting anything.
+- **The commuter's trip** — the train they take and the connection that follows (the station where they change, the train or metro they take there).
+- **That the commuter is on that train** — the service knows which train the commuter is on without the commuter starting anything.
 - **The expected arrival of the train at the change** — updated as the train goes.
-- **The departure of the connection** — when it leaves the station where the rider changes.
+- **The departure of the connection** — when it leaves the station where the commuter changes.
 - **The change time** — from the train to the connection **[to define]**.
 - **The stations still ahead** — the intermediate stations the train will stop at before the change.
 
 ## 6 · When it acts
 
 **It acts when:**
-- the rider is on the train, and
+- the commuter is on the train, and
 - the expected arrival plus the change time is later than the departure of the connection.
 
 **It stays silent when:**
 - the connection still holds;
-- the rider is not on a train with a connection;
-- it has already told the rider and nothing has changed for their trip.
+- the commuter is not on a train with a connection;
+- it has already told the commuter and nothing has changed for their trip.
 
 ## 7 · Logic
 
-1. If the rider is on the train of their trip, then the service follows that train until the change, without the rider starting anything.
+1. If the commuter is on the train of their trip, then the service follows that train until the change, without the commuter starting anything.
 2. If the connection still holds, then the service says nothing.
-3. If the connection no longer holds, then the service tells the rider, and gives the intermediate stations still ahead.
-4. If, after the rider has been told, the train recovers and the connection holds again, then the service tells them once.
-5. If the train stands still and its expected arrival is not updated, then the service tells the rider it cannot say when the train will arrive.
-6. If no intermediate station is left before the change, then the service tells the rider the connection is lost, with no stations ahead.
-7. The behaviour ends when the rider gets off the train.
+3. If the connection no longer holds, then the service tells the commuter, and gives the intermediate stations still ahead.
+4. If, after the commuter has been told, the train recovers and the connection holds again, then the service tells them once.
+5. If the train stands still and its expected arrival is not updated, then the service tells the commuter it cannot say when the train will arrive.
+6. If no intermediate station is left before the change, then the service tells the commuter the connection is lost, with no stations ahead.
+7. The behaviour ends when the commuter gets off the train.
 
-## 8 · What the rider is told
+## 8 · What the commuter is told
 
 | When | What the message says, in order | Example |
 |---|---|---|
@@ -70,41 +69,41 @@ The rider takes a train that leads to a connection. Once the trip has started, n
 |---|---|
 | Information missing or late | Rule 5: it says the arrival time is not known, instead of keeping an old one. |
 | Sources disagree | Says the expected arrival is uncertain, and gives both times. |
-| The rider does not follow the suggestion | There is no suggestion: the rider looks for the alternative. The service keeps following the train. |
+| The commuter does not follow the suggestion | There is no suggestion: the commuter looks for the alternative. The service keeps following the train. |
 | The moment to act has passed | Rule 6. |
 | The disruption ends | Rule 4. |
 
 ## 10 · Out of this specification
 
-- **F4 · Alternative with other modes during a disruption** — proposing the alternative itself is F4; here the rider looks for it.
+- **F4 · Alternative with other modes during a disruption** — proposing the alternative itself is F4; here the commuter looks for it.
 - **F6 · Updated arrival time at the destination** — the arrival time as a subject of its own has no story.
 - **F2 · Connection check** — the check on the metro, before boarding, is F2.
 
 ## 11 · Acceptance scenarios
 
 **Scenario 1 — Too late for the connection, on board**
-Given the rider is on a moving train with a connection to make
+Given the commuter is on a moving train with a connection to make
 And the train has built up enough delay that the connection can no longer be caught
 When the delay passes that point
-Then the rider is told, without starting anything, that the connection is lost and which intermediate stations are still ahead, so they can look for an alternative
+Then the commuter is told, without starting anything, that the connection is lost and which intermediate stations are still ahead, so they can look for an alternative
 
 **Scenario 2 — The connection holds**
 Given the train is a few minutes late but the connection can still be caught
-When the rider is on board
-Then the rider is told nothing
+When the commuter is on board
+Then the commuter is told nothing
 
 **Scenario 3 — The train stands still**
 Given the train has stopped at a station for a long time and its expected arrival is not updated
-When the rider is on board
-Then the rider is told that the arrival time is not known
+When the commuter is on board
+Then the commuter is told that the arrival time is not known
 
 ## 12 · Traceability
 
 | Rule | Source |
 |---|---|
-| Purpose, rider, moment | [UserStories.md](../UserStories.md), F5; [Features.md](../Features.md), F5; [#15](../Touchpoint.md#q15) |
+| Purpose, commuter, moment | [UserStories.md](../UserStories.md), F5; [Features.md](../Features.md), F5; [#15](../Touchpoint.md#q15) |
 | 4 · The situation | [Citymapper · CannotReplanOnceOnBoard](../Insights/Reviews-Citymapper/Reviews-Citymapper-CannotReplanOnceOnBoard-Low.md); [C1 · ChecksTrainAtBreakfastNoPlanner](../Insights/Interview-C1/Interview-C1-ChecksTrainAtBreakfastNoPlanner-Medium.md) (opens the tracking again from the seat) |
-| 7.1 · Without the rider starting anything | The story; [Treninoo · CommutersAskForDelayNotifications](../Insights/Reviews-Treninoo/Reviews-Treninoo-CommutersAskForDelayNotifications-Medium.md) (refreshing by hand) |
+| 7.1 · Without the commuter starting anything | The story; [Treninoo · CommutersAskForDelayNotifications](../Insights/Reviews-Treninoo/Reviews-Treninoo-CommutersAskForDelayNotifications-Medium.md) (refreshing by hand) |
 | 7.2 · Silent while it holds | R6.3 |
 | 7.3 · Stations ahead | The story ("scendendo a stazioni intermedie") |
 | 7.4 · Recovers | R6.2; [C2 · AnnouncementGivesTrainNumberNotConsequence](../Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md) (a late train can save the connection) |
@@ -115,8 +114,8 @@ Then the rider is told that the arrival time is not known
 
 **Open questions**
 - **F5's value comes from a note no longer in F5's evidence** (UserStories.md): the review belongs to #17, not rated High; F5 cites #15, whose notes show people following the train but not what they would do next.
-- **The rider is known through one review** (Low confidence): no interview participant tells this moment.
+- **The commuter is known through one review** (Low confidence): no interview participant tells this moment.
 - **F5 rests on a conflict** (Features.md): #15 (the delay is shown) against #19 (nothing shown, or the train shown as on time).
-- **How the service knows the rider is on the train** is left to the integration; the rule is only that the rider starts nothing.
+- **How the service knows the commuter is on the train** is left to the integration; the rule is only that the commuter starts nothing.
 - **Change time [to define].**
 - **Stations and times in the examples** are illustrative.

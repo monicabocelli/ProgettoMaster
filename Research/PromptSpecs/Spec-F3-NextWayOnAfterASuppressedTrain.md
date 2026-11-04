@@ -1,37 +1,36 @@
 # Spec · F3 · Next way on after a suppressed train
 
-**Story:** [Story-F3-NextWayOnAfterASuppressedTrain.md](../UserStories/Story-F3-NextWayOnAfterASuppressedTrain.md)
-
 ## 1 · Header
 
 | | |
 |---|---|
 | Spec | Spec-F3-NextWayOnAfterASuppressedTrain.md |
+| Story | [Story-F3-NextWayOnAfterASuppressedTrain.md](../UserStories/Story-F3-NextWayOnAfterASuppressedTrain.md) |
 | Feature | F3 · Next way on after a suppressed means of transport or a missed connection · [strong] |
-| Rider | The Garbagnate passante rider home for the son's dinner |
+| Commuter | The Garbagnate passante commuter home for the son's dinner |
 | Moment | The minutes before Bovisa on the passante, right after the conductor announces that the train stops there |
 | Status | Draft |
 
 ## 2 · User story
 
-As **the Garbagnate passante rider home for the son's dinner**, in **the minutes before Bovisa on the passante, right after the conductor announces that the train stops there**, I want **to know the next train towards Garbagnate and its platform**, so that **I do not have to run between platforms without knowing whether I will make it**.
+As **the Garbagnate passante commuter home for the son's dinner**, in **the minutes before Bovisa on the passante, right after the conductor announces that the train stops there**, I want **to know the next train towards Garbagnate and its platform**, so that **I do not have to run between platforms without knowing whether I will make it**.
 
 ## 3 · Purpose
 
-When their train stops short of the destination, the rider knows which train to take next, from which platform, and whether they can make it, before they get off.
+When their train stops short of the destination, the commuter knows which train to take next, from which platform, and whether they can make it, before they get off.
 
-## 4 · Rider and situation
+## 4 · Commuter and situation
 
-The rider is on the passante towards Garbagnate, already 10 minutes late. A few minutes before Bovisa the conductor announces that the train is suppressed there. Which train to take from Bovisa, and whether it could be caught, is left to the passengers. The rider knows the next train is due just after their arrival, adds up in their head the stop, the doors, the people on board, the way up from the lower level and down to the other platform, and runs anyway. The board under the platform still shows the train as arriving when it has already left. They learn they have missed it only on the empty platform.
+The commuter is on the passante towards Garbagnate, already 10 minutes late. A few minutes before Bovisa the conductor announces that the train is suppressed there. Which train to take from Bovisa, and whether it could be caught, is left to the passengers. The commuter knows the next train is due just after their arrival, adds up in their head the stop, the doors, the people on board, the way up from the lower level and down to the other platform, and runs anyway. The board under the platform still shows the train as arriving when it has already left. They learn they have missed it only on the empty platform.
 
 > "Affrettarsi nel cambiare treno da un binario all'altro senza avere certezza di riuscire a prenderlo"
 
 ## 5 · What the service needs to know
 
-- **The rider's destination** — the station they are going to (Garbagnate).
-- **That the train stops short** — the train the rider is on will end at a station before the destination (Bovisa), and from when this is decided.
-- **Where the rider is along the trip** — on that train, before the station where it stops.
-- **The expected arrival at the station where it stops** — when the rider will get off.
+- **The commuter's destination** — the station they are going to (Garbagnate).
+- **That the train stops short** — the train the commuter is on will end at a station before the destination (Bovisa), and from when this is decided.
+- **Where the commuter is along the trip** — on that train, before the station where it stops.
+- **The expected arrival at the station where it stops** — when the commuter will get off.
 - **The trains towards the destination from that station** — the next ones, each with its expected departure, its platform and whether it is late or cancelled.
 - **The change time in that station** — from getting off to the other platform, including the way up and down **[to define]**.
 - **Whether a train has left** — a train that has already gone is no longer offered.
@@ -39,23 +38,23 @@ The rider is on the passante towards Garbagnate, already 10 minutes late. A few 
 ## 6 · When it acts
 
 **It acts when:**
-- the train the rider is on is going to stop before the rider's destination, as soon as this is decided, and before the rider gets off.
+- the train the commuter is on is going to stop before the commuter's destination, as soon as this is decided, and before the commuter gets off.
 
 **It stays silent when:**
-- the train runs to the rider's destination;
-- the rider has already boarded a train towards the destination.
+- the train runs to the commuter's destination;
+- the commuter has already boarded a train towards the destination.
 
 ## 7 · Logic
 
-1. If the train will stop short, then the service finds the first train towards the destination that the rider can reach with the change time.
-2. If the next train can be reached, then the service tells the rider that train, its platform and its departure.
-3. If the next train cannot be reached, then the service tells the rider so, and gives the one after, its platform and its departure.
+1. If the train will stop short, then the service finds the first train towards the destination that the commuter can reach with the change time.
+2. If the next train can be reached, then the service tells the commuter that train, its platform and its departure.
+3. If the next train cannot be reached, then the service tells the commuter so, and gives the one after, its platform and its departure.
 4. If whether the next train can be reached is too close to call, then the service says it is tight, and gives the platforms of both the next train and the one after.
-5. If, after the rider has been told, the train given changes platform, becomes late or is cancelled, then the service tells the rider the new train or platform.
-6. If the train given has left, then the service tells the rider it has left and gives the one after.
-7. The behaviour ends when the rider boards a train towards the destination, or leaves the station.
+5. If, after the commuter has been told, the train given changes platform, becomes late or is cancelled, then the service tells the commuter the new train or platform.
+6. If the train given has left, then the service tells the commuter it has left and gives the one after.
+7. The behaviour ends when the commuter boards a train towards the destination, or leaves the station.
 
-## 8 · What the rider is told
+## 8 · What the commuter is told
 
 | When | What the message says, in order | Example |
 |---|---|---|
@@ -70,9 +69,9 @@ The rider is on the passante towards Garbagnate, already 10 minutes late. A few 
 |---|---|
 | Information missing or late | If the platform or the departure of the next train is not known, it says so and gives what is known; it never gives a departed train as arriving. |
 | Sources disagree | Says which part is uncertain (platform or time), and that the main board listing all trains in the station is the most reliable source there. |
-| The rider does not follow the suggestion | If the rider runs for a train given as not reachable, the service does not insist; if that train leaves, rule 6 applies. |
-| The moment to act has passed | Once the rider has boarded a train towards the destination, nothing more. |
-| The disruption ends | If the train is no longer stopping short, the service tells the rider once that they can stay on. |
+| The commuter does not follow the suggestion | If the commuter runs for a train given as not reachable, the service does not insist; if that train leaves, rule 6 applies. |
+| The moment to act has passed | Once the commuter has boarded a train towards the destination, nothing more. |
+| The disruption ends | If the train is no longer stopping short, the service tells the commuter once that they can stay on. |
 
 ## 10 · Out of this specification
 
@@ -84,26 +83,26 @@ The rider is on the passante towards Garbagnate, already 10 minutes late. A few 
 ## 11 · Acceptance scenarios
 
 **Scenario 1 — Suppressed at Bovisa**
-Given the rider is on the passante towards Garbagnate, 10 minutes late
-And the train is going to stop at Bovisa, and the next train for Garbagnate leaves just after the rider's arrival
+Given the commuter is on the passante towards Garbagnate, 10 minutes late
+And the train is going to stop at Bovisa, and the next train for Garbagnate leaves just after the commuter's arrival
 When the stop at Bovisa is decided
-Then the rider is told, before Bovisa, whether they can make the next train, and its platform, or the one after and its platform, so they do not run without knowing
+Then the commuter is told, before Bovisa, whether they can make the next train, and its platform, or the one after and its platform, so they do not run without knowing
 
 **Scenario 2 — The train runs to the destination**
 Given the passante is 10 minutes late but goes on to Garbagnate
-When the rider is on board
-Then the rider is told nothing
+When the commuter is on board
+Then the commuter is told nothing
 
 **Scenario 3 — The board shows a departed train**
-Given the train given to the rider has just left, and a board still shows it as arriving
-When the rider reaches the station
-Then the rider is told that the train has left, and the one after with its platform
+Given the train given to the commuter has just left, and a board still shows it as arriving
+When the commuter reaches the station
+Then the commuter is told that the train has left, and the one after with its platform
 
 ## 12 · Traceability
 
 | Rule | Source |
 |---|---|
-| Purpose, rider, moment | [UserStories.md](../UserStories.md), F3; [Features.md](../Features.md), F3; [#16](../Touchpoint.md#q16), [#9](../Touchpoint.md#q9) |
+| Purpose, commuter, moment | [UserStories.md](../UserStories.md), F3; [Features.md](../Features.md), F3; [#16](../Touchpoint.md#q16), [#9](../Touchpoint.md#q9) |
 | 4 · The episode | [C4 · TenMinutesLateBecameSuppressedTrain](../Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md); [C4 · FoundOutOnThePlatformTooLate](../Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md) |
 | 5 · Change time, up and down | [C4 · TenMinutesLateBecameSuppressedTrain](../Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md) ("The calculation at Bovisa") |
 | 6 · As soon as decided | Concept 29, [ConceptsMerged.md](../ConceptsMerged.md) (informs, not chosen) |
@@ -116,7 +115,7 @@ Then the rider is told that the train has left, and the one after with its platf
 | 11 · Scenario 1 | [C4 · TenMinutesLateBecameSuppressedTrain](../Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md) |
 
 **Open questions**
-- **Change time at the station [to define]**: it depends on the station's levels, the number of people on board and the rider's pace.
+- **Change time at the station [to define]**: it depends on the station's levels, the number of people on board and the commuter's pace.
 - **"Too close to call" [to define]**: the margin under which the service says "tight".
 - **Times and platforms in the examples** are illustrative; the notes do not give them.
 - **The missed-connection part of F3** (#9): the story covers only a suppressed train. A missed connection without suppression would follow the same rules from rule 1; this is [untraced].

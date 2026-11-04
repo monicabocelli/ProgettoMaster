@@ -16,6 +16,7 @@ Rules are numbered so they can be cited (e.g. "R4.2"). **Must** means always; **
 - **R2.1** Specifications live in `Research/PromptSpecs/`, one Markdown file each.
 - **R2.2** Name format: `Spec-Feature-Behaviour.md` — the feature code of the story, then the behaviour in a few words in PascalCase. Example: `Spec-F2-ConnectionCheck.md`.
 - **R2.3** Every specification is listed in [Index.md](../Research/Index.md), in the Synthesis files table.
+- **R2.4** Every specification has its story file in [Research/UserStories/](../Research/UserStories/), with the same name and `Story-` in place of `Spec-` (e.g. `Story-F2-ConnectionCheck.md`). The Header links to it (R5.1).
 
 ## R3 · Sources
 
@@ -25,6 +26,7 @@ Rules are numbered so they can be cited (e.g. "R4.2"). **Must** means always; **
 | File | What it gives a specification |
 |---|---|
 | [UserStories.md](../Research/UserStories.md) | **The base.** The story, its rider (table "Who the stories are about"), its source note and quote, its strength, the notes on the stories |
+| [UserStories/](../Research/UserStories/) | The same story in its own file, the one the Header links to (R2.4) |
 | [Insights/](../Research/Insights/) | The note cited by the story: the episode, the conditions, the quotes |
 | [Features.md](../Research/Features.md) | The definition of the feature and its touchpoints |
 | [Touchpoint.md](../Research/Touchpoint.md) | The touchpoints of the feature, with the other notes behind them |
@@ -59,10 +61,10 @@ A specification says what the product knows, decides and says, never what it is 
 
 | # | Section | Content |
 |---|---|---|
-| 1 | Header | Table: Spec, Feature (code, name, strength), Rider, Moment, Status |
+| 1 | Header | Table: Spec, Story (link to the story file, R2.4), Feature (code, name, strength), Commuter, Moment, Status |
 | 2 | User story | The story as in UserStories.md, rewritten without technology (R4) |
 | 3 | Purpose | One sentence: the story's "so that", as the outcome the product must reach |
-| 4 | Rider and situation | Who, where, what they are trying to do, what goes wrong today; the story's Italian quote |
+| 4 | Commuter and situation | Who, where, what they are trying to do, what goes wrong today; the story's Italian quote |
 | 5 | What the service needs to know | The facts the logic uses, each defined by what it is, not where it comes from |
 | 6 | When it acts | The conditions that start the behaviour, and those in which it stays silent |
 | 7 | Logic | Numbered rules, *if … then …*: normal case, change of state, end |
@@ -72,7 +74,7 @@ A specification says what the product knows, decides and says, never what it is 
 | 11 | Acceptance scenarios | Two or three *Given … When … Then …* scenarios |
 | 12 | Traceability | Source of every rule in sections 6–9; Open questions |
 
-- **R5.2** Sections 1–11 must be understandable without opening any other file: they are what an integration prompt receives. Links appear only in section 12.
+- **R5.2** Sections 1–11 must be understandable without opening any other file: they are what an integration prompt receives. Links appear only in section 12, with one exception: the Story row of the Header, which points to the story and is not needed to understand the behaviour.
 - **R5.3** Status is `Draft` until the author commits it.
 - **R5.4** Each part of the story lands in a section:
 
@@ -140,7 +142,8 @@ Constraints from several notes, valid for every story. Section 12 cites them whe
 | R2.2 | Name follows the format |
 | R4 | No forbidden word: search the file for app, notification, screen, GPS, data, reviewer |
 | R5.1 | Sections 1–12 present, in order |
-| R5.2 | Sections 1–11 readable alone, no links |
+| R2.4, R5.1 | The Header's Story row links to the story file, and the link works |
+| R5.2 | Sections 1–11 readable alone, no links except the Story row |
 | R5.4 | Every part of the story lands in its section |
 | R6.3, R6.5 | Says when it is silent and until when the rider can act |
 | R6.4 | Every number has a source or [to define] |
@@ -161,6 +164,7 @@ Every specification starts from this template. Text in `<angle brackets>` is rep
 | | |
 |---|---|
 | Spec | Spec-<feature code>-<Behaviour>.md |
+| Story | [Story-<feature code>-<Behaviour>.md](../UserStories/Story-<feature code>-<Behaviour>.md) |
 | Feature | <code> · <name from Features.md> · <[strong] / [weak]> |
 | Rider | <the persona of the story, without product names> |
 | Moment | <the "in …" of the story> |

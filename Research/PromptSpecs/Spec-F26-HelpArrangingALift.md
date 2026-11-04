@@ -1,43 +1,42 @@
 # Spec · F26 · Help arranging a lift
 
-**Story:** [Story-F26-HelpArrangingALift.md](../UserStories/Story-F26-HelpArrangingALift.md)
-
 ## 1 · Header
 
 | | |
 |---|---|
 | Spec | Spec-F26-HelpArrangingALift.md |
+| Story | [Story-F26-HelpArrangingALift.md](../UserStories/Story-F26-HelpArrangingALift.md) |
 | Feature | F26 · Help arranging a lift by car · [strong] |
-| Rider | The Somma Lombardo rider who must leave work by 18:15 |
-| Moment | The evening of the blockage, stuck at Rho Fiera with no train leaving and no bus the rider knows of |
+| Commuter | The Somma Lombardo commuter who must leave work by 18:15 |
+| Moment | The evening of the blockage, stuck at Rho Fiera with no train leaving and no bus the commuter knows of |
 | Status | Draft |
 
 ## 2 · User story
 
-As **the Somma Lombardo rider who must leave work by 18:15**, in **the evening of the blockage, stuck at Rho Fiera with no train leaving and no bus I know of**, I want **help arranging a lift by car from where I am**, so that **I can still get home**.
+As **the Somma Lombardo commuter who must leave work by 18:15**, in **the evening of the blockage, stuck at Rho Fiera with no train leaving and no bus I know of**, I want **help arranging a lift by car from where I am**, so that **I can still get home**.
 
 ## 3 · Purpose
 
-When no public transport takes the rider home, they get the information they need to arrange a lift by car, so they can still get home.
+When no public transport takes the commuter home, they get the information they need to arrange a lift by car, so they can still get home.
 
-## 4 · Rider and situation
+## 4 · Commuter and situation
 
-On the evening of the Vanzago blockage the rider was at Rho Fiera with no train leaving and no bus they knew of. They thought of asking someone to come by car, then waited because trains came back on the boards. After two hours they took the first train as far as Gallarate and were collected there. Knowing the situation earlier, they would have asked to be collected at Rho Fiera, or a colleague for a lift to a station after the blocked point. Other riders do the same: they call someone to ask where they are and whether they have the car, or rely on a partner at home.
+On the evening of the Vanzago blockage the commuter was at Rho Fiera with no train leaving and no bus they knew of. They thought of asking someone to come by car, then waited because trains came back on the boards. After two hours they took the first train as far as Gallarate and were collected there. Knowing the situation earlier, they would have asked to be collected at Rho Fiera, or a colleague for a lift to a station after the blocked point. Other commuters do the same: they call someone to ask where they are and whether they have the car, or rely on a partner at home.
 
 > "non sarei più riuscita ad arrivare a casa in nessun modo"
 
 ## 5 · What the service needs to know
 
-- **Where the rider is** — the station where they are stuck (Rho Fiera).
-- **That the rider is stuck** — no train towards home will leave within the time limit **[to define]**, and no other public transport way home is known.
-- **The rider's home** — where the lift would take them.
-- **The places a lift could start from** — the station where the rider is, and the stations after the blocked point from where trains towards home still run.
+- **Where the commuter is** — the station where they are stuck (Rho Fiera).
+- **That the commuter is stuck** — no train towards home will leave within the time limit **[to define]**, and no other public transport way home is known.
+- **The commuter's home** — where the lift would take them.
+- **The places a lift could start from** — the station where the commuter is, and the stations after the blocked point from where trains towards home still run.
 - **How long the blockage is expected to last** — if known.
 
 ## 6 · When it acts
 
 **It acts when:**
-- the rider is stuck: no train towards home within the time limit, and no other public transport way home.
+- the commuter is stuck: no train towards home within the time limit, and no other public transport way home.
 
 **It stays silent when:**
 - a train towards home will leave within the time limit;
@@ -45,17 +44,17 @@ On the evening of the Vanzago blockage the rider was at Rho Fiera with no train 
 
 ## 7 · Logic
 
-1. If the rider is stuck, then the service tells them that waiting will be long and that a lift is a way home.
-2. If a station after the blocked point has trains towards home, then the service gives it as a place to be driven to, as well as the station where the rider is.
-3. When the rider chooses a place, the service gives them where and when to be collected, in words they can pass on to the person who drives.
-4. If, after the rider has been told, trains towards home start running again within the time limit, then the service tells them once, so they can call off the lift.
-5. The behaviour ends when the rider leaves the station, by car or by train.
+1. If the commuter is stuck, then the service tells them that waiting will be long and that a lift is a way home.
+2. If a station after the blocked point has trains towards home, then the service gives it as a place to be driven to, as well as the station where the commuter is.
+3. When the commuter chooses a place, the service gives them where and when to be collected, in words they can pass on to the person who drives.
+4. If, after the commuter has been told, trains towards home start running again within the time limit, then the service tells them once, so they can call off the lift.
+5. The behaviour ends when the commuter leaves the station, by car or by train.
 
-## 8 · What the rider is told
+## 8 · What the commuter is told
 
 | When | What the message says, in order | Example |
 |---|---|---|
-| The rider is stuck | No train home for a long time · a lift is a way home · from where | "Da Rho Fiera non partono treni per Somma Lombardo per almeno due ore. Puoi farti venire a prendere qui, oppure a Gallarate, da dove i treni circolano." |
+| The commuter is stuck | No train home for a long time · a lift is a way home · from where | "Da Rho Fiera non partono treni per Somma Lombardo per almeno due ore. Puoi farti venire a prendere qui, oppure a Gallarate, da dove i treni circolano." |
 | The place is chosen | Where and when to be collected, to pass on | "Punto di ritrovo: stazione di Rho Fiera, uscita principale, dalle 19:15." |
 | Trains run again | Trains home run again · from when | "I treni da Rho Fiera per Somma Lombardo sono ripartiti: il prossimo parte alle 19:40." |
 | The service is not sure | The length is not known | "Non si sa quando i treni riprenderanno. Se aspetti, potrebbe volerci molto." |
@@ -64,10 +63,10 @@ On the evening of the Vanzago blockage the rider was at Rho Fiera with no train 
 
 | Case | What the service does |
 |---|---|
-| Information missing or late | If the length of the blockage is not known, it says so; it does not wait for it before telling the rider they are stuck. |
+| Information missing or late | If the length of the blockage is not known, it says so; it does not wait for it before telling the commuter they are stuck. |
 | Sources disagree | Says whether trains will leave is uncertain, and that a lift remains a way home. |
-| The rider does not follow the suggestion | If the rider waits, the service tells them only when trains run again. |
-| The moment to act has passed | Once the rider has left the station, nothing more. |
+| The commuter does not follow the suggestion | If the commuter waits, the service tells them only when trains run again. |
+| The moment to act has passed | Once the commuter has left the station, nothing more. |
 | The disruption ends | Rule 4. |
 
 ## 10 · Out of this specification
@@ -80,27 +79,27 @@ On the evening of the Vanzago blockage the rider was at Rho Fiera with no train 
 
 **Scenario 1 — Stuck at Rho Fiera**
 Given the line after Rho Fiera is blocked and no train towards Somma Lombardo will leave for a long time
-And the rider knows no bus home
-When the rider is at Rho Fiera
-Then the rider is told that waiting will be long, that they can be collected at Rho Fiera or at a station after the blocked point, and where and when, so they can still get home
+And the commuter knows no bus home
+When the commuter is at Rho Fiera
+Then the commuter is told that waiting will be long, that they can be collected at Rho Fiera or at a station after the blocked point, and where and when, so they can still get home
 
 **Scenario 2 — A train leaves soon**
 Given a train towards home will leave within the time limit
-When the rider is at the station
-Then the rider is told nothing
+When the commuter is at the station
+Then the commuter is told nothing
 
 **Scenario 3 — Trains come back**
-Given the rider has arranged a lift
+Given the commuter has arranged a lift
 When trains towards home start running again within the time limit
-Then the rider is told once that trains run again
+Then the commuter is told once that trains run again
 
 ## 12 · Traceability
 
 | Rule | Source |
 |---|---|
-| Purpose, rider, moment | [UserStories.md](../UserStories.md), F26; [Features.md](../Features.md), F26 |
+| Purpose, commuter, moment | [UserStories.md](../UserStories.md), F26; [Features.md](../Features.md), F26 |
 | 4 · The episode | [C2 · HomeAtElevenAndStrictExitTime](../Insights/Interview-C2/Interview-C2-HomeAtElevenAndStrictExitTime-Medium.md); [C2 · NoAlternativeFoundWaitedTwoHours](../Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) |
-| 4 · Other riders | [C1 · WaitsOrSwitchesToTheCar](../Insights/Interview-C1/Interview-C1-WaitsOrSwitchesToTheCar-Medium.md) ("tu dove sei … sei in macchina?"); [C3 · AlternativeCameFromAColleague](../Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md) |
+| 4 · Other commuters | [C1 · WaitsOrSwitchesToTheCar](../Insights/Interview-C1/Interview-C1-WaitsOrSwitchesToTheCar-Medium.md) ("tu dove sei … sei in macchina?"); [C3 · AlternativeCameFromAColleague](../Insights/Interview-C3/Interview-C3-AlternativeCameFromAColleague-Medium.md) |
 | 6 · Only when stuck | The story ("no train leaving and no bus I know of") |
 | 7.1 · Waiting will be long | [C2 · NoAlternativeFoundWaitedTwoHours](../Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) (would have asked to be collected) |
 | 7.2 · A station after the blocked point | [C2 · NoAlternativeFoundWaitedTwoHours](../Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) ("a lift to a station after the blocked point") |
