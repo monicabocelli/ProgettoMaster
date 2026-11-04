@@ -9,7 +9,7 @@
 | Feature | F3 · Next way on after a suppressed means of transport or a missed connection · [strong] |
 | Commuter | The Garbagnate passante commuter home for the son's dinner |
 | Moment | The minutes before Bovisa on the passante, right after the conductor announces that the train stops there |
-| Status | Draft |
+| Status | Confirmed |
 
 ## 2 · User story
 
