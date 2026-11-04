@@ -2,13 +2,14 @@
 
 **Draft.** Every line is a draft until you commit it. The choice is yours: family N · Next move, from [ConceptClusters.md](ConceptClusters.md) (it replaces the earlier choice, B · Name the move). This document writes it down; it does not revisit it.
 Sources: [ConceptClusters.md](ConceptClusters.md), [ConceptMarks.md](ConceptMarks.md), [ConceptsMerged.md](ConceptsMerged.md), [Concepts.md](Concepts.md), [UserStories.md](UserStories.md), [Features.md](Features.md), [Touchpoint.md](Touchpoint.md).
+Each story recalled here links to its own file in [UserStories/](UserStories/) and, where one exists, to its design specification in [PromptSpecs/](PromptSpecs/).
 **[untraced]** marks a sentence that no story, touchpoint or quote supports.
 
 ## The concept
 
 **Next move** warns a commuter on the way home that their connection will not hold, while there is still time to act, and gives them the move or route to take instead: stay on, get off, or another way home. It is for workers who come home from Milan to its outskirts by train and metro: the Garbagnate passante rider home for the son's dinner (C4) and the Lissone rider with flexible hours (C3). It speaks at two moments.
-- **On the metro home, before Porta Venezia**, while the choice between Porta Venezia and Cadorna is still open ([#25](Touchpoint.md#q25)): a warning that the late passante can no longer be caught, worked out from where the rider is or from the train's updated arrival time, and the suggestion to stay on the metro to Cadorna. Today C4 finds out on the platform, when "era tardi per fare il tragitto per prendere la metro e andare a Cadorna", because nothing follows the trip: "Non viene monitorato il percorso" (F2).
-- **On a train out of Garibaldi during a line fault**, boarded "senza sapere bene cosa fare" ([#40](Touchpoint.md#q40)): the other routes home with the public transport available, and the last stop where getting off still leads to a bus near home. "Knowing it, C3 would have got off one stop earlier, at Sesto San Giovanni, and taken a bus that goes near home" (F4).
+- **On the metro home, before Porta Venezia**, while the choice between Porta Venezia and Cadorna is still open ([#25](Touchpoint.md#q25)): a warning that the late passante can no longer be caught, worked out from where the rider is or from the train's updated arrival time, and the suggestion to stay on the metro to Cadorna. Today C4 finds out on the platform, when "era tardi per fare il tragitto per prendere la metro e andare a Cadorna", because nothing follows the trip: "Non viene monitorato il percorso" (F2 · [story](UserStories/Story-F2-ConnectionCheck.md) · [spec](PromptSpecs/Spec-F2-ConnectionCheck.md)).
+- **On a train out of Garibaldi during a line fault**, boarded "senza sapere bene cosa fare" ([#40](Touchpoint.md#q40)): the other routes home with the public transport available, and the last stop where getting off still leads to a bus near home. "Knowing it, C3 would have got off one stop earlier, at Sesto San Giovanni, and taken a bus that goes near home" (F4 · [story](UserStories/Story-F4-OtherWayHomeDuringADisruption.md) · [spec](PromptSpecs/Spec-F4-OtherWayHomeDuringADisruption.md)).
 
 **[untraced]** That being *given the move* is what these riders want. The stories ask to "know whether the delay still lets me catch the passante" and to "see another way home" — the warning (1, 2) and the routes (37) answer that; the suggestion of a move (5, 6, 44) goes one step further. The closest trace is the brief in [Project.md](../Project.md): "tell them in time that a connection is at risk and what to do instead".
 
@@ -25,6 +26,7 @@ Family N's six concepts, under the features of [Features.md](Features.md) they c
 
 **User story** ([UserStories.md](UserStories.md)): As **the Garbagnate passante rider home for the son's dinner**, in **the minutes on the metro home, before Porta Venezia, while the 17:39 passante may be late**, I want **to know whether the delay still lets me catch the passante**, so that **I can stay on the metro to Cadorna in time, instead of finding out on the platform when it is too late to go back**.
 Quote: "era tardi per fare il tragitto per prendere la metro e andare a Cadorna" ([C4 · FoundOutOnThePlatformTooLate](Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md)).
+Story file: [Story-F2-ConnectionCheck.md](UserStories/Story-F2-ConnectionCheck.md) · Specification: [Spec-F2-ConnectionCheck.md](PromptSpecs/Spec-F2-ConnectionCheck.md).
 
 | concept | author | what it does | marks V · F · R |
 |---|---|---|---|
@@ -43,6 +45,7 @@ Quote: "era tardi per fare il tragitto per prendere la metro e andare a Cadorna"
 
 **User story:** As **the Lissone rider with flexible hours**, in **the moment at Garibaldi, during a line fault, when I get on a train to Monza "senza sapere bene cosa fare"**, I want **to see another way home from where I am, including the buses nearby**, so that **I get off at the right stop for the bus near home instead of being stuck at Monza**.
 Quote: "Knowing it, C3 would have got off one stop earlier, at Sesto San Giovanni, and taken a bus that goes near home" ([C3 · GenericRedBannerNoTimes](Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md)).
+Story file: [Story-F4-OtherWayHomeDuringADisruption.md](UserStories/Story-F4-OtherWayHomeDuringADisruption.md) · Specification: [Spec-F4-OtherWayHomeDuringADisruption.md](PromptSpecs/Spec-F4-OtherWayHomeDuringADisruption.md).
 
 | concept | author | what it does | marks V · F · R |
 |---|---|---|---|
@@ -123,9 +126,9 @@ From the "Dropped" table in [Concepts.md](Concepts.md); all [agent].
 |---|---|---|
 | Quickest way to Cadorna, shown on the Porta Venezia platform | Q3 | It speaks on the platform, the moment the question wants to avoid. |
 | Tell the family at home the new arrival time | Q3 | It answers the son's dinner, not whether the 17:39 can be caught. |
-| Leave work earlier to keep a margin | Q3 | It answers Q13 (F27), not this moment. |
+| Leave work earlier to keep a margin | Q3 | It answers Q13 (F27 · [story](UserStories/Story-F27-LeavingEarlierToKeepAMargin.md) · [spec](PromptSpecs/Spec-F27-LeavingEarlierToKeepAMargin.md)), not this moment. |
 | Don't suppress the late train at Bovisa | Q5 | It removes the change instead of saying the next train; it fits Q6, not Q5. |
-| Where to stand on the train for the change | Q5 | It answers Q14 (F28). |
+| Where to stand on the train for the change | Q5 | It answers Q14 (F28 · [story](UserStories/Story-F28-WhereToStandForTheChange.md) · [spec](PromptSpecs/Spec-F28-WhereToStandForTheChange.md)). |
 | Refund for the delay | Q7 | It does not get the rider home. |
 | Tell work you will be late | Q7 | C3 is going home; nothing in the story is about work. |
 
@@ -137,7 +140,7 @@ From the "Dropped" table in [Concepts.md](Concepts.md); all [agent].
 - **Concept 37 is wider than its story.** It covers expected delays, missed connections, suppressed trains and line faults; C3's episode is a line fault only, and #35 shows C2 finding "non esistono alternative".
 - **F2 rests on one participant.** The story, touchpoint #25 and the quote are C4 alone (High-confidence notes, one episode).
 - **F4's moment leans on one note.** #40 has one note (C3 · AlternativeCameFromAColleague, Medium); the "so that" leans on one sentence of a Medium-confidence note (C3 · GenericRedBannerNoTimes).
-- **The Bovisa moment is not in the concept.** F3 (the next train after a suppression, Q5) has no concept in N; its concepts are in the cut list.
+- **The Bovisa moment is not in the concept.** F3 (the next train after a suppression, Q5 · [story](UserStories/Story-F3-NextWayOnAfterASuppressedTrain.md) · [spec](PromptSpecs/Spec-F3-NextWayOnAfterASuppressedTrain.md)) has no concept in N; its concepts are in the cut list.
 - **The reduced feature set is my reading** of your choice; no file names it.
 
 ## Count

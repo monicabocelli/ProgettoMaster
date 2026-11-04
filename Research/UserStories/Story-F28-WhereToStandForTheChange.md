@@ -6,7 +6,7 @@
 | Strength | [weak] |
 | Persona | The Lissone rider with flexible hours (C3) |
 | List | Set aside |
-| Specification | — |
+| Specification | [Spec-F28-WhereToStandForTheChange.md](../PromptSpecs/Spec-F28-WhereToStandForTheChange.md) |
 | Source file | [UserStories.md](../UserStories.md) |
 
 ## Story

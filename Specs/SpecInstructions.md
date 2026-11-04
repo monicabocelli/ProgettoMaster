@@ -5,8 +5,8 @@ Rules are numbered so they can be cited (e.g. "R4.2"). **Must** means always; **
 
 ## R1 · Scope
 
-- **R1.1** One specification for each user story in the main list of [UserStories.md](../Research/UserStories.md) ("Stories" section): F1, F2, F3, F4, F5, F9, F13, F14, F26, F27. One story, one file.
-- **R1.2** No specification for the stories in "Set aside" (F28), nor for the features "Back on the list — value not traced" (F6, F15, F23): they have no complete story.
+- **R1.1** One specification for each user story in the main list of [UserStories.md](../Research/UserStories.md) ("Stories" section): F1, F2, F3, F4, F5, F9, F13, F14, F26, F27; and, at your request, for F28 in "Set aside". One story, one file.
+- **R1.2** No specification for the features "Back on the list — value not traced" (F6, F15, F23): they have no complete story.
 - **R1.3** A specification describes what its story asks, and nothing more: no behaviour the story does not need, no merging with another story.
 - **R1.4** Where [ConceptDocument.md](../Research/ConceptDocument.md) has chosen concepts for the story's feature (today F2 and F4, family N · Next move), the specification must be consistent with them. For the other stories, concepts in [ConceptsMerged.md](../Research/ConceptsMerged.md) may inform the logic, but the story decides.
 - **R1.5** If UserStories.md changes (a story added, removed or rewritten), the specifications follow it: a specification without a story is removed.

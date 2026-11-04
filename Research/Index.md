@@ -47,6 +47,7 @@ The files built from the notes, in the order the work went. "By hand" files are 
 | [PromptSpecs/Spec-F14-ObstaclesOnTheChangePath.md](PromptSpecs/Spec-F14-ObstaclesOnTheChangePath.md) | Design specification for the user story of F14 · Obstacles on the change path: logic of the product, no technology | Agent, draft |
 | [PromptSpecs/Spec-F26-HelpArrangingALift.md](PromptSpecs/Spec-F26-HelpArrangingALift.md) | Design specification for the user story of F26 · Help arranging a lift by car: logic of the product, no technology | Agent, draft |
 | [PromptSpecs/Spec-F27-LeavingEarlierToKeepAMargin.md](PromptSpecs/Spec-F27-LeavingEarlierToKeepAMargin.md) | Design specification for the user story of F27 · Planning help for leaving earlier or keeping a buffer: logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F28-WhereToStandForTheChange.md](PromptSpecs/Spec-F28-WhereToStandForTheChange.md) | Design specification for the user story of F28 · Guidance to the right boarding point (set aside story, written at your request): logic of the product, no technology | Agent, draft |
 
 ## Interviews
 
