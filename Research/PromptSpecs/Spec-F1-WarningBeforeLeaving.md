@@ -9,7 +9,7 @@
 | Feature | F1 · Warning about my usual means of transport before I leave · [strong] |
 | Commuter | The Somma Lombardo commuter who must leave work by 18:15 |
 | Moment | The minutes before leaving the office for the evening train, before reaching Rho Fiera |
-| Status | Draft |
+| Status | Confirmed |
 
 ## 2 · User story
 

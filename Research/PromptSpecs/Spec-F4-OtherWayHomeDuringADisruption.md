@@ -9,7 +9,7 @@
 | Feature | F4 · Alternative with other modes during a disruption · [strong] |
 | Commuter | The Lissone commuter with flexible hours |
 | Moment | At Garibaldi, during a line fault, when the commuter gets on a train to Monza "senza sapere bene cosa fare" |
-| Status | Draft |
+| Status | Confirmed |
 
 ## 2 · User story
 

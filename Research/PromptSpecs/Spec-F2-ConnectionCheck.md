@@ -9,7 +9,7 @@
 | Feature | F2 · Connection check · [strong] |
 | Commuter | The Garbagnate passante commuter home for the son's dinner |
 | Moment | The minutes on the metro home, before Porta Venezia, while the 17:39 passante may be late |
-| Status | Draft |
+| Status | Confirmed |
 
 ## 2 · User story
 
