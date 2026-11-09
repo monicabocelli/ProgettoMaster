@@ -9,7 +9,7 @@
 | Feature | F13 · Crowding on the means of transport I'm going to take · [weak] |
 | Commuter | The Lissone commuter with flexible hours |
 | Moment | On the train to Monza, during a line fault, when the commuter does not know how crowded the platforms ahead are |
-| Status | Rejected? |
+| Status | Confirmed |
 
 ## 2 · User story
 
