@@ -1,0 +1,45 @@
+/* Card */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Tratta del viaggio */
+.leg {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+.leg:first-child { border-top: 0; }
+
+.leg__mode {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-2);
+  border-radius: 6px;
+  background: var(--color-bg);
+}
+
+/* Stato */
+.status { font-size: 0.875rem; font-weight: 600; }
+.leg .status { grid-column: 2 / -1; }
+.status--on-time { color: var(--color-ok); }
+.status--delayed { color: var(--color-warning); }
+.status--cancelled,
+.status--at-risk { color: var(--color-danger); }
+
+/* Messaggio di errore */
+.error {
+  color: var(--color-danger);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}

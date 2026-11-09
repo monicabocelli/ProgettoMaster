@@ -1,0 +1,32 @@
+{
+  "title": "Casa → Ufficio",
+  "targetArrival": "09:00",
+  "arrivalTime": "09:12",
+  "legs": [
+    {
+      "mode": "Treno",
+      "line": "S9",
+      "from": "Seregno",
+      "to": "Milano Lambrate",
+      "departure": "07:48",
+      "status": "delayed",
+      "delayMinutes": 9
+    },
+    {
+      "mode": "Metro",
+      "line": "M2",
+      "from": "Lambrate FS",
+      "to": "Cadorna",
+      "departure": "08:24",
+      "status": "at-risk"
+    },
+    {
+      "mode": "Tram",
+      "line": "1",
+      "from": "Cadorna",
+      "to": "Via Canonica",
+      "departure": "08:47",
+      "status": "on-time"
+    }
+  ]
+}
