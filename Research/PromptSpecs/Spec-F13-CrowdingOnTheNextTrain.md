@@ -108,3 +108,18 @@ Then the commuter is told that crowding at Monza is not known
 - **F13 is [weak]** (UserStories.md, Features.md): #11 rests on two Medium notes.
 - **"Too full to board" [to define]**: the research gives no measure, only commuters who could not get on.
 - **How likely is "likely" [to define].**
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P13.1 | **"Monza is very crowded" warning** before Sesto San Giovanni: the next train is likely too full to board, and the commuter can still get off at Sesto (concept 23) | None in the research | 6, 7.1, 7.4, 8 | [ConceptsMerged.md](../ConceptsMerged.md), concept 23; [C3 · GenericRedBannerNoTimes](../Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md): "non sarei comunque riuscita a salire" | |
+| P13.2 | **Crowding on the next train**: likely too full / boardable / not known | None in the research | 5, 8 | Spec section 8 | |
+| P13.3 | **"Crowding has eased"** message, once | None in the research | 7.3 | Spec rule 7.3 | |
+| P13.4 | **The least crowded carriages** (concept 24) | None in the research | Not asked by the story | [ConceptsMerged.md](../ConceptsMerged.md), concept 24 (out in ConceptMarks.md, a 1) | |
+
+**Caveats from the research**
+- F13 is [weak]: it rests on two Medium notes. How crowding would be known is not in the research; in the prototype it is mock data.
+- P13.4 is listed only so you can decide: the story does not ask for it.

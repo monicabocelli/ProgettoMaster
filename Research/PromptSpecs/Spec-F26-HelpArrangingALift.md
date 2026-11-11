@@ -112,3 +112,16 @@ Then the commuter is told once that trains run again
 - **What "help arranging" covers** beyond the place and time to be collected is not in the research; contacting the driver is left out.
 - **Time limit for "stuck" [to define].**
 - **Times and the meeting point in the examples** are illustrative.
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P26.1 | **"Long wait" warning with the lift as a way home**, from the station where the commuter is (Rho Fiera) or from a station after the blocked point where trains run (Gallarate) | None: the research shows no Trenord app element for lifts | 6, 7.1–7.2, 8 | [C2 · NoAlternativeFoundWaitedTwoHours](../Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md): "asked to be collected at Rho Fiera, or asked a colleague for a lift to a station after the blocked point" | |
+| P26.2 | **Meeting point ready to pass on**: where and when to be collected, as a text the commuter can send to the person who drives | None in the research | 7.3, 8 | [C1 · WaitsOrSwitchesToTheCar](../Insights/Interview-C1/Interview-C1-WaitsOrSwitchesToTheCar-Medium.md): "tu dove sei … sei in macchina?" | |
+| P26.3 | **"Trains run again"** message, so the commuter can call off the lift | None in the research | 7.4 | [C2 · NoAlternativeFoundWaitedTwoHours](../Insights/Interview-C2/Interview-C2-NoAlternativeFoundWaitedTwoHours-Medium.md) (waited because trains appeared again); [#39](../Touchpoint.md#q39) | |
+
+**Caveats from the research**
+- F26 has no touchpoint: lifts are contacts between people. No proposal here starts from the Trenord app; all are new.

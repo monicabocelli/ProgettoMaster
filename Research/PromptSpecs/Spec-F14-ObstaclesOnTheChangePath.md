@@ -113,3 +113,17 @@ Then the commuter is told that its state is not known
 - **F14 has no High touchpoint**: it answers #23, rated Medium (Features.md).
 - **The story's moment is "while I run"**; this specification tells the commuter before the change, because during the run it would come too late (R8.2). To confirm.
 - **Extra time per obstacle [to define].**
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P14.1 | **"Escalator out of order" warning** before the change at Rho Fiera: which one, on the way to platform 3, and the time to count (concept 22, the app part) | None in the research | 6, 7.1–7.2, 8 | [ConceptsMerged.md](../ConceptsMerged.md), concept 22; [C2 · AnnouncementGivesTrainNumberNotConsequence](../Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md): "8 minutes from metro to platform 3 if running" | |
+| P14.2 | **The change in my saved trip**: the change at Rho Fiera with the state of its escalators and lifts | Favourite stations exist | 5 | [Trenord reviews · UpdateBuriedTheFavouriteStationBoard](../Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md) | |
+| P14.3 | **"Working again"** and **"second obstacle"** messages | None in the research | 7.3–7.4 | Spec rules 7.3–7.4 | |
+
+**Caveats from the research**
+- Concept 22 also names the conductor; the prototype covers only the app part.
+- Who knows the state of the escalators at Rho Fiera is not in the research. In the prototype it is mock data.

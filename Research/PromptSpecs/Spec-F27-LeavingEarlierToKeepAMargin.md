@@ -113,3 +113,16 @@ Then the commuter is told that the advice is uncertain, and no train is suggeste
 - **The evening constraint and the margin [to define]**, per commuter.
 - **How many past days make a usual delay [to define].**
 - **Chance from past evenings** ("Odds from past evenings", Q3-8) was removed at your request for Q3; this specification uses usual delays only because the story asks for them.
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P27.1 | **Morning advice**: the latest morning train that keeps the margin, when to leave home, and the evening train it leads to | No planner: C1 checks the train in the Trenord app at breakfast but uses no planner | 7.1–7.5, 8 | [C1 · ChecksTrainAtBreakfastNoPlanner](../Insights/Interview-C1/Interview-C1-ChecksTrainAtBreakfastNoPlanner-Medium.md); [C4 · HalfHourLateAndEarlyTrainToAvoidEvening](../Insights/Interview-C4/Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md) | |
+| P27.2 | **My day settings**: the evening constraint, the margin wanted, the hours at work, the travel days | None in the research | 5 | [C3 · EarlierTrainAndDoubleBuffer](../Insights/Interview-C3/Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md) | |
+| P27.3 | **The usual delay of each evening train**, shown when choosing, with "few days of history" when it is not known well enough | None in the research | 5, 7.6, 8 "not sure" | [C4 · HalfHourLateAndEarlyTrainToAvoidEvening](../Insights/Interview-C4/Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md) (trains from 18:00 on are later) | |
+
+**Caveats from the research**
+- F27 has no touchpoint: leaving earlier is a habit, with no moment of contact. No proposal here starts from an existing Trenord app element.

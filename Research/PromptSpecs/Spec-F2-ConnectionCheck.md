@@ -130,3 +130,18 @@ Then the commuter is told that the connection is uncertain and that the train fr
 - **Walk time at the change [to define]**, per commuter.
 - **Start of the window [to define]**: how early on the metro the service starts checking.
 - **Concept 5** ("a calmer journey") leans on no quote; it is kept in rule 5 only as part of the suggestion to stay on.
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P2.1 | **Connection warning on the metro** before Porta Venezia, based on the passante's updated departure (concept 2) and on where the commuter is (concept 1) | C4 opens the Trenord app on the metro to choose between Porta Venezia and Cadorna; the app shows the delay of the train, not the connection | 6, 7.1–7.4 | [ConceptsMerged.md](../ConceptsMerged.md), concepts 1 and 2 (chosen in ConceptDocument.md); [#25](../Touchpoint.md#q25); [Trenord · DelayWithoutTheNextLeg](../Insights/CompetitiveAnalysis-Trenord/CompetitiveAnalysis-Trenord-DelayWithoutTheNextLeg-Low.md) | |
+| P2.2 | **The two ways side by side**: the 17:39 passante from Porta Venezia and the 18:00 from Cadorna, each with its state, and "you can decide until Porta Venezia" | None: the app does not know the next leg of the user | 7.5–7.6, 8 | [C4 · FoundOutOnThePlatformTooLate](../Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md); [Trenord · DelayWithoutTheNextLeg](../Insights/CompetitiveAnalysis-Trenord/CompetitiveAnalysis-Trenord-DelayWithoutTheNextLeg-Low.md) | |
+| P2.3 | **My connection and my delay rule**, saved with the trip: the change station, the usual train, the other way, and the minutes of delay beyond which the commuter prefers it (10 for C4) | None in the research | 5 | [C4 · FoundOutOnThePlatformTooLate](../Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md) | |
+| P2.4 | **"The passante is in time again"** message, once, before Porta Venezia | Notifications on chosen trains | 7.7–7.8 | Spec rules 7.7–7.8 | |
+| P2.5 | **"Connection uncertain"** state when sources disagree, naming the train from Cadorna as the known choice | The app can lag behind the station board | 9, Scenario 3 | [C4 · StationBoardBeatsTheApp](../Insights/Interview-C4/Interview-C4-StationBoardBeatsTheApp-High.md) | |
+
+**Caveats from the research**
+- The Trenord app covers trains only: the metro leg (ATM) is not in it. The prototype must simulate where the commuter is on the metro with mock data ([Trenord · RealTimeForTrainsOnly](../Insights/CompetitiveAnalysis-Trenord/CompetitiveAnalysis-Trenord-RealTimeForTrainsOnly-Medium.md)).

@@ -54,6 +54,7 @@ A specification says what the product knows, decides and says, never what it is 
 | real-time data, live feed | the expected time of the train, metro or bus |
 
 - **R4.5** Operators, lines and stations (Trenord, ATM, passante, M1, Porta Venezia, Cadorna, Bovisa, Rho Fiera, Garibaldi, Sesto San Giovanni, Monza) are part of the world, not technology, and stay.
+- **R4.6** R4 applies to sections 1–12. Section 13 (Prototype proposals from the Trenord app) is the only exception: it may name the Trenord app, screens, notifications and taps, because it describes the prototype, not the logic (R12).
 
 ## R5 · Structure
 
@@ -73,8 +74,9 @@ A specification says what the product knows, decides and says, never what it is 
 | 10 | Out of this specification | Nearby stories or features left out, with their code |
 | 11 | Acceptance scenarios | Two or three *Given … When … Then …* scenarios |
 | 12 | Traceability | Source of every rule in sections 6–9; Open questions |
+| 13 | Prototype proposals from the Trenord app | Table of proposals for the prototype, each with its starting point in the Trenord app, the spec rules it serves, its evidence and a Keep column; caveats from the research (R12) |
 
-- **R5.2** Sections 1–11 must be understandable without opening any other file: they are what an integration prompt receives. Links appear only in section 12, with one exception: the Story row of the Header, which points to the story and is not needed to understand the behaviour.
+- **R5.2** Sections 1–11 must be understandable without opening any other file: they are what an integration prompt receives. Links appear only in sections 12 and 13, with one exception: the Story row of the Header, which points to the story and is not needed to understand the behaviour.
 - **R5.3** Status is `Draft` until the author commits it.
 - **R5.4** Each part of the story lands in a section:
 
@@ -133,6 +135,20 @@ Constraints from several notes, valid for every story. Section 12 cites them whe
 - **R11.1** English, as the other files in Research/, except quotes and example messages (R7.4).
 - **R11.2** Short sentences, plain words, no terms coined for the specification.
 
+## R12 · Prototype proposals from the Trenord app
+
+Section 13 turns the specification into proposals for a prototype that starts from the Trenord app. The proposals are hypotheses: the author decides which ones to keep.
+
+- **R12.1** Section 13 comes after section 12 and opens with a short note: the proposals are to choose, the section is outside R4 (R4.6), and nothing comes from outside `Research/`.
+- **R12.2** The proposals are a table with these columns, in this order: **#**, **Proposal for the prototype**, **Starting point in the Trenord app (from the research)**, **Spec rules**, **Evidence**, **Keep**.
+- **R12.3** Numbering: `P<feature number>.<n>` (P1.1, P1.2, … P28.3).
+- **R12.4** The starting point says what the research reports the Trenord app already does, what it lacks, or "None in the research". It never states how the app works beyond what a note says; competitive-analysis notes stay Low confidence (R3.3).
+- **R12.5** Every proposal serves at least one rule or section of the specification (for example `7.1–7.3`, `9`, `Scenario 3`). A proposal the specification leaves out (section 10) or the story does not ask for may be listed only if a concept or a note proposes it, and must say so in the Spec rules column and in the caveats.
+- **R12.6** Every proposal has evidence in `Research/`: a note in Insights/, a touchpoint (`#25`), or a concept in ConceptsMerged.md. Quotes are verbatim, in the original language. Where the only source is the specification itself, write "Spec rule <n>".
+- **R12.7** The Keep column is left empty by the agent; the author writes ✅ or ❌.
+- **R12.8** Under the table, **Caveats from the research** list: what the Trenord app does not cover and the prototype must simulate with mock data (the metro, the buses, crowding, escalators); a [weak] strength or a missing touchpoint; proposals close to a feature in the set-aside table of Features.md; proposals listed outside the specification (R12.5).
+- **R12.9** Section 13 does not change sections 1–12. When a proposal is kept, the logic it needs must already be in sections 5–9; if it is not, the specification is updated first, following R1–R11.
+
 ## Check before a specification is done
 
 | Rule | Check |
@@ -140,8 +156,8 @@ Constraints from several notes, valid for every story. Section 12 cites them whe
 | R1.1–R1.3 | One story from the main list, nothing beyond what it asks |
 | R1.4 | For F2 and F4, consistent with the chosen concepts |
 | R2.2 | Name follows the format |
-| R4 | No forbidden word: search the file for app, notification, screen, GPS, data, reviewer |
-| R5.1 | Sections 1–12 present, in order |
+| R4 | No forbidden word in sections 1–12: search them for app, notification, screen, GPS, data, reviewer |
+| R5.1 | Sections 1–13 present, in order |
 | R2.4, R5.1 | The Header's Story row links to the story file, and the link works |
 | R5.2 | Sections 1–11 readable alone, no links except the Story row |
 | R5.4 | Every part of the story lands in its section |
@@ -150,6 +166,9 @@ Constraints from several notes, valid for every story. Section 12 cites them whe
 | R7.3 | Says what happens when the service is not sure |
 | R9.1–R9.3 | Every rule has a source or [untraced]; the story's caveats are in Open questions |
 | R10.1–R10.2 | The story's episode replayed; one scenario silent or uncertain |
+| R12.2–R12.3 | Section 13 has the six columns and P-numbering |
+| R12.4–R12.6 | Every proposal has a starting point, a spec rule and evidence; quotes verbatim; links work |
+| R12.7–R12.8 | Keep column empty; caveats listed |
 | R2.3 | Listed in Index.md |
 
 ## Template
@@ -251,4 +270,15 @@ Then <what the rider is told or not told>
 - <caveat of the story from UserStories.md (R9.3)>.
 - <every [to define], with what is needed to define it>.
 - <for F2 and F4: the thin points of ConceptDocument.md>.
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P<n>.1 | **<short name>**: <what the prototype shows or does> | <what the app does or lacks, per the research / None in the research> | <7.1–7.3, 9, Scenario n> | <note, #touchpoint or concept, with link; verbatim quote> | |
+
+**Caveats from the research**
+- <what the prototype must simulate with mock data; [weak] or missing touchpoint; proposals outside the specification (R12.5–R12.8)>.
 ````

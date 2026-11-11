@@ -120,3 +120,19 @@ Then the commuter is told plainly that there is no other way home by public tran
 - **#41 is ambiguous**: the notes and the transcript disagree on who suggested the bus.
 - **"Near home" [to define]**: how close a bus must end to count.
 - **Times in the examples** are illustrative.
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P4.1 | **"Other ways home" when the line is broken**, from where the commuter is, including buses and trams nearby | Missing: the Trenord app stops at the information and gives no alternative with metro, bus or tram; a reviewer asks for it | 6, 7.1, 7.4, 8 | [Trenord · StopsAtTheInformation](../Insights/CompetitiveAnalysis-Trenord/CompetitiveAnalysis-Trenord-StopsAtTheInformation-Low.md); [Trenord reviews · AsksForConnectionsAndAlternatives](../Insights/Reviews-Trenord/Reviews-Trenord-AsksForConnectionsAndAlternatives-Low.md): "Altre app ti dicono se ci sono coincidenze , se ci sono mezzi alternativi al treno" | |
+| P4.2 | **"Get off at Sesto San Giovanni" warning** on board: the last stop where getting off still leads to a bus near home, with the bus and its time | None in the research | 7.2–7.3, 7.6 | [C3 · ThreeAppsNeededOutsideMilan](../Insights/Interview-C3/Interview-C3-ThreeAppsNeededOutsideMilan-High.md) | |
+| P4.3 | **Only ways that run**: stopped, diverted or cancelled services are left out | The train information screen offered tickets for trains already cancelled during a strike | 5 "Whether each way runs", 7.5 | [Trenord reviews · UpdateBuriedTheFavouriteStationBoard](../Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md): "consente l'acquisto di treni che sono già stati soppressi" | |
+| P4.4 | **"The usual way works again"** message, once | None in the app; trains reappear on the boards after a blockage | 7.7 | [#39](../Touchpoint.md#q39) | |
+| P4.5 | **Information on the bus line of interest, and buying its ticket** in the Trenord app (concept 41) | Tickets and passes are in the app | Out of this spec (section 10: buying the ticket is not here) | [ConceptsMerged.md](../ConceptsMerged.md), concept 41 | |
+
+**Caveats from the research**
+- C2 looked for alternatives with Google Maps, not with the Trenord app (InterviewNotes-C2, B4). For C3 buses outside Milan are an information void. Bus times in the prototype are mock data.
+- P4.5 is listed only so you can decide: the specification leaves the ticket out.

@@ -118,3 +118,16 @@ Then the commuter is told that where to sit cannot be said
 - **"Few people use it"**: the note says C3's staircase is also less used. The story asks only for the closest way out; choosing the least crowded one is not in this specification.
 - **Position of the ways out by train length [to define].**
 - **Time needed to move along the train [to define].**
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P28.1 | **"Sit at the head of the train"** before Garibaldi, with the way out it leads to (concept 21) | None in the research | 7.1–7.2, 8 | [ConceptsMerged.md](../ConceptsMerged.md), concept 21; [C3 · EarlierTrainAndDoubleBuffer](../Insights/Interview-C3/Interview-C3-EarlierTrainAndDoubleBuffer-Medium.md) | |
+| P28.2 | **Update when the arrival platform changes**: the new part of the train, if there is still time to move | The platform is shown in the app | 7.4, 8 | [Trenord reviews · UpdateBuriedTheFavouriteStationBoard](../Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md) (platform useful) | |
+| P28.3 | **"Platform not known"** message: no advice on where to sit | None in the research | 8 "not sure" | Spec section 8 | |
+
+**Caveats from the research**
+- F28 is a set-aside, [weak] story. Whether a commuter who already knows the station wants to be told every time is not in the research.

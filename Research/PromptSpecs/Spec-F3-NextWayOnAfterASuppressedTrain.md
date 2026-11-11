@@ -119,3 +119,17 @@ Then the commuter is told that the train has left, and the one after with its pl
 - **"Too close to call" [to define]**: the margin under which the service says "tight".
 - **Times and platforms in the examples** are illustrative; the notes do not give them.
 - **The missed-connection part of F3** (#9): the story covers only a suppressed train. A missed connection without suppression would follow the same rules from rule 1; this is [untraced].
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P3.1 | **"Your train ends at Bovisa" warning**, with the next train towards Garbagnate, its platform, its departure and whether it can be reached (concept 20) | The Trenord app is the official source for cancellations and platforms; reviewers find the platform in the app useful | 6, 7.1–7.3, 8 | [ConceptsMerged.md](../ConceptsMerged.md), concept 20; [C4 · TenMinutesLateBecameSuppressedTrain](../Insights/Interview-C4/Interview-C4-TenMinutesLateBecameSuppressedTrain-High.md); [Trenord reviews · UpdateBuriedTheFavouriteStationBoard](../Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md) (platform useful) | |
+| P3.2 | **"Tight" state**: both platforms, the next train and the one after | None in the research | 7.4, 8 "not sure" | Spec rule 7.4 | |
+| P3.3 | **A departed train is never shown as arriving**: it is removed and replaced by the one after | After the scheduled time the information disappears from the app; at Bovisa a board still showed a departed train | 7.6, 9, Scenario 3 | [Trenord reviews · DelaysShownLateOrNotAtAll](../Insights/Reviews-Trenord/Reviews-Trenord-DelaysShownLateOrNotAtAll-Medium.md): "dopo l'orario schedulato le info spariscono"; [#27](../Touchpoint.md#q27) | |
+| P3.4 | **Update when the given train changes platform, becomes late or is cancelled** | The platform is shown in the app | 7.5 | Spec rule 7.5 | |
+
+**Caveats from the research**
+- In the source episode the commuter learned of the stop from the conductor, not from an app ([#16](../Touchpoint.md#q16)). The warning in the prototype must come before Bovisa to add anything.

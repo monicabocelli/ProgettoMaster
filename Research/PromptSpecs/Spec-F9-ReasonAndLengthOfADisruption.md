@@ -116,3 +116,15 @@ Then the commuter is told the cause and that the length is not known yet
 - **Threshold [to define]** for when a delay is worth a reason.
 - **An estimate given as a range** ("a rough wait is better than none", Q7-2) was removed at your request; this specification says "not known yet" instead.
 - **Times in the examples** are illustrative.
+
+## 13 · Prototype proposals from the Trenord app
+
+> **To choose.** This section is added on request, outside the template. It names the Trenord app, its screens and its notifications, which R4 keeps out of sections 1–12. Each proposal starts from what the research says the Trenord app already does or lacks, and is tied to the rules of this specification. Nothing comes from outside `Research/`. In the **Keep** column, write ✅ to keep a proposal or ❌ to drop it.
+
+| # | Proposal for the prototype | Starting point in the Trenord app (from the research) | Spec rules | Evidence | Keep |
+|---|---|---|---|---|---|
+| P9.1 | **The red banner with content**: cause, place and expected end, instead of a generic notice | During a line fault the Trenord app showed a generic red banner, with no times | 7.1–7.3, 8 | [C3 · GenericRedBannerNoTimes](../Insights/Interview-C3/Interview-C3-GenericRedBannerNoTimes-Medium.md): "Io ricordo che fosse molto generico"; [#33](../Touchpoint.md#q33) | |
+| P9.2 | **The notice linked to my train**: the disruption shown on the commuter's own train, not only in a list of notices | After the update, notices by station are hidden and a train's delay is no longer linked to its notice | 7.1 | [Trenord reviews · UpdateBuriedTheFavouriteStationBoard](../Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md): "Il ritardo di un treno non è più linkato l relativo avviso" | |
+| P9.3 | **On the home screen, wherever the commuter is**, as the strike notice is today | The red strike notice on the home screen is one of the few points reviewers like | 7.1 | [Trenord reviews · UpdateBuriedTheFavouriteStationBoard](../Insights/Reviews-Trenord/Reviews-Trenord-UpdateBuriedTheFavouriteStationBoard-Medium.md) | |
+| P9.4 | **States of the length**: "not known yet", the expected end, "it has grown" | None in the research | 7.2, 7.4–7.5 | [C2 · AnnouncementGivesTrainNumberNotConsequence](../Insights/Interview-C2/Interview-C2-AnnouncementGivesTrainNumberNotConsequence-High.md): "saperne le motivazioni perché ti aiuta a capirne la gravità" | |
+| P9.5 | **The train "in limbo"**: when boards, loudspeaker and app disagree, the commuter's train is shown as uncertain, not as on time | On the evening of Vanzago the Trenord app gave nothing coherent | 7.3, 9 | [C2 · SixSourcesThatDoNotAgree](../Insights/Interview-C2/Interview-C2-SixSourcesThatDoNotAgree-High.md) | |
