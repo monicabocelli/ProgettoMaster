@@ -27,7 +27,7 @@ The files built from the notes, in the order the work went. "By hand" files are 
 | [TouchpointByMe.md](TouchpointByMe.md) | Your touchpoint list, with the notes behind each | By hand |
 | [Features.md](Features.md) | Features from the High touchpoints: main list, set aside, dropped | Agent, choices by hand |
 | [UserStories.md](UserStories.md) | One user story per main-list feature, with source and quote | Agent |
-| [UserStories/](UserStories/) | The 11 stories of UserStories.md, one file each (10 main list, F28 set aside), with persona, source, notes and a link to the specification | Agent |
+| [UserStories/](UserStories/) | The 12 stories of UserStories.md, one file each (11 main list, F28 set aside), with persona, source, notes and a link to the specification | Agent |
 | [HowMightWeByMe.md](HowMightWeByMe.md) | Your HMW template and drafts HMW1–HMW3 | By hand |
 | [HowMightWe.md](HowMightWe.md) | HMW questions Q1–Q14, one or two per story, with width and comparison to your drafts | Agent |
 | [ConceptsByMe.md](ConceptsByMe.md) | Your concepts for Q3, Q5 and Q7 | By hand |
@@ -48,6 +48,7 @@ The files built from the notes, in the order the work went. "By hand" files are 
 | [PromptSpecs/Spec-F26-HelpArrangingALift.md](PromptSpecs/Spec-F26-HelpArrangingALift.md) | Design specification for the user story of F26 · Help arranging a lift by car: logic of the product, no technology | Agent, draft |
 | [PromptSpecs/Spec-F27-LeavingEarlierToKeepAMargin.md](PromptSpecs/Spec-F27-LeavingEarlierToKeepAMargin.md) | Design specification for the user story of F27 · Planning help for leaving earlier or keeping a buffer: logic of the product, no technology | Agent, draft |
 | [PromptSpecs/Spec-F28-WhereToStandForTheChange.md](PromptSpecs/Spec-F28-WhereToStandForTheChange.md) | Design specification for the user story of F28 · Guidance to the right boarding point (set aside story, written at your request): logic of the product, no technology | Agent, draft |
+| [PromptSpecs/Spec-F29-MyUsualTripWithItsBackups.md](PromptSpecs/Spec-F29-MyUsualTripWithItsBackups.md) | Design specification for the user story of F29 · My usual trip, set once, with its backups (new feature, written at your request): logic of the product, no technology | Agent, draft |
 
 ## Interviews
 

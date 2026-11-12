@@ -1,6 +1,6 @@
 # User stories
 
-One user story for each feature in the first list of [Features.md](Features.md) (the main table): F1, F2, F3, F4, F5, F6, F9, F13, F14, F15, F23, F26, F27 and F28. The features in the "Set aside" list of Features.md have no story here. The F28 stories are kept apart, in "Set aside" at the end, at your request. The person, the moment and the value come from the notes; each story is followed by its source line: feature · note · quote.
+One user story for each feature in the first list of [Features.md](Features.md) (the main table): F1, F2, F3, F4, F5, F6, F9, F13, F14, F15, F23, F26, F27, F28 and F29. The features in the "Set aside" list of Features.md have no story here. The F28 stories are kept apart, in "Set aside" at the end, at your request. The person, the moment and the value come from the notes; each story is followed by its source line: feature · note · quote.
 Strength ([strong] / [weak]) is carried over from Features.md.
 
 ## Who the stories are about
@@ -56,6 +56,10 @@ Source: F26 · [C2 · HomeAtElevenAndStrictExitTime](Insights/Interview-C2/Inter
 As **the Garbagnate passante rider home for the son's dinner**, in **the morning of a day in the office, when I choose which train to take**, I want **to know when to leave, or which earlier train to take, to keep a time margin**, so that **I can leave work early and catch evening trains whose delay is usually small, avoiding the trains from 18:00 on**.
 Source: F27 · [C4 · HalfHourLateAndEarlyTrainToAvoidEvening](Insights/Interview-C4/Interview-C4-HalfHourLateAndEarlyTrainToAvoidEvening-High.md) · "C4 takes the 6:48 in the morning and is in the office before 8:00, to leave at 17:00 and catch trains whose delay is usually small"; "The trains from 18:00 on have longer delays"
 
+**F29 · [strong] My usual trip, set once, with its backups** (new feature, added at your request)
+As **the Garbagnate passante rider home for the son's dinner**, on **every travel day, before and during my usual trip from home to the office and back, at the hours I always travel**, I want **the service to know my usual trip, my hours and the other ways I already know, and to tell me only what touches that trip, with my backup ready when the usual way breaks (a train late or cancelled, a connection lost)**, so that **I can switch to my backup while it can still be taken, instead of finding out on the platform when it is too late**.
+Source: F29 · [C4 · FoundOutOnThePlatformTooLate](Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md) · "era tardi per fare il tragitto per prendere la metro e andare a Cadorna"; [C2 · OpensAppsOnlyWhenSomethingLooksWrong](Insights/Interview-C2/Interview-C2-OpensAppsOnlyWhenSomethingLooksWrong-High.md) · "a tool that knows the usual time of the trip and speaks first"
+
 ## Back on the list — value not traced
 
 These features stay in the main list of Features.md. They did not become stories, because the notes show the moment but not the outcome the person seeks.
@@ -75,8 +79,8 @@ These features stay in the main list of Features.md. They did not become stories
 
 | | Number |
 |---|---|
-| Features in the main list | 14 |
-| Stories in the main list | 10, for 10 features |
+| Features in the main list | 15 |
+| Stories in the main list | 11, for 11 features (F29 added at your request) |
 | Stories set aside | 1, for F28 (where to stand for the change), at your request |
 | Back on the list, value not traced | 3 (F6, F15, F23) |
 | Stories removed | 11, for the features now in the "Set aside" list of Features.md (F7, F8, F10, F11, F12, F16, F17, F19, F20, F21, F22); the stories of F18 and F25 became the two parts of F28 |
