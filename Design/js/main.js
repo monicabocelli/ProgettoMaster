@@ -1,4 +1,6 @@
 import { loadData } from './data-loader.js';
+import { el } from './dom.js';
+import { renderHome } from './home.js';
 
 const app = document.getElementById('app');
 
@@ -8,14 +10,6 @@ const STATUS_LABELS = {
   'at-risk': 'Coincidenza a rischio',
   'cancelled': 'Soppresso'
 };
-
-// I testi vengono dai dati: usiamo textContent, mai innerHTML con valori dei dati.
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function renderLeg(leg) {
   const item = el('li', 'leg');
@@ -42,14 +36,24 @@ function renderJourney(journey) {
   return card;
 }
 
+// Routing con l'hash: #journey = viaggio, tutto il resto = Home.
+const SCREENS = {
+  home: { data: 'home', render: renderHome, className: 'screen' },
+  journey: { data: 'journey', render: renderJourney, className: 'app' }
+};
+
 async function init() {
+  const screen = SCREENS[location.hash.slice(1)] ?? SCREENS.home;
   try {
-    const journey = await loadData('journey');
-    app.replaceChildren(renderJourney(journey));
+    const data = await loadData(screen.data);
+    app.className = screen.className;
+    app.replaceChildren(screen.render(data));
   } catch (error) {
+    app.className = 'app';
     app.replaceChildren(el('p', 'error', `${error.message}. Apri il prototipo con un server locale (es. Live Server).`));
     console.error(error);
   }
 }
 
+window.addEventListener('hashchange', init);
 init();

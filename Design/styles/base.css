@@ -1,21 +1,91 @@
 /* Reset e variabili di design */
+
+/* Font locali (Google Fonts, sottoinsieme latin): funzionano offline */
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../Assets/fonts/montserrat-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../Assets/fonts/open-sans-400.woff2") format("woff2");
+}
+/* Token dal Figma "Trenord · Design system" (node 2:194). Nomi = nomi delle variabili Figma.
+   Il Figma è disegnato a 720 × 1600: tutti i valori in px sono ÷ 2 (360 px CSS di larghezza). */
 :root {
+  /* Colori */
+  --brand-primary: #006338;
+  --surface-default: #ffffff;
+  --surface-icon-button: #00552f;
+  --surface-navigation: #00532f;
+  --surface-departure: #d1e7db;
+  --surface-information: #e5f2ff;
+  --content-primary: #383838;
+  --content-secondary: #737373;
+  --content-system: #949494;
+  --content-information: #3985c7;
+  --content-inverse: #ffffff;
+  --indicator-active: #626262;
+  --indicator-inactive: #9c9c9c;
+  --status-unread: #e32f43;
+
+  /* Colori non presenti nel Figma (stati del viaggio, sfondo pagina, bordi) */
   --color-bg: #f5f6f8;
-  --color-surface: #ffffff;
-  --color-text: #1b1f24;
-  --color-muted: #5f6b7a;
-  --color-primary: #0b5fff;
+  --color-border: #dde1e6;
   --color-ok: #1a7f37;
   --color-warning: #b35900;
   --color-danger: #c62828;
-  --color-border: #dde1e6;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 16px;
-  --space-4: 24px;
-  --radius: 12px;
+  /* Tipografia: font = peso, dimensione/interlinea, famiglia */
+  --font-heading: "Montserrat", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --type-heading-section: 600 19.5px/normal var(--font-heading);
+  --type-heading-greeting: 600 19px/normal var(--font-heading);
+  --type-title-card: 600 16px/normal var(--font-heading);
+  --type-title-station: 600 15.5px/normal var(--font-heading);
+  --type-label-search: 600 15px/normal var(--font-heading);
+  --type-navigation-selected: 600 12.5px/normal var(--font-heading);
+  --type-body-action: 400 15px/normal var(--font-body);
+  --type-body-default: 400 14px/normal var(--font-body);
+  --type-system-time: 400 13.5px/normal var(--font-body);
+  --type-navigation-default: 400 12.5px/normal var(--font-body);
+  --type-label-category: 400 12px/normal var(--font-body);
+  --type-caption-date: 400 11.5px/normal var(--font-body);
+  --type-system-network: 400 8.5px/normal var(--font-body);
+  --tracking-label-search: 1px; /* 2 px nel Figma */
+
+  /* Spaziature (nome = valore Figma, valore = ÷ 2) */
+  --space-4: 2px;
+  --space-8: 4px;
+  --space-12: 6px;
+  --space-16: 8px;
+  --space-24: 12px;
+  --space-28: 14px;
+  --space-32: 16px;
+  --space-36: 18px;
+  --space-40: 20px;
+  --space-44: 22px;
+  --space-48: 24px;
+  --space-64: 32px;
+
+  /* Raggi (nome = valore Figma, valore = ÷ 2) */
+  --radius-9: 4.5px;
+  --radius-11: 5.5px;
+  --radius-23: 11.5px;
+  --radius-24: 12px;
+  --radius-28: 14px;
+  --radius-29: 14.5px;
+  --radius-33: 16.5px;
+  --radius-38: 19px;
+  --radius-42: 21px;
+  --radius-49: 24.5px;
+
+  /* Elevazioni */
+  --elevation-departure: 0 6.5px 15px rgba(0, 41, 20, 0.14);
+  --elevation-card: 0 2px 15px rgba(0, 0, 0, 0.09);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,9 +93,10 @@
 body {
   margin: 0;
   font-family: var(--font-body);
-  color: var(--color-text);
+  font-size: 14px; /* Body/Default */
+  color: var(--content-primary);
   background: var(--color-bg);
-  line-height: 1.4;
+  line-height: 1.4; /* i testi Figma sono a riga singola (interlinea auto); per paragrafi serve aria */
 }
 
 h1, h2, h3, p, ul { margin: 0; }
@@ -34,9 +105,9 @@ ul { padding: 0; list-style: none; }
 .app {
   max-width: 480px; /* prototipo mobile-first */
   margin: 0 auto;
-  padding: var(--space-3);
+  padding: var(--space-32);
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-32);
 }
 
-.muted { color: var(--color-muted); }
+.muted { color: var(--content-secondary); }
