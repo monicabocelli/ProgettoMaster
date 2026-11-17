@@ -1,0 +1,1 @@
+This project is an experimentation of a design process assisted by AI from a brief to a prototype.
