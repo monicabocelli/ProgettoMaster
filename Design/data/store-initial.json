@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "home": "home",
+    "journey": "journey",
+    "connection": "connection"
+  },
+  "state": {
+    "time": null,
+    "notifications": [],
+    "connectionLive": { "position": "idle" },
+    "connectionCheck": { "lastTold": null }
+  }
+}

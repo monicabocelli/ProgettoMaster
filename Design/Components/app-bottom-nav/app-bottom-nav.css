@@ -1,0 +1,52 @@
+/* Stays at the bottom of the screen, above the content that scrolls. */
+:host { display: block; position: sticky; bottom: 0; }
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  height: 67.5px;
+  border-radius: var(--radius-42) var(--radius-42) 0 0;
+  background: var(--surface-navigation);
+  overflow: hidden;
+}
+
+/* Control/Navigation item: aria-current="page" = Selected=True */
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90px;
+  height: 67.5px;
+  padding-top: 17px;
+  gap: 7.5px;
+  font: var(--type-navigation-default);
+  color: var(--content-inverse);
+  text-align: center;
+  text-decoration: none;
+}
+.nav-item .icon { width: 18px; height: 18px; }
+.nav-item[aria-current="page"] { font: var(--type-navigation-selected); }
+.nav-item[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-16);
+  right: var(--space-16);
+  top: 61.5px;
+  height: 2px;
+  background: var(--surface-default);
+}
+.nav-item:focus-visible { outline-color: var(--content-inverse); outline-offset: -4px; }
+
+/* Pattern/Android navigation (system bar, simulated) */
+.android-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 85px;
+  height: 42.5px;
+  background: var(--surface-default);
+}
+.back { width: 14.5px; height: 14.5px; }
+.home { width: 16px; height: 16px; }
+.recents { width: 15px; height: 15px; }

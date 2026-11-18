@@ -1,59 +1,89 @@
+// The app shell (Spec-P0): registers the components, sets the store from mock data, routes by hash.
+import './components.js';
 import { loadData } from './data-loader.js';
 import { el } from './dom.js';
-import { renderHome } from './home.js';
+import { initStore } from './store.js';
+import './f2/controller.js';
 
 const app = document.getElementById('app');
+const push = document.querySelector('app-push');
+const controls = document.querySelector('app-test-controls');
 
-const STATUS_LABELS = {
-  'on-time': 'In orario',
-  'delayed': 'In ritardo',
-  'at-risk': 'Coincidenza a rischio',
-  'cancelled': 'Soppresso'
+// #<screen> or #<screen>/<id> → screen component (P0-R2). An unknown address shows Home (E3).
+const ROUTES = {
+  home: 'app-screen-home',
+  journey: 'app-screen-journey',
+  connection: 'app-screen-connection',
+  'connection-settings': 'app-screen-connection-settings',
+  buy: 'app-screen-unavailable',
+  tickets: 'app-screen-unavailable'
 };
 
-function renderLeg(leg) {
-  const item = el('li', 'leg');
-  item.append(
-    el('span', 'leg__mode', leg.mode),
-    el('span', null, `${leg.line} · ${leg.from} → ${leg.to}`),
-    el('span', null, leg.departure)
-  );
-  const status = el('span', `status status--${leg.status}`, STATUS_LABELS[leg.status] ?? leg.status);
-  if (leg.delayMinutes) status.textContent += ` (+${leg.delayMinutes} min)`;
-  item.append(status);
-  return item;
+// Events from parts the prototype does not simulate: a short message instead (E10).
+const NOT_SIMULATED = [
+  'profile-open', 'notifications-open', 'journey-search', 'station-select',
+  'banner-open', 'purchase-select', 'news-more'
+];
+
+function route() {
+  const [name, id] = location.hash.slice(1).split('/');
+  const current = name in ROUTES ? name : 'home';
+  const screen = el(ROUTES[current]);
+  screen.setAttribute('current', current);
+  if (id) screen.setAttribute('item-id', id);
+  app.replaceChildren(screen);
 }
 
-function renderJourney(journey) {
-  const card = el('section', 'card');
-  card.append(
-    el('h1', null, journey.title),
-    el('p', 'muted', `Arrivo previsto ${journey.arrivalTime} · obiettivo ${journey.targetArrival}`)
-  );
-  const list = el('ul');
-  journey.legs.forEach(leg => list.append(renderLeg(leg)));
-  card.append(list);
-  return card;
+// data/store-initial.json names the data files that make the starting state. A missing file
+// leaves its part empty with an error to show (E2); the rest of the prototype keeps working.
+async function loadInitialState() {
+  const { sources, state } = await loadData('store-initial');
+  const initial = { ...state, errors: {} };
+  for (const [key, file] of Object.entries(sources)) {
+    try {
+      initial[key] = await loadData(file);
+    } catch (error) {
+      initial[key] = null;
+      initial.errors[key] = error.message;
+      console.error(error);
+    }
+  }
+  return initial;
 }
 
-// Routing con l'hash: #journey = viaggio, tutto il resto = Home.
-const SCREENS = {
-  home: { data: 'home', render: renderHome, className: 'screen' },
-  journey: { data: 'journey', render: renderJourney, className: 'app' }
-};
+async function loadScenarios() {
+  const ids = await loadData('scenarios/index');
+  return Promise.all(ids.map(async id => ({ id, ...(await loadData(`scenarios/${id}`)) })));
+}
 
-async function init() {
-  const screen = SCREENS[location.hash.slice(1)] ?? SCREENS.home;
+function showError(text) {
+  const message = el('app-state-message');
+  message.setAttribute('kind', 'error');
+  message.text = text;
+  app.replaceChildren(message);
+}
+
+async function start() {
+  let initial;
   try {
-    const data = await loadData(screen.data);
-    app.className = screen.className;
-    app.replaceChildren(screen.render(data));
+    initial = await loadInitialState();
   } catch (error) {
-    app.className = 'app';
-    app.replaceChildren(el('p', 'error', `${error.message}. Apri il prototipo con un server locale (es. Live Server).`));
+    // E1: usually the prototype was opened without a local server.
     console.error(error);
+    return showError(`${error.message}. Apri il prototipo con un server locale (es. Live Server).`);
+  }
+
+  initStore(initial);
+  NOT_SIMULATED.forEach(name =>
+    app.addEventListener(name, () => push.show({ text: 'Non disponibile in questo prototipo.' })));
+  window.addEventListener('hashchange', route);
+  route();
+
+  try {
+    controls.data = { scenarios: await loadScenarios(), initial };
+  } catch (error) {
+    console.error(error); // The app still works without scenarios.
   }
 }
 
-window.addEventListener('hashchange', init);
-init();
+start();

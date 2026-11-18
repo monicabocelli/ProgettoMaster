@@ -1,0 +1,22 @@
+:host { display: block; }
+
+.track {
+  display: flex;
+  gap: var(--space-24);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 23px;
+  padding: 15px 23px 8px; /* room for the cards' shadow */
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+::slotted(*) { flex: none; scroll-snap-align: start; }
+
+.pagination { display: flex; justify-content: center; gap: 7px; }
+.pagination > span {
+  width: 8.5px;
+  height: 8.5px;
+  border-radius: var(--radius-9);
+  background: var(--indicator-inactive);
+}
+.pagination > span[aria-current="true"] { width: 28.5px; background: var(--indicator-active); }

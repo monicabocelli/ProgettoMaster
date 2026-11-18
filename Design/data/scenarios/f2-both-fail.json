@@ -1,0 +1,15 @@
+{
+  "title": "F2 · 6 · In ritardo anche il treno da Cadorna",
+  "start": "17:26",
+  "steps": [
+    {
+      "at": "17:27",
+      "note": "Passante con 12 minuti di ritardo, e anche il treno delle 18:00 da Cadorna non è in orario: nessun consiglio.",
+      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Rovereto", "metroArrivalAtChange": "17:33", "connectionDeparture": "17:51", "otherRunsAsPlanned": false, "slowerWalkMinutes": 0 } }
+    },
+    {
+      "at": "17:33",
+      "set": { "connectionLive.position": "got-off", "connectionLive.metroStop": "Porta Venezia" }
+    }
+  ]
+}

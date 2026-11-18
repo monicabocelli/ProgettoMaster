@@ -5,132 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prototipo Trenord</title>
   <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/components.css">
-  <link rel="stylesheet" href="styles/screens.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <main id="app" class="app" aria-live="polite">
+  <!-- Simulated push notifications, inside the phone frame (Spec-P0, P0-R8). -->
+  <app-push></app-push>
+
+  <!-- The app shell: js/main.js puts the screen component for the address here (P0-R2). -->
+  <main id="app" class="shell">
     <p class="muted">Caricamento…</p>
   </main>
 
-  <!-- Screen/Home (Figma node 2:1260). I testi in [data-slot] vengono da data/home.json. -->
-  <template id="tpl-home">
-    <div class="home">
-      <header class="home-header">
-        <!-- Barra di sistema Android, simulata -->
-        <div class="status-bar">
-          <span class="status-bar__time" data-slot="time"></span>
-          <img class="status-bar__indicators" src="Assets/images/system-status-indicators.png" alt="">
-          <span class="status-bar__network" data-slot="network"></span>
-          <img class="icon icon--inverse status-bar__signal" src="Assets/icons/mobile-signal.svg" alt="">
-          <img class="icon icon--inverse status-bar__battery" src="Assets/icons/battery.svg" alt="">
-        </div>
-
-        <div class="home-header__bar">
-          <button class="icon-button" type="button" aria-label="Profilo">
-            <img class="icon icon--inverse" src="Assets/icons/profile.svg" alt="">
-          </button>
-          <img class="logo" src="Assets/images/trenord-logo.png" alt="Trenord">
-          <button class="icon-button js-notifications" type="button" aria-label="Notifiche">
-            <img class="icon icon--inverse" src="Assets/icons/notifications.svg" alt="">
-          </button>
-        </div>
-
-        <h1 class="home-header__greeting">Ciao, <span data-slot="firstName"></span>!</h1>
-
-        <button class="journey-search home-header__search" type="button">
-          <span class="journey-search__label">CERCA VIAGGIO</span>
-          <img class="icon" src="Assets/icons/search.svg" alt="">
-        </button>
-
-        <button class="station-selector home-header__station" type="button">
-          <span class="station-selector__copy">
-            <span class="station-selector__eyebrow">Prossime partenze da:</span>
-            <span class="station-selector__station" data-slot="station"></span>
-          </span>
-          <span class="station-selector__expand">
-            <img class="icon icon--inverse" src="Assets/icons/chevron-down.svg" alt="">
-          </span>
-        </button>
-      </header>
-
-      <div class="home__content">
-        <button class="info-banner home__banner" type="button">
-          <img class="icon info-banner__icon" src="Assets/icons/warning-information.svg" alt="">
-          <span class="info-banner__label" data-slot="bannerLabel"></span>
-          <img class="icon info-banner__open" src="Assets/icons/chevron-right-information.svg" alt="">
-        </button>
-
-        <section class="home-section" aria-labelledby="home-purchases">
-          <h2 class="home-section__title" id="home-purchases">Acquisti rapidi</h2>
-          <ul class="carousel js-purchases"></ul>
-          <div class="pagination home-section__pagination js-pagination" aria-hidden="true"></div>
-        </section>
-
-        <section class="home-section home-section--news" aria-labelledby="home-news">
-          <div class="home-section__head">
-            <h2 class="home-section__title" id="home-news">Info e news</h2>
-            <a class="text-action" href="#">
-              Vedi altro
-              <img class="icon" src="Assets/icons/chevron-right.svg" alt="">
-            </a>
-          </div>
-          <ul class="carousel js-news"></ul>
-        </section>
-      </div>
-
-      <div class="home__bottom">
-        <!-- Pattern/Bottom navigation (node 2:1118) -->
-        <nav class="bottom-nav" aria-label="Principale">
-          <a class="nav-item" href="#home" aria-current="page">
-            <img class="icon icon--inverse" src="Assets/icons/home.svg" alt="">
-            Home
-          </a>
-          <a class="nav-item" href="#">
-            <img class="icon icon--inverse" src="Assets/icons/cart.svg" alt="">
-            Acquista
-          </a>
-          <a class="nav-item" href="#">
-            <img class="icon icon--inverse" src="Assets/icons/ticket.svg" alt="">
-            Biglietti
-          </a>
-          <a class="nav-item" href="#journey">
-            <img class="icon icon--inverse" src="Assets/icons/train.svg" alt="">
-            Infomobilità
-          </a>
-        </nav>
-        <!-- Pattern/Android navigation (node 2:1130), simulata -->
-        <div class="android-nav" aria-hidden="true">
-          <img class="android-nav__back" src="Assets/icons/android-back.svg" alt="">
-          <img class="android-nav__home" src="Assets/icons/android-home.svg" alt="">
-          <img class="android-nav__recents" src="Assets/icons/android-recents.svg" alt="">
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <!-- Pattern/Ticket card (node 2:848) -->
-  <template id="tpl-ticket-card">
-    <li class="ticket-card">
-      <p class="ticket-card__title" data-slot="title"></p>
-      <a class="ticket-card__action" href="#">
-        <span data-slot="action"></span>
-        <img class="icon" src="Assets/icons/arrow-right.svg" alt="">
-      </a>
-      <img class="ticket-card__image" data-slot-src="image" alt="">
-    </li>
-  </template>
-
-  <!-- Pattern/News preview (node 2:862) -->
-  <template id="tpl-news-card">
-    <li class="news-card">
-      <span class="traffic-category">
-        <img class="icon" src="Assets/icons/check-circle-information.svg" alt="">
-        <span data-slot="category"></span>
-      </span>
-      <p class="news-card__date" data-slot="date"></p>
-    </li>
-  </template>
+  <!-- Outside the phone frame, not part of the product (P0-R9). -->
+  <app-test-controls></app-test-controls>
 </body>
 </html>

@@ -1,0 +1,4 @@
+:host { display: block; background: var(--color-bg); }
+
+.screen { display: flex; flex-direction: column; min-height: 100dvh; }
+.content { flex: 1; padding: var(--space-32); }

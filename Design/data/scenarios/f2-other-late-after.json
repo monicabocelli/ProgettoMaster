@@ -1,0 +1,19 @@
+{
+  "title": "F2 · 7 · Dopo l'avviso, il treno da Cadorna va in ritardo",
+  "start": "17:26",
+  "steps": [
+    {
+      "at": "17:27",
+      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Rovereto", "metroArrivalAtChange": "17:33", "connectionDeparture": "17:49", "otherRunsAsPlanned": true, "slowerWalkMinutes": 0 } }
+    },
+    {
+      "at": "17:30",
+      "note": "Il treno delle 18:00 da Cadorna non è più in orario: un solo aggiornamento.",
+      "set": { "connectionLive.metroStop": "Loreto", "connectionLive.otherRunsAsPlanned": false }
+    },
+    {
+      "at": "17:33",
+      "set": { "connectionLive.position": "got-off", "connectionLive.metroStop": "Porta Venezia" }
+    }
+  ]
+}

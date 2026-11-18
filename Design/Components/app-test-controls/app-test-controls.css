@@ -1,0 +1,31 @@
+/* Deliberately not in the product's style: a dashed panel below the phone frame (P0-R9). */
+:host {
+  display: block;
+  max-width: 480px;
+  margin: var(--space-48) auto;
+  padding: var(--space-24);
+  border: 2px dashed var(--content-system);
+  border-radius: var(--radius-11);
+  background: var(--color-bg);
+  font: var(--type-body-default);
+  color: var(--content-primary);
+}
+
+section { display: grid; gap: var(--space-16); }
+h2 { font: var(--type-title-card); }
+label { display: grid; gap: var(--space-8); }
+.row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-8); }
+
+select, input, button {
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--content-system);
+  border-radius: var(--radius-9);
+  background: var(--surface-default);
+  font: var(--type-body-default);
+  color: var(--content-primary);
+}
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.5; }
+
+.clock { font-weight: 600; }
+.log { margin: 0; padding-left: var(--space-32); color: var(--content-secondary); display: grid; gap: var(--space-4); }

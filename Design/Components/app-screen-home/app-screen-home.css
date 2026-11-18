@@ -1,0 +1,65 @@
+/* Screen/Home (Figma node 2:1260), values ÷ 2. */
+:host { display: block; background: var(--surface-default); }
+
+.home { display: flex; flex-direction: column; min-height: 100dvh; }
+
+/* Pattern/Home header: green ground 247 px high; the station selector sticks out at the bottom. */
+.header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 247px;
+  z-index: -1;
+  border-radius: 0 0 var(--radius-24) var(--radius-24);
+  background: var(--brand-primary);
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+  padding: 0 15px 0 14px;
+}
+.logo { display: block; width: 145.5px; height: auto; }
+.greeting {
+  margin-top: 20px;
+  font: var(--type-heading-greeting);
+  color: var(--content-inverse);
+  text-align: center;
+}
+.search { margin: 19px 17.5px 0; }
+.station { margin: 14px 13.5px 0; }
+
+.content { flex: 1; display: flex; flex-direction: column; }
+.banner { margin: 12px 14px 0; }
+
+.section { margin-top: 28px; padding-top: 2px; }
+.section--news { margin-top: 41.5px; padding-top: 3px; }
+.section--news .news { margin-top: 6px; padding-bottom: 24px; }
+.section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 20px;
+}
+.section__title { padding-left: 18px; font: var(--type-heading-section); color: var(--content-primary); }
+.purchases-empty { margin: 15px 23px 0; }
+
+/* Control/Text action */
+.text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--type-title-card);
+  color: var(--brand-primary);
+}
+.text-action .icon { width: 15.5px; height: 15.5px; }
+
+.error { padding: var(--space-32); }

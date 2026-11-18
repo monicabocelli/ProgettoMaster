@@ -1,0 +1,20 @@
+{
+  "title": "F2 · 5 · Il passante torna in tempo",
+  "start": "17:26",
+  "steps": [
+    {
+      "at": "17:27",
+      "note": "Il passante ha 10 minuti di ritardo.",
+      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Rovereto", "metroArrivalAtChange": "17:33", "connectionDeparture": "17:49", "otherRunsAsPlanned": true, "slowerWalkMinutes": 0 } }
+    },
+    {
+      "at": "17:30",
+      "note": "Il ritardo scende a 2 minuti: il passante si prende di nuovo.",
+      "set": { "connectionLive.metroStop": "Loreto", "connectionLive.connectionDeparture": "17:41" }
+    },
+    {
+      "at": "17:33",
+      "set": { "connectionLive.position": "got-off", "connectionLive.metroStop": "Porta Venezia" }
+    }
+  ]
+}

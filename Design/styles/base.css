@@ -102,12 +102,12 @@ body {
 h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 
-.app {
+/* App shell: the screen components fill it (Spec-P0) */
+.shell {
   max-width: 480px; /* prototipo mobile-first */
   margin: 0 auto;
-  padding: var(--space-32);
-  display: grid;
-  gap: var(--space-32);
+  background: var(--surface-default);
 }
+.shell > .muted { padding: var(--space-32); }
 
 .muted { color: var(--content-secondary); }

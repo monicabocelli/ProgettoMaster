@@ -1,0 +1,25 @@
+:host { display: block; }
+
+.info-banner {
+  display: flex;
+  align-items: center;
+  gap: 5.5px;
+  width: 100%;
+  min-height: 33px;
+  padding: var(--space-4) 9px var(--space-4) 8.5px;
+  border: 1px solid var(--content-information);
+  border-radius: var(--radius-33);
+  background: var(--surface-information);
+}
+/* Long labels are cut with an ellipsis, without breaking the 360 px layout (E5). */
+.label {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-body-default);
+  color: var(--content-information);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.info-icon { width: 14.5px; height: 14.5px; }
+.open { width: 14px; height: 14px; }

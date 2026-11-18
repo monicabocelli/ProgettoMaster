@@ -1,0 +1,15 @@
+:host { display: block; }
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 47px;
+  padding: 0 16.5px 0 53px;
+  color: var(--content-inverse);
+}
+.time { font: var(--type-system-time); margin-right: 0.5px; }
+.indicators { width: 60px; height: 14.5px; margin-right: auto; }
+.network { font: var(--type-system-network); }
+.signal { width: 12px; height: 12px; }
+.battery { width: 11px; height: 11px; }

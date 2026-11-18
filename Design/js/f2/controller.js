@@ -1,0 +1,13 @@
+// Joins the F2 logic to the store: whenever the connection data or the live state changes,
+// the connection is checked again; a new warning becomes a notification (P2.1, P2.4).
+import { subscribe, set, addNotification } from '../store.js';
+import { checkConnection } from './connection-check.js';
+
+subscribe(state => {
+  if (!state.connection) return; // E2: data/connection.json missing.
+  const { lastTold } = state.connectionCheck;
+  const result = checkConnection(state.connection, state.connectionLive, lastTold);
+  if (result.key === lastTold) return; // Nothing new for the trip: this also ends the loop after the writes below.
+  set('connectionCheck.lastTold', result.key);
+  if (result.notify) addNotification({ at: state.time, text: result.message, href: '#connection' });
+});

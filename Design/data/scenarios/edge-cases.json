@@ -1,0 +1,26 @@
+{
+  "title": "Casi limite · testi lunghi e lista vuota",
+  "start": "17:00",
+  "steps": [
+    {
+      "at": "17:01",
+      "note": "Nomi lunghi di stazione e di viaggio (E5).",
+      "set": {
+        "home.departureStation": "Milano Porta Garibaldi Passante Ferroviario",
+        "home.banner.label": "Novità APP: nuove notifiche per i viaggi che fai ogni giorno",
+        "journey.title": "Casa di via Giuseppe Garibaldi → Ufficio in zona Sesto San Giovanni",
+        "journey.legs.0.from": "Seregno Stazione Ferroviaria"
+      }
+    },
+    {
+      "at": "17:05",
+      "note": "Il viaggio non ha più tratte (E4).",
+      "set": { "journey.legs": [] }
+    },
+    {
+      "at": "17:06",
+      "note": "Nessuna anteprima negli acquisti rapidi (E4).",
+      "set": { "home.quickPurchases": [] }
+    }
+  ]
+}

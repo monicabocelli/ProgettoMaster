@@ -1,0 +1,30 @@
+/* Loaded first in every component's Shadow DOM (js/app-element.js). Tokens come from base.css on :root. */
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+/* Icons (Figma "02 / Assets"): SVGs are in the Brand tone; .icon--inverse makes them white. */
+.icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.icon--inverse { filter: brightness(0) invert(1); }
+
+/* Buttons that look like the design system's controls start from nothing. */
+.reset-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Visible focus everywhere (P0-R10). */
+:focus-visible { outline: 2px solid var(--content-information); outline-offset: 2px; }

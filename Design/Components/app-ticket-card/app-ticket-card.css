@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  position: relative;
+  width: 313px;
+  height: 106px;
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+  overflow: hidden;
+}
+
+.card { height: 100%; padding: 14.5px var(--space-28); }
+.title { font: var(--type-title-card); color: var(--content-primary); max-width: 180px; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: 30.5px;
+  font: var(--type-body-action);
+  color: var(--brand-primary);
+}
+.action .icon { width: 14px; height: 14px; }
+.image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 104px;
+  height: 106px;
+  border-radius: var(--radius-28);
+  object-fit: cover;
+}

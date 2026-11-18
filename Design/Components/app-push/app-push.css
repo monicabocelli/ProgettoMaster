@@ -1,0 +1,30 @@
+/* Inside the 360 px frame, at the top of the screen. */
+:host {
+  position: fixed;
+  top: var(--space-16);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(344px, calc(100% - 2 * var(--space-16)));
+  z-index: 10;
+}
+
+.push {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--space-12) var(--space-16);
+  padding: var(--space-24);
+  border-radius: var(--radius-24);
+  border-left: 4px solid var(--color-warning);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-departure);
+}
+.icon { width: 20px; height: 20px; }
+.text { font: var(--type-body-default); color: var(--content-primary); }
+.close { font: var(--type-title-card); color: var(--content-secondary); line-height: 1; padding: 0 var(--space-4); }
+.open {
+  grid-column: 2 / -1;
+  justify-self: end;
+  font: var(--type-body-action);
+  color: var(--content-information);
+}

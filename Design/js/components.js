@@ -1,0 +1,20 @@
+// Registers every component once, at start (P0-R1, P0-R3). A new component is added here.
+import '../Components/app-status-bar/app-status-bar.js';
+import '../Components/app-icon-button/app-icon-button.js';
+import '../Components/app-journey-search/app-journey-search.js';
+import '../Components/app-station-selector/app-station-selector.js';
+import '../Components/app-info-banner/app-info-banner.js';
+import '../Components/app-carousel/app-carousel.js';
+import '../Components/app-ticket-card/app-ticket-card.js';
+import '../Components/app-news-card/app-news-card.js';
+import '../Components/app-bottom-nav/app-bottom-nav.js';
+import '../Components/app-state-message/app-state-message.js';
+import '../Components/app-leg/app-leg.js';
+import '../Components/app-push/app-push.js';
+import '../Components/app-test-controls/app-test-controls.js';
+import '../Components/app-screen-home/app-screen-home.js';
+import '../Components/app-screen-journey/app-screen-journey.js';
+import '../Components/app-screen-unavailable/app-screen-unavailable.js';
+import '../Components/app-connection-check/app-connection-check.js';
+import '../Components/app-screen-connection/app-screen-connection.js';
+import '../Components/app-screen-connection-settings/app-screen-connection-settings.js';

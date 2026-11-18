@@ -1,0 +1,13 @@
+:host { display: block; }
+
+.message {
+  padding: var(--space-32);
+  border-radius: var(--radius-24);
+  background: var(--surface-default);
+  border: 1px solid var(--color-border);
+  font: var(--type-body-default);
+  color: var(--content-secondary);
+  text-align: center;
+}
+:host([kind="error"]) .message { color: var(--color-danger); border-color: var(--color-danger); text-align: left; }
+:host([kind="unavailable"]) .message { background: var(--surface-information); color: var(--content-information); border-color: var(--content-information); }

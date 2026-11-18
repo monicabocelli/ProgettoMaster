@@ -1,0 +1,44 @@
+{
+  "trip": {
+    "metroLine": "M1",
+    "changeStation": "Porta Venezia",
+    "connectionName": "passante",
+    "connectionTime": "17:39",
+    "otherName": "treno",
+    "otherStation": "Cadorna",
+    "otherTime": "18:00",
+    "walkMinutes": 4,
+    "delayRuleMinutes": 10
+  },
+  "labels": {
+    "screenTitle": "Verifica coincidenza",
+    "onMetro": "Sulla {line} · ora a {stop}",
+    "tripEnded": "Hai lasciato la metro: la verifica della coincidenza è conclusa.",
+    "idle": "Nessun viaggio in corso sulla metro. Avvia uno scenario F2 dai controlli di test.",
+    "until": "Puoi decidere fino a {until}",
+    "from": "da {station}",
+    "suggested": "Consigliato",
+    "settingsLink": "La mia coincidenza",
+    "states": {
+      "on-time": "In orario",
+      "delayed": "In ritardo di {delay} min",
+      "too-late": "In ritardo di {delay} min",
+      "lost": "Non fai in tempo",
+      "at-risk": "A rischio",
+      "unknown": "Orario non disponibile",
+      "not-as-planned": "Non in orario"
+    }
+  },
+  "messages": {
+    "lost": "Non riesci a prendere il {connection} delle {time} a {change}.",
+    "tooLate": "Il {connection} delle {time} ha {delay} minuti di ritardo.",
+    "atRisk": "Il {connection} delle {time} è a rischio: oggi arrivare al binario a {change} richiede più tempo del solito.",
+    "unknown": "Non so dirti se riesci a prendere il {connection} delle {time}: manca l'orario aggiornato.",
+    "suggest": "Il {otherName} delle {otherTime} da {other} è in orario: resta sulla metro fino a {other}. Puoi deciderlo fino a {until}.",
+    "otherKnown": "Il {otherName} delle {otherTime} da {other} è in orario. Puoi decidere fino a {until}.",
+    "otherNotPlanned": "Anche il {otherName} delle {otherTime} da {other} non è in orario.",
+    "otherUnknown": "Non è noto se il {otherName} delle {otherTime} da {other} è in orario.",
+    "inTimeAgain": "Il {connection} è di nuovo in tempo: puoi scendere a {change} come sempre.",
+    "update": "Aggiornamento: "
+  }
+}

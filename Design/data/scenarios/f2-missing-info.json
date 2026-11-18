@@ -1,0 +1,20 @@
+{
+  "title": "F2 · 8 · Manca l'orario aggiornato del passante",
+  "start": "17:27",
+  "steps": [
+    {
+      "at": "17:28",
+      "note": "L'orario del passante non è disponibile; il treno da Cadorna risulta in orario.",
+      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Pasteur", "metroArrivalAtChange": "17:33", "connectionDeparture": null, "otherRunsAsPlanned": true, "slowerWalkMinutes": 0 } }
+    },
+    {
+      "at": "17:31",
+      "note": "L'orario torna disponibile: il passante è in orario.",
+      "set": { "connectionLive.metroStop": "Lima", "connectionLive.connectionDeparture": "17:39" }
+    },
+    {
+      "at": "17:33",
+      "set": { "connectionLive.position": "got-off", "connectionLive.metroStop": "Porta Venezia" }
+    }
+  ]
+}
