@@ -1,1 +1,2 @@
 This project is an experimentation of a design process assisted by AI from a brief to a prototype.
+The aim is design a feature that improves one specific moment of the daily commute within an existing transport service.
