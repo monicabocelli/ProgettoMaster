@@ -1,0 +1,11 @@
+{
+  "title": "F4 · 1 · Garibaldi, treno per Monza, bus da Sesto",
+  "start": "17:59",
+  "steps": [
+    { "at": "18:00", "note": "A Garibaldi, i treni per Lissone circolano.", "set": { "disruptionLive": { "where": "station", "stop": "Milano Porta Garibaldi", "disrupted": false } } },
+    { "at": "18:02", "note": "Guasto sulla linea: arrivano gli altri modi per tornare da Garibaldi.", "set": { "disruptionLive.disrupted": true } },
+    { "at": "18:05", "note": "Sale su un treno per Monza \"senza sapere bene cosa fare\": arriva l'ultima fermata utile per il bus.", "set": { "disruptionLive.where": "on-train" } },
+    { "at": "18:09", "note": "Il treno lascia Greco Pirelli: nulla cambia, nessun nuovo avviso.", "set": { "disruptionLive.stop": "Milano Greco Pirelli" } },
+    { "at": "18:14", "note": "Scende a Sesto San Giovanni e va al bus Z221: per questo viaggio non c'è altro da dire.", "set": { "disruptionLive.where": "on-way-home", "disruptionLive.stop": "Sesto San Giovanni" } }
+  ]
+}

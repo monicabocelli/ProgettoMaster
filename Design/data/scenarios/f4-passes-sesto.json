@@ -1,0 +1,9 @@
+{
+  "title": "F4 · 4 · Resta sul treno oltre Sesto",
+  "start": "18:03",
+  "steps": [
+    { "at": "18:04", "note": "Sul treno per Monza durante il guasto: scendi a Sesto per il bus.", "set": { "disruptionLive": { "where": "on-train", "stop": "Milano Porta Garibaldi", "disrupted": true } } },
+    { "at": "18:14", "note": "Non scende: il treno lascia Sesto San Giovanni. Da Monza nessun bus noto porta vicino a casa.", "set": { "disruptionLive.stop": "Sesto San Giovanni" } },
+    { "at": "18:25", "set": { "disruptionLive.where": "arrived" } }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "F29 · 3 · Dopo Porta Venezia il 17:39 si ferma a Bovisa",
+  "start": "17:38",
+  "steps": [
+    { "at": "17:39", "note": "Sul passante delle 17:39, già oltre Porta Venezia: l'alternativa non è più possibile.", "set": { "tripLive": { "tripId": "ufficio-casa", "travelDay": true, "where": "on-train", "passedLastPoint": true, "usualTrain": { "delay": 0 }, "backup": { "runs": true }, "sourcesAgree": true, "stateKnown": true } } },
+    { "at": "17:50", "note": "Il capotreno annuncia che il treno si ferma a Bovisa.", "set": { "tripLive.usualTrain": { "stoppedShortAt": "Bovisa" }, "tripLive.nextWayOn": { "name": "passante", "time": "18:09", "from": "Bovisa" } } },
+    { "at": "18:45", "set": { "tripLive.where": "arrived" } }
+  ]
+}

@@ -2,7 +2,7 @@
 // pick a scenario, play or pause it, jump to the next step, set the simulated time and speed, reset.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
-import { initStore, set, addNotification } from '../../js/store.js';
+import { initStore, set, setMany, addNotification } from '../../js/store.js';
 import { createPlayer } from '../../js/scenario-player.js';
 
 const SPEEDS = [1, 10, 60, 300];
@@ -61,15 +61,14 @@ class AppTestControls extends AppElement {
     if (scenario) this.player.load(scenario);
   }
 
-  // A step changes the store and may send a notification (P0-R8). A wrong path is reported, the rest still runs.
+  // A step changes the store all at once and may send a notification (P0-R8).
+  // A wrong path is reported and the step is skipped; the scenario goes on.
   apply(step) {
-    for (const [path, value] of Object.entries(step.set ?? {})) {
-      try {
-        set(path, value);
-      } catch (error) {
-        console.error(error);
-        this.log(`${step.at} · errore: ${error.message}`);
-      }
+    try {
+      setMany(step.set ?? {});
+    } catch (error) {
+      console.error(error);
+      this.log(`${step.at} · errore: ${error.message}`);
     }
     if (step.notify) addNotification({ at: step.at, ...step.notify });
     if (step.note) this.log(`${step.at} · ${step.note}`);

@@ -1,0 +1,17 @@
+:host { display: block; }
+
+.card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-24);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+  color: var(--content-primary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.line { font: var(--type-title-card); color: var(--brand-primary); text-transform: capitalize; }
+.from, .ends { font: var(--type-body-default); color: var(--content-secondary); }
+.departure { font: var(--type-body-default); font-weight: 600; }
+.note { font: var(--type-body-default); font-weight: 600; color: var(--color-warning); }

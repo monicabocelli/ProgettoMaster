@@ -1,0 +1,9 @@
+{
+  "title": "F29 · 9 · Guasto su una linea che non è nel viaggio",
+  "start": "17:20",
+  "steps": [
+    { "at": "17:21", "set": { "tripLive": { "tripId": "ufficio-casa", "travelDay": true, "where": "on-metro", "passedLastPoint": false, "usualTrain": { "delay": 0 }, "backup": { "runs": true }, "sourcesAgree": true, "stateKnown": true } } },
+    { "at": "17:24", "note": "La M2 è interrotta: non è nel viaggio né nell'alternativa, nessun avviso.", "set": { "tripLive.offTripProblem": "M2 interrotta tra Cadorna e Garibaldi" } },
+    { "at": "17:33", "set": { "tripLive.passedLastPoint": true, "tripLive.where": "on-train" } }
+  ]
+}

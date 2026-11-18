@@ -2,6 +2,7 @@
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
+import { checkTripInUse } from '../../js/f29/controller.js';
 
 class AppScreenHome extends AppElement {
   static tag = 'app-screen-home';
@@ -20,6 +21,7 @@ class AppScreenHome extends AppElement {
       </header>
 
       <div class="content">
+        <app-today-trip class="today" hidden></app-today-trip>
         <app-info-banner class="banner"></app-info-banner>
 
         <section class="section" aria-labelledby="home-purchases">
@@ -53,7 +55,9 @@ class AppScreenHome extends AppElement {
     this.unsubscribe?.();
   }
 
-  render({ home, errors }) {
+  render(state) {
+    const { home, errors } = state;
+    this.renderTodayTrip(state);
     this.$('.home').hidden = !home;
     this.$('.error').hidden = Boolean(home);
     if (!home) {
@@ -73,6 +77,24 @@ class AppScreenHome extends AppElement {
     this.$('.purchases-empty').text = 'Nessun acquisto rapido disponibile';
     this.$('.purchases').replaceChildren(...purchases.map(item => this.card('app-ticket-card', item)));
     this.$('.news').replaceChildren(...home.news.map(item => this.card('app-news-card', item)));
+  }
+
+  // F29 · P29.4: today's trip while it is in use; an invite when no trip is set (7.1); nothing otherwise.
+  renderTodayTrip(state) {
+    const today = this.$('.today');
+    if (!state.usualTrips || !state.usualTripTexts) {
+      today.hidden = true;
+      return;
+    }
+    const { labels } = state.usualTripTexts;
+    if (state.usualTrips.trips.length === 0) {
+      today.hidden = false;
+      today.data = { invite: true, labels };
+      return;
+    }
+    const { card } = checkTripInUse(state);
+    today.hidden = !card;
+    if (card) today.data = { card, labels };
   }
 
   card(tag, item) {

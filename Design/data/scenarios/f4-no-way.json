@@ -1,0 +1,8 @@
+{
+  "title": "F4 · 3 · Nessun altro modo per tornare",
+  "start": "18:03",
+  "steps": [
+    { "at": "18:04", "note": "Nessun bus o treno dai posti davanti porta vicino a casa.", "set": { "otherWays.waysHome": {}, "disruptionLive": { "where": "on-train", "stop": "Milano Porta Garibaldi", "disrupted": true } } },
+    { "at": "18:30", "set": { "disruptionLive.where": "arrived" } }
+  ]
+}

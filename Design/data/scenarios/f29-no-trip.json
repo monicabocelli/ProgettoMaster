@@ -1,0 +1,7 @@
+{
+  "title": "F29 · 11 · Nessun viaggio impostato",
+  "start": "17:20",
+  "steps": [
+    { "at": "17:21", "note": "Nessun viaggio salvato: la Home invita a impostarlo e non arriva nessun avviso.", "set": { "usualTrips.trips": [], "tripLive": { "tripId": "ufficio-casa", "travelDay": true, "where": "on-metro", "passedLastPoint": false, "usualTrain": { "cancelled": true }, "backup": { "runs": true }, "sourcesAgree": true, "stateKnown": true } } }
+  ]
+}

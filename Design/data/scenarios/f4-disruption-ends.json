@@ -1,0 +1,9 @@
+{
+  "title": "F4 · 8 · Il guasto finisce (nessun avviso: P4.4 non scelta)",
+  "start": "18:01",
+  "steps": [
+    { "at": "18:02", "note": "Guasto: gli altri modi per tornare da Garibaldi.", "set": { "disruptionLive": { "where": "station", "stop": "Milano Porta Garibaldi", "disrupted": true } } },
+    { "at": "18:10", "note": "Il guasto è risolto: la schermata torna normale, ma non arriva un avviso (P4.4 segnata ❌).", "set": { "disruptionLive.disrupted": false } },
+    { "at": "18:40", "set": { "disruptionLive.where": "arrived" } }
+  ]
+}

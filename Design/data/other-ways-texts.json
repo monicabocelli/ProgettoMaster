@@ -1,0 +1,38 @@
+{
+  "labels": {
+    "screenTitle": "Altri modi per tornare",
+    "idle": "Nessun viaggio in corso. Avvia uno scenario F4 dai controlli di test.",
+    "noDisruption": "I treni per {home} circolano regolarmente: nessuna alternativa da cercare.",
+    "ended": "Sei sulla strada di casa: per questo viaggio non c'è altro da dirti.",
+    "disrupted": "Treni per {home} fermi per un guasto",
+    "atStation": "Sei a {stop}",
+    "onTrain": "Sul treno, dopo {stop}",
+    "getOffTitle": "Scendi a {stop}",
+    "getOffBody": "Da lì il {mode} {line} per {home} parte alle {time}.",
+    "getOffLast": "È l'ultima fermata da cui c'è un bus vicino a casa.",
+    "waysFrom": "Da {stop}",
+    "noWay": "Nessun altro modo per tornare con i mezzi pubblici.",
+    "departure": "Parte alle {time}",
+    "arrival": "Arrivo alle {time}",
+    "timeUnknown": "Orario non noto",
+    "uncertain": "Orario incerto",
+    "endsNear": "Ferma a {place}",
+    "stops": "Fermate",
+    "frequency": "Frequenza",
+    "ticket": "Biglietto",
+    "buyTicket": "Acquista il biglietto",
+    "back": "Torna agli altri modi",
+    "linkFromJourney": "Altri modi per tornare"
+  },
+  "messages": {
+    "disrupted": "Treni per {home} fermi per un guasto.",
+    "fromHere": "Da qui puoi tornare con il {mode} {line} che parte da {from} alle {time} e ferma vicino a casa.",
+    "fromHereTimeUnknown": "Da qui puoi tornare con il {mode} {line} da {from}: esiste, ma il suo orario non è noto.",
+    "getOff": "Scendi a {stop}: da lì il {mode} {line} per {home} parte alle {time}. È l'ultima fermata da cui c'è un bus vicino a casa.",
+    "getOffTimeUnknown": "Scendi a {stop}: da lì c'è il {mode} {line} per {home}, ma il suo orario non è noto. È l'ultima fermata da cui c'è un bus vicino a casa.",
+    "uncertain": "Non è sicuro che il {mode} delle {time} da {from} sia in orario.",
+    "passed": "Hai superato {passed}.",
+    "noWay": "Da qui non c'è un altro modo per tornare a {home} con i mezzi pubblici.",
+    "update": "Aggiornamento: "
+  }
+}

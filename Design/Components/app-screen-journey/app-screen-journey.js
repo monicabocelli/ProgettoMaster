@@ -19,6 +19,10 @@ class AppScreenJourney extends AppElement {
           Verifica coincidenza
           <img class="icon" src="Assets/icons/chevron-right.svg" alt="">
         </a>
+        <a class="connection-link" href="#other-ways">
+          Altri modi per tornare
+          <img class="icon" src="Assets/icons/chevron-right.svg" alt="">
+        </a>
       </div>
       <app-bottom-nav current="journey"></app-bottom-nav>
     </div>`;

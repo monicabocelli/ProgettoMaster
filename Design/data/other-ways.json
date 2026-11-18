@@ -1,0 +1,64 @@
+{
+  "trip": {
+    "name": "Garibaldi → Lissone",
+    "home": "Lissone",
+    "line": "Milano Porta Garibaldi – Monza – Lissone",
+    "stops": ["Milano Porta Garibaldi", "Milano Greco Pirelli", "Sesto San Giovanni", "Monza"]
+  },
+  "waysHome": {
+    "Milano Porta Garibaldi": [
+      {
+        "id": "m5-z222-1812",
+        "mode": "percorso metro + bus",
+        "line": "M5 + Z222",
+        "from": "Milano Porta Garibaldi",
+        "departure": "18:12",
+        "arrival": "19:20",
+        "endsNear": "Lissone, via Bottego",
+        "isBus": false,
+        "uncertain": false,
+        "info": {
+          "stops": ["Garibaldi FS", "Bignami (cambio sul bus Z222)", "Cinisello Balsamo", "Muggiò", "Lissone, via Bottego"],
+          "frequency": "Metro ogni 4 minuti, bus ogni 30 minuti",
+          "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+        }
+      }
+    ],
+    "Milano Greco Pirelli": [],
+    "Sesto San Giovanni": [
+      {
+        "id": "z221-1825",
+        "mode": "bus",
+        "line": "Z221",
+        "from": "Sesto San Giovanni FS",
+        "departure": "18:25",
+        "arrival": "19:05",
+        "endsNear": "Lissone, piazza Libertà",
+        "isBus": true,
+        "uncertain": false,
+        "info": {
+          "stops": ["Sesto San Giovanni FS", "Sesto Rondò", "Monza San Fruttuoso", "Muggiò", "Lissone, piazza Libertà"],
+          "frequency": "Ogni 30 minuti",
+          "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+        }
+      },
+      {
+        "id": "z221-1855",
+        "mode": "bus",
+        "line": "Z221",
+        "from": "Sesto San Giovanni FS",
+        "departure": "18:55",
+        "arrival": "19:35",
+        "endsNear": "Lissone, piazza Libertà",
+        "isBus": true,
+        "uncertain": false,
+        "info": {
+          "stops": ["Sesto San Giovanni FS", "Sesto Rondò", "Monza San Fruttuoso", "Muggiò", "Lissone, piazza Libertà"],
+          "frequency": "Ogni 30 minuti",
+          "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+        }
+      }
+    ],
+    "Monza": []
+  }
+}

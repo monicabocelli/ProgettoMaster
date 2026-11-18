@@ -11,14 +11,22 @@ export const getState = () => state;
 
 // Changes one value by its path, e.g. set('journey.legs.0.delayMinutes', 9). Unknown paths are refused.
 export function set(path, value) {
+  setMany({ [path]: value });
+}
+
+// Changes several values at once, with one notice to the listeners: a scenario step is one moment,
+// so nobody sees it half applied. If any path is unknown, nothing changes.
+export function setMany(changes) {
   const next = structuredClone(state);
-  const keys = path.split('.');
-  let node = next;
-  for (const key of keys.slice(0, -1)) {
-    if (node[key] === undefined || node[key] === null) throw new Error(`Percorso sconosciuto nello store: ${path}`);
-    node = node[key];
+  for (const [path, value] of Object.entries(changes)) {
+    const keys = path.split('.');
+    let node = next;
+    for (const key of keys.slice(0, -1)) {
+      if (node[key] === undefined || node[key] === null) throw new Error(`Percorso sconosciuto nello store: ${path}`);
+      node = node[key];
+    }
+    node[keys.at(-1)] = value;
   }
-  node[keys.at(-1)] = value;
   state = next;
   emit();
 }

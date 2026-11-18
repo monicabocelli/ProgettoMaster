@@ -1,0 +1,9 @@
+{
+  "title": "F4 · 2 · Nessun guasto",
+  "start": "17:59",
+  "steps": [
+    { "at": "18:00", "note": "A Garibaldi, i treni per Lissone circolano: nessun avviso.", "set": { "disruptionLive": { "where": "station", "stop": "Milano Porta Garibaldi", "disrupted": false } } },
+    { "at": "18:05", "note": "Sul treno per Lissone, tutto regolare.", "set": { "disruptionLive.where": "on-train" } },
+    { "at": "18:40", "set": { "disruptionLive.where": "arrived" } }
+  ]
+}

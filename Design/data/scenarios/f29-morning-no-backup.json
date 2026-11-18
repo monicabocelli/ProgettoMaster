@@ -1,0 +1,9 @@
+{
+  "title": "F29 · 10 · Mattina: 06:48 soppresso, nessuna alternativa impostata",
+  "start": "06:15",
+  "steps": [
+    { "at": "06:16", "note": "A casa, esce alle 06:35. Tutto in orario.", "set": { "tripLive": { "tripId": "casa-ufficio", "travelDay": true, "where": "home", "passedLastPoint": false, "usualTrain": { "delay": 0 }, "backup": { "runs": null }, "sourcesAgree": true, "stateKnown": true } } },
+    { "at": "06:24", "note": "Il 06:48 è soppresso: senza alternativa, arriva il prossimo passante.", "set": { "tripLive.usualTrain": { "cancelled": true }, "tripLive.nextWayOn": { "name": "passante", "time": "07:03", "from": "Garbagnate Milanese" } } },
+    { "at": "07:45", "set": { "tripLive.where": "arrived" } }
+  ]
+}

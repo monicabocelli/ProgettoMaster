@@ -4,6 +4,8 @@ import { loadData } from './data-loader.js';
 import { el } from './dom.js';
 import { initStore } from './store.js';
 import './f2/controller.js';
+import './f29/controller.js';
+import './f4/controller.js';
 
 const app = document.getElementById('app');
 const push = document.querySelector('app-push');
@@ -15,20 +17,24 @@ const ROUTES = {
   journey: 'app-screen-journey',
   connection: 'app-screen-connection',
   'connection-settings': 'app-screen-connection-settings',
+  'my-trips': 'app-screen-my-trips',
+  'other-ways': 'app-screen-other-ways',
   buy: 'app-screen-unavailable',
   tickets: 'app-screen-unavailable'
 };
 
 // Events from parts the prototype does not simulate: a short message instead (E10).
 const NOT_SIMULATED = [
-  'profile-open', 'notifications-open', 'journey-search', 'station-select',
+  'notifications-open', 'journey-search', 'station-select',
   'banner-open', 'purchase-select', 'news-more'
 ];
 
 function route() {
   const [name, id] = location.hash.slice(1).split('/');
   const current = name in ROUTES ? name : 'home';
-  const screen = el(ROUTES[current]);
+  // Details: #my-trips/<id> is one usual trip (F29); #other-ways/<id> is one other way home (F4).
+  const DETAILS = { 'my-trips': 'app-screen-my-trip', 'other-ways': 'app-screen-way' };
+  const screen = el(id && DETAILS[current] ? DETAILS[current] : ROUTES[current]);
   screen.setAttribute('current', current);
   if (id) screen.setAttribute('item-id', id);
   app.replaceChildren(screen);
@@ -76,6 +82,7 @@ async function start() {
   initStore(initial);
   NOT_SIMULATED.forEach(name =>
     app.addEventListener(name, () => push.show({ text: 'Non disponibile in questo prototipo.' })));
+  app.addEventListener('profile-open', () => { location.hash = '#my-trips'; }); // Profilo → I miei viaggi (F29)
   window.addEventListener('hashchange', route);
   route();
 

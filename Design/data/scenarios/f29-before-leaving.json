@@ -1,0 +1,9 @@
+{
+  "title": "F29 · 5 · Soppresso prima di uscire dall'ufficio",
+  "start": "16:35",
+  "steps": [
+    { "at": "16:36", "note": "In ufficio, esce alle 17:00. Il 17:39 è già soppresso, ma la finestra di avviso inizia alle 16:45.", "set": { "tripLive": { "tripId": "ufficio-casa", "travelDay": true, "where": "office", "passedLastPoint": false, "usualTrain": { "cancelled": true }, "backup": { "runs": true }, "sourcesAgree": true, "stateKnown": true } } },
+    { "at": "16:45", "note": "Inizia la finestra di avviso: arriva l'avviso con l'alternativa." },
+    { "at": "17:01", "set": { "tripLive.where": "on-metro" } }
+  ]
+}

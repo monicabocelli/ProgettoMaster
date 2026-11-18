@@ -1,0 +1,9 @@
+{
+  "title": "F29 · 7 · Dopo l'avviso, anche l'alternativa va in ritardo",
+  "start": "17:20",
+  "steps": [
+    { "at": "17:21", "note": "Il 17:39 ha 10 minuti di ritardo: avviso con l'alternativa.", "set": { "tripLive": { "tripId": "ufficio-casa", "travelDay": true, "where": "on-metro", "passedLastPoint": false, "usualTrain": { "delay": 10 }, "backup": { "runs": true }, "sourcesAgree": true, "stateKnown": true } } },
+    { "at": "17:26", "note": "Anche il treno delle 18:00 da Cadorna va in ritardo: un aggiornamento con il prossimo passante.", "set": { "tripLive.backup": { "runs": false }, "tripLive.nextWayOn": { "name": "passante", "time": "17:54", "from": "Porta Venezia" } } },
+    { "at": "17:33", "set": { "tripLive.passedLastPoint": true, "tripLive.where": "on-train" } }
+  ]
+}

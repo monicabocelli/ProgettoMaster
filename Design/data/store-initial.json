@@ -2,12 +2,20 @@
   "sources": {
     "home": "home",
     "journey": "journey",
-    "connection": "connection"
+    "connection": "connection",
+    "usualTrips": "usual-trips",
+    "usualTripTexts": "usual-trip-texts",
+    "otherWays": "other-ways",
+    "otherWaysTexts": "other-ways-texts"
   },
   "state": {
     "time": null,
     "notifications": [],
     "connectionLive": { "position": "idle" },
-    "connectionCheck": { "lastTold": null }
+    "connectionCheck": { "lastTold": null },
+    "tripLive": { "where": "idle" },
+    "usualTripCheck": { "lastTold": null },
+    "disruptionLive": { "where": "idle" },
+    "disruptionCheck": { "lastTold": null }
   }
 }

@@ -1,0 +1,19 @@
+:host { display: block; }
+
+.box {
+  display: flex;
+  gap: var(--space-16);
+  align-items: flex-start;
+  padding: var(--space-24);
+  border-radius: var(--radius-28);
+  background: var(--brand-primary);
+  color: var(--content-inverse);
+  text-decoration: none;
+  box-shadow: var(--elevation-departure);
+}
+.icon { width: 22px; height: 22px; }
+.copy { display: grid; gap: var(--space-4); }
+.title { font: var(--type-heading-section); }
+.body { font: var(--type-body-action); }
+.last { font: var(--type-body-default); }
+.box:focus-visible { outline-color: var(--content-primary); }

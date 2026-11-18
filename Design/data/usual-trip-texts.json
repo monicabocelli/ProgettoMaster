@@ -1,0 +1,55 @@
+{
+  "labels": {
+    "listTitle": "I miei viaggi",
+    "listEmpty": "Non hai ancora impostato un viaggio.",
+    "todayTitle": "Il mio viaggio di oggi",
+    "setTripInvite": "Imposta il tuo viaggio: ti avviso solo quando qualcosa lo tocca.",
+    "usual": "Strada di sempre",
+    "backup": "Alternativa",
+    "takeNow": "Ora conviene",
+    "noBackup": "Nessuna alternativa impostata",
+    "legs": "Tratte",
+    "daysAndHours": "Giorni e orari",
+    "leaves": "Esci da {place} alle {time}",
+    "usualTrain": "Treno abituale",
+    "backupTitle": "L'alternativa che conosco",
+    "lastPoint": "Puoi sceglierla fino a {lastPoint}",
+    "rule": "La prendo se il {train} ha almeno {minutes} minuti di ritardo",
+    "onlyMyTrip": "Ti avviso solo per questo viaggio e per la sua alternativa. Nei giorni in cui non viaggi resto in silenzio.",
+    "edit": "Modifica",
+    "save": "Salva",
+    "weekdays": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"],
+    "train": "{name} {time} da {from}",
+    "states": {
+      "on-time": "In orario",
+      "delayed": "In ritardo di {delay} min",
+      "late": "In ritardo di {delay} min",
+      "cancelled": "Soppresso",
+      "stopped-short": "Si ferma a {stoppedAt}",
+      "connection-lost": "Non fai in tempo",
+      "unknown": "Stato non ancora noto",
+      "uncertain": "Stato incerto",
+      "not-as-planned": "Non in orario",
+      "passed": "Non più possibile"
+    },
+    "take": {
+      "usual": "La tua strada di sempre",
+      "next": "Il {nextName} delle {nextTime} da {nextFrom}"
+    }
+  },
+  "messages": {
+    "late": "Il {train} delle {time} da {from} è in ritardo di {delay} minuti.",
+    "cancelled": "Il {train} delle {time} è soppresso.",
+    "stoppedShort": "Il {train} delle {time} si ferma a {stoppedAt}: non ti porta a casa.",
+    "connectionLost": "Non fai più in tempo per il {train} delle {time}.",
+    "takeBackup": "{backupAction}: puoi deciderlo fino a {lastPoint}.",
+    "backupNotRunning": "Anche il {backupTrain} delle {backupTime} da {backupFrom} non è in orario.",
+    "nextWayOn": "Il prossimo per {destination} è il {nextName} delle {nextTime} da {nextFrom}.",
+    "unknown": "Lo stato del {train} delle {time} non è ancora noto: te lo dico appena lo so.",
+    "uncertain": "Le informazioni sul {train} delle {time} non concordano: potrebbe essere in ritardo.",
+    "backupOnTime": "Il {backupTrain} delle {backupTime} da {backupFrom} risulta in orario.",
+    "backToNormalLastPoint": "il {train} delle {time} ora è in orario. Puoi scendere a {lastPoint} come sempre.",
+    "backToNormal": "il {train} delle {time} ora è in orario. Puoi fare il viaggio di sempre.",
+    "update": "Aggiornamento: "
+  }
+}
