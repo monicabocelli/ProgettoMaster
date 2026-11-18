@@ -41,7 +41,7 @@ Terms used below:
 - **Actor:** System.
 - **Action:** The rider's metro home leaves the first station of the trip before Porta Venezia.
 - **Response:** The product starts checking whether the connection holds. The rider is told nothing yet.
-- **Conditions:** The trip is the rider's usual trip, set as in [Spec-F29-SettingMyUsualTrip.md](Spec-F29-SettingMyUsualTrip.md) (F29-R8). It applies only on the evening trip home.
+- **Conditions:** The trip is the rider's usual trip, set as in [Spec-F29-SettingMyUsualTrip.md](Spec-F29-SettingMyUsualTrip.md) (F29-R9). It applies only on the evening trip home.
 - **State change:** The trip is *followed*. Lasts until the decision point is passed (F2-R9).
 - **Source:** "Non viene monitorato il percorso" ([C4 · FoundOutOnThePlatformTooLate](../Insights/Interview-C4/Interview-C4-FoundOutOnThePlatformTooLate-High.md)); #25.
 
@@ -117,6 +117,15 @@ Terms used below:
 - **State change:** The trip is *closed* for F2. Lasts for the trip.
 - **Source:** [C4 · KnowsTheAlternativesNeedsThemEarlier](../Insights/Interview-C4/Interview-C4-KnowsTheAlternativesNeedsThemEarlier-High.md): "After that point an alternative offered by a tool would have had nothing to propose".
 
+### F2-R10 · One voice with F4
+
+- **Actor:** System.
+- **Action:** A delay, cancellation or missed connection of the passante at Porta Venezia comes while the trip is followed, before the decision point.
+- **Response:** F2 speaks (F2-R2 to F2-R8); F4 sends nothing about the same train ([Spec-F4-OtherWayHomeDuringADisruption.md](Spec-F4-OtherWayHomeDuringADisruption.md), F4-R11). After the decision point (F2-R9), any disruption left is F4's.
+- **Conditions:** Only for the passante at Porta Venezia. A disruption elsewhere on the trip (e.g. a fault further along the line) is F4's at any time.
+- **State change:** No change.
+- **Source:** Your request (F2, F4 and F29 are complementary).
+
 ## Edge cases
 
 | # | Case (R6.3) | Response | State change | Mark |
@@ -124,11 +133,11 @@ Terms used below:
 | E1 | The passante's time is missing, late or disagrees with the board at Porta Venezia ([C4 · StationBoardBeatsTheApp](../Insights/Interview-C4/Interview-C4-StationBoardBeatsTheApp-High.md); [C1 · AppAndStationBoardDisagree](../Insights/Interview-C1/Interview-C1-AppAndStationBoardDisagree-High.md)) | The product tells the rider it cannot say whether the connection holds, before the decision point, and gives no move **[untraced]** | The trip is *unknown*; it goes back to *followed* when the time arrives | [fixable] |
 | E2 | The rider's position is unknown (e.g. no signal on the metro) | The product checks with the passante's time alone (F2-R2), from the metro's scheduled time to Porta Venezia **[untraced]** | No change | [note] |
 | E3 | The decision point has already passed when the connection stops holding | No warning and no move (F2-R9) | *closed* | [note] — what follows (Bovisa, the next train) is F3, outside family N |
-| E4 | No alternative: the train from Cadorna is cancelled, suppressed or would leave before the rider reaches Cadorna | The warning is sent without a move: "the 17:39 cannot be caught", and nothing is suggested | *at risk*, no move | [fixable] — the research does not say what C4 would do then |
+| E4 | No alternative: the train from Cadorna is cancelled, suppressed or would leave before the rider reaches Cadorna | The warning is sent without the Cadorna move, and carries F4's list of trips instead ([Spec-F4](Spec-F4-OtherWayHomeDuringADisruption.md), F4-R5, F4-R11) | *at risk*, list given | [note] |
 | E5 | The delay shrinks after the warning and the connection holds again ("il treno era in ritardo e quindi non l'ho perso", C2) | The product tells the rider the 17:39 can be caught again and withdraws the move | Back to *followed* | [fixable] |
 | E6 | The delay grows, or the passante is announced suppressed, after the move was suggested | No new message: the move already stands | No change | [note] — the cut concept 30 ("a train this late usually stops at Bovisa") must not come back through this case |
 | E7 | The rider ignores the move and gets off at Porta Venezia | Nothing: F2-R9 applies | *closed* | [note] |
-| E8 | The rider is on the metro but not going home (another day, another hour) | Nothing is sent: the trip does not match the usual trip's days and hours (F29-R8) | No change | [note] |
+| E8 | The rider is on the metro but not going home (another day, another hour) | Nothing is sent: the trip does not match the usual trip's days and hours (F29-R9) | No change | [note] |
 
 ## Error cases
 
@@ -151,7 +160,7 @@ The ways the product can break this specification (R6.5).
 | *not followed* | — | F2-R1 → *followed* |
 | *followed* | F2-R1, E1 (time back), E5 | F2-R2 / F2-R3 → *at risk*; F2-R6 / F2-R7 / F2-R8 → *move suggested*; E1 → *unknown*; F2-R9 → *closed* |
 | *unknown* | E1 | Time arrives → *followed*; F2-R9 → *closed* |
-| *at risk* | F2-R2, F2-R3 | F2-R5 → *move suggested*; E4 → stays *at risk* with no move; E5 → *followed*; F2-R9 → *closed* |
+| *at risk* | F2-R2, F2-R3 | F2-R5 → *move suggested*; E4 → stays *at risk*, with F4's list instead of the move; E5 → *followed*; F2-R9 → *closed* |
 | *move suggested* (Cadorna; tight; crowding; way to the platform) | F2-R5 to F2-R8 | E5 → *followed*; F2-R9 → *closed* |
 | *closed* | F2-R9, E3, E7 | Next trip |
 
@@ -163,7 +172,7 @@ The ways the product can break this specification (R6.5).
 4. **[untraced] The metro's remaining time** to Porta Venezia from each station (F2-R3, E2).
 5. **[untraced] The margin for "only by running"** (F2-R6), and whether concept 5 is wanted at all: "a calmer journey" has no quote and scores valuable 2.
 6. **[untraced] The crowding level** that puts boarding at risk (F2-R7). Concept 6 borrows this trigger from Bovisa (#24) and Rho Fiera, not from Porta Venezia.
-7. **[untraced] The Cadorna train is running** (F2-R5) and what happens when it is not (E4).
+7. **[untraced] The Cadorna train is running** (F2-R5); when it is not, F4's list takes its place (E4).
 8. **[untraced] What the rider is told when the data is missing** (E1).
 9. **[untraced] The move itself.** The story asks to *know*, not to be told what to do ([ConceptDocument.md](../ConceptDocument.md), "The concept"); F2-R5 to F2-R8 rest on the brief.
 10. **One participant.** The story, #25 and the quote are C4 alone; whether the rules hold for other riders is not known (R3.2).
