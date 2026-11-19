@@ -1,5 +1,6 @@
-// One other way home (F4 · P4.1): mode and line, where it starts, departure, where it ends near home.
-// Data: { way, labels }. The card opens the way's detail (P4.5).
+// One trip of the F4 list (F4-R5): mode and line, where it starts, departure, arrival and duration, where it ends.
+// The usual trip is marked, with its state (waiting for the line, not available today). Data: { way, labels }.
+// The card opens the trip's detail.
 import { AppElement } from '../../js/app-element.js';
 import { fill } from '../../js/f2/connection-check.js';
 
@@ -7,19 +8,30 @@ class AppWayCard extends AppElement {
   static tag = 'app-way-card';
   static template = `
     <a class="card">
+      <span class="tag" hidden></span>
       <span class="line"></span>
       <span class="from"></span>
       <span class="departure"></span>
+      <span class="duration"></span>
       <span class="ends"></span>
       <span class="note" hidden></span>
     </a>`;
 
   set data({ way, labels }) {
     this.$('.card').href = `#other-ways/${way.id}`;
+    this.$('.tag').hidden = !way.usual;
+    this.$('.tag').textContent = labels.usualTag;
     this.$('.line').textContent = `${way.mode} ${way.line}`;
-    this.$('.from').textContent = way.from;
-    // Section 9: a way whose time is unknown is shown anyway, saying so.
-    this.$('.departure').textContent = way.departure ? fill(labels.departure, { time: way.departure }) : labels.timeUnknown;
+    this.$('.from').textContent = fill(labels.from, { stop: way.from });
+
+    // E10: not available today, no duration. Fault: waiting for the line. E1: unknown time, shown as such.
+    const timeless = way.unavailable ? labels.unavailable : way.state === 'waiting' ? labels.waitingLine : labels.timeUnknown;
+    const known = way.arrival != null && !way.unavailable;
+    this.$('.departure').textContent = known
+      ? `${fill(labels.departure, { time: way.departure })} · ${fill(labels.arrival, { time: way.arrival })}`
+      : timeless;
+    this.$('.duration').hidden = way.minutes == null;
+    this.$('.duration').textContent = fill(labels.duration, { minutes: way.minutes });
     this.$('.ends').textContent = fill(labels.endsNear, { place: way.endsNear });
     this.$('.note').hidden = !way.uncertain;
     this.$('.note').textContent = labels.uncertain;

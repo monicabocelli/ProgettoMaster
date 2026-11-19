@@ -1,0 +1,38 @@
+{
+  "title": "F2 · R6 · Il passante si prende solo di corsa",
+  "start": "17:27",
+  "steps": [
+    {
+      "at": "17:28",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Pasteur",
+          "metroArrivalAtChange": "17:33",
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
+    },
+    {
+      "at": "17:30",
+      "note": "La metro arriverà a Porta Venezia alle 17:34: al binario resta meno di 2 minuti. Consiglio: resta fino a Cadorna per non correre.",
+      "set": {
+        "connectionLive.metroStop": "Loreto",
+        "connectionLive.metroArrivalAtChange": "17:34"
+      }
+    },
+    {
+      "at": "17:35",
+      "set": {
+        "connectionLive.position": "past-change",
+        "connectionLive.metroStop": "Palestro"
+      }
+    }
+  ]
+}

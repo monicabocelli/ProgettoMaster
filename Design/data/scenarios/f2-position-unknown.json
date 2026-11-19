@@ -1,0 +1,39 @@
+{
+  "title": "F2 · E2 · Posizione sulla metro non disponibile",
+  "start": "17:27",
+  "steps": [
+    {
+      "at": "17:28",
+      "note": "Nessun segnale in metro: si usa l'orario previsto della metro a Porta Venezia (17:33).",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": null,
+          "metroArrivalAtChange": null,
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
+    },
+    {
+      "at": "17:30",
+      "note": "Ascensore fuori servizio a Porta Venezia: dall'orario previsto della metro (17:33) più il cambio più lungo, il passante è a rischio. Avviso e consiglio.",
+      "set": {
+        "connectionLive.slowerWalkMinutes": 3,
+        "connectionLive.walkProblem": "l'ascensore verso il passante è fuori servizio"
+      }
+    },
+    {
+      "at": "17:34",
+      "set": {
+        "connectionLive.position": "past-change",
+        "connectionLive.metroStop": "Palestro"
+      }
+    }
+  ]
+}

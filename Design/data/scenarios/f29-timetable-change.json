@@ -1,0 +1,18 @@
+{
+  "title": "F29 · E8 · L'orario cambia: una tratta salvata non c'è più",
+  "start": "06:00",
+  "steps": [
+    {
+      "at": "06:01",
+      "note": "Il passante S1 delle 06:48 sparisce dall'orario: il prodotto lo dice e propone di scegliere un altro viaggio.",
+      "set": {
+        "day": "lunedì",
+        "usualTrips.trips.0.legs.0.gone": true
+      },
+      "notify": {
+        "text": "Il passante S1 delle 06:48 da Garbagnate Milanese non c'è più nell'orario. Scegli un altro viaggio alla stessa ora.",
+        "href": "#my-trips/casa-ufficio"
+      }
+    }
+  ]
+}

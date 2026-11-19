@@ -1,19 +1,39 @@
 {
-  "title": "F2 · 7 · Dopo l'avviso, il treno da Cadorna va in ritardo",
+  "title": "F2 · X4 · Dopo il consiglio, il treno da Cadorna viene soppresso",
   "start": "17:26",
   "steps": [
     {
       "at": "17:27",
-      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Rovereto", "metroArrivalAtChange": "17:33", "connectionDeparture": "17:49", "otherRunsAsPlanned": true, "slowerWalkMinutes": 0 } }
+      "note": "Avviso e consiglio: resta fino a Cadorna.",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Rovereto",
+          "metroArrivalAtChange": "17:37",
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
     },
     {
       "at": "17:30",
-      "note": "Il treno delle 18:00 da Cadorna non è più in orario: un solo aggiornamento.",
-      "set": { "connectionLive.metroStop": "Loreto", "connectionLive.otherRunsAsPlanned": false }
+      "note": "Il treno delle 18:00 da Cadorna è soppresso: un solo aggiornamento, con l'elenco dei viaggi al posto del consiglio.",
+      "set": {
+        "connectionLive.metroStop": "Loreto",
+        "connectionLive.otherRunsAsPlanned": false
+      }
     },
     {
-      "at": "17:33",
-      "set": { "connectionLive.position": "got-off", "connectionLive.metroStop": "Porta Venezia" }
+      "at": "17:37",
+      "set": {
+        "connectionLive.position": "got-off",
+        "connectionLive.metroStop": "Porta Venezia"
+      }
     }
   ]
 }

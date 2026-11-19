@@ -1,9 +1,36 @@
 {
-  "title": "F4 · 5 · Il bus delle 18:25 parte prima che il treno arrivi",
+  "title": "F4 · R6 · Il bus delle 18:25 parte mentre il treno è fermo",
   "start": "18:15",
   "steps": [
-    { "at": "18:16", "note": "Il treno è fermo prima di Greco Pirelli: scendi a Sesto per il bus delle 18:25.", "set": { "disruptionLive": { "where": "on-train", "stop": "Milano Porta Garibaldi", "disrupted": true } } },
-    { "at": "18:26", "note": "Il bus delle 18:25 è partito: un aggiornamento con quello delle 18:55." },
-    { "at": "18:40", "note": "Scende a Sesto e va al bus delle 18:55.", "set": { "disruptionLive.where": "on-way-home", "disruptionLive.stop": "Sesto San Giovanni" } }
+    {
+      "at": "18:16",
+      "note": "Il treno è fermo dopo Greco Pirelli: scendi a Sesto per il bus delle 18:25.",
+      "set": {
+        "disruptionLive": {
+          "where": "on-train",
+          "stop": "Milano Greco Pirelli",
+          "disruption": {
+            "kind": "fault"
+          }
+        }
+      }
+    },
+    {
+      "at": "18:26",
+      "note": "Il bus delle 18:25 è partito: un avviso con quello delle 18:55."
+    },
+    {
+      "at": "18:40",
+      "set": {
+        "disruptionLive.where": "station",
+        "disruptionLive.stop": "Sesto San Giovanni"
+      }
+    },
+    {
+      "at": "19:35",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
   ]
 }

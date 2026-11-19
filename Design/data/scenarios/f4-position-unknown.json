@@ -1,0 +1,26 @@
+{
+  "title": "F4 · E2 · Posizione non disponibile sul treno",
+  "start": "18:08",
+  "steps": [
+    {
+      "at": "18:09",
+      "note": "Senza posizione: la lista dalla fermata dell'orario, detta come tale, e nessuna ultima fermata per il bus.",
+      "set": {
+        "disruptionLive": {
+          "where": "on-train",
+          "stop": "Milano Greco Pirelli",
+          "disruption": {
+            "kind": "fault"
+          },
+          "positionKnown": false
+        }
+      }
+    },
+    {
+      "at": "19:05",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

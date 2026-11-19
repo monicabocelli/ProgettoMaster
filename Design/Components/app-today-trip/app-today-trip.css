@@ -12,30 +12,7 @@
 }
 .eyebrow { font: var(--type-label-category); color: var(--content-secondary); }
 .name { font: var(--type-title-card); color: var(--brand-primary); }
-.invite { font: var(--type-body-default); }
-
-.ways { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); margin: 0; }
-.way { display: grid; align-content: start; gap: var(--space-4); }
-.way-title { font: var(--type-label-category); color: var(--content-secondary); }
-.way-train { margin: 0; font: var(--type-body-default); overflow-wrap: anywhere; }
-.way-state { margin: 0; font: var(--type-body-default); font-weight: 600; }
-
-/* The state is always written in words; the colour only adds to it. */
-.way--on-time .way-state { color: var(--color-ok); }
-.way--delayed .way-state,
-.way--unknown .way-state,
-.way--uncertain .way-state { color: var(--color-warning); }
-.way--late .way-state,
-.way--cancelled .way-state,
-.way--stopped-short .way-state,
-.way--connection-lost .way-state,
-.way--not-as-planned .way-state,
-.way--passed .way-state { color: var(--color-danger); }
-.way--none .way-train { color: var(--content-secondary); }
-
-.take {
-  padding-top: var(--space-12);
-  border-top: 1px solid var(--color-border);
-  font: var(--type-body-default);
-}
-.take-text { color: var(--brand-primary); }
+.name:empty, .text:empty, .list:empty { display: none; }
+.text { font: var(--type-body-default); }
+.list { display: grid; gap: var(--space-4); font: var(--type-body-default); overflow-wrap: anywhere; }
+.sent { color: var(--content-secondary); }

@@ -1,74 +1,88 @@
-// F2 · Connection check — section 7 (Logic) and section 9 (Exceptions) of Research/PromptSpecs/Spec-F2-ConnectionCheck.md.
-// Pure: same connection data, live state and previous warning give the same result. No DOM, no fetch.
+// F2 · Connection check — Requirements (F2-R1 to F2-R10) and Edge cases (E1 to E8)
+// of Research/Specifications/PromptSpec-F2-ConnectionCheck.md.
+// Pure: same connection data, live state and previous state give the same result. No DOM, no fetch.
 import { toMinutes } from '../scenario-player.js';
 
 export const fill = (template, values) =>
   template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
 
-const MESSAGE_FOR = { lost: 'lost', 'too-late': 'tooLate', 'at-risk': 'atRisk', unknown: 'unknown' };
+// What the rider was last told, kept in the store: 'followed' (nothing), 'unknown' (E1),
+// 'move' (stay on to Cadorna, F2-R5 to F2-R8) or 'no-move' (no alternative, E4).
+const WARNED = ['move', 'no-move'];
+const RISK_MESSAGE = { lost: 'lost', tight: 'tight', crowding: 'crowding', walk: 'walk' };
 
-// connection: data/connection.json · live: where the commuter is and the trains' state · prevKey: what was last told.
+// connection: data/connection.json · live: where the rider is and the trains' state · prevKey: what was last told.
 export function checkConnection(connection, live, prevKey = null) {
   const { trip, messages } = connection;
+  const quiet = outcome => ({ outcome, notify: false, key: prevKey, message: null, ways: null, waysHome: null });
 
-  // Rule 9: the behaviour runs only while the commuter is on the metro, before the station where they change.
-  if (!live || live.position !== 'on-metro') {
-    return { outcome: !live || live.position === 'idle' ? 'idle' : 'ended', notify: false, key: prevKey, message: null, ways: null };
-  }
+  if (!live || live.position === 'idle') return quiet('idle');
+  if (live.onUsualTrip === false) return quiet('not-usual'); // F2-R1, E8: not the usual trip home
+  // F2-R9, E3, E7: past the decision point nothing is sent, and a suggestion not yet sent is dropped.
+  if (live.position !== 'on-metro') return quiet('ended');
 
   const values = {
     connection: trip.connectionName, time: trip.connectionTime, change: trip.changeStation,
-    otherName: trip.otherName, other: trip.otherStation, otherTime: trip.otherTime, until: trip.changeStation
+    otherName: trip.otherName, other: trip.otherStation, otherTime: trip.otherTime,
+    destination: trip.destination, problem: live.walkProblem
   };
-  const otherState = live.otherRunsAsPlanned === true ? 'on-time'
-    : live.otherRunsAsPlanned === false ? 'not-as-planned' : 'unknown';
+  // F2-R5: the move is given unless the train from Cadorna is announced as not running (E4).
+  const otherState = live.otherRunsAsPlanned === false ? 'not-as-planned'
+    : live.otherRunsAsPlanned === true ? 'on-time' : 'unknown';
+  const hasMove = otherState !== 'not-as-planned';
 
   let outcome;
   let delay = 0;
-  if (live.connectionDeparture == null) {
-    outcome = 'unknown'; // Section 9: information missing.
+  if (live.connectionDeparture == null || live.sourcesAgree === false) {
+    outcome = 'unknown'; // E1: the passante's time is missing or disagrees with the board.
   } else {
     const departure = toMinutes(live.connectionDeparture);
-    const reach = toMinutes(live.metroArrivalAtChange) + trip.walkMinutes;
+    // E2: with the position unknown, the metro's scheduled time at the change is used.
+    const metro = toMinutes(live.metroArrivalAtChange ?? trip.metroTimeAtChange);
+    const margin = departure - (metro + trip.walkMinutes);
+    const marginWithProblem = margin - (live.slowerWalkMinutes ?? 0);
     delay = departure - toMinutes(trip.connectionTime);
-    values.delay = delay;
-    if (reach > departure) outcome = 'lost'; // Rule 2
-    else if (delay >= trip.delayRuleMinutes) outcome = 'too-late'; // Rule 3
-    else if ((live.slowerWalkMinutes ?? 0) > 0 && reach + live.slowerWalkMinutes > departure) outcome = 'at-risk'; // Rule 4
-    else outcome = 'holds'; // Rule 1
+    if (margin < 0) outcome = 'lost'; // F2-R2, F2-R3
+    else if (live.slowerWalkMinutes > 0 && marginWithProblem < trip.tightMarginMinutes) outcome = 'walk'; // F2-R8
+    else if (margin < trip.tightMarginMinutes) outcome = 'tight'; // F2-R6
+    else if (live.passanteOvercrowded) outcome = 'crowding'; // F2-R7
+    else outcome = 'holds'; // F2-R4
   }
+  values.delay = delay;
 
-  const warned = prevKey !== null && prevKey !== 'holds';
   const usualState = outcome === 'holds' ? (delay > 0 ? 'delayed' : 'on-time') : outcome;
+  const warned = WARNED.includes(prevKey);
+  const view = suggested => ({
+    ways: ways(trip, usualState, otherState, delay, suggested),
+    waysHome: null
+  });
 
   if (outcome === 'holds') {
-    // Rule 1: silent. Rule 7: after a warning, say once that the commuter can get off as usual.
-    return {
-      outcome, delay, notify: warned, key: warned ? 'holds' : prevKey,
-      message: warned ? fill(messages.inTimeAgain, values) : null,
-      ways: ways(trip, usualState, otherState, delay, false, true)
-    };
+    // F2-R4: nothing. E5: after a warning, the rider is told once that the 17:39 can be caught again.
+    return { outcome, delay, notify: warned, key: 'followed', message: warned ? fill(messages.inTimeAgain, values) : null, ...view(false) };
   }
 
-  // Rule 5: suggest the other station only if its train runs as planned. Rule 6: otherwise say both, suggest nothing.
-  // Information missing (section 9): the other train is named as the known choice, not suggested.
-  const suggested = outcome !== 'unknown' && otherState === 'on-time';
-  const tail = otherState === 'on-time'
-    ? fill(outcome === 'unknown' ? messages.otherKnown : messages.suggest, values)
-    : fill(otherState === 'not-as-planned' ? messages.otherNotPlanned : messages.otherUnknown, values);
+  if (outcome === 'unknown') {
+    // E1 → *unknown*, with no move. Once a move is suggested it stands: no new message.
+    if (warned) return { outcome, delay, notify: false, key: prevKey, message: null, ...view(prevKey === 'move') };
+    return { outcome, delay, notify: prevKey !== 'unknown', key: 'unknown', message: fill(messages.unknown, values), ...view(false) };
+  }
 
-  // Section 6: silent when already told and nothing changed for the trip. Rule 8: a change of the other train is told once.
-  const key = `${outcome}|${otherState}`;
+  // F2-R2 to F2-R8: the warning and the move. E4: no alternative, the list of trips instead.
+  // E6: a worse delay does not change the key, so no new message; a change of the Cadorna train does (X4).
+  const key = hasMove ? 'move' : 'no-move';
   const notify = key !== prevKey;
-  const message = (warned && notify ? messages.update : '') + fill(messages[MESSAGE_FOR[outcome]], values) + ' ' + tail;
+  const tail = hasMove ? fill(messages.move, values) : fill(messages.noMove, values);
+  const message = (warned && notify ? messages.update : '') + fill(messages[RISK_MESSAGE[outcome]], values) + ' ' + tail;
+  const waysHome = hasMove ? null : [...trip.waysHome].sort((a, b) => toMinutes(a.arrival) - toMinutes(b.arrival));
 
-  return { outcome, delay, notify, key, message, ways: ways(trip, usualState, otherState, delay, suggested, false) };
+  return { outcome, delay, notify, key, message, ways: ways(trip, usualState, otherState, delay, hasMove), waysHome };
 }
 
-// P2.2: the two ways side by side, each with its state.
-function ways(trip, usualState, otherState, delay, otherSuggested, usualSuggested) {
+// The two ways side by side, each with its state.
+function ways(trip, usualState, otherState, delay, otherSuggested) {
   return [
-    { id: 'usual', name: trip.connectionName, time: trip.connectionTime, station: trip.changeStation, state: usualState, delay, suggested: usualSuggested },
+    { id: 'usual', name: trip.connectionName, time: trip.connectionTime, station: trip.changeStation, state: usualState, delay, suggested: false },
     { id: 'other', name: trip.otherName, time: trip.otherTime, station: trip.otherStation, state: otherState, delay: 0, suggested: otherSuggested }
   ];
 }

@@ -1,5 +1,5 @@
-// F4 · P4.1, P4.2 — "Altri modi per tornare": during a disruption, the other ways home from where the commuter is,
-// buses included, and the last stop for the bus home. Reads state.otherWays, state.otherWaysTexts, state.disruptionLive.
+// F4 — "Altri modi per tornare": during a disruption, the list of trips from where the rider is (the usual trip and
+// 3 others, fastest first, F4-R5), and the last stop for the bus (F4-R6). Reads state.otherWays, otherWaysTexts, disruptionLive.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
@@ -20,8 +20,11 @@ class AppScreenOtherWays extends AppElement {
         <p class="alert" hidden></p>
         <p class="position"></p>
         <app-get-off-here hidden></app-get-off-here>
-        <div class="groups"></div>
-        <app-state-message class="no-way" kind="empty" hidden></app-state-message>
+        <section class="group" hidden>
+          <h2 class="group-title"></h2>
+          <ol class="ways" role="list"></ol>
+          <p class="note"></p>
+        </section>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
       <app-bottom-nav current="journey"></app-bottom-nav>
@@ -42,43 +45,49 @@ class AppScreenOtherWays extends AppElement {
       this.$('.error').text = state.errors.otherWays ?? state.errors.otherWaysTexts; // E2
       return;
     }
-    const { labels } = state.otherWaysTexts;
-    const { home } = state.otherWays.trip;
-    const live = state.disruptionLive;
+    const { labels, messages } = state.otherWaysTexts;
+    const { trip } = state.otherWays;
+    const { usual, destination } = trip;
     const result = checkDisruption(state);
     const view = result.view;
 
     this.$('.title').textContent = labels.screenTitle;
+    // F4-R9: what the warning said, then the list from where the rider is now.
     this.$('.alert').hidden = !view;
-    this.$('.alert').textContent = fill(labels.disrupted, { home });
+    if (view) {
+      const values = { mode: usual.mode, time: usual.departure, from: usual.from, delay: view.delay, line: trip.line, destination };
+      this.$('.alert').textContent = fill(messages[view.kind], values);
+    }
 
     const position = this.$('.position');
     if (result.outcome === 'idle') position.textContent = labels.idle;
     else if (result.outcome === 'ended') position.textContent = labels.ended;
-    else if (result.outcome === 'no-disruption') position.textContent = fill(labels.noDisruption, { home });
-    else position.textContent = fill(view.onTrain ? labels.onTrain : labels.atStation, { stop: live.stop });
+    else if (result.outcome === 'in-use') position.textContent = fill(labels.inUse, { destination });
+    else if (!view.positionKnown) position.textContent = fill(labels.positionUnknown, { stop: view.stop }); // E2
+    else {
+      const label = view.onTrain ? labels.onTrain : view.where === 'before-leaving' ? labels.beforeLeaving : labels.atStation;
+      position.textContent = fill(label, { stop: view.stop });
+    }
 
     const getOff = this.$('app-get-off-here');
     getOff.hidden = !view?.lastStop;
-    if (view?.lastStop) getOff.data = { lastStop: view.lastStop, home, labels };
+    if (view?.lastStop) getOff.data = { lastStop: view.lastStop, home: destination, labels };
 
-    this.$('.no-way').hidden = result.outcome !== 'no-way';
-    this.$('.no-way').text = labels.noWay;
-    this.$('.groups').replaceChildren(...(view?.groups ?? []).map(group => this.group(group, labels)));
-  }
-
-  group({ stop, ways }, labels) {
-    const section = el('section', 'group');
-    const list = el('ul', 'ways');
-    list.setAttribute('role', 'list');
-    list.append(...ways.map(way => {
+    this.$('.group').hidden = !view;
+    if (!view) return;
+    this.$('.group-title').textContent = fill(labels.listTitle, { destination });
+    this.$('.ways').replaceChildren(...view.list.map(way => {
       const card = el('app-way-card');
       card.setAttribute('role', 'listitem');
       card.data = { way, labels };
       return card;
     }));
-    section.append(el('h2', 'group-title', fill(labels.waysFrom, { stop })), list);
-    return section;
+    // E4: fewer than 3 other trips, or none. E1: times that may not be up to date.
+    const notes = [];
+    if (view.others === 0) notes.push(labels.noOthers);
+    else if (view.others < state.otherWays.settings.otherTrips) notes.push(fill(labels.fewOthers, { count: view.others }));
+    if (view.timesUnknown) notes.push(labels.timesMayBeOld);
+    this.$('.note').textContent = notes.join(' ');
   }
 }
 

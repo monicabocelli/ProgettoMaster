@@ -2,7 +2,9 @@
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
-import { checkTripInUse } from '../../js/f29/controller.js';
+import { fill } from '../../js/f2/connection-check.js';
+import { canWarn, tripName, legText, currentLeg } from '../../js/f29/usual-trip.js';
+import { tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenHome extends AppElement {
   static tag = 'app-screen-home';
@@ -79,22 +81,33 @@ class AppScreenHome extends AppElement {
     this.$('.news').replaceChildren(...home.news.map(item => this.card('app-news-card', item)));
   }
 
-  // F29 · P29.4: today's trip while it is in use; an invite when no trip is set (7.1); nothing otherwise.
+  // F29: an invite with no usual trip (E3); what was sent, when warnings are off or paused (F29-R16);
+  // the trip in use today (F29-R9, R12); nothing otherwise.
   renderTodayTrip(state) {
     const today = this.$('.today');
-    if (!state.usualTrips || !state.usualTripTexts) {
+    const data = state.usualTrips;
+    if (!data || !state.usualTripTexts) {
       today.hidden = true;
       return;
     }
     const { labels } = state.usualTripTexts;
-    if (state.usualTrips.trips.length === 0) {
-      today.hidden = false;
-      today.data = { invite: true, labels };
+    const { pause, warnings } = data.settings;
+    today.hidden = false;
+    if (!canWarn(state)) {
+      const title = !warnings ? labels.silencedTitle : fill(labels.pausedTitle, pause.until);
+      today.data = { labels, silenced: { title }, sent: state.notifications };
       return;
     }
-    const { card } = checkTripInUse(state);
-    today.hidden = !card;
-    if (card) today.data = { card, labels };
+    if (!data.trips.some(t => t.status === 'learned' || t.status === 'set-by-hand')) {
+      today.data = { labels, invite: true };
+      return;
+    }
+    const trip = tripsInUseNow(state)[0];
+    today.hidden = !trip;
+    if (!trip) return;
+    const onBoard = data.onBoard?.tripId === trip.id
+      ? fill(labels.onBoardState, { leg: legText(currentLeg(trip, state.time)) }) + labels.onBoardTimetable : null;
+    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: trip.legs.map(legText), onBoard } };
   }
 
   card(tag, item) {

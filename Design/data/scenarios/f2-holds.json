@@ -1,20 +1,37 @@
 {
-  "title": "F2 · 2 · La coincidenza regge (3 minuti di ritardo)",
+  "title": "F2 · R4 · La coincidenza regge",
   "start": "17:27",
   "steps": [
     {
       "at": "17:28",
-      "note": "Il passante ha 3 minuti di ritardo: si arriva al binario prima che parta. Nessun avviso.",
-      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Pasteur", "metroArrivalAtChange": "17:33", "connectionDeparture": "17:42", "otherRunsAsPlanned": true, "slowerWalkMinutes": 0 } }
+      "note": "Il passante ha 3 minuti di ritardo: si arriva al binario in tempo. Nessun avviso.",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Pasteur",
+          "metroArrivalAtChange": "17:33",
+          "connectionDeparture": "17:42",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
     },
     {
       "at": "17:31",
-      "set": { "connectionLive.metroStop": "Lima" }
+      "set": {
+        "connectionLive.metroStop": "Lima"
+      }
     },
     {
       "at": "17:33",
-      "note": "Scende a Porta Venezia come sempre.",
-      "set": { "connectionLive.position": "got-off", "connectionLive.metroStop": "Porta Venezia" }
+      "set": {
+        "connectionLive.position": "got-off",
+        "connectionLive.metroStop": "Porta Venezia"
+      }
     }
   ]
 }

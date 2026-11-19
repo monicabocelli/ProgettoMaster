@@ -35,5 +35,43 @@
   text-decoration: none;
 }
 .trip-name { font: var(--type-title-card); color: var(--brand-primary); }
-.trip-train, .trip-days, .trip-backup { font: var(--type-body-default); overflow-wrap: anywhere; }
-.trip-days, .trip-backup { color: var(--content-secondary); }
+
+
+.trip-line { font: var(--type-body-default); overflow-wrap: anywhere; }
+.trip-status, .muted { font: var(--type-body-default); color: var(--content-secondary); }
+
+.block {
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+  font: var(--type-body-default);
+  overflow-wrap: anywhere;
+}
+.block-title { font: var(--type-title-card); color: var(--brand-primary); }
+.switch { display: flex; align-items: center; gap: var(--space-8); font: var(--type-body-default); }
+.note:empty { display: none; }
+.note { color: var(--content-secondary); }
+.pause-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-16); }
+.pause-form label { display: grid; gap: var(--space-4); color: var(--content-secondary); }
+select, input[type="time"] {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-11);
+  font: var(--type-body-action);
+}
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+
+.primary, .secondary {
+  padding: var(--space-16) var(--space-24);
+  border-radius: var(--radius-49);
+  font: var(--type-label-search);
+  letter-spacing: var(--tracking-label-search);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary { border: 0; background: var(--brand-primary); color: var(--content-inverse); }
+.secondary { border: 2px solid var(--brand-primary); background: var(--surface-default); color: var(--brand-primary); }

@@ -1,9 +1,33 @@
 {
-  "title": "F4 · 2 · Nessun guasto",
+  "title": "F4 · R10 · Il viaggio abituale è regolare",
   "start": "17:59",
   "steps": [
-    { "at": "18:00", "note": "A Garibaldi, i treni per Lissone circolano: nessun avviso.", "set": { "disruptionLive": { "where": "station", "stop": "Milano Porta Garibaldi", "disrupted": false } } },
-    { "at": "18:05", "note": "Sul treno per Lissone, tutto regolare.", "set": { "disruptionLive.where": "on-train" } },
-    { "at": "18:40", "set": { "disruptionLive.where": "arrived" } }
+    {
+      "at": "18:00",
+      "note": "Tutto regolare: nessun avviso.",
+      "set": {
+        "disruptionLive": {
+          "where": "station",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": null
+        }
+      }
+    },
+    {
+      "at": "18:03",
+      "note": "Il treno ha 6 minuti di ritardo, sotto la soglia: nessun avviso.",
+      "set": {
+        "disruptionLive.disruption": {
+          "kind": "late",
+          "delay": 6
+        }
+      }
+    },
+    {
+      "at": "18:44",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
   ]
 }

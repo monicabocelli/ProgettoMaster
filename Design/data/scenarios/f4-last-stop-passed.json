@@ -1,0 +1,25 @@
+{
+  "title": "F4 · E3 · Il guasto si sa quando Sesto è già passata",
+  "start": "18:13",
+  "steps": [
+    {
+      "at": "18:14",
+      "note": "Il guasto si sa dopo Sesto: nessuna ultima fermata per il bus, e nessun altro viaggio da Monza.",
+      "set": {
+        "disruptionLive": {
+          "where": "on-train",
+          "stop": "Sesto San Giovanni",
+          "disruption": {
+            "kind": "fault"
+          }
+        }
+      }
+    },
+    {
+      "at": "18:40",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

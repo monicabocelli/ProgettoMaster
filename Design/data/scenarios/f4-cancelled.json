@@ -1,0 +1,32 @@
+{
+  "title": "F4 · R2 · Il treno delle 18:10 è soppresso, prima di partire",
+  "start": "17:49",
+  "steps": [
+    {
+      "at": "17:50",
+      "note": "In ufficio, prima di partire.",
+      "set": {
+        "disruptionLive": {
+          "where": "before-leaving",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": null
+        }
+      }
+    },
+    {
+      "at": "17:52",
+      "note": "Il treno delle 18:10 è soppresso: avviso con la lista; il viaggio abituale è la corsa successiva.",
+      "set": {
+        "disruptionLive.disruption": {
+          "kind": "cancelled"
+        }
+      }
+    },
+    {
+      "at": "19:00",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

@@ -1,60 +1,116 @@
-// F4 · Other way home during a disruption — sections 6 (When it acts), 7 (Logic) and 9 (Exceptions)
-// of Research/PromptSpecs/Spec-F4-OtherWayHomeDuringADisruption.md. Pure: no DOM, no fetch.
-// Not built, as marked ❌ in section 13: P4.3 (leaving out services that do not run) and P4.4 ("the usual way works again").
-import { toMinutes } from '../scenario-player.js';
+// F4 · Other way home during a disruption — Requirements (F4-R1 to F4-R11) and Edge cases (E1 to E12)
+// of Research/Specifications/PromptSpec-F4-OtherWayHomeDuringADisruption.md. Pure: no DOM, no fetch.
+import { toMinutes, toTime } from '../scenario-player.js';
 import { fill } from '../f2/connection-check.js';
 
-// A way can still be taken if its departure is unknown (section 9: shown anyway) or not yet passed (7.5: its bus left).
-const stillLeaves = (way, now) => way.departure == null || !now || toMinutes(way.departure) >= toMinutes(now);
-// Section 9 "Sources disagree": the ways whose state is known come first.
-const knownFirst = (a, b) => Number(Boolean(a.uncertain)) - Number(Boolean(b.uncertain));
+const USUAL_TRAIN_KINDS = ['cancelled', 'late', 'missed']; // F4-R2 to F4-R4; F4-R1 is a fault on the line.
+
+// Fastest first by arrival (= duration from now, waiting included); ties by fewer changes (E11);
+// unknown times last (E1); the usual trip not available today at the very bottom (E10).
+const rank = trip => (trip.unavailable ? 2 : trip.arrival == null ? 1 : 0);
+const byDuration = (a, b) => rank(a) - rank(b)
+  || (rank(a) === 0 ? toMinutes(a.arrival) - toMinutes(b.arrival) : 0)
+  || a.changes - b.changes;
+
+const readKey = key => { try { return key ? JSON.parse(key) : null; } catch { return null; } };
 
 // data: data/other-ways.json · texts: data/other-ways-texts.json · live: the scenario · now: "HH:MM" · prevKey: last told.
 export function checkOtherWays({ data, texts }, live, now, prevKey = null) {
-  const quiet = outcome => ({ outcome, notify: false, key: prevKey, message: null, view: null });
+  const prev = readKey(prevKey);
+  const quiet = (outcome, key = prevKey) => ({ outcome, notify: false, key, message: null, view: null });
   if (!live || live.where === 'idle') return quiet('idle');
-  if (['arrived', 'on-way-home'].includes(live.where)) return quiet('ended'); // 7.8
-  // 6: silent with no disruption. P4.4 ❌: when the disruption ends nothing is said.
-  if (!live.disrupted) return { ...quiet('no-disruption'), key: null };
+  if (live.where === 'arrived') return quiet('ended'); // *closed*
 
-  const { trip, waysHome } = data;
-  const index = trip.stops.indexOf(live.stop);
-  const onTrain = live.where === 'on-train';
-  // 7.1 at a station: the ways from here. 7.2 on a train: the ways from each stop ahead.
-  const places = onTrain ? trip.stops.slice(index + 1) : [live.stop];
-  const groups = places
-    .map(stop => ({ stop, ways: (waysHome[stop] ?? []).filter(w => stillLeaves(w, now)).sort(knownFirst) }))
-    .filter(group => group.ways.length > 0);
-
-  // 7.2–7.3: the last stop ahead where getting off still leads to a bus near home.
-  const lastBusGroup = onTrain ? [...groups].reverse().find(g => g.ways.some(w => w.isBus)) : null;
-  const lastStop = lastBusGroup ? { stop: lastBusGroup.stop, way: lastBusGroup.ways.find(w => w.isBus) } : null;
-  const first = lastStop?.way ?? groups[0]?.ways[0] ?? null;
-
+  const { trip, trips, settings } = data;
+  const { usual } = trip;
   const m = texts.messages;
-  const values = way => ({
-    home: trip.home, stop: lastStop?.stop, mode: way?.mode, line: way?.line, from: way?.from, time: way?.departure
-  });
+  const d = live.disruption ?? null;
+  // F4-R3, F4-R10, E5: a delay under the threshold is no disruption. E9: on another train, nothing about the usual train.
+  const disrupted = d && !(d.kind === 'late' && d.delay < settings.delayThresholdMinutes)
+    && !(live.onAnotherTrain && USUAL_TRAIN_KINDS.includes(d.kind));
 
-  const outcome = groups.length === 0 ? 'no-way' : lastStop ? 'get-off' : 'ways';
-  const key = `${outcome}|${lastStop?.stop ?? ''}|${first?.id ?? ''}`;
-  const notify = key !== prevKey;
-
-  // The first message of a disruption says what happened; the later ones are updates.
-  const told = prevKey !== null;
-  const prevStop = prevKey?.split('|')[1];
-  const parts = [];
-  if (!told) parts.push(fill(m.disrupted, values(first)));
-  // 7.6: the train has passed the stop told before — say so, then what is left ahead.
-  else if (onTrain && prevStop && prevStop !== (lastStop?.stop ?? '') && trip.stops.indexOf(prevStop) <= index) {
-    parts.push(fill(m.passed, { passed: prevStop }));
+  const usualValues = { mode: usual.mode, line: usual.line, time: usual.departure, from: usual.from, destination: trip.destination };
+  if (!disrupted) {
+    // F4-R10: nothing while the usual trip runs. E5: after a warning, it is told once that the trip runs again.
+    const warned = Boolean(prev);
+    return { outcome: 'in-use', notify: warned, key: null, message: warned ? fill(m.runsAgain, usualValues) : null, view: null };
   }
-  if (outcome === 'no-way') parts.push(fill(m.noWay, values(first))); // 7.4
-  else if (lastStop) parts.push(fill(first.departure ? m.getOff : m.getOffTimeUnknown, values(first)));
-  else parts.push(fill(first.departure ? m.fromHere : m.fromHereTimeUnknown, values(first)));
-  if (first?.uncertain && first.departure) parts.push(fill(m.uncertain, values(first))); // 8 "not sure", 9
 
-  const message = (told && notify ? m.update : '') + parts.join(' ');
+  // Where the rider is (E2: with the position unknown, the stop of the timetable, said as such).
+  const index = Math.max(0, trip.stops.indexOf(live.stop));
+  const onTrain = live.where === 'on-train';
+  const positionKnown = live.positionKnown !== false;
+  const reachable = stop => {
+    const i = trip.stops.indexOf(stop);
+    return onTrain ? i > index : i >= index; // F4-R7: the trips from the stop just left are dropped.
+  };
+  const stillLeaves = t => t.departure == null || !now || toMinutes(t.departure) >= toMinutes(now);
+  const disruptedService = d.kind === 'fault' ? trip.lineService : usual.service;
+  const notRunning = live.notRunning ?? [];
 
-  return { outcome, notify, key, message, view: { onTrain, stop: live.stop, groups, lastStop } };
+  // F4-R8: no other trip uses the disrupted service. E6: a trip that stops running is left out.
+  const others = trips
+    .filter(t => reachable(t.from) && stillLeaves(t) && !notRunning.includes(t.id) && !t.uses.includes(disruptedService))
+    .map(t => ({ ...t, usual: false }))
+    .sort(byDuration)
+    .slice(0, settings.otherTrips);
+
+  // F4-R5: the usual trip is always in the list — waiting for the line, late, or its next run.
+  const usualEntry = { ...usual, usual: true, state: d.kind };
+  if (d.kind === 'fault') Object.assign(usualEntry, { arrival: null, state: 'waiting' });
+  else if (d.kind === 'late') Object.assign(usualEntry, {
+    departure: toTime(toMinutes(usual.departure) + d.delay), arrival: toTime(toMinutes(usual.arrival) + d.delay)
+  });
+  else if (usual.nextRun) Object.assign(usualEntry, usual.nextRun);
+  else Object.assign(usualEntry, { arrival: null, unavailable: true }); // E10
+
+  const list = [...others, usualEntry].sort(byDuration)
+    .map(t => ({ ...t, minutes: t.arrival && now ? toMinutes(t.arrival) - toMinutes(now) : null }));
+  const timesUnknown = list.some(t => t.arrival == null && !t.unavailable && t.state !== 'waiting') || list.some(t => t.uncertain);
+
+  // F4-R6: the last stop ahead from which a trip of the list starts with a bus. Given when it is the next stop.
+  const busStops = onTrain && positionKnown ? list.filter(t => t.startsWithBus && reachable(t.from)) : [];
+  const lastBus = busStops.sort((a, b) => trip.stops.indexOf(b.from) - trip.stops.indexOf(a.from))[0] ?? null;
+  const lastStop = lastBus ? { stop: lastBus.from, way: lastBus } : null;
+  const lastStopGiven = lastStop && trip.stops.indexOf(lastStop.stop) === index + 1 ? lastStop : null;
+
+  // What to say, and whether it is new (X15: the same warning once; E6: a new one when the delay changes by the margin).
+  const toldDelay = prev?.kind === 'late' && d.kind === 'late'
+    && Math.abs(d.delay - prev.delay) <= settings.newWarningMarginMinutes ? prev.delay : d.delay ?? null;
+  const gone = notRunning.filter(id => !(prev?.gone ?? []).includes(id));
+  const key = JSON.stringify({
+    kind: d.kind, delay: toldDelay, gone: notRunning,
+    last: lastStopGiven ? `${lastStopGiven.stop}|${lastStopGiven.way.id}` : ''
+  });
+  const next = JSON.parse(key);
+  const warningIsNew = !prev || prev.kind !== d.kind || prev.delay !== next.delay || gone.length > 0;
+  const lastStopIsNew = next.last !== '' && next.last !== prev?.last; // E7: passing the stop is not news.
+
+  const parts = [];
+  if (warningIsNew) {
+    parts.push(fill(m[d.kind], { ...usualValues, delay: d.delay, ...(d.kind === 'fault' && { line: trip.line }) }));
+    for (const id of gone) {
+      const t = trips.find(x => x.id === id);
+      if (t) parts.push(fill(m.gone, { mode: t.mode, line: t.line, time: t.departure }));
+    }
+    if (!positionKnown) parts.push(fill(m.positionUnknown, { stop: live.stop }));
+    const first = list[0];
+    if (first.usual && rank(first) === 0) parts.push(fill(m.fastestUsual, first));
+    else if (rank(first) === 0) parts.push(fill(m.fastest, first));
+    if (others.length === 0) parts.push(m.noOthers); // E4
+    else if (others.length < settings.otherTrips) parts.push(fill(m.fewOthers, { count: others.length }));
+    if (timesUnknown) parts.push(m.timesMayBeOld); // E1
+  }
+  if (lastStopIsNew) {
+    const { stop, way } = lastStopGiven;
+    parts.push(fill(way.departure ? m.getOff : m.getOffTimeUnknown, { stop, home: trip.destination, line: way.line, time: way.departure }));
+  }
+  const notify = parts.length > 0;
+  const message = notify ? (prev && warningIsNew ? m.update : '') + parts.join(' ') : null;
+
+  return {
+    outcome: others.length === 0 ? 'usual-only' : 'warned',
+    notify, key, message,
+    view: { onTrain, where: live.where, stop: live.stop, positionKnown, kind: d.kind, delay: d.delay, list, others: others.length, timesUnknown, lastStop }
+  };
 }

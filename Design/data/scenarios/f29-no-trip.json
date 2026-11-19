@@ -1,0 +1,13 @@
+{
+  "title": "F29 · E3 · Nessun viaggio abituale: impostalo a mano",
+  "start": "17:00",
+  "steps": [
+    {
+      "at": "17:01",
+      "note": "Nessun viaggio e posizione spenta: Home invita a impostarlo; I miei viaggi → Aggiungi un viaggio (R7).",
+      "set": {
+        "usualTrips.trips": []
+      }
+    }
+  ]
+}

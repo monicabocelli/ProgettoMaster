@@ -1,8 +1,26 @@
 {
-  "title": "F4 · 3 · Nessun altro modo per tornare",
+  "title": "F4 · E4 · Nessun altro viaggio con i mezzi pubblici",
   "start": "18:03",
   "steps": [
-    { "at": "18:04", "note": "Nessun bus o treno dai posti davanti porta vicino a casa.", "set": { "otherWays.waysHome": {}, "disruptionLive": { "where": "on-train", "stop": "Milano Porta Garibaldi", "disrupted": true } } },
-    { "at": "18:30", "set": { "disruptionLive.where": "arrived" } }
+    {
+      "at": "18:04",
+      "note": "Nessun altro viaggio: l'avviso arriva con il solo viaggio abituale, e lo dice.",
+      "set": {
+        "otherWays.trips": [],
+        "disruptionLive": {
+          "where": "station",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": {
+            "kind": "fault"
+          }
+        }
+      }
+    },
+    {
+      "at": "19:30",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
   ]
 }

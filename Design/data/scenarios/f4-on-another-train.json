@@ -1,0 +1,33 @@
+{
+  "title": "F4 · E9 · Già su un altro treno",
+  "start": "17:49",
+  "steps": [
+    {
+      "at": "17:50",
+      "note": "Ha preso un treno prima del solito.",
+      "set": {
+        "disruptionLive": {
+          "where": "on-train",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": null,
+          "onAnotherTrain": true
+        }
+      }
+    },
+    {
+      "at": "17:55",
+      "note": "Il treno delle 18:10 viene soppresso: nessun avviso, è già su un altro treno.",
+      "set": {
+        "disruptionLive.disruption": {
+          "kind": "cancelled"
+        }
+      }
+    },
+    {
+      "at": "18:20",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

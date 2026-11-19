@@ -41,9 +41,17 @@
 .way--on-time .state { color: var(--color-ok); }
 .way--delayed .state,
 .way--unknown .state,
-.way--at-risk .state { color: var(--color-warning); }
+.way--tight .state,
+.way--crowding .state,
+.way--walk .state { color: var(--color-warning); }
 .way--lost .state,
-.way--too-late .state,
 .way--not-as-planned .state { color: var(--color-danger); }
 
 .until { font: var(--type-body-action); color: var(--content-primary); text-align: center; }
+
+/* E4: the list of trips, fastest first */
+.home { display: grid; gap: var(--space-16); }
+.home-title { font: var(--type-title-card); color: var(--content-primary); }
+.home-list { display: grid; gap: var(--space-16); margin: 0; padding-left: var(--space-32); }
+.home-way { display: grid; gap: var(--space-4); font: var(--type-body-default); color: var(--content-primary); }
+.tag { justify-self: start; font: var(--type-label-category); color: var(--content-secondary); }

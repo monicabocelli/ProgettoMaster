@@ -1,6 +1,10 @@
-// F29 · P29.4 — "Il mio viaggio di oggi" on Home: the usual way, the backup, and which one to take now.
-// Data: { card, labels } (card from js/f29/usual-trip-check.js) or { invite, labels } when no trip is set (7.1).
+// F29 on Home · "Il mio viaggio di oggi". Data, one of:
+// { labels, invite: true } — no usual trip yet (E3);
+// { labels, silenced: { title }, sent: [{ at, text }] } — warnings off or paused: what was sent stays, with its time,
+//   marked as no longer updated (F29-R16);
+// { labels, trip: { id, name, legs: [text], onBoard: text | null } } — the trip in use today (F29-R9, R12).
 import { AppElement } from '../../js/app-element.js';
+import { el } from '../../js/dom.js';
 
 class AppTodayTrip extends AppElement {
   static tag = 'app-today-trip';
@@ -8,52 +12,29 @@ class AppTodayTrip extends AppElement {
     <a class="card">
       <span class="eyebrow"></span>
       <span class="name"></span>
-      <span class="invite" hidden></span>
-      <dl class="ways">
-        <div class="way usual">
-          <dt class="way-title"></dt>
-          <dd class="way-train"></dd>
-          <dd class="way-state"></dd>
-        </div>
-        <div class="way backup">
-          <dt class="way-title"></dt>
-          <dd class="way-train"></dd>
-          <dd class="way-state"></dd>
-        </div>
-      </dl>
-      <p class="take" hidden><span class="take-label"></span> <strong class="take-text"></strong></p>
+      <span class="text"></span>
+      <ul class="list" role="list"></ul>
     </a>`;
 
-  set data({ card, labels, invite }) {
+  set data({ labels, invite, silenced, sent, trip }) {
+    const card = this.$('.card');
     this.$('.eyebrow').textContent = labels.todayTitle;
-    this.$('.invite').hidden = !invite;
-    this.$('.ways').hidden = Boolean(invite);
-    this.$('.name').hidden = Boolean(invite);
-    this.$('.take').hidden = true;
-
     if (invite) {
-      this.$('.invite').textContent = labels.setTripInvite;
-      this.$('.card').href = '#my-trips';
-      return;
+      card.href = '#my-trips';
+      this.$('.name').textContent = '';
+      this.$('.text').textContent = labels.setTripInvite;
+      this.$('.list').replaceChildren();
+    } else if (silenced) {
+      card.href = '#my-trips';
+      this.$('.name').textContent = silenced.title;
+      this.$('.text').textContent = sent.length ? labels.notUpdated : labels.noMessages;
+      this.$('.list').replaceChildren(...sent.map(({ at, text }) => el('li', 'sent', `${at ?? ''} · ${text}`)));
+    } else {
+      card.href = `#my-trips/${trip.id}`;
+      this.$('.name').textContent = `${trip.name} · ${labels.inUse}`;
+      this.$('.text').textContent = trip.onBoard ?? '';
+      this.$('.list').replaceChildren(...trip.legs.map(text => el('li', null, text)));
     }
-
-    this.$('.card').href = `#my-trips/${card.tripId}`;
-    this.$('.name').textContent = card.tripName;
-    this.fillWay('.usual', labels.usual, card.usual);
-    if (card.backup) this.fillWay('.backup', labels.backup, card.backup);
-    else this.fillWay('.backup', labels.backup, { text: labels.noBackup, state: 'none', label: '' });
-
-    this.$('.take').hidden = !card.take;
-    this.$('.take-label').textContent = labels.takeNow;
-    this.$('.take-text').textContent = card.takeText ?? '';
-  }
-
-  fillWay(selector, title, way) {
-    const box = this.$(selector);
-    box.className = `way ${selector.slice(1)} way--${way.state}`;
-    box.querySelector('.way-title').textContent = title;
-    box.querySelector('.way-train').textContent = way.text;
-    box.querySelector('.way-state').textContent = way.label;
   }
 }
 

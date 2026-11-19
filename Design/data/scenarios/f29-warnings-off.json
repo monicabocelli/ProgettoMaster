@@ -1,0 +1,46 @@
+{
+  "title": "F29 · R10 + R11 + E11 · Avvisi spenti, poi riaccesi durante un problema",
+  "start": "17:25",
+  "steps": [
+    {
+      "at": "17:26",
+      "note": "L'utente spegne gli avvisi. Home: \"Avvisi spenti\".",
+      "set": {
+        "day": "lunedì",
+        "usualTrips.settings.warnings": false
+      }
+    },
+    {
+      "at": "17:27",
+      "note": "La coincidenza salta (F2): nessun avviso, perché gli avvisi sono spenti.",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Rovereto",
+          "metroArrivalAtChange": "17:37",
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": false,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
+    },
+    {
+      "at": "17:30",
+      "note": "Riaccende gli avvisi: F2 parla subito del problema in corso (E11).",
+      "set": {
+        "usualTrips.settings.warnings": true
+      }
+    },
+    {
+      "at": "17:37",
+      "set": {
+        "connectionLive.position": "got-off",
+        "connectionLive.metroStop": "Porta Venezia"
+      }
+    }
+  ]
+}

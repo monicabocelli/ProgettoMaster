@@ -1,0 +1,32 @@
+{
+  "title": "F4 · R4 · Coincidenza persa a Garibaldi",
+  "start": "18:09",
+  "steps": [
+    {
+      "at": "18:10",
+      "note": "Arriva a Garibaldi.",
+      "set": {
+        "disruptionLive": {
+          "where": "station",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": null
+        }
+      }
+    },
+    {
+      "at": "18:11",
+      "note": "Il treno delle 18:10 è partito: avviso con la lista.",
+      "set": {
+        "disruptionLive.disruption": {
+          "kind": "missed"
+        }
+      }
+    },
+    {
+      "at": "19:08",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

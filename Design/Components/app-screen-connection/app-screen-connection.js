@@ -46,11 +46,13 @@ class AppScreenConnection extends AppElement {
     const position = this.$('.position');
     if (result.outcome === 'idle') position.textContent = labels.idle;
     else if (result.outcome === 'ended') position.textContent = labels.tripEnded;
+    else if (result.outcome === 'not-usual') position.textContent = labels.notUsual; // E8
+    else if (!connectionLive.metroStop) position.textContent = fill(labels.positionUnknown, { line: trip.metroLine }); // E2
     else position.textContent = fill(labels.onMetro, { line: trip.metroLine, stop: connectionLive.metroStop });
 
     const check = this.$('app-connection-check');
     check.hidden = !result.ways;
-    if (result.ways) check.data = { result, labels };
+    if (result.ways) check.data = { result, labels, destination: trip.destination };
   }
 }
 

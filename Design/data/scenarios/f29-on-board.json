@@ -1,0 +1,26 @@
+{
+  "title": "F29 · R12 · \"Sono a bordo\" sul viaggio impostato a mano",
+  "start": "17:14",
+  "steps": [
+    {
+      "at": "17:15",
+      "note": "Dice \"Sono a bordo\". Home: a bordo della M1, secondo l'orario.",
+      "set": {
+        "day": "lunedì",
+        "usualTrips.onBoard": {
+          "tripId": "ufficio-casa",
+          "day": "lunedì",
+          "offHours": false
+        }
+      }
+    },
+    {
+      "at": "17:30",
+      "note": "Dopo Porta Venezia: ora è sul passante S1."
+    },
+    {
+      "at": "18:13",
+      "note": "Ultima tratta arrivata: il viaggio non è più in uso."
+    }
+  ]
+}

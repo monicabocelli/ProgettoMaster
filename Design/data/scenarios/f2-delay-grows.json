@@ -1,0 +1,39 @@
+{
+  "title": "F2 · E6 · Dopo il consiglio la metro rallenta ancora",
+  "start": "17:27",
+  "steps": [
+    {
+      "at": "17:28",
+      "note": "Avviso e consiglio: resta fino a Cadorna.",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Loreto",
+          "metroArrivalAtChange": "17:37",
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
+    },
+    {
+      "at": "17:31",
+      "note": "La metro è ancora più in ritardo: il consiglio resta, nessun nuovo messaggio.",
+      "set": {
+        "connectionLive.metroStop": "Lima",
+        "connectionLive.metroArrivalAtChange": "17:40"
+      }
+    },
+    {
+      "at": "17:41",
+      "set": {
+        "connectionLive.position": "past-change",
+        "connectionLive.metroStop": "Palestro"
+      }
+    }
+  ]
+}

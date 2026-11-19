@@ -1,0 +1,111 @@
+{
+  "title": "F29 · R5 + E6 · Il viaggio di sempre cambia: il passante delle 07:03",
+  "start": "07:00",
+  "steps": [
+    {
+      "at": "07:03",
+      "note": "Viaggio imparato: passante delle 06:48. Lunedì prende il 07:03.",
+      "set": {
+        "usualTrips.settings.tracking": true,
+        "day": "lunedì",
+        "movement": {
+          "id": "m1",
+          "day": "lunedì",
+          "from": "Garbagnate Milanese",
+          "to": "Sesto Marelli",
+          "departs": "07:03",
+          "arrives": "07:48",
+          "legs": [
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Garbagnate Milanese",
+              "to": "Porta Venezia",
+              "departs": "07:03",
+              "arrives": "07:33",
+              "realTime": true
+            },
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Porta Venezia",
+              "to": "Sesto Marelli",
+              "departs": "07:36",
+              "arrives": "07:48",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "07:04",
+      "set": {
+        "day": "mercoledì",
+        "movement": {
+          "id": "m2",
+          "day": "mercoledì",
+          "from": "Garbagnate Milanese",
+          "to": "Sesto Marelli",
+          "departs": "07:03",
+          "arrives": "07:48",
+          "legs": [
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Garbagnate Milanese",
+              "to": "Porta Venezia",
+              "departs": "07:03",
+              "arrives": "07:33",
+              "realTime": true
+            },
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Porta Venezia",
+              "to": "Sesto Marelli",
+              "departs": "07:36",
+              "arrives": "07:48",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "07:05",
+      "note": "Terza volta: propone il 07:03 al posto del 06:48, che resta in uso finché non risponde (R5).",
+      "set": {
+        "day": "giovedì",
+        "movement": {
+          "id": "m3",
+          "day": "giovedì",
+          "from": "Garbagnate Milanese",
+          "to": "Sesto Marelli",
+          "departs": "07:03",
+          "arrives": "07:48",
+          "legs": [
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Garbagnate Milanese",
+              "to": "Porta Venezia",
+              "departs": "07:03",
+              "arrives": "07:33",
+              "realTime": true
+            },
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Porta Venezia",
+              "to": "Sesto Marelli",
+              "departs": "07:36",
+              "arrives": "07:48",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

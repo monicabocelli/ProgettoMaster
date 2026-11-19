@@ -1,0 +1,31 @@
+{
+  "title": "F2 · E8 · Sulla metro, ma non è il viaggio verso casa",
+  "start": "12:10",
+  "steps": [
+    {
+      "at": "12:11",
+      "note": "A pranzo sulla M1: non è il viaggio abituale verso casa. Nessun avviso, anche se il passante non si prenderebbe.",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": false,
+          "metroStop": "Pasteur",
+          "metroArrivalAtChange": "12:30",
+          "connectionDeparture": "12:20",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
+    },
+    {
+      "at": "12:30",
+      "set": {
+        "connectionLive.position": "got-off",
+        "connectionLive.metroStop": "Porta Venezia"
+      }
+    }
+  ]
+}

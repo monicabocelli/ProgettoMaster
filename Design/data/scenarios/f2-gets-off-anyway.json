@@ -1,20 +1,39 @@
 {
-  "title": "F2 · 9 · Scende comunque a Porta Venezia",
+  "title": "F2 · E7 · Scende comunque a Porta Venezia",
   "start": "17:26",
   "steps": [
     {
       "at": "17:27",
-      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Rovereto", "metroArrivalAtChange": "17:33", "connectionDeparture": "17:49", "otherRunsAsPlanned": true, "slowerWalkMinutes": 0 } }
+      "note": "Avviso e consiglio: resta fino a Cadorna.",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Rovereto",
+          "metroArrivalAtChange": "17:37",
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
     },
     {
-      "at": "17:33",
-      "note": "Non segue il consiglio e scende a Porta Venezia: nessun altro suggerimento su Cadorna.",
-      "set": { "connectionLive.position": "got-off", "connectionLive.metroStop": "Porta Venezia" }
+      "at": "17:37",
+      "note": "Non segue il consiglio e scende a Porta Venezia: nessun altro messaggio.",
+      "set": {
+        "connectionLive.position": "got-off",
+        "connectionLive.metroStop": "Porta Venezia"
+      }
     },
     {
-      "at": "17:35",
-      "note": "Il ritardo cambia ancora: non deve arrivare nulla.",
-      "set": { "connectionLive.connectionDeparture": "17:41" }
+      "at": "17:38",
+      "note": "Il passante cambia ancora orario: non deve arrivare nulla.",
+      "set": {
+        "connectionLive.connectionDeparture": "17:45"
+      }
     }
   ]
 }

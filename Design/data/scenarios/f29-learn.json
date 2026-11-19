@@ -1,0 +1,113 @@
+{
+  "title": "F29 · R1–R4 · Il viaggio di sempre imparato dalla posizione",
+  "start": "17:10",
+  "steps": [
+    {
+      "at": "17:11",
+      "note": "Posizione attiva, nessun viaggio abituale. Lunedì: viaggio notato, senza dire nulla (R2).",
+      "set": {
+        "usualTrips.trips": [],
+        "usualTrips.settings.tracking": true,
+        "day": "lunedì",
+        "movement": {
+          "id": "m1",
+          "day": "lunedì",
+          "from": "Sesto Marelli",
+          "to": "Garbagnate Milanese",
+          "departs": "17:12",
+          "arrives": "18:12",
+          "legs": [
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Sesto Marelli",
+              "to": "Porta Venezia",
+              "departs": "17:12",
+              "arrives": "17:25",
+              "realTime": true
+            },
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Porta Venezia",
+              "to": "Garbagnate Milanese",
+              "departs": "17:39",
+              "arrives": "18:12",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "17:12",
+      "note": "Mercoledì: stesso viaggio, notato.",
+      "set": {
+        "day": "mercoledì",
+        "movement": {
+          "id": "m2",
+          "day": "mercoledì",
+          "from": "Sesto Marelli",
+          "to": "Garbagnate Milanese",
+          "departs": "17:12",
+          "arrives": "18:12",
+          "legs": [
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Sesto Marelli",
+              "to": "Porta Venezia",
+              "departs": "17:12",
+              "arrives": "17:25",
+              "realTime": true
+            },
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Porta Venezia",
+              "to": "Garbagnate Milanese",
+              "departs": "17:39",
+              "arrives": "18:12",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "17:13",
+      "note": "Giovedì: terza volta. Propone il viaggio da confermare, cambiare o rifiutare (R3) → I miei viaggi.",
+      "set": {
+        "day": "giovedì",
+        "movement": {
+          "id": "m3",
+          "day": "giovedì",
+          "from": "Sesto Marelli",
+          "to": "Garbagnate Milanese",
+          "departs": "17:12",
+          "arrives": "18:12",
+          "legs": [
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Sesto Marelli",
+              "to": "Porta Venezia",
+              "departs": "17:12",
+              "arrives": "17:25",
+              "realTime": true
+            },
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Porta Venezia",
+              "to": "Garbagnate Milanese",
+              "departs": "17:39",
+              "arrives": "18:12",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

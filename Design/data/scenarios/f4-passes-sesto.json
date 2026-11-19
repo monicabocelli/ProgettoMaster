@@ -1,9 +1,32 @@
 {
-  "title": "F4 · 4 · Resta sul treno oltre Sesto",
+  "title": "F4 · E7 + E4 · Resta sul treno oltre Sesto",
   "start": "18:03",
   "steps": [
-    { "at": "18:04", "note": "Sul treno per Monza durante il guasto: scendi a Sesto per il bus.", "set": { "disruptionLive": { "where": "on-train", "stop": "Milano Porta Garibaldi", "disrupted": true } } },
-    { "at": "18:14", "note": "Non scende: il treno lascia Sesto San Giovanni. Da Monza nessun bus noto porta vicino a casa.", "set": { "disruptionLive.stop": "Sesto San Giovanni" } },
-    { "at": "18:25", "set": { "disruptionLive.where": "arrived" } }
+    {
+      "at": "18:04",
+      "note": "Sul treno per Monza durante il guasto: avviso, e Sesto è l'ultima fermata per il bus.",
+      "set": {
+        "disruptionLive": {
+          "where": "on-train",
+          "stop": "Milano Greco Pirelli",
+          "disruption": {
+            "kind": "fault"
+          }
+        }
+      }
+    },
+    {
+      "at": "18:14",
+      "note": "Non scende: il treno lascia Sesto. Nulla più su quella fermata; resta solo il viaggio abituale.",
+      "set": {
+        "disruptionLive.stop": "Sesto San Giovanni"
+      }
+    },
+    {
+      "at": "18:40",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
   ]
 }

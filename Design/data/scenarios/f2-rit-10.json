@@ -1,26 +1,39 @@
 {
-  "title": "F2 · 1 · \"RIT 10\" sul passante delle 17:39",
+  "title": "F2 · R4 · \"RIT 10\" ma il passante si prende comunque",
   "start": "17:25",
   "steps": [
     {
       "at": "17:26",
       "note": "Sulla M1 a Turro: tutto in orario. Nessun avviso.",
-      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Turro", "metroArrivalAtChange": "17:33", "connectionDeparture": "17:39", "otherRunsAsPlanned": true, "slowerWalkMinutes": 0 } }
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Turro",
+          "metroArrivalAtChange": "17:33",
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
     },
     {
       "at": "17:29",
-      "note": "Il passante ha 10 minuti di ritardo, il treno delle 18:00 da Cadorna è in orario.",
-      "set": { "connectionLive.metroStop": "Loreto", "connectionLive.connectionDeparture": "17:49" }
+      "note": "Il passante ha 10 minuti di ritardo, ma la metro è in orario: si arriva al binario prima che parta. Nessun avviso (un ritardo non è sempre una cattiva notizia).",
+      "set": {
+        "connectionLive.metroStop": "Loreto",
+        "connectionLive.connectionDeparture": "17:49"
+      }
     },
     {
-      "at": "17:31",
-      "note": "Il ritardo sale a 12 minuti: per la scelta non cambia nulla, nessun nuovo avviso.",
-      "set": { "connectionLive.metroStop": "Lima", "connectionLive.connectionDeparture": "17:51" }
-    },
-    {
-      "at": "17:34",
-      "note": "Resta sulla metro oltre Porta Venezia, verso Cadorna.",
-      "set": { "connectionLive.position": "past-change", "connectionLive.metroStop": "Palestro" }
+      "at": "17:33",
+      "set": {
+        "connectionLive.position": "got-off",
+        "connectionLive.metroStop": "Porta Venezia"
+      }
     }
   ]
 }

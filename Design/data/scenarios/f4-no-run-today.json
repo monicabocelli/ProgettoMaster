@@ -1,0 +1,26 @@
+{
+  "title": "F4 · E10 · Soppresso, e nessun'altra corsa oggi",
+  "start": "18:01",
+  "steps": [
+    {
+      "at": "18:02",
+      "note": "Il treno è soppresso e non ci sono altre corse: il viaggio abituale è in fondo, non disponibile oggi.",
+      "set": {
+        "otherWays.trip.usual.nextRun": null,
+        "disruptionLive": {
+          "where": "station",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": {
+            "kind": "cancelled"
+          }
+        }
+      }
+    },
+    {
+      "at": "19:12",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

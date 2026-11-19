@@ -1,0 +1,46 @@
+{
+  "title": "F4 · R3 + E6 · Il treno è in ritardo, poi di più",
+  "start": "18:00",
+  "steps": [
+    {
+      "at": "18:01",
+      "note": "12 minuti di ritardo: avviso con la lista.",
+      "set": {
+        "disruptionLive": {
+          "where": "station",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": {
+            "kind": "late",
+            "delay": 12
+          }
+        }
+      }
+    },
+    {
+      "at": "18:04",
+      "note": "Sale a 15: entro il margine, nessun nuovo avviso.",
+      "set": {
+        "disruptionLive.disruption": {
+          "kind": "late",
+          "delay": 15
+        }
+      }
+    },
+    {
+      "at": "18:08",
+      "note": "Sale a 25: un aggiornamento, con la lista riordinata.",
+      "set": {
+        "disruptionLive.disruption": {
+          "kind": "late",
+          "delay": 25
+        }
+      }
+    },
+    {
+      "at": "19:05",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

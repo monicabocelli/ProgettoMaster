@@ -1,4 +1,5 @@
-// F4 · P4.5 — one other way home: the bus line of interest (stops, frequency, ticket) and buying its ticket.
+// F4 — one trip of the list (the usual trip or another): its stops, frequency and ticket, and buying its ticket.
+// Times shown are the timetable's; the list screen shows today's.
 // Attribute: item-id (from #other-ways/<id>). Buying is not simulated: it leads to Acquista (E10).
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
@@ -47,7 +48,7 @@ class AppScreenWay extends AppElement {
 
   render({ otherWays, otherWaysTexts, errors }) {
     const id = this.getAttribute('item-id');
-    const way = Object.values(otherWays?.waysHome ?? {}).flat().find(w => w.id === id);
+    const way = [otherWays?.trip.usual, ...(otherWays?.trips ?? [])].find(w => w?.id === id);
     const ok = way && otherWaysTexts;
     this.$('.error').hidden = Boolean(ok);
     this.$('.content').querySelectorAll('section, .buy').forEach(node => { node.hidden = !ok; });

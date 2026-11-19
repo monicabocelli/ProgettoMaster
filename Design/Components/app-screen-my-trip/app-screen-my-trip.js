@@ -1,10 +1,12 @@
-// F29 · P29.1, P29.2, P29.5 — one usual trip: legs, days and hours, the usual train, the backup with its last point
-// and the commuter's own rule; "only my trip". Attribute: item-id (from #my-trips/<id>).
-// Editing changes the store: days, leaving time, the rule, and whether the backup is used.
+// F29 · one usual trip: how it came to be known, days and hour, every saved leg (F29-R7; E8 a leg gone; E18 no
+// real time), "I'm on board" for a trip set by hand (R12, E13, E14), change (R8 → #trip-new/<id>) and delete (R8).
+// Attribute: item-id (from #my-trips/<id>).
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { getState, subscribe, set } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
+import { tripName, legText, currentLeg } from '../../js/f29/usual-trip.js';
+import { tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenMyTrip extends AppElement {
   static tag = 'app-screen-my-trip';
@@ -17,44 +19,34 @@ class AppScreenMyTrip extends AppElement {
         <h1 class="title"></h1>
       </header>
       <div class="content">
-        <section class="block">
-          <h2 class="block-title legs-title"></h2>
-          <ol class="legs"></ol>
-        </section>
-        <section class="block">
-          <h2 class="block-title days-title"></h2>
-          <p class="days"></p>
-          <p class="leaves"></p>
-          <p class="usual-train"></p>
-        </section>
-        <section class="block">
-          <h2 class="block-title backup-title"></h2>
-          <p class="backup-action"></p>
-          <p class="last-point"></p>
-          <p class="rule"></p>
-        </section>
-        <p class="only-my-trip"></p>
-
-        <form class="form" hidden>
-          <fieldset class="weekdays"><legend class="days-legend"></legend></fieldset>
-          <label>Ora di uscita <input name="leaveTime" type="time" required></label>
-          <label>Minuti di ritardo oltre i quali prendo l'alternativa
-            <input name="delayRuleMinutes" type="number" min="1" max="60" required></label>
-          <label class="check backup-check"><input name="backupEnabled" type="checkbox"> Usa l'alternativa</label>
-          <button class="primary" type="submit"></button>
-        </form>
-        <button class="secondary edit" type="button"></button>
+        <div class="trip">
+          <section class="block">
+            <h2 class="block-title days-title"></h2>
+            <p class="days"></p>
+            <p class="hour"></p>
+            <p class="status muted"></p>
+          </section>
+          <section class="block">
+            <h2 class="block-title legs-title"></h2>
+            <ol class="legs"></ol>
+            <a class="secondary pick-another" hidden></a>
+          </section>
+          <section class="block on-board">
+            <p class="on-board-state"></p>
+            <button class="primary on-board-button" type="button"></button>
+          </section>
+          <a class="secondary change"></a>
+          <button class="secondary delete" type="button"></button>
+        </div>
+        <p class="note" role="status"></p>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
       <app-bottom-nav current="my-trips"></app-bottom-nav>
     </div>`;
 
   connectedCallback() {
-    this.$('.edit').onclick = () => this.openForm();
-    this.$('.form').onsubmit = event => {
-      event.preventDefault();
-      this.save();
-    };
+    this.$('.on-board-button').onclick = () => this.toggleOnBoard();
+    this.$('.delete').onclick = () => this.remove();
     this.unsubscribe = subscribe(state => this.render(state));
   }
 
@@ -63,83 +55,79 @@ class AppScreenMyTrip extends AppElement {
   }
 
   trip(state = getState()) {
-    const trips = state.usualTrips?.trips ?? [];
-    const index = trips.findIndex(t => t.id === this.getAttribute('item-id'));
-    return { trip: trips[index], index };
+    return state.usualTrips?.trips.find(t => t.id === this.getAttribute('item-id'));
+  }
+
+  say(text) {
+    this.note = text;
+    this.$('.note').textContent = text;
+  }
+
+  // F29-R12; E13 takes it back; E14 asks first when today is not a day or hour of the trip.
+  toggleOnBoard() {
+    const state = getState();
+    const { messages } = state.usualTripTexts;
+    const trip = this.trip(state);
+    if (state.usualTrips.onBoard?.tripId === trip.id) {
+      set('usualTrips.onBoard', null);
+      return this.say(messages.onBoardTakenBack);
+    }
+    const offHours = !tripsInUseNow(state).some(t => t.id === trip.id);
+    if (offHours && !window.confirm(messages.onBoardOtherDay)) return;
+    set('usualTrips.onBoard', { tripId: trip.id, day: state.day, offHours });
+    this.say(messages.onBoardConfirmed);
+  }
+
+  // F29-R8: deleted → no longer followed, its legs no longer watched.
+  remove() {
+    const { usualTrips, usualTripTexts } = getState();
+    const id = this.getAttribute('item-id');
+    this.say(usualTripTexts.messages.deleted);
+    set('usualTrips.trips', usualTrips.trips.filter(t => t.id !== id));
+    if (usualTrips.onBoard?.tripId === id) set('usualTrips.onBoard', null);
   }
 
   render(state) {
-    const { trip } = this.trip(state);
+    const trip = this.trip(state);
     const texts = state.usualTripTexts;
-    this.$('.error').hidden = Boolean(trip && texts);
-    this.$('.content').querySelectorAll('section, .only-my-trip').forEach(node => { node.hidden = !(trip && texts); });
-    this.$('.edit').hidden = !(trip && texts) || !this.$('.form').hidden; // Not while the form is open.
+    this.$('.trip').hidden = !(trip && texts);
+    this.$('.note').textContent = this.note ?? '';
+    this.$('.error').hidden = Boolean(trip && texts) || Boolean(this.note);
     if (!trip || !texts) {
+      this.$('.title').textContent = '';
       this.$('.error').text = state.errors.usualTrips ?? 'Questo viaggio non esiste più.';
       return;
     }
 
     const { labels } = texts;
-    this.$('.title').textContent = trip.name;
-    this.$('.legs-title').textContent = labels.legs;
-    this.$('.legs').replaceChildren(...trip.legs.map(leg =>
-      el('li', null, `${leg.mode} ${leg.line} · ${leg.from} → ${leg.to} · ${leg.time}`)));
-
-    this.$('.days-title').textContent = labels.daysAndHours;
+    this.$('.title').textContent = tripName(trip);
+    this.$('.days-title').textContent = labels.daysAndHour;
     this.$('.days').textContent = trip.days.join(', ');
-    this.$('.leaves').textContent = fill(labels.leaves, { place: trip.leavePlace, time: trip.leaveTime });
-    this.$('.usual-train').textContent = `${labels.usualTrain}: ${fill(labels.train, trip.usualTrain)}`;
+    this.$('.hour').textContent = fill(trip.hourKind === 'arrival' ? labels.arrives : labels.leaves, trip);
+    this.$('.status').textContent = labels.status[trip.status];
 
-    const backup = trip.backup?.enabled ? trip.backup : null;
-    this.$('.backup-title').textContent = labels.backupTitle;
-    this.$('.backup-action').textContent = backup ? backup.action : labels.noBackup;
-    this.$('.last-point').hidden = !backup;
-    this.$('.rule').hidden = !backup;
-    if (backup) {
-      this.$('.last-point').textContent = fill(labels.lastPoint, backup);
-      this.$('.rule').textContent = fill(labels.rule, { train: trip.usualTrain.name, minutes: trip.delayRuleMinutes });
-    }
-    this.$('.only-my-trip').textContent = labels.onlyMyTrip;
-    this.$('.edit').textContent = labels.edit;
-    this.$('.primary').textContent = labels.save;
-    this.$('.days-legend').textContent = labels.daysAndHours;
-    this.$('.backup-check').hidden = !trip.backup; // A trip with no backup set has nothing to switch on.
-  }
+    this.$('.legs-title').textContent = labels.legs;
+    this.$('.legs').replaceChildren(...trip.legs.map(leg => {
+      const item = el('li', leg.gone ? 'gone' : null, legText(leg));
+      if (!leg.realTime) item.append(el('span', 'muted', ` · ${labels.noRealTime}`)); // E18
+      if (leg.gone) item.append(el('strong', 'gone-text', ` · ${labels.legGone}`)); // E8
+      return item;
+    }));
+    const gone = trip.legs.some(leg => leg.gone);
+    this.$('.pick-another').hidden = !gone;
+    this.$('.pick-another').textContent = labels.pickAnother;
+    this.$('.pick-another').href = `#trip-new/${trip.id}`;
 
-  openForm() {
-    const { trip } = this.trip();
-    const { weekdays } = getState().usualTripTexts.labels;
-    const form = this.$('.form');
-    const fieldset = this.$('.weekdays');
-    fieldset.querySelectorAll('label').forEach(node => node.remove());
-    weekdays.forEach(day => {
-      const label = el('label', 'check');
-      const box = el('input');
-      Object.assign(box, { type: 'checkbox', name: 'days', value: day, checked: trip.days.includes(day) });
-      label.append(box, ` ${day}`);
-      fieldset.append(label);
-    });
-    form.elements.leaveTime.value = trip.leaveTime;
-    form.elements.delayRuleMinutes.value = trip.delayRuleMinutes;
-    form.elements.backupEnabled.checked = Boolean(trip.backup?.enabled);
-    form.hidden = false;
-    this.$('.edit').hidden = true;
-  }
+    // "I'm on board" is offered for a trip set by hand only (F29-R12, X16).
+    const aboard = state.usualTrips.onBoard?.tripId === trip.id;
+    this.$('.on-board').hidden = trip.status !== 'set-by-hand';
+    this.$('.on-board-button').textContent = aboard ? labels.notOnBoard : labels.onBoard;
+    this.$('.on-board-state').hidden = !aboard;
+    if (aboard) this.$('.on-board-state').textContent = fill(labels.onBoardState, { leg: legText(currentLeg(trip, state.time ?? '00:00')) }) + labels.onBoardTimetable;
 
-  save() {
-    const { trip, index } = this.trip();
-    const form = this.$('.form');
-    const days = [...form.querySelectorAll('input[name="days"]:checked')].map(box => box.value);
-    const next = {
-      ...trip,
-      days,
-      leaveTime: form.elements.leaveTime.value,
-      delayRuleMinutes: Number(form.elements.delayRuleMinutes.value),
-      backup: trip.backup ? { ...trip.backup, enabled: form.elements.backupEnabled.checked } : null
-    };
-    set(`usualTrips.trips.${index}`, next);
-    form.hidden = true;
-    this.$('.edit').hidden = false;
+    this.$('.change').textContent = labels.change;
+    this.$('.change').href = `#trip-new/${trip.id}`;
+    this.$('.delete').textContent = labels.delete;
   }
 }
 

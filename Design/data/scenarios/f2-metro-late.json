@@ -1,19 +1,38 @@
 {
-  "title": "F2 · 3 · La metro si ferma: il passante non si prende più",
+  "title": "F2 · R3 + R5 · La metro si ferma: il passante non si prende più",
   "start": "17:27",
   "steps": [
     {
       "at": "17:28",
-      "set": { "connectionLive": { "position": "on-metro", "metroStop": "Pasteur", "metroArrivalAtChange": "17:33", "connectionDeparture": "17:39", "otherRunsAsPlanned": true, "slowerWalkMinutes": 0 } }
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Pasteur",
+          "metroArrivalAtChange": "17:33",
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
     },
     {
-      "at": "17:32",
-      "note": "La metro resta ferma a Loreto: arriverà a Porta Venezia alle 17:37, il passante parte alle 17:39.",
-      "set": { "connectionLive.metroStop": "Loreto", "connectionLive.metroArrivalAtChange": "17:37" }
+      "at": "17:30",
+      "note": "La metro resta ferma a Loreto: arriverà a Porta Venezia alle 17:37, il passante parte alle 17:39. Avviso e consiglio: resta fino a Cadorna.",
+      "set": {
+        "connectionLive.metroStop": "Loreto",
+        "connectionLive.metroArrivalAtChange": "17:37"
+      }
     },
     {
       "at": "17:38",
-      "set": { "connectionLive.position": "past-change", "connectionLive.metroStop": "Palestro" }
+      "set": {
+        "connectionLive.position": "past-change",
+        "connectionLive.metroStop": "Palestro"
+      }
     }
   ]
 }

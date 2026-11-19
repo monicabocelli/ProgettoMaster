@@ -1,42 +1,43 @@
 {
   "settings": {
-    "warningWindowMinutes": 15
+    "tracking": false,
+    "warnings": true,
+    "pause": null,
+    "watchBeforeMinutes": 15,
+    "repeatsForProposal": 3,
+    "hourSpreadMinutes": 10,
+    "listSize": 3
   },
   "trips": [
     {
       "id": "casa-ufficio",
-      "name": "Casa → Ufficio",
+      "status": "learned",
       "days": ["lunedì", "mercoledì", "giovedì"],
-      "leaveTime": "06:35",
-      "leavePlace": "casa",
-      "destination": "Sesto Marelli",
-      "delayRuleMinutes": 10,
-      "usualTrain": { "name": "passante", "line": "S1", "time": "06:48", "from": "Garbagnate Milanese" },
+      "from": "Garbagnate Milanese",
+      "to": "Sesto Marelli",
+      "hourKind": "departure",
+      "hour": "06:48",
       "legs": [
-        { "mode": "Treno", "line": "S1", "from": "Garbagnate Milanese", "to": "Porta Venezia", "time": "06:48" },
-        { "mode": "Metro", "line": "M1", "from": "Porta Venezia", "to": "Sesto Marelli", "time": "07:21" }
-      ],
-      "backup": null
+        { "mode": "Treno", "line": "S1", "from": "Garbagnate Milanese", "to": "Porta Venezia", "departs": "06:48", "arrives": "07:18", "realTime": true },
+        { "mode": "Metro", "line": "M1", "from": "Porta Venezia", "to": "Sesto Marelli", "departs": "07:21", "arrives": "07:33", "realTime": true }
+      ]
     },
     {
       "id": "ufficio-casa",
-      "name": "Ufficio → Casa",
+      "status": "set-by-hand",
       "days": ["lunedì", "mercoledì", "giovedì"],
-      "leaveTime": "17:00",
-      "leavePlace": "ufficio",
-      "destination": "Garbagnate",
-      "delayRuleMinutes": 10,
-      "usualTrain": { "name": "passante", "line": "S1", "time": "17:39", "from": "Porta Venezia" },
+      "from": "Sesto Marelli",
+      "to": "Garbagnate Milanese",
+      "hourKind": "departure",
+      "hour": "17:12",
       "legs": [
-        { "mode": "Metro", "line": "M1", "from": "Sesto Marelli", "to": "Porta Venezia", "time": "17:12" },
-        { "mode": "Treno", "line": "S1", "from": "Porta Venezia", "to": "Garbagnate Milanese", "time": "17:39" }
-      ],
-      "backup": {
-        "enabled": true,
-        "action": "Resta sulla M1 fino a Cadorna e prendi il treno delle 18:00",
-        "train": { "name": "treno", "line": "S3", "time": "18:00", "from": "Cadorna" },
-        "lastPoint": "Porta Venezia"
-      }
+        { "mode": "Metro", "line": "M1", "from": "Sesto Marelli", "to": "Porta Venezia", "departs": "17:12", "arrives": "17:25", "realTime": true },
+        { "mode": "Treno", "line": "S1", "from": "Porta Venezia", "to": "Garbagnate Milanese", "departs": "17:39", "arrives": "18:12", "realTime": true }
+      ]
     }
-  ]
+  ],
+  "noted": [],
+  "refused": [],
+  "proposal": null,
+  "onBoard": null
 }

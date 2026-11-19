@@ -1,0 +1,115 @@
+{
+  "title": "F29 · E2 + E4 · Viaggi incompleti o presi da un'alternativa non contano",
+  "start": "17:10",
+  "steps": [
+    {
+      "at": "17:11",
+      "note": "Lunedì: viaggio normale, notato.",
+      "set": {
+        "usualTrips.trips": [],
+        "usualTrips.settings.tracking": true,
+        "day": "lunedì",
+        "movement": {
+          "id": "m1",
+          "day": "lunedì",
+          "from": "Sesto Marelli",
+          "to": "Garbagnate Milanese",
+          "departs": "17:12",
+          "arrives": "18:12",
+          "legs": [
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Sesto Marelli",
+              "to": "Porta Venezia",
+              "departs": "17:12",
+              "arrives": "17:25",
+              "realTime": true
+            },
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Porta Venezia",
+              "to": "Garbagnate Milanese",
+              "departs": "17:39",
+              "arrives": "18:12",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "17:12",
+      "note": "Mercoledì: posizione persa in galleria, viaggio incompleto (E2).",
+      "set": {
+        "day": "mercoledì",
+        "movement": {
+          "id": "m2",
+          "day": "mercoledì",
+          "from": "Sesto Marelli",
+          "to": "Garbagnate Milanese",
+          "departs": "17:12",
+          "arrives": "18:12",
+          "legs": [
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Sesto Marelli",
+              "to": "Porta Venezia",
+              "departs": "17:12",
+              "arrives": "17:25",
+              "realTime": true
+            },
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Porta Venezia",
+              "to": "Garbagnate Milanese",
+              "departs": "17:39",
+              "arrives": "18:12",
+              "realTime": true
+            }
+          ],
+          "incomplete": true
+        }
+      }
+    },
+    {
+      "at": "17:13",
+      "note": "Giovedì: viaggio preso dalla lista di F4 (E4). Nessuna proposta.",
+      "set": {
+        "day": "giovedì",
+        "movement": {
+          "id": "m3",
+          "day": "giovedì",
+          "from": "Sesto Marelli",
+          "to": "Garbagnate Milanese",
+          "departs": "17:12",
+          "arrives": "18:12",
+          "legs": [
+            {
+              "mode": "Metro",
+              "line": "M1",
+              "from": "Sesto Marelli",
+              "to": "Porta Venezia",
+              "departs": "17:12",
+              "arrives": "17:25",
+              "realTime": true
+            },
+            {
+              "mode": "Treno",
+              "line": "S1",
+              "from": "Porta Venezia",
+              "to": "Garbagnate Milanese",
+              "departs": "17:39",
+              "arrives": "18:12",
+              "realTime": true
+            }
+          ],
+          "viaAlternative": true
+        }
+      }
+    }
+  ]
+}

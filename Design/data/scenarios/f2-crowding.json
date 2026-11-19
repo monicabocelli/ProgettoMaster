@@ -1,0 +1,38 @@
+{
+  "title": "F2 · R7 · Passante molto affollato",
+  "start": "17:27",
+  "steps": [
+    {
+      "at": "17:28",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Pasteur",
+          "metroArrivalAtChange": "17:33",
+          "connectionDeparture": "17:45",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
+    },
+    {
+      "at": "17:30",
+      "note": "Il passante è molto affollato: rischio di non salire. Consiglio: resta fino a Cadorna.",
+      "set": {
+        "connectionLive.metroStop": "Loreto",
+        "connectionLive.passanteOvercrowded": true
+      }
+    },
+    {
+      "at": "17:34",
+      "set": {
+        "connectionLive.position": "past-change",
+        "connectionLive.metroStop": "Palestro"
+      }
+    }
+  ]
+}

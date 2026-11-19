@@ -1,0 +1,21 @@
+{
+  "title": "F29 · R9 · Il viaggio è seguito nei suoi giorni e nelle sue ore",
+  "start": "16:50",
+  "steps": [
+    {
+      "at": "16:51",
+      "note": "Lunedì 16:51: il viaggio delle 17:12 non è ancora in uso. Home non lo mostra.",
+      "set": {
+        "day": "lunedì"
+      }
+    },
+    {
+      "at": "16:57",
+      "note": "15 minuti prima della partenza: il viaggio è in uso e passa a F2 e F4. Home lo mostra."
+    },
+    {
+      "at": "18:13",
+      "note": "Arrivato a Garbagnate: il viaggio non è più in uso."
+    }
+  ]
+}

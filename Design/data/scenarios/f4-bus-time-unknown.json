@@ -1,8 +1,27 @@
 {
-  "title": "F4 · 6 · Orario del bus non noto",
+  "title": "F4 · E1 · Orario del bus da Sesto non noto",
   "start": "18:03",
   "steps": [
-    { "at": "18:04", "note": "Il bus da Sesto esiste ma non se ne conosce l'orario: viene mostrato comunque.", "set": { "otherWays.waysHome.Sesto San Giovanni.0.departure": null, "otherWays.waysHome.Sesto San Giovanni.1.departure": null, "disruptionLive": { "where": "on-train", "stop": "Milano Porta Garibaldi", "disrupted": true } } },
-    { "at": "18:14", "set": { "disruptionLive.where": "on-way-home", "disruptionLive.stop": "Sesto San Giovanni" } }
+    {
+      "at": "18:04",
+      "note": "Il bus delle 18:25 esiste ma il suo orario non è noto: è in lista dopo quelli noti, e \"alcuni orari potrebbero non essere aggiornati\".",
+      "set": {
+        "otherWays.trips.3.departure": null,
+        "otherWays.trips.3.arrival": null,
+        "disruptionLive": {
+          "where": "on-train",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": {
+            "kind": "fault"
+          }
+        }
+      }
+    },
+    {
+      "at": "19:35",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
   ]
 }

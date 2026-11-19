@@ -1,0 +1,19 @@
+{
+  "title": "F29 · E1 · Giorno senza viaggio, con la posizione attiva",
+  "start": "17:00",
+  "steps": [
+    {
+      "at": "17:01",
+      "note": "Lunedì, posizione attiva, lavora da casa: è ancora a Sesto Marelli. Il viaggio è in uso.",
+      "set": {
+        "day": "lunedì",
+        "usualTrips.settings.tracking": true,
+        "tripLive.stayedAt": "Sesto Marelli"
+      }
+    },
+    {
+      "at": "17:13",
+      "note": "Partenza passata e non si è mosso: il viaggio non è più in uso."
+    }
+  ]
+}

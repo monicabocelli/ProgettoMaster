@@ -1,5 +1,5 @@
-// F2 · P2.1, P2.2, P2.4 — the message, the two ways side by side, and until where the commuter can decide.
-// Data: { result, labels } — result from js/f2/connection-check.js, labels from data/connection.json.
+// F2 — the message, the two ways side by side, until where the rider can decide, and (E4) the list of trips.
+// Data: { result, labels, destination } — result from js/f2/connection-check.js, labels from data/connection.json.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { fill } from '../../js/f2/connection-check.js';
@@ -11,9 +11,13 @@ class AppConnectionCheck extends AppElement {
   static template = `
     <p class="message" hidden></p>
     <ul class="ways" role="list"></ul>
-    <p class="until"></p>`;
+    <p class="until"></p>
+    <section class="home" hidden>
+      <h2 class="home-title"></h2>
+      <ol class="home-list"></ol>
+    </section>`;
 
-  set data({ result, labels }) {
+  set data({ result, labels, destination }) {
     const message = this.$('.message');
     message.hidden = !result.message;
     message.textContent = result.message ?? '';
@@ -21,6 +25,17 @@ class AppConnectionCheck extends AppElement {
 
     this.$('.ways').replaceChildren(...result.ways.map(way => this.way(way, labels)));
     this.$('.until').textContent = fill(labels.until, { until: result.ways[0].station });
+
+    // E4 / F4-R5: with no move to give, the trips to the destination, fastest first.
+    this.$('.home').hidden = !result.waysHome;
+    if (!result.waysHome) return;
+    this.$('.home-title').textContent = fill(labels.waysHomeTitle, { destination });
+    this.$('.home-list').replaceChildren(...result.waysHome.map(way => {
+      const item = el('li', 'home-way');
+      if (way.usual) item.append(el('span', 'tag', labels.usualWay));
+      item.append(el('span', 'home-text', way.text), el('span', 'place', fill(labels.arrival, way)));
+      return item;
+    }));
   }
 
   way(way, labels) {

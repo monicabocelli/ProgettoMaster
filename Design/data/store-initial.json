@@ -5,16 +5,19 @@
     "connection": "connection",
     "usualTrips": "usual-trips",
     "usualTripTexts": "usual-trip-texts",
+    "timetable": "timetable",
     "otherWays": "other-ways",
     "otherWaysTexts": "other-ways-texts"
   },
   "state": {
     "time": null,
+    "day": "lunedì",
     "notifications": [],
     "connectionLive": { "position": "idle" },
     "connectionCheck": { "lastTold": null },
-    "tripLive": { "where": "idle" },
-    "usualTripCheck": { "lastTold": null },
+    "tripLive": { "stayedAt": null },
+    "movement": null,
+    "usualTripCheck": { "lastMovement": null },
     "disruptionLive": { "where": "idle" },
     "disruptionCheck": { "lastTold": null }
   }

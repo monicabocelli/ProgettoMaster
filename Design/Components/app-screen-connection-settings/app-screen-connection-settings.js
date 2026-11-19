@@ -1,12 +1,13 @@
-// F2 · P2.3 — "La mia coincidenza": the change station, the usual train, the other way and the commuter's delay rule,
-// saved with the trip (spec section 5). Saving changes the store; the connection is checked again at once.
+// F2 — "La mia coincidenza": the change station, the usual train, the other way and the walk at the change.
+// PromptSpec-F2 has no delay rule of the rider's own: the warning comes only when the connection does not hold.
+// Saving changes the store; the connection is checked again at once.
 import { AppElement } from '../../js/app-element.js';
 import { getState, set } from '../../js/store.js';
 
 // Form field = key of data/connection.json "trip"; true = a number.
 const FIELDS = {
   changeStation: false, connectionTime: false, otherStation: false,
-  otherTime: false, delayRuleMinutes: true, walkMinutes: true
+  otherTime: false, walkMinutes: true
 };
 
 class AppScreenConnectionSettings extends AppElement {
@@ -31,9 +32,7 @@ class AppScreenConnectionSettings extends AppElement {
           <label>Treno che prendo da lì <input name="otherTime" type="time" required></label>
         </fieldset>
         <fieldset>
-          <legend>La mia regola</legend>
-          <label>Prendo l'altra strada se il treno ha almeno questi minuti di ritardo
-            <input name="delayRuleMinutes" type="number" min="1" max="60" required></label>
+          <legend>Il cambio</legend>
           <label>Minuti a piedi dalla metro al binario
             <input name="walkMinutes" type="number" min="0" max="30" required></label>
         </fieldset>

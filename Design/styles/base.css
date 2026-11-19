@@ -1,47 +1,34 @@
 /* Reset e variabili di design */
 
-/* Font locali (Google Fonts, sottoinsieme latin): funzionano offline */
-@font-face {
-  font-family: "Montserrat";
-  font-weight: 600;
-  font-display: swap;
-  src: url("../Assets/fonts/montserrat-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Open Sans";
-  font-weight: 400;
-  font-display: swap;
-  src: url("../Assets/fonts/open-sans-400.woff2") format("woff2");
-}
-/* Token dal Figma "Trenord · Design system" (node 2:194). Nomi = nomi delle variabili Figma.
-   Il Figma è disegnato a 720 × 1600: tutti i valori in px sono ÷ 2 (360 px CSS di larghezza). */
+/* WIREFRAME: colori in scala di grigi e font di sistema, scollegati dal Figma.
+   I nomi dei token restano invariati, così i componenti non cambiano. Dimensioni e spaziature restano ÷ 2. */
 :root {
-  /* Colori */
-  --brand-primary: #006338;
+  /* Colori (solo grigi) */
+  --brand-primary: #333333;
   --surface-default: #ffffff;
-  --surface-icon-button: #00552f;
-  --surface-navigation: #00532f;
-  --surface-departure: #d1e7db;
-  --surface-information: #e5f2ff;
-  --content-primary: #383838;
-  --content-secondary: #737373;
-  --content-system: #949494;
-  --content-information: #3985c7;
+  --surface-icon-button: #4a4a4a;
+  --surface-navigation: #3d3d3d;
+  --surface-departure: #e6e6e6;
+  --surface-information: #f0f0f0;
+  --content-primary: #222222;
+  --content-secondary: #6b6b6b;
+  --content-system: #8f8f8f;
+  --content-information: #555555;
   --content-inverse: #ffffff;
-  --indicator-active: #626262;
-  --indicator-inactive: #9c9c9c;
-  --status-unread: #e32f43;
+  --indicator-active: #555555;
+  --indicator-inactive: #b0b0b0;
+  --status-unread: #000000;
 
-  /* Colori non presenti nel Figma (stati del viaggio, sfondo pagina, bordi) */
-  --color-bg: #f5f6f8;
-  --color-border: #dde1e6;
-  --color-ok: #1a7f37;
-  --color-warning: #b35900;
-  --color-danger: #c62828;
+  /* Stati del viaggio, sfondo pagina, bordi */
+  --color-bg: #f2f2f2;
+  --color-border: #cccccc;
+  --color-ok: #555555;
+  --color-warning: #333333;
+  --color-danger: #000000;
 
-  /* Tipografia: font = peso, dimensione/interlinea, famiglia */
-  --font-heading: "Montserrat", system-ui, sans-serif;
-  --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Tipografia: un solo font di sistema; pesi e dimensioni invariati */
+  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-heading);
   --type-heading-section: 600 19.5px/normal var(--font-heading);
   --type-heading-greeting: 600 19px/normal var(--font-heading);
   --type-title-card: 600 16px/normal var(--font-heading);
@@ -55,7 +42,7 @@
   --type-label-category: 400 12px/normal var(--font-body);
   --type-caption-date: 400 11.5px/normal var(--font-body);
   --type-system-network: 400 8.5px/normal var(--font-body);
-  --tracking-label-search: 1px; /* 2 px nel Figma */
+  --tracking-label-search: 0;
 
   /* Spaziature (nome = valore Figma, valore = ÷ 2) */
   --space-4: 2px;
@@ -83,9 +70,9 @@
   --radius-42: 21px;
   --radius-49: 24.5px;
 
-  /* Elevazioni */
-  --elevation-departure: 0 6.5px 15px rgba(0, 41, 20, 0.14);
-  --elevation-card: 0 2px 15px rgba(0, 0, 0, 0.09);
+  /* Elevazioni: nel wireframe solo un bordo grigio da 1px (box-shadow non sposta il layout) */
+  --elevation-departure: 0 0 0 1px var(--color-border);
+  --elevation-card: 0 0 0 1px var(--color-border);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -100,6 +87,7 @@ body {
 }
 
 h1, h2, h3, p, ul { margin: 0; }
+img { filter: grayscale(1); } /* wireframe: icone e immagini in grigio */
 ul { padding: 0; list-style: none; }
 
 /* App shell: the screen components fill it (Spec-P0) */

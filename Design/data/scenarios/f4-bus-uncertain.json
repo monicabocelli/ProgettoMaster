@@ -1,8 +1,27 @@
 {
-  "title": "F4 · 7 · Non è sicuro che il bus sia in orario",
+  "title": "F4 · E1 · App e tabellone non concordano sui bus",
   "start": "18:03",
   "steps": [
-    { "at": "18:04", "note": "Le informazioni sui bus da Sesto non sono sicure: lo dice, e Sesto resta l'ultima fermata utile.", "set": { "otherWays.waysHome.Sesto San Giovanni.0.uncertain": true, "otherWays.waysHome.Sesto San Giovanni.1.uncertain": true, "disruptionLive": { "where": "on-train", "stop": "Milano Porta Garibaldi", "disrupted": true } } },
-    { "at": "18:14", "set": { "disruptionLive.where": "on-way-home", "disruptionLive.stop": "Sesto San Giovanni" } }
+    {
+      "at": "18:04",
+      "note": "L'orario dei bus da Sesto è incerto: lo dice, e la lista resta.",
+      "set": {
+        "otherWays.trips.3.uncertain": true,
+        "otherWays.trips.4.uncertain": true,
+        "disruptionLive": {
+          "where": "on-train",
+          "stop": "Milano Porta Garibaldi",
+          "disruption": {
+            "kind": "fault"
+          }
+        }
+      }
+    },
+    {
+      "at": "19:35",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
   ]
 }
