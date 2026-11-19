@@ -1,3 +1,4 @@
+
 # Information architecture
 
 The pages of the prototype app, what each one holds, how they connect, and which rule of the specifications each one answers.
