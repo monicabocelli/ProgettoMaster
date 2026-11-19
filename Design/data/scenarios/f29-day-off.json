@@ -1,7 +1,0 @@
-{
-  "title": "F29 · 8 · Giorno in cui non viaggia",
-  "start": "16:50",
-  "steps": [
-    { "at": "16:51", "note": "Oggi lavora da casa. Il 17:39 è soppresso, ma non deve arrivare nulla.", "set": { "tripLive": { "tripId": "ufficio-casa", "travelDay": false, "where": "home", "passedLastPoint": false, "usualTrain": { "cancelled": true }, "backup": { "runs": true }, "sourcesAgree": true, "stateKnown": true } } }
-  ]
-}

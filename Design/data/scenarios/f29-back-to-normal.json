@@ -1,9 +1,0 @@
-{
-  "title": "F29 · 6 · Il ritardo rientra prima di Porta Venezia",
-  "start": "17:20",
-  "steps": [
-    { "at": "17:21", "note": "Il 17:39 ha 10 minuti di ritardo.", "set": { "tripLive": { "tripId": "ufficio-casa", "travelDay": true, "where": "on-metro", "passedLastPoint": false, "usualTrain": { "delay": 10 }, "backup": { "runs": true }, "sourcesAgree": true, "stateKnown": true } } },
-    { "at": "17:27", "note": "Il ritardo scende a 3 minuti: un solo aggiornamento.", "set": { "tripLive.usualTrain": { "delay": 3 } } },
-    { "at": "17:33", "set": { "tripLive.passedLastPoint": true, "tripLive.where": "on-train" } }
-  ]
-}
