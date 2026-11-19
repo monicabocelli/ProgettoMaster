@@ -9,7 +9,7 @@ class AppScreenConnection extends AppElement {
   static template = `
     <div class="screen">
       <header class="bar">
-        <a class="back" href="#journey" aria-label="Torna a Infomobilità">
+        <a class="back" href="#journey" aria-label="Torna a Viaggio in corso">
           <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
         </a>
         <h1 class="title"></h1>
@@ -20,7 +20,6 @@ class AppScreenConnection extends AppElement {
         <a class="settings" href="#connection-settings"></a>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
-      <app-bottom-nav current="journey"></app-bottom-nav>
     </div>`;
 
   connectedCallback() {

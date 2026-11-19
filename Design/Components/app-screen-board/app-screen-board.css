@@ -1,0 +1,56 @@
+:host { display: block; background: var(--surface-default); }
+
+.screen { display: flex; flex-direction: column; min-height: 100dvh; }
+.content { flex: 1; display: grid; align-content: start; gap: var(--space-32); padding: var(--space-32) var(--space-16); }
+
+.station-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); }
+.station-name { font: var(--type-heading-section); overflow-wrap: anywhere; }
+.star { display: grid; place-items: center; width: 38px; height: 38px; font-size: 26px; line-height: 1; color: var(--brand-primary); }
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-28);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+  font: var(--type-body-action);
+  color: var(--content-primary);
+  text-decoration: none;
+}
+.info-text { flex: 1; }
+.chevron { width: 15.5px; height: 15.5px; }
+
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-16); flex-wrap: wrap; }
+.board-title { font: var(--type-heading-section); }
+.updated { font: var(--type-caption-date); color: var(--content-secondary); }
+
+/* Two-option tabs: Partenze · Arrivi */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--brand-primary); border-radius: var(--radius-49); overflow: hidden; }
+.tab { padding: var(--space-24); text-align: center; font: var(--type-title-card); color: var(--brand-primary); }
+.tab[aria-selected="true"] { border-radius: var(--radius-49); background: var(--brand-primary); color: var(--content-inverse); }
+
+.board { width: 100%; border-collapse: collapse; }
+th { padding: var(--space-16) var(--space-8); border-bottom: 1px solid var(--content-secondary); text-align: left; font: var(--type-body-action); text-transform: uppercase; }
+td { padding: var(--space-24) var(--space-8); border-bottom: 1px dashed var(--color-border); vertical-align: middle; }
+tr:has(+ .note-row) td { border-bottom: 0; }
+.time-value, .place-name, .train { display: block; }
+.time-value { font: var(--type-heading-section); }
+.delay { display: inline-block; margin-top: var(--space-4); padding: 0 var(--space-8); border-radius: var(--radius-23); background: var(--surface-information); font: var(--type-caption-date); }
+.place-name { font: var(--type-title-card); }
+.train { font: var(--type-body-default); }
+.platform {
+  display: inline-block;
+  padding: var(--space-4) var(--space-16);
+  border: 1px dashed var(--content-secondary);
+  border-radius: var(--radius-49);
+  font: var(--type-caption-date);
+  white-space: nowrap;
+}
+.platform--confirmed { border-style: solid; background: var(--surface-information); }
+.buy { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--brand-primary); }
+.buy .icon { width: 18px; height: 18px; }
+.note { padding-top: 0; font: var(--type-body-default); color: var(--content-secondary); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -5,6 +5,7 @@
     "newTitle": "Nuovo viaggio",
     "changeTitle": "Cambia viaggio",
     "todayTitle": "Il mio viaggio di oggi",
+    "inProgressTitle": "Il mio viaggio in corso",
     "setTripInvite": "Imposta il tuo viaggio abituale: lo seguo nei giorni e nelle ore in cui viaggi.",
     "weekdays": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"],
     "status": {

@@ -14,7 +14,10 @@ class AppBottomNav extends AppElement {
       <a class="nav-item" href="#tickets" data-screen="tickets">
         <img class="icon icon--inverse" src="Assets/icons/ticket.svg" alt="">Biglietti
       </a>
-      <a class="nav-item" href="#journey" data-screen="journey">
+      <a class="nav-item" href="#my-trips" data-screen="my-trips">
+        <img class="icon icon--inverse" src="Assets/icons/route.svg" alt="">Viaggi
+      </a>
+      <a class="nav-item" href="#infomobility" data-screen="infomobility">
         <img class="icon icon--inverse" src="Assets/icons/train.svg" alt="">Infomobilità
       </a>
     </nav>

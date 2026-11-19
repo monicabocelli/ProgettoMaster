@@ -38,7 +38,6 @@ class AppScreenConnectionSettings extends AppElement {
         </fieldset>
         <button class="save" type="submit">Salva</button>
       </form>
-      <app-bottom-nav current="journey"></app-bottom-nav>
     </div>`;
 
   connectedCallback() {

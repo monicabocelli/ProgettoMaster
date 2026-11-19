@@ -1,4 +1,4 @@
-// Infomobilità: the trip with its legs. Reads state.journey from the store (data/journey.json).
+// Viaggio in corso (secondary page of Viaggi): the trip with its legs. Reads state.journey from the store (data/journey.json).
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
@@ -7,9 +7,15 @@ class AppScreenJourney extends AppElement {
   static tag = 'app-screen-journey';
   static template = `
     <div class="screen">
+      <header class="bar">
+        <a class="back" href="#my-trips" aria-label="Torna a I miei viaggi">
+          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
+        </a>
+        <h1 class="bar-title">Viaggio in corso</h1>
+      </header>
       <div class="content">
         <section class="card">
-          <h1 class="title"></h1>
+          <h2 class="title"></h2>
           <p class="muted">Arrivo previsto <span class="arrival"></span> · obiettivo <span class="target"></span></p>
           <ul class="legs" role="list"></ul>
           <app-state-message class="empty" kind="empty" hidden></app-state-message>
@@ -24,7 +30,6 @@ class AppScreenJourney extends AppElement {
           <img class="icon" src="Assets/icons/chevron-right.svg" alt="">
         </a>
       </div>
-      <app-bottom-nav current="journey"></app-bottom-nav>
     </div>`;
 
   connectedCallback() {

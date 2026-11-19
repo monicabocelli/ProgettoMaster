@@ -1,0 +1,162 @@
+{
+  "labels": {
+    "title": "Infomobilità",
+    "favouritesTitle": "I tuoi preferiti",
+    "manage": "Gestisci",
+    "favouriteKinds": { "trains": "Treni", "stations": "Stazioni", "lines": "Linee" },
+    "favouritesEmptyTitle": "Personalizza la tua esperienza!",
+    "favouritesEmptyText": "Aggiungi i tuoi treni preferiti per monitorare più rapidamente i viaggi che ti interessano e accedere agli aggiornamenti in tempo reale.",
+    "favouritesAdd": { "trains": "Aggiungi treno", "stations": "Aggiungi stazione", "lines": "Aggiungi linea" },
+    "searchTitle": "Cerca per",
+    "searchBy": { "trains": "Treno", "stations": "Stazione", "lines": "Linea" },
+    "newsTitle": "News per te",
+    "seeAll": "Vedi tutte",
+    "updatedPrefix": "Ultimo aggiornamento:",
+
+    "trainSearchTitle": "Cerca treno",
+    "trainSearchPlaceholder": "Cerca N° treno",
+    "trainSearchByRoute": "Cerca per tratte da - a",
+    "trainNotFound": "Nessun treno con questo numero.",
+
+    "stationSearchTitle": "Cerca stazione",
+    "stationSearchPlaceholder": "Cerca stazione",
+    "stationNotFound": "Nessuna stazione con questo nome.",
+
+    "boardTitle": "Tabelloni treni",
+    "stationPrefix": "Stazione",
+    "favouriteAdd": "Aggiungi ai preferiti",
+    "favouriteRemove": "Togli dai preferiti",
+    "stationInfo": "Vedi info stazione e servizi offerti",
+    "boardSubtitle": "Tabellone treni",
+    "updatedAt": "Aggiornato alle",
+    "refresh": "Aggiorna",
+    "departures": "Partenze",
+    "arrivals": "Arrivi",
+    "columns": { "time": "Ora", "departures": "Destinazione", "arrivals": "Provenienza", "platform": "Bin" },
+    "platform": "Bin.",
+    "buy": "Acquista il biglietto",
+    "boardEmpty": "Nessun treno nelle prossime ore.",
+
+    "stationTitle": "Dettaglio stazione",
+    "salesPoints": "Punti vendita vicini",
+    "services": "Servizi",
+    "stationNews": "Notizie",
+    "stationNewsEmpty": "Nessuna notizia per questa stazione.",
+    "stationNotFoundTitle": "Questa stazione non c'è.",
+
+    "lineSearchTitle": "Cerca linea",
+    "lineSearchPlaceholder": "Cerca linea",
+    "lineStatusTitle": "Stato linee in tempo reale",
+    "lineMap": "Mappa linee",
+    "lineKindTitle": "Scegli tipologia linee",
+    "reset": "Ripristina",
+    "confirm": "Conferma",
+    "notices": "Vedi avvisi di circolazione",
+    "lineNotFound": "Nessuna linea con questo nome.",
+
+    "newsSearchPlaceholder": "Cerca notizia",
+    "newsNotFound": "Nessuna notizia trovata."
+  },
+
+  "favourites": { "trains": [], "stations": [], "lines": [] },
+
+  "trains": [
+    { "number": "24334", "line": "S13", "from": "Pavia", "departs": "10:39", "to": "Garbagnate Milanese", "arrives": "11:51", "delay": 4 },
+    { "number": "24139", "line": "S1", "from": "Saronno", "departs": "11:20", "to": "Lodi", "arrives": "12:40", "delay": 0 },
+    { "number": "833", "line": "S3", "from": "Milano Cadorna", "departs": "10:58", "to": "Saronno", "arrives": "11:40", "delay": 6 }
+  ],
+
+  "stations": [
+    {
+      "id": "garbagnate-milanese",
+      "name": "Garbagnate Milanese",
+      "address": "Via Monte Bianco, 1",
+      "zone": "Mi4",
+      "updatedAt": "11:32",
+      "departures": [
+        { "time": "11:25", "delay": 6, "place": "Saronno", "train": "S3 833", "platform": "2", "confirmed": true, "note": "Titolo non acquistabile.", "buyable": false },
+        { "time": "11:33", "delay": 1, "place": "Milano Cadorna", "train": "S3 836", "platform": "1", "confirmed": false, "buyable": true },
+        { "time": "11:37", "delay": 0, "place": "Pavia", "train": "S13 24337", "platform": "3 Tronco", "confirmed": true, "buyable": true },
+        { "time": "11:40", "delay": 3, "place": "Saronno", "train": "S 24132", "platform": "2", "confirmed": false, "buyable": true },
+        { "time": "11:48", "delay": 0, "place": "Lodi", "train": "S1 24139", "platform": "1", "confirmed": false, "buyable": true }
+      ],
+      "arrivals": [
+        { "time": "11:31", "delay": 0, "place": "Milano Cadorna", "train": "S3 835", "platform": "2", "confirmed": true, "buyable": false },
+        { "time": "11:51", "delay": 4, "place": "Pavia", "train": "S13 24334", "platform": "3 Tronco", "confirmed": false, "buyable": false }
+      ],
+      "services": [
+        { "group": "Servizi relativi alla biglietteria", "items": [
+          { "label": "Attivazione abb. online", "available": true },
+          { "label": "Distributore automatico", "available": true }
+        ] },
+        { "group": "Altri servizi disponibili", "items": [
+          { "label": "Accessibilità", "available": true },
+          { "label": "Bus sostitutivi", "available": true },
+          { "label": "Bar o ristorante", "available": false },
+          { "label": "Sala d'attesa", "available": false },
+          { "label": "Ascensore", "available": false }
+        ] }
+      ],
+      "news": []
+    },
+    {
+      "id": "milano-cadorna",
+      "name": "Milano Cadorna",
+      "address": "Piazzale Luigi Cadorna, 14",
+      "zone": "Mi1",
+      "updatedAt": "11:32",
+      "departures": [
+        { "time": "11:43", "delay": 0, "place": "Malpensa Aeroporto T2", "train": "MXP 263", "platform": "1", "confirmed": true, "buyable": true },
+        { "time": "11:50", "delay": 2, "place": "Saronno", "train": "S3 838", "platform": "4", "confirmed": false, "buyable": true }
+      ],
+      "arrivals": [],
+      "services": [
+        { "group": "Servizi relativi alla biglietteria", "items": [
+          { "label": "Biglietteria", "available": true },
+          { "label": "Distributore automatico", "available": true }
+        ] },
+        { "group": "Altri servizi disponibili", "items": [
+          { "label": "Accessibilità", "available": true },
+          { "label": "Bar o ristorante", "available": true },
+          { "label": "Sala d'attesa", "available": true }
+        ] }
+      ],
+      "news": [
+        { "updated": "18 novembre 2026 · 12:15", "severity": "info", "text": "Lavori sul binario 6: i treni per Novara partono dal binario 5 fino a domenica 22 novembre." }
+      ]
+    },
+    {
+      "id": "milano-porta-garibaldi",
+      "name": "Milano Porta Garibaldi",
+      "address": "Piazza Sigmund Freud, 1",
+      "zone": "Mi1",
+      "updatedAt": "11:30",
+      "departures": [],
+      "arrivals": [],
+      "services": [],
+      "news": []
+    }
+  ],
+
+  "lineKinds": ["Suburbane Milano", "Transfrontaliere (Lombardia-Ticino)", "Regionale", "Regio Express", "Malpensa Express"],
+  "defaultLineKind": "Suburbane Milano",
+  "lines": [
+    { "kind": "Suburbane Milano", "name": "S1: Saronno-Milano Passante-Lodi", "notices": 6 },
+    { "kind": "Suburbane Milano", "name": "S2: Seveso-Milano Passante-Milano Rogoredo", "notices": 4 },
+    { "kind": "Suburbane Milano", "name": "S3: Saronno-Milano Bovisa-Milano Cadorna", "notices": 6 },
+    { "kind": "Suburbane Milano", "name": "S4: Camnago-Milano Bovisa-Milano Cadorna", "notices": 4 },
+    { "kind": "Suburbane Milano", "name": "S13: Garbagnate Milanese-Milano Passante-Pavia", "notices": 0 },
+    { "kind": "Transfrontaliere (Lombardia-Ticino)", "name": "S10: Como-Chiasso-Mendrisio-Lugano", "notices": 1 },
+    { "kind": "Regionale", "name": "R16: Milano-Lecco-Sondrio-Tirano", "notices": 2 },
+    { "kind": "Regio Express", "name": "RE6: Milano-Treviglio-Brescia-Verona", "notices": 3 },
+    { "kind": "Malpensa Express", "name": "MXP1: Milano Cadorna-Malpensa Aeroporto", "notices": 1 }
+  ],
+
+  "news": [
+    { "updated": "19 novembre 2026 · 08:30", "severity": "warning", "text": "Il treno 24326 (PAVIA 08:39 - GARBAGNATE MILANESE 09:51) oggi terminerà il viaggio nella stazione di MILANO BOVISA per un intervento di manutenzione straordinaria." },
+    { "updated": "18 novembre 2026 · 22:26", "severity": "warning", "text": "Il treno 24375 (MILANO BOVISA POLITECNICO 21:25 - PAVIA 22:21) viaggia in ritardo perché, lungo il percorso, ha dato precedenza a un altro treno." },
+    { "updated": "18 novembre 2026 · 12:15", "severity": "info", "text": "Domenica 22 novembre torna il grande hockey alla Fiera Ice Arena: MILANO HOCKEY CLUB vs VIENNA. Treni rinforzati sulla S5 e sulla S6." },
+    { "updated": "16 novembre 2026 · 08:50", "severity": "ok", "text": "I sindacati CUB TRASPORTI, CAT e SGB hanno indetto uno sciopero nazionale dalle ore 21:00 di venerdì 20 alle ore 20:00 di sabato 21 novembre." },
+    { "updated": "9 novembre 2026 · 15:29", "severity": "ok", "text": "Da lunedì 9 novembre la linea S9 torna a fermare a Milano Romolo con l'orario abituale." }
+  ]
+}

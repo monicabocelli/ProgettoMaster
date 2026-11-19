@@ -1,0 +1,28 @@
+{
+  "title": "Profilo",
+  "account": {
+    "initials": "MR",
+    "name": "MARIA ROSSI",
+    "email": "maria.rossi@example.com",
+    "action": "Gestisci account"
+  },
+  "quickAccess": {
+    "title": "Accesso rapido",
+    "customize": "Personalizza",
+    "widgets": [
+      { "label": "Punti Verdi Community", "action": "Iscriviti" },
+      { "label": "Aiuto e Assistenza" },
+      { "label": "I miei viaggi", "href": "#my-trips" }
+    ],
+    "add": "Aggiungi widgets"
+  },
+  "forYourTrips": {
+    "title": "Per i tuoi viaggi",
+    "cards": [
+      { "title": "Attiva il Phone Pass per abbonamenti", "action": "Scopri di più" }
+    ]
+  },
+  "sections": ["Gestione profilo", "Impostazioni e consensi", "Servizi utili"],
+  "logout": "Esci",
+  "version": "Versione 5.1.6 (260023)"
+}

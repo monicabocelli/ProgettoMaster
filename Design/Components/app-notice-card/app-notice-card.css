@@ -1,0 +1,21 @@
+:host { display: block; }
+
+.card {
+  display: grid;
+  gap: var(--space-16);
+  height: 100%;
+  padding: var(--space-28);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+}
+.updated { font: var(--type-caption-date); color: var(--content-secondary); }
+.text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font: var(--type-title-card);
+  color: var(--content-primary);
+}

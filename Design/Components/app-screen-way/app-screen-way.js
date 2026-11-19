@@ -35,7 +35,6 @@ class AppScreenWay extends AppElement {
         <a class="buy" href="#buy"></a>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
-      <app-bottom-nav current="journey"></app-bottom-nav>
     </div>`;
 
   connectedCallback() {

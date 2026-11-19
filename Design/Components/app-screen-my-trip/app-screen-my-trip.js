@@ -41,7 +41,6 @@ class AppScreenMyTrip extends AppElement {
         <p class="note" role="status"></p>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
-      <app-bottom-nav current="my-trips"></app-bottom-nav>
     </div>`;
 
   connectedCallback() {

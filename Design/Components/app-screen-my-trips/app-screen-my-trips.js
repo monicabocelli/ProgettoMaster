@@ -12,12 +12,13 @@ class AppScreenMyTrips extends AppElement {
   static template = `
     <div class="screen">
       <header class="bar">
-        <a class="back" href="#home" aria-label="Torna alla Home">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
         <h1 class="title"></h1>
       </header>
       <div class="content">
+        <a class="trip in-progress" href="#journey" hidden>
+          <span class="eyebrow in-progress-title"></span>
+          <span class="trip-name in-progress-name"></span>
+        </a>
         <section class="block switches">
           <label class="switch"><input name="tracking" type="checkbox" role="switch"> <span class="tracking-label"></span></label>
           <label class="switch"><input name="warnings" type="checkbox" role="switch"> <span class="warnings-label"></span></label>
@@ -120,7 +121,8 @@ class AppScreenMyTrips extends AppElement {
     this.say(getState().usualTripTexts.messages.refused);
   }
 
-  render({ usualTrips, usualTripTexts, errors, day }) {
+  render(state) {
+    const { usualTrips, usualTripTexts, errors, day } = state;
     const ok = usualTrips && usualTripTexts;
     this.$('.error').hidden = Boolean(ok);
     this.$('.content').querySelectorAll(':scope > :not(.error)').forEach(node => { node.hidden = !ok; });
@@ -161,6 +163,14 @@ class AppScreenMyTrips extends AppElement {
       this.$('.change').textContent = labels.change;
       this.$('.change').href = '#trip-new/proposal'; // F29-R4: changed → set by hand
       this.$('.refuse').textContent = labels.refuse;
+    }
+
+    // F29-R9: the trip in use opens Viaggio in corso, where F2 and F4 speak.
+    const inUse = tripsInUseNow(state)[0];
+    this.$('.in-progress').hidden = !inUse;
+    if (inUse) {
+      this.$('.in-progress-title').textContent = labels.inProgressTitle;
+      this.$('.in-progress-name').textContent = `${tripName(inUse)} · ${labels.inUse}`;
     }
 
     const followed = trips.filter(t => t.status === 'learned' || t.status === 'set-by-hand');

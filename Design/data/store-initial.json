@@ -7,7 +7,9 @@
     "usualTripTexts": "usual-trip-texts",
     "timetable": "timetable",
     "otherWays": "other-ways",
-    "otherWaysTexts": "other-ways-texts"
+    "otherWaysTexts": "other-ways-texts",
+    "profile": "profile",
+    "infomobility": "infomobility"
   },
   "state": {
     "time": null,

@@ -1,0 +1,23 @@
+:host { display: block; background: var(--surface-default); }
+
+.screen { display: flex; flex-direction: column; min-height: 100dvh; }
+.content { flex: 1; display: grid; align-content: start; justify-items: start; gap: var(--space-24); padding: var(--space-32) var(--space-16); }
+
+.station-name { font: var(--type-heading-section); overflow-wrap: anywhere; }
+.address { font: var(--type-title-card); text-decoration: underline; }
+.zone { padding: 0 var(--space-12); border-radius: var(--radius-23); background: var(--content-secondary); font: var(--type-caption-date); color: var(--content-inverse); }
+.sales { margin-top: var(--space-16); font: var(--type-title-card); color: var(--brand-primary); text-decoration: underline; }
+
+/* Two-option tabs: Servizi · Notizie */
+.tabs { justify-self: stretch; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--brand-primary); border-radius: var(--radius-49); overflow: hidden; }
+.tab { padding: var(--space-24); text-align: center; font: var(--type-title-card); color: var(--brand-primary); }
+.tab[aria-selected="true"] { border-radius: var(--radius-49); background: var(--brand-primary); color: var(--content-inverse); }
+
+.panel { justify-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
+.group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
+.group-title { font: var(--type-heading-section); }
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-32) var(--space-16); }
+.service { display: grid; justify-items: center; gap: var(--space-16); text-align: center; font: var(--type-body-default); }
+.service-icon { width: 44px; height: 44px; border: 1px solid var(--brand-primary); border-radius: 50%; background: var(--surface-information); }
+.service--off .service-icon { border-color: transparent; }
+.service--off { color: var(--content-secondary); }

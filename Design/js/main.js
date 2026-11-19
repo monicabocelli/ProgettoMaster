@@ -21,13 +21,21 @@ const ROUTES = {
   'trip-new': 'app-screen-new-trip',
   'other-ways': 'app-screen-other-ways',
   buy: 'app-screen-unavailable',
-  tickets: 'app-screen-unavailable'
+  tickets: 'app-screen-unavailable',
+  infomobility: 'app-screen-infomobility',
+  'train-search': 'app-screen-search',
+  'station-search': 'app-screen-search',
+  'line-search': 'app-screen-line-search',
+  'news-for-you': 'app-screen-search',
+  board: 'app-screen-board',
+  station: 'app-screen-station',
+  profile: 'app-screen-profile'
 };
 
 // Events from parts the prototype does not simulate: a short message instead (E10).
 const NOT_SIMULATED = [
   'notifications-open', 'journey-search', 'station-select',
-  'banner-open', 'purchase-select', 'news-more'
+  'banner-open', 'purchase-select', 'news-more', 'profile-item', 'infomobility-item'
 ];
 
 function route() {
@@ -83,7 +91,7 @@ async function start() {
   initStore(initial);
   NOT_SIMULATED.forEach(name =>
     app.addEventListener(name, () => push.show({ text: 'Non disponibile in questo prototipo.' })));
-  app.addEventListener('profile-open', () => { location.hash = '#my-trips'; }); // Profilo → I miei viaggi (F29)
+  app.addEventListener('profile-open', () => { location.hash = '#profile'; });
   window.addEventListener('hashchange', route);
   route();
 
