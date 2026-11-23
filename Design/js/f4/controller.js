@@ -1,6 +1,7 @@
 // Joins the F4 logic to the store: whenever the disruption, where the commuter is or the simulated time changes,
 // the list of trips is worked out again; a new warning becomes a notification, "without the rider having to look" (F4-R1 to F4-R6).
-// F4-R11 (one voice with F2) needs no check here: the prototype's F4 trip (Garibaldi → Lissone) never uses the passante at Porta Venezia.
+// F4-R11 (one voice with F2) needs no check here: the F4 trip of data/other-ways.json (Garibaldi → Lissone) never uses the
+// passante at Porta Venezia, and the full demos (F29 + F2 + F4) bring their own F4 trip from Cadorna, reached only once F2 is over.
 import { subscribe, set, addNotification } from '../store.js';
 import { checkOtherWays } from './other-way-check.js';
 import { canWarn } from '../f29/usual-trip.js';

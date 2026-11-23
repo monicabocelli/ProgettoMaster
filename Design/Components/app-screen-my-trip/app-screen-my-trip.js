@@ -142,7 +142,7 @@ class AppScreenMyTrip extends AppElement {
       return item;
     }));
 
-    if (trip.pause) this.$('.status').textContent += ` · ${fill(labels.pausedUntil, trip.pause.until)}`; // set in Profilo
+    if (trip.pause) this.$('.status').textContent += ` · ${labels.pausedState}`; // set in Profilo
 
     // "I'm on board" is offered for a trip set by hand only (F29-R12, X16).
     const aboard = state.usualTrips.onBoard?.tripId === trip.id;

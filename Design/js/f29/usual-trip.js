@@ -4,24 +4,14 @@
 import { toMinutes } from '../scenario-player.js';
 import { fill } from '../f2/connection-check.js';
 
-const WEEK = 7 * 1440;
-const weekMinutes = (weekdays, day, time) => weekdays.indexOf(day) * 1440 + toMinutes(time ?? '00:00');
-
-// F29-R13: paused from `pause.from` until `pause.until` ({ day, time }); it may run over the end of the week.
-export function isPaused(pause, day, time, weekdays) {
-  if (!pause) return false;
-  const from = weekMinutes(weekdays, pause.from.day, pause.from.time);
-  const length = (weekMinutes(weekdays, pause.until.day, pause.until.time) - from + WEEK) % WEEK;
-  return (weekMinutes(weekdays, day, time) - from + WEEK) % WEEK < length;
-}
-
-// F29-R9, R10, R13: F2 and F4 may speak only with warnings on and the trip in use not paused (the pause is per trip).
+// F29-R9, R10, R13: F2 and F4 may speak only with warnings on and the trip in use not paused. A pause is per trip
+// (`trip.pause`, { from: { day, time } }) and has no end: it lasts until the rider takes the trip back (R15).
 // With no F29 data (E2 of P0), F2 and F4 are not held back.
 export function canWarn(state) {
   const data = state.usualTrips;
   if (!data?.settings || !state.usualTripTexts) return true;
   const inUse = tripsInUse(data, { day: state.day, time: state.time, stayedAt: state.tripLive?.stayedAt })[0];
-  return data.settings.warnings && !isPaused(inUse?.pause, state.day, state.time, state.usualTripTexts.labels.weekdays);
+  return data.settings.warnings && !inUse?.pause;
 }
 
 const isFollowed = trip => trip.status === 'learned' || trip.status === 'set-by-hand';

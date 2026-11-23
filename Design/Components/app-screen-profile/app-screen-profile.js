@@ -50,10 +50,6 @@ class AppScreenProfile extends AppElement {
                 <summary class="pick-summary"></summary>
                 <fieldset class="pick"><legend class="pick-legend"></legend></fieldset>
               </details>
-              <div class="pause-when">
-                <label><span class="pause-day-label"></span> <select name="day"></select></label>
-                <label><span class="pause-time-label"></span> <input name="time" type="time" required></label>
-              </div>
               <button class="secondary pause-button" type="submit"></button>
             </form>
             <p class="pause-note note" role="status"></p>
@@ -80,10 +76,13 @@ class AppScreenProfile extends AppElement {
       this.pause();
     };
     this.$('.pick').onchange = () => this.renderPickSummary();
-    // F29-R15: "Riprendi ora" on one paused trip; the controller says it (R14) only when the hour comes.
+    // F29-R15: "Riprendi ora" on one paused trip, which is warned about again at once.
     this.$('.paused').onclick = event => {
       const id = event.target.closest('[data-resume]')?.dataset.resume;
-      if (id) this.setPause([id], null);
+      if (!id) return;
+      this.setPause([id], null);
+      const trip = getState().usualTrips.trips.find(t => t.id === id);
+      this.$('.pause-note').textContent = fill(getState().usualTripTexts.messages.pauseOver, { trip: tripName(trip) });
     };
     this.unsubscribe = subscribe(state => this.render(state));
   }
@@ -115,7 +114,7 @@ class AppScreenProfile extends AppElement {
     this.$('.note').textContent = text;
   }
 
-  // F29-R13: the trips chosen, from now until the day and hour chosen. Tracking, warnings and the other trips stay as they are.
+  // F29-R13: the trips chosen, from now until the rider takes them back (R15). Tracking, warnings and the other trips stay as they are.
   pause() {
     const state = getState();
     const { labels, messages } = state.usualTripTexts;
@@ -124,11 +123,9 @@ class AppScreenProfile extends AppElement {
       this.$('.pause-note').textContent = labels.pickTripsFirst;
       return;
     }
-    const form = this.$('.pause-form');
-    const until = { day: form.elements.day.value, time: form.elements.time.value };
-    this.setPause(ids, { from: { day: state.day, time: state.time ?? '00:00' }, until });
+    this.setPause(ids, { from: { day: state.day, time: state.time ?? '00:00' } });
     const names = state.usualTrips.trips.filter(t => ids.includes(t.id)).map(tripName).join(', ');
-    this.$('.pause-note').textContent = fill(messages.paused, { ...until, trips: names });
+    this.$('.pause-note').textContent = fill(messages.paused, { trips: names });
     this.$('.dropdown').open = false;
   }
 
@@ -144,7 +141,7 @@ class AppScreenProfile extends AppElement {
 
   // The followed trips not paused, as checkboxes. Rebuilt only when that set changes, so the
   // simulated clock ticking does not undo what the rider is choosing.
-  renderPause({ usualTrips, usualTripTexts, day }) {
+  renderPause({ usualTrips, usualTripTexts }) {
     const { labels } = usualTripTexts;
     const followed = usualTrips.trips.filter(t => t.status === 'learned' || t.status === 'set-by-hand');
     this.$('.pause').hidden = !followed.length;
@@ -155,7 +152,7 @@ class AppScreenProfile extends AppElement {
       resume.type = 'button';
       resume.dataset.resume = trip.id;
       const item = el('li', 'paused-trip');
-      item.append(el('span', null, `${tripName(trip)} · ${fill(labels.pausedUntil, trip.pause.until)}`), resume);
+      item.append(el('span', null, `${tripName(trip)} · ${labels.pausedState}`), resume);
       return item;
     }));
 
@@ -176,14 +173,7 @@ class AppScreenProfile extends AppElement {
     this.$('.pick-legend').textContent = labels.pickTrips;
     this.renderPickSummary();
 
-    this.$('.pause-day-label').textContent = labels.pauseDay;
-    this.$('.pause-time-label').textContent = labels.pauseTime;
     this.$('.pause-button').textContent = labels.pauseButton;
-    const daySelect = this.$('.pause-form').elements.day;
-    if (!daySelect.options.length) {
-      daySelect.append(...labels.weekdays.map(d => Object.assign(el('option', null, d), { value: d })));
-      daySelect.value = day;
-    }
   }
 
   render(state) {

@@ -1,21 +1,17 @@
 {
-  "title": "F29 · R13 + R14 + E15 · Pausa fino alle 17:30",
-  "description": "Il viaggio di ritorno è in pausa fino alle 17:30: la coincidenza salta in silenzio. A fine pausa una notifica lo dice e F2 consiglia subito Cadorna.",
+  "title": "F29 · R13 + R15 + E15 · Pausa di un viaggio, poi ripresa",
+  "description": "Dal Profilo il commuter mette in pausa il viaggio di ritorno: la coincidenza salta in silenzio. Quando preme \"Riprendi ora\", F2 parla subito del problema in corso e consiglia Cadorna.",
   "start": "17:20",
   "steps": [
     {
       "at": "17:21",
-      "note": "Il viaggio Sesto Marelli → Garbagnate Milanese è in pausa fino a lunedì alle 17:30. Home: \"In pausa\".",
+      "note": "Dal Profilo mette in pausa il viaggio Sesto Marelli → Garbagnate Milanese. Home: \"In pausa\".",
       "set": {
         "day": "lunedì",
         "usualTrips.trips.1.pause": {
           "from": {
             "day": "lunedì",
             "time": "17:21"
-          },
-          "until": {
-            "day": "lunedì",
-            "time": "17:30"
           }
         }
       }
@@ -40,7 +36,10 @@
     },
     {
       "at": "17:30",
-      "note": "Fine della pausa: lo dice, e F2 parla subito del problema in corso (E15)."
+      "note": "Dal Profilo preme \"Riprendi ora\": F2 parla subito del problema in corso e consiglia Cadorna (E15).",
+      "set": {
+        "usualTrips.trips.1.pause": null
+      }
     },
     {
       "at": "17:37",

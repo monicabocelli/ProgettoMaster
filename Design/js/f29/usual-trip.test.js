@@ -1,7 +1,7 @@
 // Self-check of the F29 logic against PromptSpec-F29-SettingMyUsualTrip.md. Run from Design/: node js/f29/usual-trip.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isPaused, canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange } from './usual-trip.js';
+import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange } from './usual-trip.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('usual-trips');
@@ -10,16 +10,9 @@ const timetable = read('timetable');
 const { weekdays } = texts.labels;
 const settings = data.settings;
 
-// F29-R13, R14 — a pause from Friday 18:00 to Monday 07:00 runs over the end of the week.
-const pause = { from: { day: 'venerdì', time: '18:00' }, until: { day: 'lunedì', time: '07:00' } };
-assert.equal(isPaused(pause, 'sabato', '12:00', weekdays), true);
-assert.equal(isPaused(pause, 'lunedì', '06:59', weekdays), true);
-assert.equal(isPaused(pause, 'lunedì', '07:00', weekdays), false);
-assert.equal(isPaused(null, 'lunedì', '07:00', weekdays), false);
-
 // F29-R10, R13 — F2 and F4 may speak only with warnings on and the trip in use not paused (the pause is per trip);
 // with no F29 data they are not held back.
-const eveningPause = { from: { day: 'lunedì', time: '17:00' }, until: { day: 'lunedì', time: '17:30' } };
+const eveningPause = { from: { day: 'lunedì', time: '17:00' } };
 const state = (patch, pauses = {}) => ({
   usualTrips: { ...data, settings: { ...settings, ...patch }, trips: data.trips.map(t => ({ ...t, pause: pauses[t.id] ?? null })) },
   usualTripTexts: texts, day: 'lunedì', time: '17:20', tripLive: { stayedAt: null }

@@ -1,0 +1,217 @@
+{
+  "title": "Demo completa · Viaggio in pausa, ripreso, poi guasto sulla linea (F29 + F2 + F4)",
+  "description": "Un lunedì sera il commuter mette in pausa dal Profilo il viaggio di ritorno: la coincidenza salta e non arriva nulla. Quando lo riprende, F2 consiglia subito di andare a Cadorna; lì un guasto ferma la linea per Saronno e F4 propone gli altri modi per tornare, finché il guasto non è risolto.",
+  "start": "16:55",
+  "steps": [
+    {
+      "at": "16:56",
+      "note": "Lunedì, in ufficio. Dal Profilo mette in pausa il viaggio Sesto Marelli → Garbagnate Milanese: in I miei viaggi la card ha l'etichetta \"In pausa\".",
+      "set": {
+        "day": "lunedì",
+        "usualTrips.trips.1.pause": {
+          "from": {
+            "day": "lunedì",
+            "time": "16:56"
+          }
+        },
+        "otherWays.trip": {
+          "name": "Cadorna → Garbagnate Milanese",
+          "destination": "Garbagnate Milanese",
+          "line": "Milano Cadorna – Saronno",
+          "lineService": "line-cadorna-saronno",
+          "stops": [
+            "Milano Cadorna",
+            "Milano Bovisa",
+            "Garbagnate Milanese"
+          ],
+          "usual": {
+            "id": "usual",
+            "mode": "treno",
+            "line": "S3",
+            "from": "Milano Cadorna",
+            "departure": "18:00",
+            "arrival": "18:28",
+            "changes": 0,
+            "service": "train-1800",
+            "nextRun": {
+              "departure": "18:30",
+              "arrival": "18:58"
+            },
+            "endsNear": "Garbagnate Milanese FS",
+            "info": {
+              "stops": [
+                "Milano Cadorna",
+                "Milano Bovisa",
+                "Garbagnate Milanese"
+              ],
+              "frequency": "Ogni 30 minuti",
+              "ticket": "Abbonamento Trenord o integrato STIBM Mi1–Mi4"
+            }
+          }
+        },
+        "otherWays.trips": [
+          {
+            "id": "mxp-1827",
+            "mode": "treno",
+            "line": "Malpensa Express + S1",
+            "from": "Milano Cadorna",
+            "departure": "18:27",
+            "arrival": "19:22",
+            "changes": 1,
+            "uses": [
+              "line-cadorna-saronno",
+              "s1"
+            ],
+            "startsWithBus": false,
+            "uncertain": false,
+            "endsNear": "Garbagnate Milanese FS",
+            "info": {
+              "stops": [
+                "Milano Cadorna",
+                "Saronno (cambio sulla S1)",
+                "Garbagnate Milanese"
+              ],
+              "frequency": "Ogni 30 minuti",
+              "ticket": "Abbonamento Trenord; il Malpensa Express fino a Saronno è compreso"
+            }
+          },
+          {
+            "id": "m2-s5-bus-1810",
+            "mode": "metro + treno + bus",
+            "line": "M2 + S5 + bus",
+            "from": "Milano Cadorna",
+            "departure": "18:10",
+            "arrival": "19:10",
+            "changes": 2,
+            "uses": [
+              "m2",
+              "s5",
+              "bus-rho"
+            ],
+            "startsWithBus": false,
+            "uncertain": false,
+            "endsNear": "Garbagnate Milanese, piazza della Croce",
+            "info": {
+              "stops": [
+                "Cadorna FN",
+                "Garibaldi FS (cambio sulla S5)",
+                "Rho (cambio sul bus)",
+                "Garbagnate Milanese, piazza della Croce"
+              ],
+              "frequency": "Metro ogni 4 minuti, treno ogni 30 minuti, bus ogni 30 minuti",
+              "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+            }
+          },
+          {
+            "id": "m2-s1-1808",
+            "mode": "metro + treno",
+            "line": "M2 + S1",
+            "from": "Milano Cadorna",
+            "departure": "18:08",
+            "arrival": "18:52",
+            "changes": 1,
+            "uses": [
+              "m2",
+              "s1"
+            ],
+            "startsWithBus": false,
+            "uncertain": false,
+            "endsNear": "Garbagnate Milanese FS",
+            "info": {
+              "stops": [
+                "Cadorna FN",
+                "Garibaldi FS (cambio sul passante S1)",
+                "Lancetti",
+                "Garbagnate Milanese"
+              ],
+              "frequency": "Metro ogni 4 minuti, passante ogni 30 minuti",
+              "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "16:57",
+      "note": "F29 · Il viaggio è in uso ma in pausa: Home mostra \"In pausa\", e F2 e F4 non diranno nulla."
+    },
+    {
+      "at": "17:20",
+      "note": "F2 · Sulla M1 a Gorla, tutto in orario.",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Gorla",
+          "metroArrivalAtChange": "17:25",
+          "connectionDeparture": "17:39",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
+    },
+    {
+      "at": "17:28",
+      "note": "F2 · La metro resta ferma a Loreto e il passante non si prende più: nessun avviso, perché il viaggio è in pausa.",
+      "set": {
+        "connectionLive.metroStop": "Loreto",
+        "connectionLive.metroArrivalAtChange": "17:37",
+        "usualTrips.trips.1.legs.0.status": "delayed",
+        "usualTrips.trips.1.legs.0.delayMinutes": 12,
+        "usualTrips.trips.1.legs.1.status": "at-risk"
+      }
+    },
+    {
+      "at": "17:30",
+      "note": "F29 · Dal Profilo preme \"Riprendi ora\": F2 parla subito del problema in corso e consiglia di restare sulla metro fino a Cadorna (E15).",
+      "set": {
+        "usualTrips.trips.1.pause": null
+      }
+    },
+    {
+      "at": "17:38",
+      "note": "F2 · Resta sulla metro oltre Porta Venezia: la verifica della coincidenza è conclusa.",
+      "set": {
+        "connectionLive.position": "past-change",
+        "connectionLive.metroStop": "Palestro"
+      }
+    },
+    {
+      "at": "17:50",
+      "note": "F4 · Arriva a Milano Cadorna: il treno delle 18:00 è in orario. Nessun avviso.",
+      "set": {
+        "disruptionLive": {
+          "where": "station",
+          "stop": "Milano Cadorna",
+          "disruption": null
+        }
+      }
+    },
+    {
+      "at": "17:55",
+      "note": "F4 · Guasto sulla linea Cadorna – Saronno: avviso con il viaggio abituale in attesa e gli altri modi per tornare che non usano quella linea: la M2 e il passante S1 da Garibaldi, o la M2, la S5 e il bus da Rho (il Malpensa Express no, usa la linea guasta).",
+      "set": {
+        "disruptionLive.disruption": {
+          "kind": "fault"
+        }
+      }
+    },
+    {
+      "at": "18:05",
+      "note": "F4 · Il guasto è risolto: un avviso dice che il viaggio abituale è di nuovo regolare, e la lista sparisce (E5).",
+      "set": {
+        "disruptionLive.disruption": null
+      }
+    },
+    {
+      "at": "18:28",
+      "note": "Arrivato a Garbagnate Milanese con il treno delle 18:00: il viaggio è concluso.",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

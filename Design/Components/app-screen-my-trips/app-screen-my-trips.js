@@ -98,11 +98,15 @@ class AppScreenMyTrips extends AppElement {
     this.$('.trips').replaceChildren(...followed.map(trip => {
       const link = el('a', 'trip');
       link.href = `#my-trips/${trip.id}`;
-      if (trip === inUse) link.append(el('span', 'badge', labels.inUse));
+      // Labels on the card: In corso (F29-R9) and In pausa (R13), side by side when both.
+      const badges = el('span', 'badges');
+      if (trip === inUse) badges.append(el('span', 'badge', labels.inUse));
+      if (trip.pause) badges.append(el('span', 'badge badge--paused', labels.pausedState));
+      if (badges.children.length) link.append(badges);
       link.append(
         el('span', 'trip-name', tripName(trip)),
         el('span', 'trip-line', tripLine(trip)),
-        el('span', 'trip-status', labels.status[trip.status] + (trip.pause ? ` · ${fill(labels.pausedUntil, trip.pause.until)}` : ''))
+        el('span', 'trip-status', labels.status[trip.status])
       );
       const item = el('li');
       item.append(link);

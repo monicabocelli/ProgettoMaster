@@ -1,9 +1,9 @@
 // Joins the F29 logic to the store. F29 itself sends no warning about the trip (F2 and F4 do, js/f2 and js/f4);
 // here: a movement becomes a noted trip only while tracking is on (F29-R2, X1), repeats become
-// a proposal (F29-R3, R5), and each trip's pause ends at its hour (F29-R14).
+// a proposal (F29-R3, R5), and the timetable's own changes reach the saved trips (E8).
 import { getState, subscribe, set, setMany, addNotification } from '../store.js';
 import { fill } from '../f2/connection-check.js';
-import { isPaused, findProposal, tripLine, tripName, tripsInUse, applyTimetableChange } from './usual-trip.js';
+import { findProposal, tripLine, tripName, tripsInUse, applyTimetableChange } from './usual-trip.js';
 
 export const tripsInUseNow = state =>
   tripsInUse(state.usualTrips, { day: state.day, time: state.time, stayedAt: state.tripLive.stayedAt });
@@ -35,14 +35,6 @@ subscribe(state => {
       const leg = trip.legs.find(l => l.changedFrom === change.was && l.line === change.line);
       addNotification({ at: state.time, text: fill(texts.messages.timetableChanged, { ...leg, was: change.was, trip: tripName(trip) }), href: `#my-trips/${trip.id}` });
     });
-    return;
-  }
-
-  // F29-R14: a trip's pause is over. Tracking and warnings were never changed by it, so they are as before (E16).
-  const ended = data.trips.filter(t => t.pause && !isPaused(t.pause, state.day, state.time, weekdays));
-  if (ended.length) {
-    set('usualTrips.trips', data.trips.map(t => (ended.includes(t) ? { ...t, pause: null } : t)));
-    ended.forEach(t => addNotification({ at: state.time, text: fill(texts.messages.pauseOver, { trip: tripName(t) }), href: `#my-trips/${t.id}` }));
     return;
   }
 
