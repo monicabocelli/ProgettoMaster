@@ -1,7 +1,7 @@
 /* Screen/Home (Figma node 2:1260), values ÷ 2. */
 :host { display: block; background: var(--surface-default); }
 
-.home { display: flex; flex-direction: column; min-height: 100dvh; }
+.home { display: flex; flex-direction: column; min-height: calc(100dvh - var(--test-bar, 0px)); }
 
 /* Pattern/Home header: green ground 247 px high; the station selector sticks out at the bottom. */
 .header {

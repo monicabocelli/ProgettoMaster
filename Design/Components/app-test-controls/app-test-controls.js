@@ -1,4 +1,5 @@
-// Test controls, outside the phone frame and not part of the product (P0-R9):
+// Test controls, not part of the product (P0-R9): a sheet that a bar under the bottom bar opens and closes
+// (the bar always shows the simulated time). Inside:
 // pick a scenario (its description and steps are shown, each marked once run), play or pause it,
 // jump to the next step, set the simulated time and speed, reset. Errors in a step go to the log.
 import { AppElement } from '../../js/app-element.js';
@@ -11,8 +12,12 @@ const SPEEDS = [1, 10, 60, 300];
 class AppTestControls extends AppElement {
   static tag = 'app-test-controls';
   static template = `
-    <section aria-labelledby="test-title">
-      <h2 id="test-title">Controlli di test</h2>
+    <button type="button" class="handle" aria-expanded="false" aria-controls="test-panel">
+      <span class="handle-title">Controlli di test</span>
+      <span class="handle-clock"></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </button>
+    <section class="panel" id="test-panel" aria-label="Controlli di test" hidden>
       <label>Scenario <select class="scenario"></select></label>
       <div class="about">
         <p class="description"></p>
@@ -48,6 +53,8 @@ class AppTestControls extends AppElement {
       onChange: () => this.renderControls()
     });
 
+    this.$('.handle').onclick = () => this.toggle();
+    this.shadowRoot.addEventListener('keydown', event => { if (event.key === 'Escape') this.toggle(false); });
     this.$('.scenario').onchange = () => this.load();
     this.$('.reset').onclick = () => this.load();
     this.$('.play').onclick = () => (this.player.playing ? this.player.stop() : this.player.play());
@@ -57,6 +64,13 @@ class AppTestControls extends AppElement {
 
     this.player.setSpeed(Number(this.$('.speed').value));
     this.load();
+  }
+
+  // Opens or closes the sheet; closed, only the bar is left.
+  toggle(open = this.$('.panel').hidden) {
+    this.$('.panel').hidden = !open;
+    this.$('.handle').setAttribute('aria-expanded', String(open));
+    if (!open) this.$('.handle').focus();
   }
 
   // Starting a scenario, or Reset, brings the store back to its starting state (P0-R9).
@@ -103,6 +117,7 @@ class AppTestControls extends AppElement {
     this.$('.play').disabled = done;
     this.$('.next').disabled = done;
     this.$('.clock').textContent = `Ora simulata ${time}${done ? ' · scenario concluso' : ''}`;
+    this.$('.handle-clock').textContent = `${time}${playing ? ' · in corso' : ''}${done ? ' · concluso' : ''}`;
     // The field follows the scenario clock, except while the tester is typing a new time.
     if (this.shadowRoot.activeElement !== this.$('.time')) this.$('.time').value = time;
   }

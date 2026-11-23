@@ -1,17 +1,56 @@
-/* Deliberately not in the product's style: a dashed panel below the phone frame (P0-R9). */
+/* Deliberately not in the product's style (P0-R9): a dashed sheet fixed at the bottom of the phone screen.
+   Closed, only the bar (--test-bar high) shows, under the bottom bar; open, the panel rises above it. */
 :host {
-  display: block;
-  max-width: 480px;
-  margin: var(--space-48) auto;
-  padding: var(--space-24);
-  border: 2px dashed var(--content-system);
-  border-radius: var(--radius-11);
-  background: var(--color-bg);
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20; /* full page width: the bar and the sheet go edge to edge */
+  display: flex;
+  flex-direction: column-reverse;
   font: var(--type-body-default);
   color: var(--content-primary);
 }
 
-section { display: grid; gap: var(--space-16); }
+.handle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  height: var(--test-bar);
+  padding: 0 var(--space-16);
+  border: 0;
+  border-top: 2px dashed var(--content-system);
+  border-radius: 0;
+  background: var(--color-bg);
+  font: var(--type-caption-date);
+  font-weight: 600;
+  cursor: pointer;
+}
+.handle-clock { flex: 1; text-align: right; font-weight: 400; color: var(--content-secondary); }
+.chevron::before { content: "▲"; font-size: 10px; }
+.handle[aria-expanded="true"] .chevron::before { content: "▼"; }
+
+.panel {
+  max-height: calc(85dvh - var(--test-bar));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-24);
+  border-top: 2px dashed var(--content-system);
+  border-radius: var(--radius-11) var(--radius-11) 0 0;
+  background: var(--color-bg);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.panel:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+/* Everything fits the screen's width: long titles and notes wrap, nothing scrolls sideways. */
+.panel { overflow-x: hidden; overflow-wrap: anywhere; }
+.panel > *, .row > * { min-width: 0; }
+.scenario { width: 100%; max-width: 100%; text-overflow: ellipsis; } /* a select grows to its longest title otherwise */
+.row label { flex: 1 1 120px; }
+.row select, .row input { width: 100%; }
+.handle-title { white-space: nowrap; }
+.handle-clock { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 h2 { font: var(--type-title-card); }
 label { display: grid; gap: var(--space-8); }
 .row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-8); }

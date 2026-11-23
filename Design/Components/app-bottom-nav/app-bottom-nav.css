@@ -1,7 +1,15 @@
-/* Stays at the bottom of the screen, above the content that scrolls. */
-:host { display: block; position: sticky; bottom: 0; }
+/* Always at the bottom of the screen, just above the test controls' bar, over the content that scrolls.
+   The host keeps the bar's height in the page, so the last content is never hidden under it. */
+:host { display: block; height: 67.5px; flex-shrink: 0; }
 
 .bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--test-bar, 0px);
+  z-index: 15; /* over the screens, under the test controls' sheet (20) */
+  max-width: 480px; /* as the app shell */
+  margin: 0 auto;
   display: flex;
   justify-content: space-around;
   height: 67.5px;
