@@ -1,7 +1,7 @@
 // F29 · My usual trip — Research/Specifications/PromptSpec-F29-SettingMyUsualTrip.md.
 // F29 knows the trip; F2 and F4 speak. Pure: no DOM, no fetch. Times are "HH:MM", days are the names in
 // usual-trip-texts.json "weekdays".
-import { toMinutes } from '../scenario-player.js';
+import { toMinutes, toTime } from '../scenario-player.js';
 import { fill } from '../f2/connection-check.js';
 
 // F29-R9, R10, R13: F2 and F4 may speak only with warnings on and the trip in use not paused. A pause is per trip
@@ -19,10 +19,16 @@ const isFollowed = trip => trip.status === 'learned' || trip.status === 'set-by-
 // F29-R9: the trips in use now — on their day, from `watchBeforeMinutes` before the first leg to the last arrival.
 // E1: with tracking on, a rider still at the starting point after the departure is not travelling today.
 // F29-R12, E14: a trip the rider said "I'm on board" for is in use that day; off its hours, until taken back.
+// "Parto ora": today's run of a trip, retimed when the rider leaves (`trip.today` = { day, legs }), stands in for the
+// timetable's run on that day only; the saved trip is not changed.
+export const forToday = (trip, day) => (trip.today?.day === day ? { ...trip, legs: trip.today.legs } : trip);
+
 export function tripsInUse({ trips, settings, onBoard }, { day, time, stayedAt }) {
   if (!time) return [];
   const now = toMinutes(time);
-  return trips.filter(isFollowed).filter(trip => {
+  return trips.filter(isFollowed).map(trip => forToday(trip, day)).filter(trip => {
+    // Left now: in use from the moment the rider said so until today's last arrival, whatever the day or hour.
+    if (trip.today?.day === day) return now <= toMinutes(trip.legs.at(-1).arrives);
     const start = toMinutes(trip.legs[0].departs);
     const end = toMinutes(trip.legs.at(-1).arrives);
     const aboard = onBoard?.tripId === trip.id && onBoard.day === day;
@@ -82,6 +88,35 @@ export function missingDay(option, days) {
     if (day) return { leg, day };
   }
   return null;
+}
+
+// "Parto ora": the same legs, on the first runs from `time` on. A line runs every `headways[line]` minutes
+// (default `fallback`) from its saved time; a change keeps at most `changeMax` minutes, as in the saved trip.
+export function retimeTrip(trip, time, { headways = {}, fallback = 30, changeMax = 5 } = {}) {
+  let earliest = toMinutes(time);
+  return trip.legs.map((leg, i) => {
+    const departs = toMinutes(leg.departs);
+    const length = toMinutes(leg.arrives) - departs;
+    const every = headways[leg.line] ?? fallback;
+    const next = departs + Math.max(0, Math.ceil((earliest - departs) / every)) * every;
+    const gap = i + 1 < trip.legs.length ? toMinutes(trip.legs[i + 1].departs) - toMinutes(leg.arrives) : 0;
+    earliest = next + length + Math.min(Math.max(gap, 0), changeMax);
+    return { ...leg, departs: toTime(next), arrives: toTime(next + length) };
+  });
+}
+
+// F29-R7, R8 · a faster way for a trip set or edited by hand: a run of the timetable with the same start and
+// destination, leaving no earlier, arriving earlier, running on every day of the trip. The fastest, or null.
+export function fasterAlternative(timetable, trip) {
+  if (!trip.legs.length) return null;
+  const first = trip.legs[0];
+  const last = trip.legs.at(-1);
+  const same = o => o.legs.length === trip.legs.length && o.legs.every((l, i) => l.line === trip.legs[i].line && l.departs === trip.legs[i].departs);
+  return timetable
+    .filter(o => o.from === first.from && o.to === last.to && !same(o)
+      && toMinutes(o.departs) >= toMinutes(first.departs) && toMinutes(o.arrives) < toMinutes(last.arrives)
+      && !missingDay(o, trip.days))
+    .sort((a, b) => toMinutes(a.arrives) - toMinutes(b.arrives))[0] ?? null;
 }
 
 // E8 · a change of the timetable the rider did not make: the run `change.line` from `change.from` that left at

@@ -1,0 +1,18 @@
+{
+  "title": "F29 · R7 + R8 · Un viaggio più veloce di quello che imposti",
+  "description": "Quando l'utente aggiunge o modifica un viaggio a mano, il prodotto controlla l'orario: se c'è un modo per arrivare prima, partendo non prima, lo suggerisce. L'utente lo accetta (il viaggio cambia di conseguenza) o tiene il suo.",
+  "start": "10:00",
+  "steps": [
+    {
+      "at": "10:01",
+      "note": "Prova 1 · In I miei viaggi → Aggiungi un viaggio: lunedì, da Sesto Marelli a Garbagnate Milanese, partenza 17:12 → Cerca viaggi, e scegli quello via Cadorna (arrivo 18:22). Il prodotto suggerisce la M1 e il passante S1 da Porta Venezia, arrivo 18:12: 10 minuti prima. \"Usa questo viaggio\" lo sostituisce; \"Tengo il mio\" lascia quello scelto.",
+      "set": {
+        "day": "lunedì"
+      }
+    },
+    {
+      "at": "10:02",
+      "note": "Prova 2 · Apri il viaggio Sesto Marelli → Garbagnate Milanese → Modifica viaggio. Nella tratta 1 metti \"a\" Milano Cadorna, arrivo 17:40; nella tratta 2 linea S3 da Milano Cadorna alle 18:00, arrivo 18:22 → Salva modifiche. Prima di salvare il prodotto suggerisce di nuovo il passante S1 (arrivo 18:12): accettalo, e il viaggio si salva con le tratte suggerite; rifiutalo, e si salva come l'hai scritto."
+    }
+  ]
+}

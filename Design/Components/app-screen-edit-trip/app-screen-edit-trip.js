@@ -6,7 +6,8 @@ import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { getState, set } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
-import { validateTrip, knownStations, EDIT_LIMITS } from '../../js/f29/usual-trip.js';
+import { validateTrip, knownStations, EDIT_LIMITS, fasterAlternative, legText } from '../../js/f29/usual-trip.js';
+import { toMinutes } from '../../js/scenario-player.js';
 
 const LEG_FIELDS = ['mode', 'line', 'from', 'departs', 'to', 'arrives'];
 
@@ -32,6 +33,7 @@ class AppScreenEditTrip extends AppElement {
           <p class="field-error" data-for="legs"></p>
           <button class="secondary add-leg" type="button"></button>
           <datalist id="stations"></datalist>
+          <app-faster-way hidden></app-faster-way>
           <button class="primary save" type="submit" disabled></button>
           <button class="secondary reset" type="button" disabled></button>
         </form>
@@ -84,6 +86,16 @@ class AppScreenEditTrip extends AppElement {
       this.renderLegs(legs);
       this.changed();
     };
+    const box = this.$('app-faster-way');
+    box.addEventListener('faster-accept', () => {
+      const { draft, faster } = this.suggestion;
+      this.commit({ ...draft, legs: faster.legs.map(({ days, ...leg }) => leg) });
+    });
+    box.addEventListener('faster-decline', () => {
+      this.declined = JSON.stringify(this.suggestion.draft);
+      box.hidden = true;
+      this.commit(this.suggestion.draft);
+    });
     this.$('.edit').onsubmit = event => {
       event.preventDefault();
       this.save();
@@ -170,6 +182,7 @@ class AppScreenEditTrip extends AppElement {
   // Salva and Annulla work only when something differs from what is saved.
   changed() {
     const dirty = JSON.stringify(this.draft()) !== JSON.stringify(this.saved());
+    this.$('app-faster-way').hidden = true; // a suggestion is for what was written when Salva was pressed
     this.$('.save').disabled = !dirty;
     this.$('.reset').disabled = !dirty;
   }
@@ -199,6 +212,23 @@ class AppScreenEditTrip extends AppElement {
     this.showErrors(errors);
     if (errors.length) return;
 
+    // F29-R8: a faster way is offered once for what was written; taken, it replaces the legs and is saved.
+    const faster = JSON.stringify(draft) !== this.declined && fasterAlternative(state.timetable ?? [], draft);
+    const box = this.$('app-faster-way');
+    box.hidden = !faster;
+    if (faster) {
+      const { labels, messages } = this.texts;
+      const minutes = toMinutes(draft.legs.at(-1).arrives) - toMinutes(faster.arrives);
+      box.data = { labels, text: fill(messages.faster, { arrives: faster.arrives, minutes, line: faster.legs.map(legText).join(' · ') }) };
+      this.suggestion = { draft, faster };
+      box.scrollIntoView?.({ block: 'center' });
+      return;
+    }
+    this.commit(draft);
+  }
+
+  commit(draft) {
+    const state = getState();
     const trip = this.trip();
     // A leg kept as it was keeps what is known of it (real time); a changed one takes it from the timetable, if there.
     const timetableLegs = (state.timetable ?? []).flatMap(o => o.legs);

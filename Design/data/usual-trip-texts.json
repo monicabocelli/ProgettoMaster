@@ -65,7 +65,15 @@
     "legDeparts": "Partenza",
     "legArrives": "Arrivo",
     "addLeg": "Aggiungi una tratta",
-    "removeLeg": "Togli la tratta {n}"
+    "removeLeg": "Togli la tratta {n}",
+    "fasterTitle": "Un viaggio più veloce",
+    "useFaster": "Usa questo viaggio",
+    "keepMine": "Tengo il mio",
+    "leaveNowTitle": "Parti più tardi?",
+    "leaveNowHint": "Se esci più tardi del solito, dimmelo quando parti: ricalcolo il viaggio di oggi da dove sei, con le stesse tratte e gli orari di adesso.",
+    "leaveNow": "Parto ora",
+    "leftNow": "Oggi parti da {from} alle {departs}: arrivo previsto alle {arrives}.",
+    "backToUsual": "Torna all'orario abituale"
   },
   "messages": {
     "trackingOn": "Da ora noto dove inizia e finisce ogni tuo viaggio con i mezzi pubblici, i treni e le linee che prendi, i giorni e le ore. Non tengo nulla dei tuoi spostamenti fuori da questi viaggi. Puoi fermarmi quando vuoi.",
@@ -86,6 +94,9 @@
     "onBoardConfirmed": "Ok, ti considero a bordo. Le alternative partono da dove sei.",
     "onBoardTakenBack": "Ok, non ti considero più a bordo: seguo il viaggio dall'orario.",
     "pickDays": "Scegli almeno un giorno.",
+    "leavingNow": "Ok, parti ora da {from}: stesse tratte, orari aggiornati. Arrivo previsto alle {arrives}. Seguo queste corse e ti avviso se qualcosa cambia.",
+    "backToUsualDone": "Ok, seguo di nuovo il viaggio con l'orario abituale.",
+    "faster": "Partendo non prima di te, con questo viaggio arrivi alle {arrives}: {minutes} minuti prima. {line}",
     "timetableChanged": "Nuovo orario: il {mode} {line} da {from} delle {was} ora parte alle {departs} e arriva alle {arrives}. Ho aggiornato da solo il tuo viaggio «{trip}».",
     "fixErrors": "Controlla i dati: {count} da correggere.",
     "edited": "Modifiche salvate.",

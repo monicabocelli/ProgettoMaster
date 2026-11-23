@@ -1,0 +1,22 @@
+{
+  "title": "F29 · Esci più tardi: \"Parto ora\" ricalcola il viaggio",
+  "description": "Un lunedì il commuter esce dal lavoro mezz'ora più tardi del solito e perde il viaggio delle 17:12. Dalla pagina del viaggio preme \"Parto ora\": il prodotto ricalcola il viaggio di oggi da dove si trova, con le stesse tratte (M1 e passante S1) e le prime corse utili, e lo segue fino all'arrivo. Il viaggio salvato non cambia.",
+  "start": "17:38",
+  "steps": [
+    {
+      "at": "17:39",
+      "note": "Lunedì, ancora in ufficio: il passante delle 17:39 è partito senza di lui. Il viaggio delle 17:12 risulta in uso secondo l'orario.",
+      "set": {
+        "day": "lunedì"
+      }
+    },
+    {
+      "at": "17:41",
+      "note": "Esce ora. Apri I miei viaggi → Sesto Marelli → Garbagnate Milanese e premi \"Parto ora\": M1 alle 17:44 (arrivo a Porta Venezia 17:57), passante S1 alle 18:09, arrivo a Garbagnate Milanese alle 18:42. La card resta \"In corso\" e Home mostra le nuove corse. \"Torna all'orario abituale\" annulla."
+    },
+    {
+      "at": "18:43",
+      "note": "Arrivato con le corse ricalcolate: il viaggio non è più in uso. Domani torna l'orario abituale."
+    }
+  ]
+}

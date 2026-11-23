@@ -1,0 +1,92 @@
+{
+  "title": "F29 · R1–R4 · Attivi la posizione: il prodotto ti propone un nuovo viaggio",
+  "description": "Il commuter attiva dal Profilo \"Impara i miei viaggi dalla mia posizione\". Nei weekend va spesso da Garbagnate Milanese a Milano Cadorna con l'S3 delle 09:18: dopo tre volte il prodotto propone di aggiungerlo a I miei viaggi, e il commuter decide se confermarlo o no.",
+  "start": "09:00",
+  "steps": [
+    {
+      "at": "09:01",
+      "note": "Dal Profilo attiva \"Impara i miei viaggi dalla mia posizione\". I due viaggi abituali restano; da ora il prodotto nota dove inizia e finisce ogni viaggio con i mezzi pubblici.",
+      "set": {
+        "day": "sabato",
+        "usualTrips.settings.tracking": true
+      }
+    },
+    {
+      "at": "09:47",
+      "note": "Sabato: da Garbagnate Milanese a Milano Cadorna con l'S3 delle 09:18. Viaggio notato, senza dire nulla (R2).",
+      "set": {
+        "movement": {
+          "id": "w1",
+          "day": "sabato",
+          "from": "Garbagnate Milanese",
+          "to": "Milano Cadorna",
+          "departs": "09:18",
+          "arrives": "09:46",
+          "legs": [
+            {
+              "mode": "Treno",
+              "line": "S3",
+              "from": "Garbagnate Milanese",
+              "to": "Milano Cadorna",
+              "departs": "09:18",
+              "arrives": "09:46",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "09:48",
+      "note": "Domenica: stesso viaggio, notato.",
+      "set": {
+        "day": "domenica",
+        "movement": {
+          "id": "w2",
+          "day": "domenica",
+          "from": "Garbagnate Milanese",
+          "to": "Milano Cadorna",
+          "departs": "09:18",
+          "arrives": "09:46",
+          "legs": [
+            {
+              "mode": "Treno",
+              "line": "S3",
+              "from": "Garbagnate Milanese",
+              "to": "Milano Cadorna",
+              "departs": "09:18",
+              "arrives": "09:46",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "09:49",
+      "note": "Il sabato dopo, terza volta: notifica e proposta \"Un viaggio che fai spesso\" in I miei viaggi (R3). Tocca a te: Conferma lo aggiunge ai tuoi viaggi come \"Imparato dai tuoi spostamenti\"; No lo scarta e non te lo propone più (R4).",
+      "set": {
+        "day": "sabato",
+        "movement": {
+          "id": "w3",
+          "day": "sabato",
+          "from": "Garbagnate Milanese",
+          "to": "Milano Cadorna",
+          "departs": "09:18",
+          "arrives": "09:46",
+          "legs": [
+            {
+              "mode": "Treno",
+              "line": "S3",
+              "from": "Garbagnate Milanese",
+              "to": "Milano Cadorna",
+              "departs": "09:18",
+              "arrives": "09:46",
+              "realTime": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -92,7 +92,7 @@ class AppScreenMyTrips extends AppElement {
     // F29-R9: the trip in use is marked "In corso" and comes first; its page leads to Viaggio in corso.
     const inUse = tripsInUseNow(state)[0];
     const followed = trips.filter(t => t.status === 'learned' || t.status === 'set-by-hand')
-      .sort((a, b) => (b === inUse) - (a === inUse));
+      .sort((a, b) => (b.id === inUse?.id) - (a.id === inUse?.id));
     this.$('.empty').hidden = followed.length > 0;
     this.$('.empty').text = labels.listEmpty;
     this.$('.trips').replaceChildren(...followed.map(trip => {
@@ -100,7 +100,7 @@ class AppScreenMyTrips extends AppElement {
       link.href = `#my-trips/${trip.id}`;
       // Labels on the card: In corso (F29-R9) and In pausa (R13), side by side when both.
       const badges = el('span', 'badges');
-      if (trip === inUse) badges.append(el('span', 'badge', labels.inUse));
+      if (trip.id === inUse?.id) badges.append(el('span', 'badge', labels.inUse));
       if (trip.pause) badges.append(el('span', 'badge badge--paused', labels.pausedState));
       if (badges.children.length) link.append(badges);
       link.append(

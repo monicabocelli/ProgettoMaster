@@ -1,7 +1,7 @@
 // Self-check of the F29 logic against PromptSpec-F29-SettingMyUsualTrip.md. Run from Design/: node js/f29/usual-trip.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange } from './usual-trip.js';
+import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip } from './usual-trip.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('usual-trips');
@@ -116,5 +116,26 @@ assert.equal(morning.legs[1].changedFrom, undefined, 'the other leg is not touch
 assert.equal(moved.trips.find(t => t.id === 'ufficio-casa'), data.trips.find(t => t.id === 'ufficio-casa'));
 assert.equal(moved.timetable.find(o => o.id === 'gm-sm-0648').departs, '06:50');
 assert.deepEqual(validateTrip({ name: 'Vado al lavoro', days: morning.days, legs: morning.legs }, { ...ctx, timetable: moved.timetable }), []);
+
+// F29-R7, R8 — a faster way: via Cadorna (arrives 18:22) the S1 from Porta Venezia is suggested (18:12); not the reverse.
+const viaCadorna = { days: ['lunedì'], legs: timetable.find(o => o.id === 'sm-gm-1712-cadorna').legs };
+assert.equal(fasterAlternative(timetable, viaCadorna)?.id, 'sm-gm-1712');
+assert.equal(fasterAlternative(timetable, { days: ['lunedì'], legs: timetable.find(o => o.id === 'sm-gm-1712').legs }), null);
+// Leaving earlier is not "faster": the 06:30 bus trip arrives as early, but is not offered for the 06:48 train.
+assert.equal(fasterAlternative(timetable, { days: ['lunedì'], legs: timetable.find(o => o.id === 'gm-sm-0648-cadorna').legs })?.id, 'gm-sm-0648');
+// Only a run on every day of the trip (E7): the bus Z112 skips Saturday.
+const z112 = timetable.find(o => o.id === 'via-milano-sm-0630');
+assert.equal(fasterAlternative([z112], { days: ['sabato'], legs: [{ ...z112.legs[0], to: 'Sesto Marelli', arrives: '08:00' }] }), null);
+
+// "Parto ora" — leaving at 17:41 instead of 17:12: the M1 every 4 minutes (17:44–17:57), then the S1 every 30 (18:09–18:42).
+const homeTrip = data.trips.find(t => t.id === 'ufficio-casa');
+const late = retimeTrip(homeTrip, '17:41', { headways: settings.headwayMinutes });
+assert.deepEqual(late.map(l => `${l.line} ${l.departs}–${l.arrives}`), ['M1 17:44–17:57', 'S1 18:09–18:42']);
+assert.deepEqual(retimeTrip(homeTrip, '17:00', { headways: settings.headwayMinutes }).map(l => l.departs), ['17:12', '17:39'], 'before the saved time: as saved');
+// Today's run is the trip in use until it arrives, on any day; the saved legs are not touched.
+const withToday = { ...data, trips: data.trips.map(t => (t.id === 'ufficio-casa' ? { ...t, today: { day: 'martedì', legs: late } } : t)) };
+assert.deepEqual(tripsInUse(withToday, { day: 'martedì', time: '18:30' }).map(t => t.legs[1].departs), ['18:09']);
+assert.deepEqual(tripsInUse(withToday, { day: 'martedì', time: '18:43' }), []);
+assert.equal(withToday.trips.find(t => t.id === 'ufficio-casa').legs[1].departs, '17:39');
 
 console.log('F29 usual trip: all checks passed');

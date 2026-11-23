@@ -6,8 +6,42 @@
     "departs": "06:48",
     "arrives": "07:33",
     "legs": [
-      { "mode": "Treno", "line": "S1", "from": "Garbagnate Milanese", "to": "Porta Venezia", "departs": "06:48", "arrives": "07:18", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true },
-      { "mode": "Metro", "line": "M1", "from": "Porta Venezia", "to": "Sesto Marelli", "departs": "07:21", "arrives": "07:33", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true }
+      {
+        "mode": "Treno",
+        "line": "S1",
+        "from": "Garbagnate Milanese",
+        "to": "Porta Venezia",
+        "departs": "06:48",
+        "arrives": "07:18",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      },
+      {
+        "mode": "Metro",
+        "line": "M1",
+        "from": "Porta Venezia",
+        "to": "Sesto Marelli",
+        "departs": "07:21",
+        "arrives": "07:33",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      }
     ]
   },
   {
@@ -17,8 +51,42 @@
     "departs": "07:03",
     "arrives": "07:48",
     "legs": [
-      { "mode": "Treno", "line": "S1", "from": "Garbagnate Milanese", "to": "Porta Venezia", "departs": "07:03", "arrives": "07:33", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true },
-      { "mode": "Metro", "line": "M1", "from": "Porta Venezia", "to": "Sesto Marelli", "departs": "07:36", "arrives": "07:48", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true }
+      {
+        "mode": "Treno",
+        "line": "S1",
+        "from": "Garbagnate Milanese",
+        "to": "Porta Venezia",
+        "departs": "07:03",
+        "arrives": "07:33",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      },
+      {
+        "mode": "Metro",
+        "line": "M1",
+        "from": "Porta Venezia",
+        "to": "Sesto Marelli",
+        "departs": "07:36",
+        "arrives": "07:48",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      }
     ]
   },
   {
@@ -28,8 +96,41 @@
     "departs": "06:48",
     "arrives": "07:41",
     "legs": [
-      { "mode": "Treno", "line": "S3", "from": "Garbagnate Milanese", "to": "Milano Cadorna", "departs": "06:48", "arrives": "07:09", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"], "realTime": true },
-      { "mode": "Metro", "line": "M1", "from": "Cadorna", "to": "Sesto Marelli", "departs": "07:14", "arrives": "07:41", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true }
+      {
+        "mode": "Treno",
+        "line": "S3",
+        "from": "Garbagnate Milanese",
+        "to": "Milano Cadorna",
+        "departs": "06:48",
+        "arrives": "07:09",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato"
+        ],
+        "realTime": true
+      },
+      {
+        "mode": "Metro",
+        "line": "M1",
+        "from": "Cadorna",
+        "to": "Sesto Marelli",
+        "departs": "07:14",
+        "arrives": "07:41",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      }
     ]
   },
   {
@@ -39,9 +140,58 @@
     "departs": "06:30",
     "arrives": "07:33",
     "legs": [
-      { "mode": "Bus", "line": "Z112", "from": "Garbagnate, via Milano", "to": "Garbagnate Milanese FS", "departs": "06:30", "arrives": "06:40", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì"], "realTime": false },
-      { "mode": "Treno", "line": "S1", "from": "Garbagnate Milanese", "to": "Porta Venezia", "departs": "06:48", "arrives": "07:18", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true },
-      { "mode": "Metro", "line": "M1", "from": "Porta Venezia", "to": "Sesto Marelli", "departs": "07:21", "arrives": "07:33", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true }
+      {
+        "mode": "Bus",
+        "line": "Z112",
+        "from": "Garbagnate, via Milano",
+        "to": "Garbagnate Milanese FS",
+        "departs": "06:30",
+        "arrives": "06:40",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì"
+        ],
+        "realTime": false
+      },
+      {
+        "mode": "Treno",
+        "line": "S1",
+        "from": "Garbagnate Milanese",
+        "to": "Porta Venezia",
+        "departs": "06:48",
+        "arrives": "07:18",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      },
+      {
+        "mode": "Metro",
+        "line": "M1",
+        "from": "Porta Venezia",
+        "to": "Sesto Marelli",
+        "departs": "07:21",
+        "arrives": "07:33",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      }
     ]
   },
   {
@@ -51,8 +201,42 @@
     "departs": "17:12",
     "arrives": "18:12",
     "legs": [
-      { "mode": "Metro", "line": "M1", "from": "Sesto Marelli", "to": "Porta Venezia", "departs": "17:12", "arrives": "17:25", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true },
-      { "mode": "Treno", "line": "S1", "from": "Porta Venezia", "to": "Garbagnate Milanese", "departs": "17:39", "arrives": "18:12", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true }
+      {
+        "mode": "Metro",
+        "line": "M1",
+        "from": "Sesto Marelli",
+        "to": "Porta Venezia",
+        "departs": "17:12",
+        "arrives": "17:25",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      },
+      {
+        "mode": "Treno",
+        "line": "S1",
+        "from": "Porta Venezia",
+        "to": "Garbagnate Milanese",
+        "departs": "17:39",
+        "arrives": "18:12",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      }
     ]
   },
   {
@@ -62,8 +246,68 @@
     "departs": "17:12",
     "arrives": "18:22",
     "legs": [
-      { "mode": "Metro", "line": "M1", "from": "Sesto Marelli", "to": "Cadorna", "departs": "17:12", "arrives": "17:38", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"], "realTime": true },
-      { "mode": "Treno", "line": "S3", "from": "Milano Cadorna", "to": "Garbagnate Milanese", "departs": "18:00", "arrives": "18:22", "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"], "realTime": true }
+      {
+        "mode": "Metro",
+        "line": "M1",
+        "from": "Sesto Marelli",
+        "to": "Cadorna",
+        "departs": "17:12",
+        "arrives": "17:38",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      },
+      {
+        "mode": "Treno",
+        "line": "S3",
+        "from": "Milano Cadorna",
+        "to": "Garbagnate Milanese",
+        "departs": "18:00",
+        "arrives": "18:22",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato"
+        ],
+        "realTime": true
+      }
+    ]
+  },
+  {
+    "id": "gm-cadorna-0918",
+    "from": "Garbagnate Milanese",
+    "to": "Milano Cadorna",
+    "departs": "09:18",
+    "arrives": "09:46",
+    "legs": [
+      {
+        "mode": "Treno",
+        "line": "S3",
+        "from": "Garbagnate Milanese",
+        "to": "Milano Cadorna",
+        "departs": "09:18",
+        "arrives": "09:46",
+        "days": [
+          "lunedì",
+          "martedì",
+          "mercoledì",
+          "giovedì",
+          "venerdì",
+          "sabato",
+          "domenica"
+        ],
+        "realTime": true
+      }
     ]
   }
 ]

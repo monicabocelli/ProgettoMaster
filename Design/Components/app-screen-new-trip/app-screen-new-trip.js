@@ -6,7 +6,8 @@ import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { getState } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
-import { searchTrips, missingDay, tripLine, legText } from '../../js/f29/usual-trip.js';
+import { searchTrips, missingDay, tripLine, legText, fasterAlternative } from '../../js/f29/usual-trip.js';
+import { toMinutes } from '../../js/scenario-player.js';
 import { saveTrip } from '../../js/f29/controller.js';
 
 class AppScreenNewTrip extends AppElement {
@@ -42,6 +43,7 @@ class AppScreenNewTrip extends AppElement {
         <section class="block check" hidden>
           <h2 class="block-title check-title"></h2>
           <p class="line"></p>
+          <app-faster-way hidden></app-faster-way>
           <ul class="warnings" role="list"></ul>
           <button class="primary save" type="button"></button>
         </section>
@@ -65,6 +67,13 @@ class AppScreenNewTrip extends AppElement {
       this.search();
     };
     this.$('.save').onclick = () => this.save();
+    const box = this.$('app-faster-way');
+    box.addEventListener('faster-decline', () => { box.hidden = true; });
+    box.addEventListener('faster-accept', () => {
+      const { query, faster } = this.suggestion;
+      // The hour follows the faster way: its departure, or its arrival for a trip set by arrival.
+      this.pick(faster, { ...query, hour: query.hourKind === 'arrival' ? faster.arrives : faster.departs });
+    });
   }
 
   fillForm(state) {
@@ -142,6 +151,19 @@ class AppScreenNewTrip extends AppElement {
     const notes = legs.filter(leg => !leg.realTime).map(leg => fill(messages.noRealTime, leg)); // E18
     this.$('.warnings').replaceChildren(...notes.map(text => el('li', null, text)));
     this.$('.check').hidden = false;
+    this.suggestFaster(query);
+  }
+
+  // F29-R7: a faster way for the trip picked, to take or not; taken, it becomes the trip picked.
+  suggestFaster(query) {
+    const box = this.$('app-faster-way');
+    const faster = fasterAlternative(getState().timetable, this.picked);
+    box.hidden = !faster;
+    if (!faster) return;
+    const { labels, messages } = this.texts;
+    const minutes = toMinutes(this.picked.legs.at(-1).arrives) - toMinutes(faster.arrives);
+    box.data = { labels, text: fill(messages.faster, { arrives: faster.arrives, minutes, line: faster.legs.map(legText).join(' · ') }) };
+    this.suggestion = { query, faster };
   }
 
   save() {

@@ -22,6 +22,7 @@ import '../Components/app-screen-my-trips/app-screen-my-trips.js';
 import '../Components/app-screen-my-trip/app-screen-my-trip.js';
 import '../Components/app-screen-new-trip/app-screen-new-trip.js';
 import '../Components/app-screen-edit-trip/app-screen-edit-trip.js';
+import '../Components/app-faster-way/app-faster-way.js';
 import '../Components/app-get-off-here/app-get-off-here.js';
 import '../Components/app-way-card/app-way-card.js';
 import '../Components/app-screen-other-ways/app-screen-other-ways.js';
