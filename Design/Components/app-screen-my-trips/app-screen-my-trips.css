@@ -2,16 +2,6 @@
 
 .screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--test-bar, 0px)); }
 
-.bar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-16);
-  padding: var(--space-24) var(--space-16);
-  border-radius: 0 0 var(--radius-24) var(--radius-24);
-  background: var(--brand-primary);
-}
-/* Main page of the Viaggi tab: title only, centred, no back (as Acquista, Biglietti, Infomobilità). */
-.title { flex: 1; text-align: center; font: var(--type-heading-greeting); color: var(--content-inverse); }
 
 .content { flex: 1; display: grid; align-content: start; gap: var(--space-24); padding: var(--space-32) var(--space-16); }
 .trips { display: grid; gap: var(--space-16); }
@@ -25,14 +15,6 @@
   box-shadow: var(--elevation-card);
   color: var(--content-primary);
   text-decoration: none;
-}
-.badge {
-  justify-self: start;
-  padding: var(--space-4) var(--space-12);
-  border-radius: var(--radius-11);
-  background: var(--brand-primary);
-  color: var(--content-inverse);
-  font: var(--type-label-category);
 }
 .trip-name { font: var(--type-title-card); color: var(--brand-primary); }
 
@@ -61,17 +43,4 @@ select, input[type="time"] {
 }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 
-.primary, .secondary {
-  padding: var(--space-16) var(--space-24);
-  border-radius: var(--radius-49);
-  font: var(--type-label-search);
-  letter-spacing: var(--tracking-label-search);
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-}
-.primary { border: 0; background: var(--brand-primary); color: var(--content-inverse); }
-.secondary { border: 2px solid var(--brand-primary); background: var(--surface-default); color: var(--brand-primary); }
 .badges { display: flex; flex-wrap: wrap; gap: var(--space-8); }
-/* Paused: the label says it in words; a quieter colour than In corso. */
-.badge--paused { background: var(--surface-default); color: var(--content-secondary); box-shadow: inset 0 0 0 1px var(--content-secondary); }

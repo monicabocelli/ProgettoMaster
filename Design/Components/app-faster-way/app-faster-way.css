@@ -14,12 +14,3 @@
 .title { font: var(--type-title-card); color: var(--brand-primary); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 
-.primary, .secondary {
-  padding: var(--space-16) var(--space-24);
-  border-radius: var(--radius-49);
-  font: var(--type-label-search);
-  letter-spacing: var(--tracking-label-search);
-  cursor: pointer;
-}
-.primary { border: 0; background: var(--brand-primary); color: var(--content-inverse); }
-.secondary { border: 2px solid var(--brand-primary); background: var(--surface-default); color: var(--brand-primary); }

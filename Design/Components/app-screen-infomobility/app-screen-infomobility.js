@@ -11,7 +11,7 @@ class AppScreenInfomobility extends AppElement {
   static tag = 'app-screen-infomobility';
   static template = `
     <div class="screen">
-      <header class="bar"><h1 class="title"></h1></header>
+      <app-page-header></app-page-header>
       <div class="content">
         <section class="section" aria-labelledby="info-favourites">
           <div class="section-head">
@@ -64,7 +64,7 @@ class AppScreenInfomobility extends AppElement {
     }
     this.state = infomobility;
     const { labels } = infomobility;
-    this.$('.title').textContent = labels.title;
+    this.$('app-page-header').label = labels.title;
     this.$('#info-favourites').textContent = labels.favouritesTitle;
     this.$('.manage').textContent = labels.manage;
     this.$('#info-search').textContent = labels.searchTitle;

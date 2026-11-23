@@ -15,12 +15,7 @@ class AppScreenEditTrip extends AppElement {
   static tag = 'app-screen-edit-trip';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <a class="back" aria-label="Torna al viaggio">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
-        <h1 class="title"></h1>
-      </header>
+      <app-page-header back-label="Torna al viaggio"></app-page-header>
       <div class="content">
         <form class="form edit" novalidate>
           <p class="summary" role="alert" tabindex="-1"></p>
@@ -31,11 +26,11 @@ class AppScreenEditTrip extends AppElement {
           <h2 class="block-title legs-title"></h2>
           <ol class="legs" role="list"></ol>
           <p class="field-error" data-for="legs"></p>
-          <button class="secondary add-leg" type="button"></button>
+          <app-button variant="secondary" class="add-leg"></app-button>
           <datalist id="stations"></datalist>
           <app-faster-way hidden></app-faster-way>
-          <button class="primary save" type="submit" disabled></button>
-          <button class="secondary reset" type="button" disabled></button>
+          <app-button class="save" type="submit" disabled></app-button>
+          <app-button variant="secondary" class="reset" disabled></app-button>
         </form>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
@@ -44,7 +39,7 @@ class AppScreenEditTrip extends AppElement {
   connectedCallback() {
     const state = getState();
     const id = this.getAttribute('item-id');
-    this.$('.back').href = `#my-trips/${id}`;
+    this.$('app-page-header').setAttribute('back', `#my-trips/${id}`);
     const trip = state.usualTrips?.trips.find(t => t.id === id);
     const ok = Boolean(trip && state.usualTripTexts);
     this.$('.error').hidden = ok;
@@ -58,7 +53,7 @@ class AppScreenEditTrip extends AppElement {
     this.stations = knownStations(state.timetable ?? [], state.usualTrips.trips);
     this.$('#stations').append(...this.stations.map(s => Object.assign(el('option'), { value: s })));
 
-    this.$('.title').textContent = labels.editTitle;
+    this.$('app-page-header').label = labels.editTitle;
     this.$('.name-label').textContent = labels.name;
     this.$('[name="name"]').placeholder = labels.namePlaceholder;
     this.$('[name="name"]').maxLength = EDIT_LIMITS.nameMax + 10; // over the limit, the check says it

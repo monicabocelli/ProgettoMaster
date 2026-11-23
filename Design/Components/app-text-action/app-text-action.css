@@ -1,0 +1,11 @@
+:host { display: inline-block; justify-self: start; }
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--type-title-card);
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+.icon { width: 15.5px; height: 15.5px; }

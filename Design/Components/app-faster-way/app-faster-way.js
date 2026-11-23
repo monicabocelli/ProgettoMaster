@@ -9,8 +9,8 @@ class AppFasterWay extends AppElement {
       <h2 class="title"></h2>
       <p class="text"></p>
       <div class="actions">
-        <button class="primary accept" type="button"></button>
-        <button class="secondary decline" type="button"></button>
+        <app-button class="accept"></app-button>
+        <app-button variant="secondary" class="decline"></app-button>
       </div>
     </section>`;
 

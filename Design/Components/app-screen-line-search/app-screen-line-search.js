@@ -32,8 +32,8 @@ class AppScreenLineSearch extends AppElement {
         <h2 class="sheet-title" id="line-kind-title"></h2>
         <fieldset class="kinds"></fieldset>
         <div class="sheet-actions">
-          <button class="secondary reset" type="button"></button>
-          <button class="primary confirm" value="confirm"></button>
+          <app-button variant="secondary" class="reset"></app-button>
+          <app-button class="confirm" type="submit" value="confirm"></app-button>
         </div>
       </form>
     </dialog>`;

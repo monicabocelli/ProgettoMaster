@@ -54,13 +54,5 @@
 .purchases-empty { margin: 15px 23px 0; }
 
 /* Control/Text action */
-.text-action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  font: var(--type-title-card);
-  color: var(--brand-primary);
-}
-.text-action .icon { width: 15.5px; height: 15.5px; }
 
 .error { padding: var(--space-32); }

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trenord · Design system</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <script type="module" src="js/components.js"></script>
+  <script type="module" src="js/design-system.js"></script>
+  <style>
+    /* Only the layout of this reference page: every control shown is the prototype's own web component. */
+    body { padding-bottom: 120px; }
+    .ds { max-width: 360px; margin: 0 auto; padding: var(--space-32); display: grid; gap: var(--space-48); background: var(--surface-default); }
+    .ds h1 { font: var(--type-heading-section); color: var(--brand-primary); }
+    .ds h2 { font: var(--type-title-card); color: var(--content-secondary); margin-top: var(--space-24); }
+    .ds section { display: grid; gap: var(--space-16); justify-items: stretch; }
+    .ds .caption { font: var(--type-label-category); color: var(--content-primary); }
+    .ds .caption code { color: var(--content-information); }
+    .ds .surface { padding: var(--space-24); border-radius: var(--radius-24); background: var(--brand-primary); display: flex; gap: var(--space-32); align-items: center; }
+    .ds .row { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: center; }
+  </style>
+</head>
+<body>
+  <!-- Reference page: the controls of the Figma "03 / Controls" and the prototype's patterns, each one a web component
+       (Components/<tag>/). Open it from the prototype's server: http://localhost:8080/design-system.html -->
+  <main class="ds">
+    <h1>Design system · web component</h1>
+
+    <h2>03 / Controls</h2>
+    <section>
+      <div class="surface"><app-journey-search></app-journey-search></div>
+      <p class="caption"><code>app-journey-search</code> · Journey search</p>
+    </section>
+    <section>
+      <app-station-selector id="station"></app-station-selector>
+      <p class="caption"><code>app-station-selector</code> · eyebrow + station</p>
+    </section>
+    <section>
+      <app-info-banner id="banner"></app-info-banner>
+      <p class="caption"><code>app-info-banner</code> · Information banner</p>
+    </section>
+    <section>
+      <app-traffic-category>Modifiche alla circolazione</app-traffic-category>
+      <p class="caption"><code>app-traffic-category</code> · content-sized</p>
+    </section>
+    <section>
+      <div class="surface">
+        <app-icon-button icon="profile" label="Profilo"></app-icon-button>
+        <app-icon-button id="unread" icon="notifications" label="Notifiche"></app-icon-button>
+      </div>
+      <p class="caption"><code>app-icon-button</code> · swap icon + toggle unread</p>
+    </section>
+    <section>
+      <app-text-action href="#">Vedi altro</app-text-action>
+      <p class="caption"><code>app-text-action</code> · editable label</p>
+    </section>
+
+    <h2>Pulsanti, etichette, interruttori</h2>
+    <section>
+      <app-button>Vai ai tuoi abbonamenti</app-button>
+      <app-button variant="secondary">Vedi storico acquisti</app-button>
+      <app-button disabled>Salva modifiche</app-button>
+      <p class="caption"><code>app-button</code> · primary, secondary, disabled; <code>href</code> per un link</p>
+    </section>
+    <section>
+      <div class="row"><app-badge>In corso</app-badge><app-badge variant="quiet">In pausa</app-badge></div>
+      <p class="caption"><code>app-badge</code> · default, quiet</p>
+    </section>
+    <section>
+      <app-switch id="switch">Avvisi sui miei viaggi</app-switch>
+      <p class="caption"><code>app-switch</code> · on / off</p>
+    </section>
+
+    <h2>Pattern</h2>
+    <section>
+      <app-page-header back="#" back-label="Indietro" label="Viaggio di andata"></app-page-header>
+      <p class="caption"><code>app-page-header</code> · back arrow, centred title</p>
+    </section>
+    <section>
+      <app-carousel paginated>
+        <app-ticket-card class="placeholder"></app-ticket-card>
+        <app-ticket-card class="placeholder"></app-ticket-card>
+        <app-ticket-card class="placeholder"></app-ticket-card>
+      </app-carousel>
+      <p class="caption"><code>app-carousel</code> · cards + Carousel pagination</p>
+    </section>
+    <section>
+      <ul><app-leg id="leg"></app-leg></ul>
+      <p class="caption"><code>app-leg</code> · a leg with its state in words</p>
+    </section>
+    <section>
+      <app-notice-card id="notice"></app-notice-card>
+      <p class="caption"><code>app-notice-card</code> · circulation notice</p>
+    </section>
+    <section>
+      <app-state-message id="empty" kind="empty"></app-state-message>
+      <p class="caption"><code>app-state-message</code> · error, empty, unavailable</p>
+    </section>
+    <section>
+      <p class="caption"><code>app-bottom-nav</code> · fixed at the bottom of the page, as in the app ↓</p>
+    </section>
+  </main>
+  <app-bottom-nav current="home"></app-bottom-nav>
+</body>
+</html>

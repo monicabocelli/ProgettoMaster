@@ -12,12 +12,7 @@ class AppScreenProfile extends AppElement {
   static tag = 'app-screen-profile';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <a class="back" href="#home" aria-label="Torna alla Home">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
-        <h1 class="title"></h1>
-      </header>
+      <app-page-header back="#home" back-label="Torna alla Home"></app-page-header>
       <div class="content">
         <section class="block account">
           <span class="initials" aria-hidden="true"></span>
@@ -38,8 +33,8 @@ class AppScreenProfile extends AppElement {
         <section class="section" aria-labelledby="profile-trips">
           <h2 class="section-title" id="profile-trips"></h2>
           <div class="block tracking" hidden>
-            <label class="switch"><input name="tracking" type="checkbox" role="switch"> <span class="tracking-label"></span></label>
-            <label class="switch"><input name="warnings" type="checkbox" role="switch"> <span class="warnings-label"></span></label>
+            <app-switch name="tracking"><span class="tracking-label"></span></app-switch>
+            <app-switch name="warnings"><span class="warnings-label"></span></app-switch>
             <p class="note" role="status"></p>
           </div>
           <div class="block pause" hidden>
@@ -50,7 +45,7 @@ class AppScreenProfile extends AppElement {
                 <summary class="pick-summary"></summary>
                 <fieldset class="pick"><legend class="pick-legend"></legend></fieldset>
               </details>
-              <button class="secondary pause-button" type="submit"></button>
+              <app-button variant="secondary" class="pause-button" type="submit"></app-button>
             </form>
             <p class="pause-note note" role="status"></p>
           </div>
@@ -197,7 +192,7 @@ class AppScreenProfile extends AppElement {
       return;
     }
     const { account, quickAccess, forYourTrips } = profile;
-    this.$('.title').textContent = profile.title;
+    this.$('app-page-header').label = profile.title;
     this.$('.initials').textContent = account.initials;
     this.$('.name').textContent = account.name;
     this.$('.email').textContent = account.email;

@@ -35,10 +35,7 @@ class AppScreenHome extends AppElement {
         <section class="section section--news" aria-labelledby="home-news">
           <div class="section__head">
             <h2 class="section__title" id="home-news">Info e news</h2>
-            <button class="reset-button text-action" type="button">
-              Vedi altro
-              <img class="icon" src="Assets/icons/chevron-right.svg" alt="">
-            </button>
+            <app-text-action class="text-action">Vedi altro</app-text-action>
           </div>
           <app-carousel class="news"></app-carousel>
         </section>

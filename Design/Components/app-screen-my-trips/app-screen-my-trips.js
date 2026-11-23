@@ -11,9 +11,7 @@ class AppScreenMyTrips extends AppElement {
   static tag = 'app-screen-my-trips';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <h1 class="title"></h1>
-      </header>
+      <app-page-header></app-page-header>
       <div class="content">
         <p class="note" role="status"></p>
 
@@ -21,15 +19,15 @@ class AppScreenMyTrips extends AppElement {
           <h2 class="block-title proposal-title"></h2>
           <p class="proposal-line"></p>
           <div class="actions">
-            <button class="primary confirm" type="button"></button>
-            <button class="secondary refuse" type="button"></button>
+            <app-button class="confirm"></app-button>
+            <app-button variant="secondary" class="refuse"></app-button>
           </div>
         </section>
 
         <ul class="trips" role="list"></ul>
         <app-state-message class="empty" kind="empty" hidden></app-state-message>
         <p class="hand-hint muted"></p>
-        <a class="primary add" href="#trip-new"></a>
+        <app-button class="add" href="#trip-new"></app-button>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
       <app-bottom-nav current="my-trips"></app-bottom-nav>
@@ -78,7 +76,7 @@ class AppScreenMyTrips extends AppElement {
     const { labels } = usualTripTexts;
     const { settings, trips, proposal } = usualTrips;
 
-    this.$('.title').textContent = labels.listTitle;
+    this.$('app-page-header').label = labels.listTitle;
     this.$('.note').textContent = this.note ?? '';
 
     this.$('.proposal').hidden = !proposal;
@@ -100,8 +98,8 @@ class AppScreenMyTrips extends AppElement {
       link.href = `#my-trips/${trip.id}`;
       // Labels on the card: In corso (F29-R9) and In pausa (R13), side by side when both.
       const badges = el('span', 'badges');
-      if (trip.id === inUse?.id) badges.append(el('span', 'badge', labels.inUse));
-      if (trip.pause) badges.append(el('span', 'badge badge--paused', labels.pausedState));
+      if (trip.id === inUse?.id) badges.append(el('app-badge', null, labels.inUse));
+      if (trip.pause) badges.append(Object.assign(el('app-badge', null, labels.pausedState), { variant: 'quiet' }));
       if (badges.children.length) link.append(badges);
       link.append(
         el('span', 'trip-name', tripName(trip)),

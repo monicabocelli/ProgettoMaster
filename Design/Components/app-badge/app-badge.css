@@ -1,0 +1,15 @@
+:host { display: inline-block; justify-self: start; }
+
+.badge {
+  display: inline-block;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-11);
+  background: var(--brand-primary);
+  color: var(--content-inverse);
+  font: var(--type-label-category);
+}
+:host([variant="quiet"]) .badge {
+  background: var(--surface-default);
+  color: var(--content-secondary);
+  box-shadow: inset 0 0 0 1px var(--content-secondary);
+}

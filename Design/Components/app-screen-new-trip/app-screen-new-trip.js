@@ -14,12 +14,7 @@ class AppScreenNewTrip extends AppElement {
   static tag = 'app-screen-new-trip';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <a class="back" href="#my-trips" aria-label="Torna a I miei viaggi">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
-        <h1 class="title"></h1>
-      </header>
+      <app-page-header back="#my-trips" back-label="Torna a I miei viaggi"></app-page-header>
       <div class="content">
         <form class="form search">
           <fieldset class="weekdays"><legend class="days-legend"></legend></fieldset>
@@ -31,7 +26,7 @@ class AppScreenNewTrip extends AppElement {
             <label class="check"><input type="radio" name="hourKind" value="arrival"> <span class="arrival"></span></label>
           </fieldset>
           <label><span class="hour-label"></span> <input name="hour" type="time" required></label>
-          <button class="primary search-button" type="submit"></button>
+          <app-button class="search-button" type="submit"></app-button>
         </form>
 
         <p class="message" role="status"></p>
@@ -45,7 +40,7 @@ class AppScreenNewTrip extends AppElement {
           <p class="line"></p>
           <app-faster-way hidden></app-faster-way>
           <ul class="warnings" role="list"></ul>
-          <button class="primary save" type="button"></button>
+          <app-button class="save"></app-button>
         </section>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
@@ -78,7 +73,7 @@ class AppScreenNewTrip extends AppElement {
 
   fillForm(state) {
     const { labels } = this.texts;
-    this.$('.title').textContent = labels.newTitle;
+    this.$('app-page-header').label = labels.newTitle;
     this.$('.days-legend').textContent = labels.days;
     this.$('.weekdays').append(...labels.weekdays.map(day => {
       const label = el('label', 'check');

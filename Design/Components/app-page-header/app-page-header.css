@@ -21,3 +21,5 @@
 }
 .back .icon { width: 18px; height: 18px; }
 .action { display: grid; place-items: center; }
+/* A main page has no arrow, but keeps its place so the title stays centred. */
+.back[hidden] { display: grid !important; visibility: hidden; }

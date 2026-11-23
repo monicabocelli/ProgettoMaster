@@ -40,7 +40,7 @@ class AppConnectionCheck extends AppElement {
 
   way(way, labels) {
     const item = el('li', `way way--${way.state}${way.suggested ? ' way--suggested' : ''}`);
-    if (way.suggested) item.append(el('span', 'badge', labels.suggested));
+    if (way.suggested) item.append(el('app-badge', null, labels.suggested));
     item.append(
       el('span', 'title', `${capital(way.name)} ${way.time}`),
       el('span', 'place', fill(labels.from, { station: way.station })),

@@ -10,12 +10,7 @@ class AppScreenWay extends AppElement {
   static tag = 'app-screen-way';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <a class="back" href="#other-ways">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
-        <h1 class="title"></h1>
-      </header>
+      <app-page-header back="#other-ways"></app-page-header>
       <div class="content">
         <section class="block summary">
           <p class="from"></p>
@@ -56,8 +51,8 @@ class AppScreenWay extends AppElement {
       return;
     }
     const { labels } = otherWaysTexts;
-    this.$('.back').setAttribute('aria-label', labels.back);
-    this.$('.title').textContent = `${way.mode} ${way.line}`;
+    this.$('app-page-header').setAttribute('back-label', labels.back);
+    this.$('app-page-header').label = `${way.mode} ${way.line}`;
     this.$('.from').textContent = way.from;
     this.$('.times').textContent = way.departure
       ? `${fill(labels.departure, { time: way.departure })} · ${fill(labels.arrival, { time: way.arrival })}`

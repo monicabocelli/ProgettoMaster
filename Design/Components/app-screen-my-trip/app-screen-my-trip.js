@@ -12,28 +12,23 @@ class AppScreenMyTrip extends AppElement {
   static tag = 'app-screen-my-trip';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <a class="back" href="#my-trips" aria-label="Torna a I miei viaggi">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
-        <h1 class="title"></h1>
-      </header>
+      <app-page-header back="#my-trips" back-label="Torna a I miei viaggi"></app-page-header>
       <div class="content">
         <div class="trip">
           <section class="block in-use" hidden>
-            <span class="badge in-use-label"></span>
+            <app-badge class="in-use-label"></app-badge>
             <h2 class="block-title in-use-title">Viaggio in corso</h2>
             <p class="arrival muted"></p>
             <ul class="live-legs" role="list"></ul>
             <p class="advice" role="status" hidden></p>
-            <a class="go-link" href="#connection">Verifica coincidenza <img class="icon" src="Assets/icons/chevron-right.svg" alt=""></a>
-            <a class="go-link" href="#other-ways">Altri modi per tornare <img class="icon" src="Assets/icons/chevron-right.svg" alt=""></a>
+            <app-text-action href="#connection">Verifica coincidenza</app-text-action>
+            <app-text-action href="#other-ways">Altri modi per tornare</app-text-action>
           </section>
           <section class="block leave-now" hidden>
             <h2 class="block-title leave-title"></h2>
             <p class="leave-text"></p>
-            <button class="primary leave-button" type="button"></button>
-            <button class="secondary back-to-usual" type="button"></button>
+            <app-button class="leave-button"></app-button>
+            <app-button variant="secondary" class="back-to-usual"></app-button>
           </section>
           <section class="block">
             <h2 class="block-title days-title"></h2>
@@ -45,8 +40,8 @@ class AppScreenMyTrip extends AppElement {
             <h2 class="block-title legs-title"></h2>
             <ol class="legs"></ol>
           </section>
-          <a class="secondary change"></a>
-          <button class="secondary delete" type="button"></button>
+          <app-button variant="secondary" class="change"></app-button>
+          <app-button variant="secondary" class="delete"></app-button>
         </div>
         <p class="note" role="status"></p>
         <app-state-message class="error" kind="error" hidden></app-state-message>
@@ -103,13 +98,13 @@ class AppScreenMyTrip extends AppElement {
     this.$('.note').textContent = this.note ?? '';
     this.$('.error').hidden = Boolean(trip && texts) || Boolean(this.note);
     if (!trip || !texts) {
-      this.$('.title').textContent = '';
+      this.$('app-page-header').label = '';
       this.$('.error').text = state.errors.usualTrips ?? 'Questo viaggio non esiste più.';
       return;
     }
 
     const { labels } = texts;
-    this.$('.title').textContent = tripName(trip);
+    this.$('app-page-header').label = tripName(trip);
     // F29-R9: while this trip is in use, the page is also the trip in progress: live state of each leg,
     // expected arrival, and the ways into F2 and F4.
     const inUse = tripsInUseNow(state).some(t => t.id === trip.id);

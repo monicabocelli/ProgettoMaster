@@ -37,7 +37,7 @@ Design/
 ├── Agent.md
 ├── styles/               # File CSS
 │   ├── base.css          # Reset, variabili (colori, font, spaziature)
-│   └── components.css    # Stili dei componenti
+│   └── shadow-base.css   # Base comune dentro ogni web component (gli stili di ogni componente stanno in Components/<tag>/<tag>.css)
 ├── js/                   # File JavaScript
 │   ├── main.js           # Avvio e routing tra le schermate
 │   └── data-loader.js    # Lettura dei dati mock da /data

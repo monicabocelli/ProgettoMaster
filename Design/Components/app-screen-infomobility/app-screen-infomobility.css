@@ -2,13 +2,6 @@
 
 .screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--test-bar, 0px)); }
 
-/* Main page: title only, centred. */
-.bar {
-  padding: var(--space-32) var(--space-16);
-  border-radius: 0 0 var(--radius-24) var(--radius-24);
-  background: var(--brand-primary);
-}
-.title { text-align: center; font: var(--type-heading-greeting); color: var(--content-inverse); }
 
 .content { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-48); padding: var(--space-32) 0; }
 .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }

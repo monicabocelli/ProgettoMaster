@@ -72,11 +72,3 @@
   padding: var(--space-32);
   background: var(--surface-information);
 }
-.primary, .secondary {
-  padding: var(--space-24);
-  border-radius: var(--radius-49);
-  font: var(--type-title-card);
-  cursor: pointer;
-}
-.primary { border: 0; background: var(--brand-primary); color: var(--content-inverse); }
-.secondary { border: 1px solid var(--brand-primary); background: var(--surface-default); color: var(--brand-primary); }

@@ -14,12 +14,7 @@ class AppScreenConnectionSettings extends AppElement {
   static tag = 'app-screen-connection-settings';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <a class="back" href="#connection" aria-label="Torna a Verifica coincidenza">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
-        <h1 class="title">La mia coincidenza</h1>
-      </header>
+      <app-page-header back="#connection" back-label="Torna a Verifica coincidenza" label="La mia coincidenza"></app-page-header>
       <form class="form">
         <fieldset>
           <legend>Il mio viaggio</legend>

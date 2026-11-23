@@ -10,12 +10,7 @@ class AppScreenOtherWays extends AppElement {
   static tag = 'app-screen-other-ways';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <a class="back" href="#journey" aria-label="Torna al viaggio in corso">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
-        <h1 class="title"></h1>
-      </header>
+      <app-page-header back="#journey" back-label="Torna al viaggio in corso"></app-page-header>
       <div class="content">
         <p class="alert" hidden></p>
         <p class="position"></p>
@@ -50,7 +45,7 @@ class AppScreenOtherWays extends AppElement {
     const result = checkDisruption(state);
     const view = result.view;
 
-    this.$('.title').textContent = labels.screenTitle;
+    this.$('app-page-header').label = labels.screenTitle;
     // F4-R9: what the warning said, then the list from where the rider is now.
     this.$('.alert').hidden = !view;
     if (view) {

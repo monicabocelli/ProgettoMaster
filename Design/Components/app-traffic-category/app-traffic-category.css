@@ -1,0 +1,16 @@
+:host { display: inline-block; justify-self: start; }
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22.5px;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--content-information);
+  border-radius: var(--radius-23);
+  background: var(--surface-information);
+  font: var(--type-label-category);
+  color: var(--content-information);
+  white-space: nowrap;
+}
+.icon { width: 13.5px; height: 13.5px; }

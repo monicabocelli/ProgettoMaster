@@ -1,0 +1,25 @@
+:host { display: block; }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px; /* touch target */
+  padding: var(--space-16) var(--space-24);
+  border: 0;
+  border-radius: var(--radius-49);
+  background: var(--brand-primary);
+  color: var(--content-inverse);
+  font: var(--type-label-search);
+  letter-spacing: var(--tracking-label-search);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+:host([variant="secondary"]) .btn {
+  border: 2px solid var(--brand-primary);
+  background: var(--surface-default);
+  color: var(--brand-primary);
+}
+:host([disabled]) .btn { opacity: 0.5; cursor: default; }

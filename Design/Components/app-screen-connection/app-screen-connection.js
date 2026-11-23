@@ -8,12 +8,7 @@ class AppScreenConnection extends AppElement {
   static tag = 'app-screen-connection';
   static template = `
     <div class="screen">
-      <header class="bar">
-        <a class="back" href="#journey" aria-label="Torna al viaggio in corso">
-          <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
-        </a>
-        <h1 class="title"></h1>
-      </header>
+      <app-page-header back="#journey" back-label="Torna al viaggio in corso"></app-page-header>
       <div class="content">
         <p class="position"></p>
         <app-connection-check hidden></app-connection-check>
@@ -37,7 +32,7 @@ class AppScreenConnection extends AppElement {
       return;
     }
     const { labels, trip } = connection;
-    this.$('.title').textContent = labels.screenTitle;
+    this.$('app-page-header').label = labels.screenTitle;
     this.$('.settings').textContent = labels.settingsLink;
 
     // The warning just sent is already the store's lastTold, so the screen shows the state, not "Aggiornamento".
