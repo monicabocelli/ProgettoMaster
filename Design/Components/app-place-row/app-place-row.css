@@ -1,0 +1,25 @@
+:host { display: block; }
+
+/* Icon in a light rounded square, then title and line; no dividers (Moodboard/Bolt1). */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-12) 0;
+  color: var(--content-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+.art {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-23);
+  background: var(--color-bg);
+}
+.icon { width: 18px; height: 18px; }
+.copy { min-width: 0; display: grid; gap: 1px; }
+.label { font: var(--type-title-card); font-size: 14px; overflow-wrap: anywhere; }
+.detail { font: var(--type-caption-date); color: var(--content-secondary); overflow-wrap: anywhere; }

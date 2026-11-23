@@ -1,4 +1,4 @@
-// A switch with its label (Design.md › Controlli › Toggle). The label is the element's text.
+// A switch with its label (Design-instructions.md › Controlli › Toggle). The label is the element's text.
 // Property: checked. Sends "change" when the rider turns it.
 import { AppElement } from '../../js/app-element.js';
 

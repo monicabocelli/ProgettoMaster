@@ -1,6 +1,6 @@
 # Design — istruzioni di stile
 
-Istruzioni per dare al prototipo l'aspetto dell'app Trenord, ricavate dalle reference della cartella [Moodboard](Moodboard/) il cui nome contiene "Trenord". Valgono per tutte le schermate e i componenti in `Components/`, e si applicano cambiando i valori dei token in [styles/base.css](styles/base.css): i nomi dei token restano quelli di oggi, così i componenti non cambiano.
+Istruzioni per dare al prototipo l'aspetto dell'app Trenord. Lo **stile** (colori, tipografia, componenti) viene dalle reference della cartella [Moodboard](Moodboard/) il cui nome contiene "Trenord"; il **layout** delle pagine viene dal mockup di [Bolt1](Moodboard/Bolt1/Bolt1.webp) (vedi *Layout*). Valgono per tutte le schermate e i componenti in `Components/`, e si applicano cambiando i valori dei token in [styles/base.css](styles/base.css): i nomi dei token restano quelli di oggi, così i componenti non cambiano.
 
 > **Valori stimati.** Il verde primario `#006338` viene dal Figma; gli altri colori, le misure e i raggi sono letti a occhio da screenshot promozionali (immagini compresse, telefono in prospettiva). Prima di considerarli definitivi vanno verificati sul Figma o sul brand book Trenord.
 
@@ -14,13 +14,14 @@ Istruzioni per dare al prototipo l'aspetto dell'app Trenord, ricavate dalle refe
 | [Trenord3](Moodboard/Trenord3/Trenord3.webp) | I tuoi biglietti | Card promozionale verde con foto, indicatore del carosello, card biglietto con chip in maiuscolo e chip di stato "ATTIVO" |
 | [Trenord4](Moodboard/Trenord4/Trenord4.webp) | Dettaglio di viaggio | Sfondo pagina verde chiarissimo, card con orari, banner a contorno "punti verdi", toggle, card del treno con affollamento e servizi, timeline delle fermate |
 | [Trenord5](Moodboard/Trenord5/Trenord5.webp) | Notifiche | Card di avviso con icona di pericolo in un cerchio, pallino rosso "non letto", testo con parte in grassetto, data e ora con icona orologio |
+| [Bolt1](Moodboard/Bolt1/Bolt1.webp) | Home di Bolt (solo il mockup nel riquadro) | **Riferimento di layout:** pagina bianca senza fascia colorata, avviso chiudibile in cima, titolo grande a sinistra, tre riquadri di servizio, campo "Where to?" con la pillola "Later", elenco di luoghi con icona in un quadrato chiaro, bottom bar |
 | [Trenord6](Moodboard/Trenord6/Trenord6.webp) | Home (copertina dello store) | Pulsante "CERCA VIAGGIO" bianco a pillola nell'header, banner "Prossime partenze", avviso arancione "Cantieri infrastrutturali", carosello "Acquisti rapidi", "Info e news" |
 
 ## Principi
 
-1. **Verde come struttura, bianco come contenuto.** Il verde scuro sta nelle "cornici" (header, bottom bar, pulsanti primari); il contenuto vive su card bianche. Non riempire di verde le aree di lettura.
+1. **Pagina bianca, verde per le azioni.** Le pagine sono bianche, senza fascia colorata in alto (layout di Bolt1); il verde sta nei pulsanti primari, nei link, nelle icone, nella bottom bar e nei piccoli accenti. Non riempire di verde le aree di lettura.
 2. **Gli orari sono l'informazione più grande.** Nelle card di viaggio l'ora è il testo più evidente della card; stazioni e dettagli sono secondari.
-3. **Card morbide e ariose.** Angoli molto arrotondati, ombra leggera, molto spazio bianco; una card = un oggetto (un viaggio, un biglietto, un avviso).
+3. **Card morbide e ariose.** Angoli molto arrotondati, un bordo sottile chiaro invece dell'ombra, molto spazio bianco; una card = un oggetto (un viaggio, un biglietto, un avviso).
 4. **Lo stato si legge in parole.** Chip, etichette e avvisi dicono lo stato a parole ("ATTIVO", "DA ATTIVARE", "BIN. 17"); il colore lo rafforza soltanto. Vale anche per le etichette già presenti nel prototipo ("In corso", "In pausa", "In ritardo").
 5. **Un'azione principale per schermata**, piena e verde; le altre a contorno o come link verdi.
 
@@ -28,11 +29,11 @@ Istruzioni per dare al prototipo l'aspetto dell'app Trenord, ricavate dalle refe
 
 | Ruolo | Valore stimato | Token in `base.css` | Dove |
 |---|---|---|---|
-| Verde primario | `#006338` (dal Figma: è il colore delle icone in `Assets/icons`) | `--brand-primary` | Header, pulsante primario, segmento selezionato, link, titoli di blocco |
+| Verde primario | `#006338` (dal Figma: è il colore delle icone in `Assets/icons`) | `--brand-primary` | Pulsante primario, cerchio dell'icona dell'avviso, segmento selezionato, link, titoli di blocco |
 | Verde scuro | `#00502D` | `--surface-navigation` | Bottom bar |
-| Verde dei pulsanti-icona | `#00502D` | `--surface-icon-button` | Cerchi dei pulsanti indietro e azione nell'header |
-| Bianco | `#FFFFFF` | `--surface-default` | Card, pagine, testo su verde |
-| Sfondo pagina chiaro | `#EEF5EF` | `--color-bg` | Sfondo dietro le card (Dettaglio di viaggio) |
+| Verde dei pulsanti-icona | `#00502D` | `--surface-icon-button` | Cerchi dei pulsanti Notifiche e Profilo in Home |
+| Bianco | `#FFFFFF` | `--surface-default` | **Sfondo di tutte le pagine**, card, testo su verde |
+| Verde chiarissimo | `#EEF5EF` | `--color-bg` | Riquadri di servizio, campo di ricerca, quadrati delle icone, cerchio della freccia indietro (non più lo sfondo delle pagine) |
 | Verde chiaro (superficie) | `#D7EEDB` | `--surface-departure` | Banner "Prossime partenze", cerchi delle icone, chip di stato positivo |
 | Verde accento | `#C5DB8D` | `--accent` | Solo illustrazioni e titoli promozionali; non per il testo dell'interfaccia |
 | Testo primario | `#1F1F1F` | `--content-primary` | Titoli, orari, testo |
@@ -59,7 +60,7 @@ I titoli condensati in maiuscolo delle immagini dello store ("È ARRIVATA LA NUO
 
 | Uso | Esempio nelle reference | Stile | Token |
 |---|---|---|---|
-| Titolo dell'header | "Viaggio di andata", "Notifiche" | Montserrat 600, ~19px, bianco, centrato | `--type-heading-greeting` |
+| Titolo della pagina | "I miei viaggi", "Viaggio di andata" | Montserrat 600, ~22px, testo primario, **allineato a sinistra** (layout di Bolt1) | `--type-heading-section` a 22px in `app-page-header` |
 | Titolo di sezione | "Acquista per titolo di viaggio", "I tuoi biglietti" | Montserrat 500–600, ~19–20px, testo primario, allineato a sinistra | `--type-heading-section` |
 | Orario nella card | "16:52", "17:43" | Montserrat 600, ~24–28px nelle reference | nuovo token, da aggiungere quando serve |
 | Titolo di card | "Biglietti", "IVOL 2 Giorni" | Montserrat 600, ~16px | `--type-title-card` |
@@ -75,16 +76,16 @@ Maiuscole: solo nei chip e nelle etichette di categoria ("PHONE PASS"). Titoli e
 ## Spazi, raggi, ombre
 
 - **Margine laterale della pagina:** ~16px; **spazio tra card:** ~16px; **padding interno delle card:** ~16–20px.
-- **Raggi:** card ~16–20px (`--radius-33`/`--radius-38` sul valore pieno); pulsanti e controlli segmentati a pillola (`--radius-49`); chip a pillola; header e bottom bar con gli angoli interni arrotondati ~24px (header: angoli in basso; bottom bar: angoli in alto).
-- **Ombre:** morbide e diffuse, appena percepibili (`--elevation-card` ≈ `0 2px 12px rgba(0,0,0,.06)`); niente bordi netti attorno alle card.
+- **Raggi:** card ~12px (`--radius-24`); pulsanti e controlli segmentati a pillola (`--radius-49`); chip a pillola; bottom bar con gli angoli in alto arrotondati.
+- **Card:** un bordo sottile chiaro (`--elevation-card` = `0 0 0 1px rgba(0,0,0,.1)`), nessuna ombra, come l'avviso in cima al mockup di Bolt1. L'ombra (`--elevation-departure`) resta solo per ciò che sta sopra il contenuto: notifiche push, pannelli.
 - **Separatori interni alle card:** linea **tratteggiata** sottile grigia tra intestazione, orari e piè di card.
 
 ## Componenti
 
-### Header
-- Barra verde primario, angoli in basso arrotondati.
-- Titolo bianco centrato; a sinistra un pulsante indietro e a destra un'azione facoltativa (filtri, impostazioni), entrambi icone bianche in un **cerchio verde più scuro** (~38px).
-- Può contenere una card bianca che "esce" dall'header (riepilogo della ricerca), o il pulsante bianco a pillola "CERCA VIAGGIO" in Home.
+### Header (`app-page-header`)
+- **Nessuna barra colorata** (layout di Bolt1): sullo sfondo bianco, la freccia indietro scura in un **cerchio verde chiarissimo** (~38px) a sinistra, il titolo grande e scuro allineato a sinistra, un'azione facoltativa a destra.
+- Pagina principale (I miei viaggi, Infomobilità): niente freccia, la pagina comincia dal titolo.
+- La Home non ha header: comincia con la barra di stato scura e l'avviso (vedi *Layout*).
 
 ### Bottom bar
 - Verde scuro, angoli in alto arrotondati; 4 voci con icona a linea e etichetta, bianche.
@@ -125,10 +126,33 @@ Maiuscole: solo nei chip e nelle etichette di categoria ("PHONE PASS"). Titoli e
 - **Indicatore di carosello:** pillola scura per la pagina attiva, pallini grigi per le altre.
 - **Metadati con icona:** icone a linea piccole prima del testo (calendario, orologio, affollamento, accessibilità, bici).
 
+## Layout (reference Bolt1)
+
+Il mockup di [Bolt1](Moodboard/Bolt1/Bolt1.webp) dà la struttura delle pagine; colori e tipografia restano quelli Trenord descritti sopra. L'immagine è piccola (300×650 px): distanze e misure sono approssimate.
+
+**Tutte le pagine**
+- Sfondo bianco, una colonna di contenuto con margini laterali di ~16px.
+- In alto l'header senza barra colorata (vedi *Header*); niente logo.
+- Card con bordo sottile chiaro; riquadri e campi su verde chiarissimo, senza bordo.
+- Bottom bar fissa in fondo (resta verde scura con le 5 voci Trenord: nel mockup è bianca con 3 voci).
+
+**Home** (`app-screen-home`), dall'alto in basso, come nel mockup:
+
+| Bolt1 | Home Trenord | Componente |
+|---|---|---|
+| Barra di stato | Barra di stato scura su bianco | `app-status-bar tone="dark"` |
+| "Verify your identity" (icona in un cerchio, titolo, riga, ✕) | Avviso chiudibile "Novità APP" | `app-info-banner` |
+| — | Il mio viaggio di oggi, quando c'è | `app-today-trip` |
+| "Let's go places." | "Ciao Monica, dove andiamo?" + Notifiche e Profilo a destra | — |
+| Rides · eBikes · Schedule | Acquista · I miei viaggi · Partenze: icona in alto, titolo, riga, su verde chiarissimo, tre colonne uguali | `app-service-tile` |
+| "Where to?" + "Later" | Campo "Dove vai?" con la lente e la pillola "Ora" | `app-journey-search` |
+| Elenco dei luoghi recenti | Stazione di partenza e viaggi abituali: icona in un quadrato chiaro, titolo, riga; nessun divisore | `app-place-row` |
+| (spazio vuoto) | Acquisti rapidi, Info e news | `app-carousel` |
+
 ## Icone
 
 - Icone **a linea**, tratto sottile e uniforme (~1,5px), angoli arrotondati; nessuna icona piena tranne il pallino "non letto".
-- Bianche su verde (header, bottom bar), verdi o grigio scuro su bianco.
+- Bianche su verde (bottom bar, cerchi verdi), verdi o grigio scuro su bianco; la freccia indietro è scura.
 - Quando un'icona rappresenta una categoria, sta in un cerchio verde chiaro.
 
 ## Illustrazioni
@@ -155,8 +179,9 @@ Applicato in [styles/base.css](styles/base.css) e [styles/shadow-base.css](style
 
 1. Sostituire i valori dei token colore con quelli della tabella *Colori*.
 2. Caricare Montserrat e Open Sans da `Assets/fonts/` e assegnarli a `--font-heading` e `--font-body`.
-3. Sostituire `--elevation-card` e `--elevation-departure` con ombre morbide.
+3. `--elevation-departure` con un'ombra morbida; `--elevation-card` con un bordo sottile chiaro (layout di Bolt1).
 4. Togliere il filtro in grigio sulle immagini (`img { filter: grayscale(1); }` in `base.css` e `shadow-base.css`).
 5. Aggiungere i token nuovi solo dove servono, con lo stesso schema di nomi (aggiunto `--accent`).
+6. Layout di Bolt1: sfondo bianco in tutte le schermate (`:host` di ogni `app-screen-*`), header senza barra colorata in `app-page-header.css`, Home ricostruita con `app-service-tile` e `app-place-row`.
 
 In `Assets/fonts` ci sono solo Montserrat 600 e Open Sans 400: gli altri pesi sono simulati dal browser. Per una resa fedele vanno aggiunti Montserrat 500 e Open Sans 600.

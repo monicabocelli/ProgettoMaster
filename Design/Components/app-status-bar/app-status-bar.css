@@ -13,3 +13,7 @@
 .network { font: var(--type-system-network); }
 .signal { width: 12px; height: 12px; }
 .battery { width: 11px; height: 11px; }
+/* On a white page (Home, layout of Moodboard/Bolt1): dark text and icons. */
+:host([tone="dark"]) .status-bar { color: var(--content-primary); }
+:host([tone="dark"]) .icon--inverse,
+:host([tone="dark"]) .indicators { filter: brightness(0); }

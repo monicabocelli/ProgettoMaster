@@ -2,7 +2,8 @@
 const $ = selector => document.querySelector(selector);
 
 $('#station').station = 'Garbagnate Milanese';
-$('#banner').label = 'Novità APP: nuove notifiche per i viaggi che fai ogni giorno';
+$('#banner').label = 'Novità APP';
+$('#banner').detail = 'Nuove notifiche per i viaggi che fai ogni giorno';
 $('#unread').unread = true;
 $('#switch').checked = true;
 document.querySelectorAll('.placeholder').forEach(card => { card.data = { placeholder: true }; });

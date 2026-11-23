@@ -1,10 +1,10 @@
 /* Reset e variabili di design */
 
-/* Stile Trenord: vedi Design.md. Verde del brand dal Figma (#006338, lo stesso delle icone in Assets/icons);
+/* Stile Trenord: vedi Design-instructions.md. Verde del brand dal Figma (#006338, lo stesso delle icone in Assets/icons);
    gli altri valori sono stimati dalle reference in Moodboard/Trenord*. I nomi dei token non cambiano, così i componenti
    restano gli stessi. Dimensioni e spaziature restano ÷ 2 rispetto al Figma. */
 
-/* Font dell'interfaccia (Design.md › Tipografia): Montserrat per titoli e orari, Open Sans per il testo. */
+/* Font dell'interfaccia (Design-instructions.md › Tipografia): Montserrat per titoli e orari, Open Sans per il testo. */
 @font-face { font-family: "Montserrat"; src: url("../Assets/fonts/montserrat-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
 @font-face { font-family: "Open Sans"; src: url("../Assets/fonts/open-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
@@ -77,9 +77,9 @@
   --radius-42: 21px;
   --radius-49: 24.5px;
 
-  /* Elevazioni: ombre morbide e diffuse, niente bordi netti (Design.md › Spazi, raggi, ombre) */
+  /* Elevazioni: ombre morbide e diffuse, niente bordi netti (Design-instructions.md › Spazi, raggi, ombre) */
   --elevation-departure: 0 6px 20px rgba(0, 0, 0, 0.14); /* push e pannelli sopra il contenuto */
-  --elevation-card: 0 2px 12px rgba(0, 0, 0, 0.07);
+  --elevation-card: 0 0 0 1px rgba(0, 0, 0, 0.1); /* card on the white page: a thin light border, no shadow (layout: Moodboard/Bolt1) */
 }
 
 *, *::before, *::after { box-sizing: border-box; }

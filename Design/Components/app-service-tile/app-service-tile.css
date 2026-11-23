@@ -1,0 +1,19 @@
+:host { display: block; min-width: 0; }
+
+/* A light tile: the picture fills the top, then title and line, centred (Moodboard/Bolt1). */
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  height: 100%;
+  padding: var(--space-16) var(--space-8) var(--space-16);
+  border-radius: var(--radius-24);
+  background: var(--color-bg);
+  color: var(--content-primary);
+  text-align: center;
+  text-decoration: none;
+}
+.art { display: grid; place-items: center; height: 40px; margin-bottom: var(--space-8); }
+.icon { width: 30px; height: 30px; }
+.label { font: var(--type-title-card); font-size: 13px; }
+.detail { font: var(--type-caption-date); font-size: 10.5px; color: var(--content-secondary); overflow-wrap: anywhere; }

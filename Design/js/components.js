@@ -28,6 +28,8 @@ import '../Components/app-badge/app-badge.js';
 import '../Components/app-switch/app-switch.js';
 import '../Components/app-text-action/app-text-action.js';
 import '../Components/app-traffic-category/app-traffic-category.js';
+import '../Components/app-service-tile/app-service-tile.js';
+import '../Components/app-place-row/app-place-row.js';
 import '../Components/app-get-off-here/app-get-off-here.js';
 import '../Components/app-way-card/app-way-card.js';
 import '../Components/app-screen-other-ways/app-screen-other-ways.js';

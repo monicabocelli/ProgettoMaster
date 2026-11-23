@@ -1,4 +1,4 @@
-// Button of the Trenord app (Design.md › Pulsanti): a pill, filled green (primary) or outlined (secondary).
+// Button of the Trenord app (Design-instructions.md › Pulsanti): a pill, filled green (primary) or outlined (secondary).
 // The label is the element's text. Attributes: variant ("primary" | "secondary"), href (then it is a link),
 // type ("button" | "submit": submits the form it is in; in a <form method="dialog"> it closes the dialog with `value`),
 // value, disabled. Properties: href, disabled.
