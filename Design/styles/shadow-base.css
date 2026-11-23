@@ -2,7 +2,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
-img { filter: grayscale(1); } /* wireframe: icons and images in grey */
 [hidden] { display: none !important; }
 
 /* Icons (Figma "02 / Assets"): SVGs are in the Brand tone; .icon--inverse makes them white. */

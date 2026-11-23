@@ -1,34 +1,41 @@
 /* Reset e variabili di design */
 
-/* WIREFRAME: colori in scala di grigi e font di sistema, scollegati dal Figma.
-   I nomi dei token restano invariati, così i componenti non cambiano. Dimensioni e spaziature restano ÷ 2. */
+/* Stile Trenord: vedi Design.md. Verde del brand dal Figma (#006338, lo stesso delle icone in Assets/icons);
+   gli altri valori sono stimati dalle reference in Moodboard/Trenord*. I nomi dei token non cambiano, così i componenti
+   restano gli stessi. Dimensioni e spaziature restano ÷ 2 rispetto al Figma. */
+
+/* Font dell'interfaccia (Design.md › Tipografia): Montserrat per titoli e orari, Open Sans per il testo. */
+@font-face { font-family: "Montserrat"; src: url("../Assets/fonts/montserrat-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("../Assets/fonts/open-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
 :root {
-  /* Colori (solo grigi) */
-  --brand-primary: #333333;
-  --surface-default: #ffffff;
-  --surface-icon-button: #4a4a4a;
-  --surface-navigation: #3d3d3d;
-  --surface-departure: #e6e6e6;
-  --surface-information: #f0f0f0;
-  --content-primary: #222222;
-  --content-secondary: #6b6b6b;
-  --content-system: #8f8f8f;
-  --content-information: #555555;
+  /* Colori */
+  --brand-primary: #006338;          /* verde primario: header, pulsanti, link, titoli di blocco */
+  --surface-default: #ffffff;        /* card e pagine */
+  --surface-icon-button: #00502d;    /* cerchi dei pulsanti nell'header */
+  --surface-navigation: #00502d;     /* bottom bar */
+  --surface-departure: #d7eedb;      /* verde chiaro: banner, cerchi delle icone, chip positivi */
+  --surface-information: #e8eef7;    /* chip del binario, superfici informative */
+  --content-primary: #1f1f1f;
+  --content-secondary: #5c5c5c;
+  --content-system: #8a8a8a;
+  --content-information: #3a5a8c;
   --content-inverse: #ffffff;
-  --indicator-active: #555555;
-  --indicator-inactive: #b0b0b0;
-  --status-unread: #000000;
+  --indicator-active: #3d3d3d;       /* carosello: pillola della pagina attiva */
+  --indicator-inactive: #c4c4c4;
+  --status-unread: #c62828;          /* pallino "non letto" */
+  --accent: #c5db8d;                 /* verde accento: solo illustrazioni e promo, mai per testo o pulsanti */
 
-  /* Stati del viaggio, sfondo pagina, bordi */
-  --color-bg: #f2f2f2;
-  --color-border: #cccccc;
-  --color-ok: #555555;
-  --color-warning: #333333;
-  --color-danger: #000000;
+  /* Stati del viaggio, sfondo pagina, bordi (contrasto del testo ≥ 4,5:1 sul bianco) */
+  --color-bg: #eef5ef;               /* sfondo pagina verde chiarissimo, dietro le card */
+  --color-border: #c9c9c9;
+  --color-ok: #1e7b34;
+  --color-warning: #b4501f;
+  --color-danger: #c62828;
 
-  /* Tipografia: un solo font di sistema; pesi e dimensioni invariati */
-  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-body: var(--font-heading);
+  /* Tipografia: Montserrat per titoli e orari, Open Sans per il testo; pesi e dimensioni invariati */
+  --font-heading: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --type-heading-section: 600 19.5px/normal var(--font-heading);
   --type-heading-greeting: 600 19px/normal var(--font-heading);
   --type-title-card: 600 16px/normal var(--font-heading);
@@ -70,9 +77,9 @@
   --radius-42: 21px;
   --radius-49: 24.5px;
 
-  /* Elevazioni: nel wireframe solo un bordo grigio da 1px (box-shadow non sposta il layout) */
-  --elevation-departure: 0 0 0 1px var(--color-border);
-  --elevation-card: 0 0 0 1px var(--color-border);
+  /* Elevazioni: ombre morbide e diffuse, niente bordi netti (Design.md › Spazi, raggi, ombre) */
+  --elevation-departure: 0 6px 20px rgba(0, 0, 0, 0.14); /* push e pannelli sopra il contenuto */
+  --elevation-card: 0 2px 12px rgba(0, 0, 0, 0.07);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,7 +98,6 @@ body {
 }
 
 h1, h2, h3, p, ul { margin: 0; }
-img { filter: grayscale(1); } /* wireframe: icone e immagini in grigio */
 ul { padding: 0; list-style: none; }
 
 /* App shell: the screen components fill it (Spec-P0) */
