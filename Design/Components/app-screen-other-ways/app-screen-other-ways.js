@@ -11,7 +11,7 @@ class AppScreenOtherWays extends AppElement {
   static template = `
     <div class="screen">
       <header class="bar">
-        <a class="back" href="#journey" aria-label="Torna a Viaggio in corso">
+        <a class="back" href="#journey" aria-label="Torna al viaggio in corso">
           <img class="icon icon--inverse" src="Assets/icons/system-back.svg" alt="">
         </a>
         <h1 class="title"></h1>

@@ -1,5 +1,6 @@
 {
   "title": "F4 · E6 · Un viaggio della lista non circola più",
+  "description": "Dopo l'avviso per un guasto, uno dei viaggi proposti (un bus) non circola più: arriva un aggiornamento con la lista nuova.",
   "start": "18:01",
   "steps": [
     {
@@ -26,6 +27,7 @@
     },
     {
       "at": "19:20",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

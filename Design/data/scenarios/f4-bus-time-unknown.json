@@ -1,5 +1,6 @@
 {
   "title": "F4 · E1 · Orario del bus da Sesto non noto",
+  "description": "Durante un guasto l'orario di un bus da Sesto non è noto: il bus resta in lista, dopo quelli con l'orario, con un avvertimento.",
   "start": "18:03",
   "steps": [
     {
@@ -19,6 +20,7 @@
     },
     {
       "at": "19:35",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

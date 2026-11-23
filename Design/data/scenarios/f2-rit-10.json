@@ -1,5 +1,6 @@
 {
   "title": "F2 · R4 · \"RIT 10\" ma il passante si prende comunque",
+  "description": "Il tabellone segna \"RIT 10\" per il passante, ma la metro è in orario: il commuter arriva al binario in tempo e non riceve nessun avviso.",
   "start": "17:25",
   "steps": [
     {
@@ -30,6 +31,7 @@
     },
     {
       "at": "17:33",
+      "note": "Scende a Porta Venezia: la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "got-off",
         "connectionLive.metroStop": "Porta Venezia"

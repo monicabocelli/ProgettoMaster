@@ -24,8 +24,9 @@ class AppLeg extends AppElement {
     this.$('.route').textContent = `${leg.line} · ${leg.from} → ${leg.to}`;
     this.$('.departure').textContent = leg.departure;
     const status = this.$('.status');
+    status.hidden = !leg.status; // usual-trip legs carry the timetable only, no live status
     status.className = `status status--${leg.status}`;
-    status.textContent = (STATUS_LABELS[leg.status] ?? leg.status) + (leg.delayMinutes ? ` (+${leg.delayMinutes} min)` : '');
+    status.textContent = (STATUS_LABELS[leg.status] ?? leg.status ?? '') + (leg.delayMinutes ? ` (+${leg.delayMinutes} min)` : '');
   }
 }
 

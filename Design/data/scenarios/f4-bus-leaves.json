@@ -1,5 +1,6 @@
 {
   "title": "F4 · R6 · Il bus delle 18:25 parte mentre il treno è fermo",
+  "description": "Il treno è fermo e il bus consigliato da Sesto parte prima che il commuter ci arrivi: un nuovo avviso propone il bus successivo.",
   "start": "18:15",
   "steps": [
     {
@@ -21,6 +22,7 @@
     },
     {
       "at": "18:40",
+      "note": "Scende a Sesto San Giovanni.",
       "set": {
         "disruptionLive.where": "station",
         "disruptionLive.stop": "Sesto San Giovanni"
@@ -28,6 +30,7 @@
     },
     {
       "at": "19:35",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

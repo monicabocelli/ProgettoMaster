@@ -91,10 +91,11 @@ class AppScreenHome extends AppElement {
       return;
     }
     const { labels } = state.usualTripTexts;
-    const { pause, warnings } = data.settings;
+    const { warnings } = data.settings;
     today.hidden = false;
     if (!canWarn(state)) {
-      const title = !warnings ? labels.silencedTitle : fill(labels.pausedTitle, pause.until);
+      // Warnings on but silent: the trip in use is paused.
+      const title = !warnings ? labels.silencedTitle : fill(labels.pausedTitle, tripsInUseNow(state)[0].pause.until);
       today.data = { labels, silenced: { title }, sent: state.notifications };
       return;
     }

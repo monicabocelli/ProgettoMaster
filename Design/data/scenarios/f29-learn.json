@@ -1,5 +1,6 @@
 {
   "title": "F29 · R1–R4 · Il viaggio di sempre imparato dalla posizione",
+  "description": "Con la posizione attiva, il prodotto nota lo stesso viaggio per tre giorni senza dire nulla; alla terza volta propone di seguirlo come viaggio abituale.",
   "start": "17:10",
   "steps": [
     {
@@ -76,7 +77,7 @@
     },
     {
       "at": "17:13",
-      "note": "Giovedì: terza volta. Propone il viaggio da confermare, cambiare o rifiutare (R3) → I miei viaggi.",
+      "note": "Giovedì: terza volta. Propone il viaggio da confermare o rifiutare (R3) → I miei viaggi.",
       "set": {
         "day": "giovedì",
         "movement": {

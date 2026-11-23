@@ -1,5 +1,6 @@
 {
   "title": "F2 · E6 · Dopo il consiglio la metro rallenta ancora",
+  "description": "Dopo il consiglio di andare a Cadorna, la metro rallenta ancora: il consiglio resta valido e non arriva un nuovo messaggio.",
   "start": "17:27",
   "steps": [
     {
@@ -30,6 +31,7 @@
     },
     {
       "at": "17:41",
+      "note": "La metro supera Porta Venezia (ora a Palestro): la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "past-change",
         "connectionLive.metroStop": "Palestro"

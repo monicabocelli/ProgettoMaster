@@ -1,5 +1,6 @@
 {
   "title": "F4 · E1 · App e tabellone non concordano sui bus",
+  "description": "App e tabellone non concordano sull'orario dei bus da Sesto: il prodotto lo dice, e la lista resta.",
   "start": "18:03",
   "steps": [
     {
@@ -19,6 +20,7 @@
     },
     {
       "at": "19:35",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

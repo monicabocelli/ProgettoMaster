@@ -77,3 +77,37 @@
   text-align: center;
 }
 .version { text-align: center; font: var(--type-caption-date); color: var(--content-secondary); }
+.tracking { display: grid; gap: var(--space-8); }
+.switch { display: flex; align-items: center; gap: var(--space-8); font: var(--type-body-default); }
+.note:empty { display: none; }
+.note { color: var(--content-secondary); }
+.pause-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-16); }
+.pause-when label { display: grid; gap: var(--space-4); color: var(--content-secondary); }
+.pause { gap: var(--space-16); }
+.block-title { font: var(--type-title-card); color: var(--brand-primary); }
+.paused { display: grid; gap: var(--space-8); }
+.paused-trip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-8); }
+.paused:empty { display: none; }
+/* A dropdown that stays open while several trips are ticked. */
+.dropdown { flex-basis: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-11); }
+.dropdown summary { padding: var(--space-8) var(--space-16); font: var(--type-body-action); cursor: pointer; }
+.pick { display: grid; gap: var(--space-8); margin: 0; padding: var(--space-8) var(--space-16) var(--space-16); border: 0; }
+.pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.check { display: flex; align-items: center; gap: var(--space-8); color: var(--content-primary); }
+.pause-when { display: flex; flex-wrap: wrap; gap: var(--space-16); }
+select, input[type="time"] {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-11);
+  font: var(--type-body-action);
+}
+.secondary {
+  padding: var(--space-16) var(--space-24);
+  border: 2px solid var(--brand-primary);
+  border-radius: var(--radius-49);
+  background: var(--surface-default);
+  color: var(--brand-primary);
+  font: var(--type-label-search);
+  letter-spacing: var(--tracking-label-search);
+  cursor: pointer;
+}

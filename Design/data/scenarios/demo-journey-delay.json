@@ -1,48 +1,46 @@
 {
-  "title": "Demo · L'S9 accumula ritardo",
-  "start": "07:35",
+  "title": "Demo · L'S1 accumula ritardo",
+  "description": "Sul viaggio del mattino l'S1 accumula ritardo: la coincidenza con la M1 diventa a rischio e poi la M1 viene soppressa. Si vede tutto nella pagina del viaggio in corso.",
+  "start": "06:35",
   "steps": [
     {
-      "at": "07:36",
-      "note": "Tutto in orario sul viaggio Casa → Ufficio.",
+      "at": "06:36",
+      "note": "Tutto in orario sul viaggio Garbagnate Milanese → Sesto Marelli.",
       "set": {
-        "journey.arrivalTime": "09:00",
-        "journey.legs.0.status": "on-time",
-        "journey.legs.0.delayMinutes": 0,
-        "journey.legs.1.status": "on-time",
-        "journey.legs.2.status": "on-time"
+        "day": "lunedì",
+        "usualTrips.trips.0.legs.0.status": "on-time",
+        "usualTrips.trips.0.legs.0.delayMinutes": 0,
+        "usualTrips.trips.0.legs.1.status": "on-time"
       }
     },
     {
-      "at": "07:45",
-      "note": "L'S9 da Seregno ha 4 minuti di ritardo.",
+      "at": "06:45",
+      "note": "L'S1 da Garbagnate Milanese ha 2 minuti di ritardo.",
       "set": {
-        "journey.arrivalTime": "09:04",
-        "journey.legs.0.status": "delayed",
-        "journey.legs.0.delayMinutes": 4
+        "usualTrips.trips.0.legs.0.status": "delayed",
+        "usualTrips.trips.0.legs.0.delayMinutes": 2
       }
     },
     {
-      "at": "07:52",
-      "note": "Il ritardo sale a 9 minuti: la metro M2 a Lambrate è a rischio.",
+      "at": "06:52",
+      "note": "Il ritardo sale a 6 minuti: la M1 a Porta Venezia è a rischio.",
       "set": {
-        "journey.arrivalTime": "09:12",
-        "journey.legs.0.delayMinutes": 9,
-        "journey.legs.1.status": "at-risk"
+        "usualTrips.trips.0.legs.0.delayMinutes": 6,
+        "usualTrips.trips.0.legs.1.status": "at-risk"
       },
       "notify": {
-        "text": "L'S9 delle 07:48 ha 9 minuti di ritardo: la coincidenza con la M2 a Lambrate è a rischio.",
+        "text": "L'S1 delle 06:48 ha 6 minuti di ritardo: la coincidenza con la M1 a Porta Venezia è a rischio.",
         "href": "#journey"
       }
     },
     {
-      "at": "08:30",
-      "note": "Il tram 1 da Cadorna è soppresso.",
+      "at": "07:10",
+      "note": "La M1 delle 07:21 da Porta Venezia è soppressa.",
       "set": {
-        "journey.legs.2.status": "cancelled"
+        "usualTrips.trips.0.legs.1.status": "cancelled"
       },
       "notify": {
-        "text": "Il tram 1 delle 08:47 da Cadorna è soppresso.",
+        "text": "La M1 delle 07:21 da Porta Venezia è soppressa.",
         "href": "#journey"
       }
     }

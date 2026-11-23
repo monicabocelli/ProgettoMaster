@@ -1,5 +1,6 @@
 {
   "title": "F2 · E1 · Orario del passante mancante o in disaccordo col tabellone",
+  "description": "L'orario del passante manca, poi non concorda con il tabellone: il prodotto dice \"non so dirti\" senza consigliare, finché i dati tornano affidabili.",
   "start": "17:27",
   "steps": [
     {
@@ -39,6 +40,7 @@
     },
     {
       "at": "17:33",
+      "note": "Scende a Porta Venezia: la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "got-off",
         "connectionLive.metroStop": "Porta Venezia"

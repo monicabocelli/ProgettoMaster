@@ -1,11 +1,11 @@
-// F29 · one usual trip: how it came to be known, days and hour, every saved leg (F29-R7; E8 a leg gone; E18 no
-// real time), "I'm on board" for a trip set by hand (R12, E13, E14), change (R8 → #trip-new/<id>) and delete (R8).
+// F29 · one usual trip — and, while it is in use, the trip in progress (F29-R9: leg states, F2 and F4 links): how it came to be known, days and hour, every saved leg (F29-R7; E8 a time changed by the timetable, updated by itself; E18 no
+// real time), whether it is paused (set in Profilo, R13), "I'm on board" for a trip set by hand (R12, E13, E14), Modifica viaggio (R8 → #trip-edit/<id>) and delete (R8).
 // Attribute: item-id (from #my-trips/<id>).
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { getState, subscribe, set } from '../../js/store.js';
-import { fill } from '../../js/f2/connection-check.js';
-import { tripName, legText, currentLeg } from '../../js/f29/usual-trip.js';
+import { fill, checkConnection } from '../../js/f2/connection-check.js';
+import { tripName, legText, currentLeg, canWarn } from '../../js/f29/usual-trip.js';
 import { tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenMyTrip extends AppElement {
@@ -20,6 +20,15 @@ class AppScreenMyTrip extends AppElement {
       </header>
       <div class="content">
         <div class="trip">
+          <section class="block in-use" hidden>
+            <span class="badge in-use-label"></span>
+            <h2 class="block-title in-use-title">Viaggio in corso</h2>
+            <p class="arrival muted"></p>
+            <ul class="live-legs" role="list"></ul>
+            <p class="advice" role="status" hidden></p>
+            <a class="go-link" href="#connection">Verifica coincidenza <img class="icon" src="Assets/icons/chevron-right.svg" alt=""></a>
+            <a class="go-link" href="#other-ways">Altri modi per tornare <img class="icon" src="Assets/icons/chevron-right.svg" alt=""></a>
+          </section>
           <section class="block">
             <h2 class="block-title days-title"></h2>
             <p class="days"></p>
@@ -29,7 +38,6 @@ class AppScreenMyTrip extends AppElement {
           <section class="block">
             <h2 class="block-title legs-title"></h2>
             <ol class="legs"></ol>
-            <a class="secondary pick-another" hidden></a>
           </section>
           <section class="block on-board">
             <p class="on-board-state"></p>
@@ -100,6 +108,27 @@ class AppScreenMyTrip extends AppElement {
 
     const { labels } = texts;
     this.$('.title').textContent = tripName(trip);
+    // F29-R9: while this trip is in use, the page is also the trip in progress: live state of each leg,
+    // expected arrival, and the ways into F2 and F4.
+    const inUse = tripsInUseNow(state).some(t => t.id === trip.id);
+    this.$('.in-use').hidden = !inUse;
+    this.$('.in-use-label').textContent = labels.inUse;
+    // F2: what the connection check says now (e.g. connection lost → "Resta sulla metro fino a Cadorna…"),
+    // only when it has something to tell and warnings may speak (F29-R10, R13).
+    const f2 = inUse && state.connection && canWarn(state)
+      ? checkConnection(state.connection, state.connectionLive, state.connectionCheck.lastTold) : null;
+    const advice = f2?.outcome !== 'holds' ? f2?.message : null;
+    this.$('.advice').hidden = !advice;
+    this.$('.advice').textContent = advice ?? '';
+
+    // Each leg with its live state, in words (P0-R10), as the scenario sets it.
+    this.$('.live-legs').replaceChildren(...(inUse ? trip.legs : []).map(({ departs, arrives, ...leg }) => {
+      const item = el('app-leg');
+      item.setAttribute('role', 'listitem');
+      item.data = { ...leg, departure: `${departs}–${arrives}` };
+      return item;
+    }));
+    this.$('.arrival').textContent = `Arrivo previsto ${trip.legs.at(-1).arrives}`;
     this.$('.days-title').textContent = labels.daysAndHour;
     this.$('.days').textContent = trip.days.join(', ');
     this.$('.hour').textContent = fill(trip.hourKind === 'arrival' ? labels.arrives : labels.leaves, trip);
@@ -107,15 +136,13 @@ class AppScreenMyTrip extends AppElement {
 
     this.$('.legs-title').textContent = labels.legs;
     this.$('.legs').replaceChildren(...trip.legs.map(leg => {
-      const item = el('li', leg.gone ? 'gone' : null, legText(leg));
+      const item = el('li', null, legText(leg));
       if (!leg.realTime) item.append(el('span', 'muted', ` · ${labels.noRealTime}`)); // E18
-      if (leg.gone) item.append(el('strong', 'gone-text', ` · ${labels.legGone}`)); // E8
+      if (leg.changedFrom) item.append(el('strong', 'updated', ` · ${fill(labels.legUpdated, { was: leg.changedFrom })}`)); // E8
       return item;
     }));
-    const gone = trip.legs.some(leg => leg.gone);
-    this.$('.pick-another').hidden = !gone;
-    this.$('.pick-another').textContent = labels.pickAnother;
-    this.$('.pick-another').href = `#trip-new/${trip.id}`;
+
+    if (trip.pause) this.$('.status').textContent += ` · ${fill(labels.pausedUntil, trip.pause.until)}`; // set in Profilo
 
     // "I'm on board" is offered for a trip set by hand only (F29-R12, X16).
     const aboard = state.usualTrips.onBoard?.tripId === trip.id;
@@ -124,8 +151,8 @@ class AppScreenMyTrip extends AppElement {
     this.$('.on-board-state').hidden = !aboard;
     if (aboard) this.$('.on-board-state').textContent = fill(labels.onBoardState, { leg: legText(currentLeg(trip, state.time ?? '00:00')) }) + labels.onBoardTimetable;
 
-    this.$('.change').textContent = labels.change;
-    this.$('.change').href = `#trip-new/${trip.id}`;
+    this.$('.change').textContent = labels.edit;
+    this.$('.change').href = `#trip-edit/${trip.id}`;
     this.$('.delete').textContent = labels.delete;
   }
 }

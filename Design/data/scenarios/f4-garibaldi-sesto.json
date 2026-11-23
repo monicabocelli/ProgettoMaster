@@ -1,5 +1,6 @@
 {
   "title": "F4 · R1 + R6 · Guasto a Garibaldi, treno per Monza, bus da Sesto",
+  "description": "Sulla strada di casa un guasto ferma la linea a Garibaldi. Il prodotto avvisa con il viaggio abituale e gli altri modi per tornare, segue il commuter sul treno per Monza e gli dice di scendere a Sesto, ultima fermata per prendere il bus.",
   "start": "17:59",
   "steps": [
     {
@@ -46,6 +47,7 @@
     },
     {
       "at": "19:05",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

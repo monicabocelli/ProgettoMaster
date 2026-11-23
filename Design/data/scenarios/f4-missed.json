@@ -1,5 +1,6 @@
 {
   "title": "F4 · R4 · Coincidenza persa a Garibaldi",
+  "description": "Il commuter arriva a Garibaldi quando il treno delle 18:10 è già partito: avviso con gli altri modi per tornare.",
   "start": "18:09",
   "steps": [
     {
@@ -24,6 +25,7 @@
     },
     {
       "at": "19:08",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

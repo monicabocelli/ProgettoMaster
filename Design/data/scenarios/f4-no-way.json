@@ -1,5 +1,6 @@
 {
   "title": "F4 · E4 · Nessun altro viaggio con i mezzi pubblici",
+  "description": "Durante un guasto non esiste nessun altro modo per tornare con i mezzi pubblici: l'avviso lo dice, con il solo viaggio abituale.",
   "start": "18:03",
   "steps": [
     {
@@ -18,6 +19,7 @@
     },
     {
       "at": "19:30",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

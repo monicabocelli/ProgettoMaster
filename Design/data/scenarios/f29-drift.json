@@ -1,5 +1,6 @@
 {
   "title": "F29 · R5 + E6 · Il viaggio di sempre cambia: il passante delle 07:03",
+  "description": "Il commuter inizia a prendere un passante più tardi del solito: dopo tre volte il prodotto propone il nuovo orario al posto di quello imparato.",
   "start": "07:00",
   "steps": [
     {
@@ -40,6 +41,7 @@
     },
     {
       "at": "07:04",
+      "note": "Mercoledì: di nuovo il passante delle 07:03, notato.",
       "set": {
         "day": "mercoledì",
         "movement": {

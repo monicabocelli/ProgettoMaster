@@ -13,7 +13,7 @@ export function createPlayer({ onStep, onTime, onChange }) {
   let steps = [];
   let index = 0;
   let time = 0;
-  let speed = 60;
+  let speed = 1;
   let timer = null;
 
   const changed = () => onChange?.();

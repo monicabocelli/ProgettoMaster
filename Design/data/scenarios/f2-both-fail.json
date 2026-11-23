@@ -1,5 +1,6 @@
 {
   "title": "F2 · E4 · Nessuna alternativa da Cadorna",
+  "description": "La coincidenza salta e anche il treno da Cadorna è soppresso: l'avviso non dà consigli e mostra gli altri modi per tornare, dal più veloce.",
   "start": "17:26",
   "steps": [
     {
@@ -22,6 +23,7 @@
     },
     {
       "at": "17:37",
+      "note": "Scende a Porta Venezia: la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "got-off",
         "connectionLive.metroStop": "Porta Venezia"

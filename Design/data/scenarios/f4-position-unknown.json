@@ -1,5 +1,6 @@
 {
   "title": "F4 · E2 · Posizione non disponibile sul treno",
+  "description": "Sul treno la posizione non è disponibile: la lista parte dalla fermata prevista dall'orario, detta come tale, senza ultima fermata per il bus.",
   "start": "18:08",
   "steps": [
     {
@@ -18,6 +19,7 @@
     },
     {
       "at": "19:05",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

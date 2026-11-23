@@ -1,5 +1,6 @@
 {
   "title": "F2 · R4 · La coincidenza regge",
+  "description": "Il passante ha un piccolo ritardo ma la coincidenza regge: nessun avviso fino a Porta Venezia.",
   "start": "17:27",
   "steps": [
     {
@@ -22,12 +23,14 @@
     },
     {
       "at": "17:31",
+      "note": "La metro arriva a Lima: nessun avviso.",
       "set": {
         "connectionLive.metroStop": "Lima"
       }
     },
     {
       "at": "17:33",
+      "note": "Scende a Porta Venezia: la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "got-off",
         "connectionLive.metroStop": "Porta Venezia"

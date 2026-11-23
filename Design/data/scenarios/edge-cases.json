@@ -1,26 +1,27 @@
 {
   "title": "Casi limite · testi lunghi e lista vuota",
+  "description": "Prova la tenuta grafica: nomi molto lunghi di stazioni e di viaggio, e la sezione degli acquisti rapidi vuota.",
   "start": "17:00",
   "steps": [
     {
       "at": "17:01",
       "note": "Nomi lunghi di stazione e di viaggio (E5).",
       "set": {
+        "day": "lunedì",
         "home.departureStation": "Milano Porta Garibaldi Passante Ferroviario",
         "home.banner.label": "Novità APP: nuove notifiche per i viaggi che fai ogni giorno",
-        "journey.title": "Casa di via Giuseppe Garibaldi → Ufficio in zona Sesto San Giovanni",
-        "journey.legs.0.from": "Seregno Stazione Ferroviaria"
+        "usualTrips.trips.1.from": "Sesto San Giovanni Marelli Primo Maggio",
+        "usualTrips.trips.1.to": "Garbagnate Milanese Stazione Ferroviaria Passante",
+        "usualTrips.trips.1.legs.0.from": "Sesto San Giovanni Marelli Primo Maggio",
+        "usualTrips.trips.1.legs.1.to": "Garbagnate Milanese Stazione Ferroviaria Passante"
       }
-    },
-    {
-      "at": "17:05",
-      "note": "Il viaggio non ha più tratte (E4).",
-      "set": { "journey.legs": [] }
     },
     {
       "at": "17:06",
       "note": "Nessuna anteprima negli acquisti rapidi (E4).",
-      "set": { "home.quickPurchases": [] }
+      "set": {
+        "home.quickPurchases": []
+      }
     }
   ]
 }

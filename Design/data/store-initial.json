@@ -19,6 +19,7 @@
     "connectionCheck": { "lastTold": null },
     "tripLive": { "stayedAt": null },
     "movement": null,
+    "timetableChange": null,
     "usualTripCheck": { "lastMovement": null },
     "disruptionLive": { "where": "idle" },
     "disruptionCheck": { "lastTold": null }

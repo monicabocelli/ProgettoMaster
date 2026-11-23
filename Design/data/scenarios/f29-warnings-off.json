@@ -1,5 +1,6 @@
 {
   "title": "F29 · R10 + R11 + E11 · Avvisi spenti, poi riaccesi durante un problema",
+  "description": "Il commuter spegne gli avvisi; la coincidenza salta e non arriva nulla. Quando li riaccende, F2 parla subito del problema in corso e consiglia Cadorna.",
   "start": "17:25",
   "steps": [
     {
@@ -21,7 +22,7 @@
           "metroArrivalAtChange": "17:37",
           "connectionDeparture": "17:39",
           "sourcesAgree": true,
-          "otherRunsAsPlanned": false,
+          "otherRunsAsPlanned": true,
           "passanteOvercrowded": false,
           "slowerWalkMinutes": 0,
           "walkProblem": null
@@ -37,6 +38,7 @@
     },
     {
       "at": "17:37",
+      "note": "Scende a Porta Venezia: la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "got-off",
         "connectionLive.metroStop": "Porta Venezia"

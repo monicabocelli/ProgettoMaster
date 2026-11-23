@@ -1,5 +1,6 @@
 {
   "title": "F4 · E5 · Il guasto finisce",
+  "description": "Un guasto fa partire l'avviso; quando finisce, un secondo avviso dice che il viaggio è di nuovo regolare e la lista sparisce.",
   "start": "18:01",
   "steps": [
     {
@@ -24,6 +25,7 @@
     },
     {
       "at": "18:40",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

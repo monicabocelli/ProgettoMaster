@@ -1,5 +1,6 @@
 {
   "title": "F2 · E8 · Sulla metro, ma non è il viaggio verso casa",
+  "description": "A pranzo il commuter è sulla M1, ma non è il viaggio verso casa: nessun avviso, anche se il passante non si prenderebbe.",
   "start": "12:10",
   "steps": [
     {
@@ -22,6 +23,7 @@
     },
     {
       "at": "12:30",
+      "note": "Scende a Porta Venezia: la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "got-off",
         "connectionLive.metroStop": "Porta Venezia"

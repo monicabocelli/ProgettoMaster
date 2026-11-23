@@ -1,9 +1,11 @@
 {
   "title": "F2 · R3 + R5 · La metro si ferma: il passante non si prende più",
+  "description": "La metro si ferma a Loreto e arriverà a Porta Venezia troppo tardi per il passante: avviso e consiglio di restare sulla metro fino a Cadorna.",
   "start": "17:27",
   "steps": [
     {
       "at": "17:28",
+      "note": "Sulla M1 a Pasteur: la coincidenza regge, nessun avviso.",
       "set": {
         "connectionLive": {
           "position": "on-metro",
@@ -29,6 +31,7 @@
     },
     {
       "at": "17:38",
+      "note": "La metro supera Porta Venezia (ora a Palestro): la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "past-change",
         "connectionLive.metroStop": "Palestro"

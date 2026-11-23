@@ -2,6 +2,7 @@
 // F29 knows the trip; F2 and F4 speak. Pure: no DOM, no fetch. Times are "HH:MM", days are the names in
 // usual-trip-texts.json "weekdays".
 import { toMinutes } from '../scenario-player.js';
+import { fill } from '../f2/connection-check.js';
 
 const WEEK = 7 * 1440;
 const weekMinutes = (weekdays, day, time) => weekdays.indexOf(day) * 1440 + toMinutes(time ?? '00:00');
@@ -14,12 +15,13 @@ export function isPaused(pause, day, time, weekdays) {
   return (weekMinutes(weekdays, day, time) - from + WEEK) % WEEK < length;
 }
 
-// F29-R9, R10, R13: F2 and F4 may speak only with warnings on and the product not paused.
+// F29-R9, R10, R13: F2 and F4 may speak only with warnings on and the trip in use not paused (the pause is per trip).
 // With no F29 data (E2 of P0), F2 and F4 are not held back.
 export function canWarn(state) {
-  const settings = state.usualTrips?.settings;
-  if (!settings || !state.usualTripTexts) return true;
-  return settings.warnings && !isPaused(settings.pause, state.day, state.time, state.usualTripTexts.labels.weekdays);
+  const data = state.usualTrips;
+  if (!data?.settings || !state.usualTripTexts) return true;
+  const inUse = tripsInUse(data, { day: state.day, time: state.time, stayedAt: state.tripLive?.stayedAt })[0];
+  return data.settings.warnings && !isPaused(inUse?.pause, state.day, state.time, state.usualTripTexts.labels.weekdays);
 }
 
 const isFollowed = trip => trip.status === 'learned' || trip.status === 'set-by-hand';
@@ -92,11 +94,96 @@ export function missingDay(option, days) {
   return null;
 }
 
+// E8 · a change of the timetable the rider did not make: the run `change.line` from `change.from` that left at
+// `change.was` now leaves at `change.departs` and arrives at `change.arrives`. The timetable and every saved trip
+// with that leg follow it by themselves (the leg keeps `changedFrom`, the old time, to say it); the trip's hour
+// follows its legs. Returns { timetable, trips, updated: the trips changed }.
+export function applyTimetableChange(timetable, trips, change) {
+  const same = leg => leg.line === change.line && leg.from === change.from && leg.departs === change.was;
+  const move = (leg, mark) => (same(leg) ? { ...leg, departs: change.departs, arrives: change.arrives, ...(mark ? { changedFrom: change.was } : {}) } : leg);
+  const withLegs = (item, legs) => ({ ...item, legs, departs: legs[0].departs, arrives: legs.at(-1).arrives });
+  const updated = [];
+  const nextTrips = trips.map(trip => {
+    if (!trip.legs.some(same)) return trip;
+    const legs = trip.legs.map(leg => move(leg, true));
+    const next = { ...trip, legs, hour: trip.hourKind === 'arrival' ? legs.at(-1).arrives : legs[0].departs };
+    updated.push(next);
+    return next;
+  });
+  const nextTimetable = timetable.map(option => (option.legs.some(same) ? withLegs(option, option.legs.map(leg => move(leg, false))) : option));
+  return { timetable: nextTimetable, trips: nextTrips, updated };
+}
+
 // One line to show the trip back (F29-R4, R7): days · each leg with its mode and time · destination.
 export function tripLine(trip) {
   const legs = trip.legs.map(l => `${l.mode} ${l.line} ${l.departs} da ${l.from}`).join(', ');
   return `${trip.days.join(', ')} · ${legs} · ${trip.to}`;
 }
 
-export const tripName = trip => `${trip.from} → ${trip.to}`;
+// The rider's own name for the trip (e.g. "Torno a casa"), or start → destination.
+export const tripName = trip => trip.name || `${trip.from} → ${trip.to}`;
+
+// F29-R8 · Modifica viaggio: limits of a plausible trip.
+export const EDIT_LIMITS = { nameMax: 40, legMax: 180, waitMax: 60, legsMax: 6 };
+const LINE = /^[\p{L}\d][\p{L}\d -]{0,19}$/u;
+
+// The stops the product knows: those of the timetable and of the saved trips.
+export const knownStations = (timetable, trips) =>
+  [...new Set([...timetable, ...trips].flatMap(t => t.legs.flatMap(leg => [leg.from, leg.to])))].sort();
+
+// F29-R8: checks an edited trip — { name, days, legs: [{ mode, line, from, to, departs, arrives }] } — and returns
+// the errors, each { field, text }, in the order of the form; [] when it can be saved. Correct: known stops, legs that
+// follow one another in place and time, and, for a leg the timetable knows (same line from the same stop), its time
+// and its days (E7). Plausible: a name, at least one day, a line that looks like one, no leg or wait too long.
+export function validateTrip(draft, { timetable, stations, modes, messages }) {
+  const errors = [];
+  const add = (field, key, values = {}) => errors.push({ field, text: fill(messages[key], values) });
+  const name = draft.name.trim();
+  if (!name) add('name', 'nameEmpty');
+  else if (name.length > EDIT_LIMITS.nameMax) add('name', 'nameLong', { max: EDIT_LIMITS.nameMax });
+  if (!draft.days.length) add('days', 'pickDays');
+  if (!draft.legs.length) add('legs', 'legsEmpty');
+
+  const timetableLegs = timetable.flatMap(o => o.legs);
+  draft.legs.forEach((leg, i) => {
+    const n = i + 1;
+    const f = key => `legs.${i}.${key}`;
+    const v = { n, ...leg };
+    if (!modes.includes(leg.mode)) add(f('mode'), 'modeUnknown', v);
+    if (!leg.line.trim()) add(f('line'), 'lineEmpty', v);
+    else if (!LINE.test(leg.line.trim())) add(f('line'), 'lineFormat', v);
+    for (const key of ['from', 'to']) {
+      if (!leg[key].trim()) add(f(key), 'stationEmpty', v);
+      else if (!stations.includes(leg[key])) add(f(key), 'stationUnknown', { n, station: leg[key] });
+    }
+    if (leg.from && leg.from === leg.to) add(f('to'), 'sameStations', v);
+    if (!leg.departs || !leg.arrives) {
+      add(f(leg.departs ? 'arrives' : 'departs'), 'timeMissing', v);
+      return;
+    }
+    const length = toMinutes(leg.arrives) - toMinutes(leg.departs);
+    if (length <= 0) add(f('arrives'), 'timeOrder', v);
+    else if (length > EDIT_LIMITS.legMax) add(f('arrives'), 'legTooLong', { n, minutes: length, max: EDIT_LIMITS.legMax });
+
+    const prev = draft.legs[i - 1];
+    if (prev?.to && leg.from && prev.to !== leg.from) add(f('from'), 'notConnected', { n, from: leg.from, prev: prev.to });
+    if (prev?.arrives) {
+      const wait = toMinutes(leg.departs) - toMinutes(prev.arrives);
+      if (wait < 0) add(f('departs'), 'changeTooEarly', { n, departs: leg.departs, prevArrives: prev.arrives });
+      else if (wait > EDIT_LIMITS.waitMax) add(f('departs'), 'waitTooLong', { n, minutes: wait, max: EDIT_LIMITS.waitMax });
+    }
+
+    // The timetable knows this line from this stop: the time must be one of its runs, on every day chosen.
+    const sameLine = timetableLegs.filter(t => t.line === leg.line.trim() && t.from === leg.from);
+    if (!sameLine.length) return;
+    const run = sameLine.find(t => t.departs === leg.departs);
+    if (!run) {
+      add(f('departs'), 'notInTimetable', { ...v, times: [...new Set(sameLine.map(t => t.departs))].sort().join(', ') });
+      return;
+    }
+    const day = draft.days.find(d => !run.days.includes(d));
+    if (day) add('days', 'notRunning', { ...leg, day });
+  });
+  return errors;
+}
 export const legText = leg => `${leg.mode} ${leg.line} · ${leg.from} → ${leg.to} · ${leg.departs}–${leg.arrives}`;

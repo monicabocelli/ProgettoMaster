@@ -1,17 +1,20 @@
 {
-  "title": "F29 · E8 · L'orario cambia: una tratta salvata non c'è più",
+  "title": "F29 · E8 · L'orario cambia: il viaggio si aggiorna da solo",
+  "description": "L'orario ufficiale sposta il passante delle 06:48 alle 06:50: il viaggio salvato si aggiorna da solo, senza che il commuter faccia nulla, e una notifica dice il nuovo orario.",
   "start": "06:00",
   "steps": [
     {
       "at": "06:01",
-      "note": "Il passante S1 delle 06:48 sparisce dall'orario: il prodotto lo dice e propone di scegliere un altro viaggio.",
+      "note": "Il passante S1 delle 06:48 da Garbagnate Milanese ora parte alle 06:50: il viaggio salvato si aggiorna da solo e una notifica dice il nuovo orario.",
       "set": {
         "day": "lunedì",
-        "usualTrips.trips.0.legs.0.gone": true
-      },
-      "notify": {
-        "text": "Il passante S1 delle 06:48 da Garbagnate Milanese non c'è più nell'orario. Scegli un altro viaggio alla stessa ora.",
-        "href": "#my-trips/casa-ufficio"
+        "timetableChange": {
+          "line": "S1",
+          "from": "Garbagnate Milanese",
+          "was": "06:48",
+          "departs": "06:50",
+          "arrives": "07:20"
+        }
       }
     }
   ]

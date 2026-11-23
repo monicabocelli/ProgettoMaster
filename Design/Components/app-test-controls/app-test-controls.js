@@ -1,5 +1,6 @@
 // Test controls, outside the phone frame and not part of the product (P0-R9):
-// pick a scenario, play or pause it, jump to the next step, set the simulated time and speed, reset.
+// pick a scenario (its description and steps are shown, each marked once run), play or pause it,
+// jump to the next step, set the simulated time and speed, reset. Errors in a step go to the log.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { initStore, set, setMany, addNotification } from '../../js/store.js';
@@ -13,6 +14,11 @@ class AppTestControls extends AppElement {
     <section aria-labelledby="test-title">
       <h2 id="test-title">Controlli di test</h2>
       <label>Scenario <select class="scenario"></select></label>
+      <div class="about">
+        <p class="description"></p>
+        <h3>Passi dello scenario</h3>
+        <ol class="steps"></ol>
+      </div>
       <div class="row">
         <button type="button" class="play">Avvia</button>
         <button type="button" class="next">Passo successivo</button>
@@ -34,7 +40,7 @@ class AppTestControls extends AppElement {
 
     this.$('.scenario').replaceChildren(...scenarios.map(s => Object.assign(el('option', null, s.title), { value: s.id })));
     this.$('.speed').replaceChildren(...SPEEDS.map(s => Object.assign(el('option', null, `${s}×`), { value: s })));
-    this.$('.speed').value = '60';
+    this.$('.speed').value = '1';
 
     this.player = createPlayer({
       onStep: step => this.apply(step),
@@ -58,6 +64,14 @@ class AppTestControls extends AppElement {
     initStore(this.initial);
     this.$('.log').replaceChildren();
     const scenario = this.scenarios.find(s => s.id === this.$('.scenario').value);
+    this.scenario = scenario;
+    // What the scenario shows, and every step with its time; a step is marked once it has run.
+    this.$('.description').textContent = scenario?.description ?? '';
+    this.$('.steps').replaceChildren(...(scenario?.steps ?? []).map(step => {
+      const item = el('li', 'step');
+      item.append(el('span', 'step-time', step.at), el('span', 'step-note', step.note ?? ''), el('span', 'step-done', ''));
+      return item;
+    }));
     if (scenario) this.player.load(scenario);
   }
 
@@ -71,7 +85,11 @@ class AppTestControls extends AppElement {
       this.log(`${step.at} · errore: ${error.message}`);
     }
     if (step.notify) addNotification({ at: step.at, ...step.notify });
-    if (step.note) this.log(`${step.at} · ${step.note}`);
+    const item = this.$('.steps').children[this.scenario?.steps.indexOf(step)];
+    if (item) {
+      item.classList.add('done');
+      item.querySelector('.step-done').textContent = ' · eseguito';
+    }
   }
 
   log(text) {
@@ -85,6 +103,8 @@ class AppTestControls extends AppElement {
     this.$('.play').disabled = done;
     this.$('.next').disabled = done;
     this.$('.clock').textContent = `Ora simulata ${time}${done ? ' · scenario concluso' : ''}`;
+    // The field follows the scenario clock, except while the tester is typing a new time.
+    if (this.shadowRoot.activeElement !== this.$('.time')) this.$('.time').value = time;
   }
 }
 

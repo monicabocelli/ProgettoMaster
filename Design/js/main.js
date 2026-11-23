@@ -2,9 +2,9 @@
 import './components.js';
 import { loadData } from './data-loader.js';
 import { el } from './dom.js';
-import { initStore } from './store.js';
+import { initStore, getState } from './store.js';
 import './f2/controller.js';
-import './f29/controller.js';
+import { tripsInUseNow } from './f29/controller.js';
 import './f4/controller.js';
 
 const app = document.getElementById('app');
@@ -14,11 +14,11 @@ const controls = document.querySelector('app-test-controls');
 // #<screen> or #<screen>/<id> → screen component (P0-R2). An unknown address shows Home (E3).
 const ROUTES = {
   home: 'app-screen-home',
-  journey: 'app-screen-journey',
   connection: 'app-screen-connection',
   'connection-settings': 'app-screen-connection-settings',
   'my-trips': 'app-screen-my-trips',
   'trip-new': 'app-screen-new-trip',
+  'trip-edit': 'app-screen-my-trips', // #trip-edit/<id> only; without an id, the list
   'other-ways': 'app-screen-other-ways',
   buy: 'app-screen-unavailable',
   tickets: 'app-screen-unavailable',
@@ -40,9 +40,14 @@ const NOT_SIMULATED = [
 
 function route() {
   const [name, id] = location.hash.slice(1).split('/');
+  // #journey (notifications, back from F2 and F4) is the page of the trip in use, or the list when none is.
+  if (name === 'journey') {
+    const trip = tripsInUseNow(getState())[0];
+    return location.replace(trip ? `#my-trips/${trip.id}` : '#my-trips');
+  }
   const current = name in ROUTES ? name : 'home';
-  // Details: #my-trips/<id> is one usual trip and #trip-new/<id> changes it (F29); #other-ways/<id> is one other way home (F4).
-  const DETAILS = { 'my-trips': 'app-screen-my-trip', 'trip-new': 'app-screen-new-trip', 'other-ways': 'app-screen-way' };
+  // Details: #my-trips/<id> is one usual trip and #trip-edit/<id> edits its settings (F29); #other-ways/<id> is one other way home (F4).
+  const DETAILS = { 'my-trips': 'app-screen-my-trip', 'trip-edit': 'app-screen-edit-trip', 'other-ways': 'app-screen-way' };
   const screen = el(id && DETAILS[current] ? DETAILS[current] : ROUTES[current]);
   screen.setAttribute('current', current);
   if (id) screen.setAttribute('item-id', id);

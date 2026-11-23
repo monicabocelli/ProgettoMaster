@@ -1,5 +1,6 @@
 {
   "title": "F2 · E2 · Posizione sulla metro non disponibile",
+  "description": "In metro non c'è segnale: il prodotto usa l'orario previsto della metro e, con un ascensore guasto al cambio, avvisa e consiglia Cadorna.",
   "start": "17:27",
   "steps": [
     {
@@ -30,6 +31,7 @@
     },
     {
       "at": "17:34",
+      "note": "La metro supera Porta Venezia (ora a Palestro): la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "past-change",
         "connectionLive.metroStop": "Palestro"

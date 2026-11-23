@@ -49,19 +49,16 @@ App Trenord (360 px)
 │   └── Per i tuoi viaggi: Digitalizza biglietto …
 │
 ├── Viaggi .......................................... #my-trips          New · built (tab added to the bottom bar)
-│   └── I miei viaggi ............................... #my-trips    F29-R1, R6, R10, R11, R13–R15, R3–R4   built
-│       ├── Il mio viaggio in corso (card) .......... → Viaggio in corso   F29-R9   built
-│       ├── Posizione / Avvisi (switches)
-│       ├── Pausa
+│   └── I miei viaggi ............................... #my-trips    F29-R3–R4, R9   built
 │       ├── Un viaggio che fai spesso (proposal)
-│       ├── <viaggio> ............................... #my-trips/<id>   F29-R7, R8, R12, E8, E18   built
-│       │   └── Cambia .............................. #trip-new/<id>   F29-R8   built
-│       ├── Aggiungi un viaggio ..................... #trip-new        F29-R7, E7, E17   built
-│       │
-│       └── Viaggio in corso ........................ #journey (later #trip/now)   New · built
-│           ├── Verifica coincidenza ................ F2 · P2.1, P2.2, P2.4
-│           ├── Altri modi per tornare .............. F4 · P4.1
-│           │   └── Scendi a <fermata> .............. F4 · P4.2
+│       ├── <viaggio> ............................... #my-trips/<id>   F29-R7, R8, R9, R12–R15, E8, E18   built
+│       │   │                                         (the trip in use: "In corso", first in the list; #journey opens it)
+│       │   ├── Modifica viaggio .................... #trip-edit/<id>  F29-R8   built
+│       │   └── while in use (Viaggio in corso, 3.5):
+│       │       ├── Verifica coincidenza ............ F2 · P2.1, P2.2, P2.4
+│       │       └── Altri modi per tornare .......... F4 · P4.1
+│       │           └── Scendi a <fermata> .......... F4 · P4.2
+│       └── Aggiungi un viaggio ..................... #trip-new        F29-R7, E7, E17   built
 │           └── Nessun problema sul viaggio ......... (empty state: all silent rules)
 │
 ├── Infomobilità .................................... #infomobility      Trenord, unchanged · built   09-infomobilita
@@ -150,9 +147,9 @@ Main page. Blocks: promotions carousel · **I tuoi biglietti** (ticket card: kin
 | Changes | None: the page and the pages under it (3.7–3.9) stay as they are in the app. The trip being made lives in Viaggi (3.5, 3.12) |
 | Status | Built with the pages under it, from mock data in `infomobility.json`. Working: the chips, the search fields, Partenze · Arrivi, Servizi · Notizie, the line kind sheet, and the star on Tabelloni treni, which adds the station to I tuoi preferiti › Stazioni. Not simulated ("Non disponibile"): Gestisci, Cerca per tratte da - a, Mappa linee, Vedi avvisi di circolazione, Punti vendita vicini, the cart buttons. Trains and lines cannot be added to the favourites: the reference screens show no way to do it |
 
-### 3.5 Viaggio in corso · `#trip/now` (secondary page of Viaggi)
+### 3.5 Viaggio in corso · part of `#my-trips/<id>` while the trip is in use (`#journey` opens it)
 
-The one page where the commuter sees what is happening to the trip they are making. Its main block changes with the situation; only one is shown at a time.
+Not a page of its own: the page of the usual trip in use (3.13) shows it, so the trip, its pause and what is happening to it are in one place. It is where the commuter sees what is happening to the trip they are making. Its main block changes with the situation; only one is shown at a time.
 
 | State of the trip | Main block | Specs |
 |---|---|---|
@@ -168,8 +165,8 @@ The one page where the commuter sees what is happening to the trip they are maki
 | Always visible | Where the commuter is (e.g. "Sulla M1, prossima fermata Palestro"), the destination, the last point to choose ("puoi decidere fino a Porta Venezia") |
 | Which trip | The usual trip in use, handed over by F29 (F29-R9). After "Sono a bordo", where the rider is comes from the current leg (F29-R12) |
 | Trains and stations | A train or a station named on the page opens the Trenord pages that already show it: Tabelloni treni (3.7) for a station's departures. Not simulated |
-| Entry points | Viaggi · Il mio viaggio in corso · Home card · a push notification · a notification in the list |
-| Mock data | `journey.json` (exists: legs with `status`, `delayMinutes`) + the scenario playing (P0-R8) |
+| Entry points | Viaggi · the trip marked "In corso" · Home card · a push notification · a notification in the list (`#journey` → the trip in use, or the list when none is) |
+| Mock data | the legs of the trip in `usual-trips.json`, with `status` and `delayMinutes` set by the scenario playing (P0-R8) |
 
 #### 3.5.1 Verifica coincidenza (block of `#trip/now`)
 
@@ -252,7 +249,7 @@ F2 and F4 do not write here: their messages are personal and go to Notifiche (3.
 
 | | |
 |---|---|
-| Blocks of the app | Account card (initials, nome, email, Gestisci account) · **Accesso rapido** + Personalizza (widget tiles: Punti Verdi Community, Aiuto e Assistenza; + Aggiungi widgets) · **Per i tuoi viaggi** (Attiva il Phone Pass) · accordions Gestione profilo · Impostazioni e consensi · Servizi utili · Esci · version |
+| Blocks of the app | Account card (initials, nome, email, Gestisci account) · **Accesso rapido** + Personalizza (widget tiles: Punti Verdi Community, Aiuto e Assistenza; + Aggiungi widgets) · **Per i tuoi viaggi** (the F29 switches **Impara i miei viaggi dalla mia posizione** and **Avvisi sui miei viaggi**, see 3.12; **Pausa** of the trips chosen, see 3.13; Attiva il Phone Pass) · accordions Gestione profilo · Impostazioni e consensi · Servizi utili · Esci · version |
 | New widget | **I miei viaggi** → `#my-trips`, a second way to the Viaggi tab. It is in the widget list like the others: added from Personalizza widgets, shown as a tile in Accesso rapido, ordered in Ordina widgets |
 | Personalizza widgets `#widgets` | I tuoi widgets (up to 4, locked ones first) + Ordina · Altri widgets by group (accordions); **I miei viaggi** sits in the group *Servizi utili* · fixed bar "Non ci sono nuove modifiche da salvare." + Salva |
 | Ordina widgets `#widgets/order` | The widgets with up and down arrows, I miei viaggi among them once added · same fixed bar |
@@ -261,15 +258,13 @@ F2 and F4 do not write here: their messages are personal and go to Notifiche (3.
 
 | | |
 |---|---|
-| Purpose | Everything about knowing the usual trips: how they are learned, whether the rider is warned, the pause, and the list. |
+| Purpose | The usual trips: the list, the proposal, adding one. The switches (tracking, warnings) are in Profilo › Per i tuoi viaggi (3.11); the pause, per trip, is in Profilo too (3.13). |
 | Header | Title only, no back arrow, as the other main pages; bottom navigation with Viaggi marked |
-| **Il mio viaggio in corso** (card) | At the top, only while a usual trip is in use (F29-R9): the trip and its state in one line → `#trip/now`. Hidden otherwise |
 | Entry points | Bottom navigation Viaggi · widget I miei viaggi in Profilo · Home card · pushes N9, N10 |
-| **Impara i miei viaggi dalla mia posizione** (switch) | On: says what is noted (start and end of each trip, trains and lines, days and times), that nothing outside those trips is kept, that it can be stopped (F29-R1). Off: stops noting, deletes the noted trips, says that the usual trips stay and every saved leg is still watched (F29-R6). Warnings are not touched (X11) |
-| **Avvisi sui miei viaggi** (switch) | Off: "Non ti mando più nulla sui tuoi viaggi finché non riaccendi gli avvisi…"; F2 and F4 send nothing (F29-R10). On: says from which trip they start (F29-R11). Tracking is not touched (X12) |
-| **Pausa** | "Non sei in pausa." · Giorno + Ora + "Metti in pausa" (F29-R13). While paused: "In pausa fino a <giorno> alle <ora>." + "Riprendi ora" (F29-R15). At the hour, a push "La pausa è finita…" (F29-R14); switches back as before (E16) |
-| **Un viaggio che fai spesso** (proposal) | Shown when noted trips repeat (F29-R3) or drift from a known one (F29-R5): the trip as one line · Conferma (→ *learned*, replacing the old one if it drifted) · Cambia (→ `#trip-new/proposal`, saved as *set by hand*) · No (never proposed again, X9) (F29-R4) |
-| List item | "<partenza> → <arrivo>" · days · each leg with mode, line, time and starting stop · destination · "Imparato dai tuoi spostamenti" or "Impostato da te"; tap → `#my-trips/<id>`. No limit on the number (X25) |
+| **Impara i miei viaggi dalla mia posizione** (switch, in Profilo) | On: says what is noted (start and end of each trip, trains and lines, days and times), that nothing outside those trips is kept, that it can be stopped (F29-R1). Off: stops noting, deletes the noted trips, says that the usual trips stay and every saved leg is still watched (F29-R6). Warnings are not touched (X11) |
+| **Avvisi sui miei viaggi** (switch, in Profilo) | Off: "Non ti mando più nulla sui tuoi viaggi finché non riaccendi gli avvisi…"; F2 and F4 send nothing (F29-R10). On: says from which trip they start (F29-R11). Tracking is not touched (X12) |
+| **Un viaggio che fai spesso** (proposal) | Shown when noted trips repeat (F29-R3) or drift from a known one (F29-R5): the trip as one line · Conferma (→ *learned*, replacing the old one if it drifted) · No (never proposed again, X9) (F29-R4). No Cambia: once confirmed, the trip is changed in Modifica viaggio |
+| List item | "<partenza> → <arrivo>" · days · each leg with mode, line, time and starting stop · destination · "Imparato dai tuoi spostamenti" or "Impostato da te"; tap → `#my-trips/<id>`. No limit on the number (X25). The trip in use carries the label **In corso** and comes first (F29-R9); a paused one says "In pausa fino a <giorno> alle <ora>" |
 | Empty state | "Non hai ancora un viaggio abituale." |
 | Tracking off | "Non segui la tua posizione: imposta i tuoi viaggi a mano." (F29 · E3) |
 | Action | **Aggiungi un viaggio** → `#trip-new` (F29-R7) |
@@ -281,19 +276,21 @@ F2 and F4 do not write here: their messages are personal and go to Notifiche (3.
 
 | | |
 |---|---|
+| Viaggio in corso | At the top of the page, only while this trip is in use (F29-R9): **In corso** · title "Viaggio in corso" · "Arrivo previsto <ora>" · each leg (`app-leg`: mode, line, from → to, times) with its state in words (in orario, in ritardo +N min, coincidenza a rischio, soppresso) · **Verifica coincidenza** → `#connection` (F2) · **Altri modi per tornare** → `#other-ways` (F4). See 3.5 |
 | Giorni e ora | Days · "Partenza alle <ora>" or "Arrivo alle <ora>" · how it came to be known |
-| Tratte | Every saved leg: mode, line, from → to, times. "senza tempo reale" on a leg whose operator gives no real-time data (F29 · E18). "Questa tratta non c'è più nell'orario" + **Scegli un altro viaggio** → `#trip-new/<id>` after a timetable change (F29 · E8) |
+| Tratte | Every saved leg: mode, line, from → to, times. "senza tempo reale" on a leg whose operator gives no real-time data (F29 · E18). When the timetable changes a leg by itself (E8), the saved trip follows it with no action from the rider: the leg shows the new time + "orario aggiornato dall'orario ufficiale (prima <ora>)", and a notification says it: "Nuovo orario: il <mezzo> <linea> da <fermata> delle <ora> ora parte alle <ora>… Ho aggiornato da solo il tuo viaggio «<nome>»." |
 | Sono a bordo | Only for a trip *set by hand* (X16). Pressed: "Sei a bordo: <tratta> (secondo l'orario)"; off the trip's day or hour, it asks first (E14). "Non sono a bordo" takes it back (E13). Never needed for warnings (X14) (F29-R12) |
-| Actions | **Cambia** → `#trip-new/<id>` (F29-R8) · **Elimina**: "Non seguo più questo viaggio e non controllo più le sue tratte." (F29-R8) |
+| **Pausa** (in Profilo › Per i tuoi viaggi) | A dropdown "Viaggi da mettere in pausa" with a checkbox per followed trip not paused (several at once) · Giorno + Ora + "Metti in pausa"; none ticked: "Scegli almeno un viaggio da mettere in pausa." (F29-R13). Only the trips chosen are paused: the others, tracking and warnings stay as they are. Each paused trip is listed: "<viaggio> · In pausa fino a <giorno> alle <ora>." + "Riprendi ora" (F29-R15); the trip page and the list show it too; F2 and F4 say nothing about this trip. At the hour, a notification "La pausa del viaggio <viaggio> è finita…" (F29-R14) |
+| Actions | **Modifica viaggio** → `#trip-edit/<id>`: the rider edits this trip — its name (e.g. "Torno a casa", shown in place of start → destination), days and legs (mode, line, from, to, departure, arrival; add or remove a leg, at most 6); hour, start and destination follow from the legs. Before saving, the product checks the data is correct (known stops from a list, legs that follow one another in place and time, a line the timetable knows leaves at one of its times and runs on the days chosen, E7) and plausible (a name of at most 40 characters, at least one day, a line that looks like one, no leg over 180 min, no change over 60 min); each error is written under its field, the field marked, a summary on top. **Salva modifiche** and **Annulla modifiche** work only once something changes (F29-R8) · **Elimina**: "Non seguo più questo viaggio e non controllo più le sue tratte." (F29-R8) |
 | Component | `app-screen-my-trip` |
 
-### 3.14 Nuovo viaggio / Cambia viaggio · `#trip-new`, `#trip-new/<id>`, `#trip-new/proposal`
+### 3.14 Nuovo viaggio · `#trip-new` (only to add a trip; a saved trip is changed in Modifica viaggio, never swapped)
 
 Built on the structure of Cerca viaggio (3.6): Da / A card, time field, a fixed bar with the main action.
 
 | Step | What the rider does, what the product answers | Specs |
 |---|---|---|
-| 1 · Search | Giorni (checkboxes) · Da · A (stations of the timetable) · Ora di partenza / arrivo · Ora → **Cerca viaggi**. Prefilled when changing a trip or a proposal | F29-R7, R8, R4 |
+| 1 · Search | Giorni (checkboxes) · Da · A (stations of the timetable) · Ora di partenza / arrivo · Ora → **Cerca viaggi**. | F29-R7, R8, R4 |
 | 2 · Pick | Only the trips leaving or arriving at exactly that hour, at most 3 **[untraced]**, each with its legs (X27). None: "Nessun viaggio con partenza alle <ora>. Prova con un'altra ora." (E17) | F29-R7, E17 |
 | 3 · Check | A leg not running on a day chosen: "<mezzo> <linea> non circola <giorno>…", not kept (E7). Otherwise the trip as one line, with a note for each leg without real time (E18) and "lo seguo dal prossimo" if the rider is on it now (E9) | F29-R7, E7, E9, E18 |
 | 4 · Save | **Salva tra i preferiti**: saved with all its legs (X24), *set by hand*, in place of the trip changed or as a new one → `#my-trips/<id>` | F29-R7, R8 |

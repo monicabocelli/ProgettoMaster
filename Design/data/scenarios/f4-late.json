@@ -1,5 +1,6 @@
 {
   "title": "F4 · R3 + E6 · Il treno è in ritardo, poi di più",
+  "description": "Il treno accumula ritardo: il primo ritardo importante porta un avviso con la lista, un piccolo aumento no, un aumento grande sì, con la lista riordinata.",
   "start": "18:00",
   "steps": [
     {
@@ -38,6 +39,7 @@
     },
     {
       "at": "19:05",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

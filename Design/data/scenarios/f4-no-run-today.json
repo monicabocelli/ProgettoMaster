@@ -1,5 +1,6 @@
 {
   "title": "F4 · E10 · Soppresso, e nessun'altra corsa oggi",
+  "description": "Il treno abituale è soppresso e non ci sono altre corse oggi: il viaggio abituale va in fondo alla lista, segnato come non disponibile.",
   "start": "18:01",
   "steps": [
     {
@@ -18,6 +19,7 @@
     },
     {
       "at": "19:12",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

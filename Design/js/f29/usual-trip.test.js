@@ -1,7 +1,7 @@
 // Self-check of the F29 logic against PromptSpec-F29-SettingMyUsualTrip.md. Run from Design/: node js/f29/usual-trip.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isPaused, canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey } from './usual-trip.js';
+import { isPaused, canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange } from './usual-trip.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('usual-trips');
@@ -17,11 +17,17 @@ assert.equal(isPaused(pause, 'lunedì', '06:59', weekdays), true);
 assert.equal(isPaused(pause, 'lunedì', '07:00', weekdays), false);
 assert.equal(isPaused(null, 'lunedì', '07:00', weekdays), false);
 
-// F29-R10, R13 — F2 and F4 may speak only with warnings on and no pause; with no F29 data they are not held back.
-const state = patch => ({ usualTrips: { ...data, settings: { ...settings, ...patch } }, usualTripTexts: texts, day: 'sabato', time: '12:00' });
+// F29-R10, R13 — F2 and F4 may speak only with warnings on and the trip in use not paused (the pause is per trip);
+// with no F29 data they are not held back.
+const eveningPause = { from: { day: 'lunedì', time: '17:00' }, until: { day: 'lunedì', time: '17:30' } };
+const state = (patch, pauses = {}) => ({
+  usualTrips: { ...data, settings: { ...settings, ...patch }, trips: data.trips.map(t => ({ ...t, pause: pauses[t.id] ?? null })) },
+  usualTripTexts: texts, day: 'lunedì', time: '17:20', tripLive: { stayedAt: null }
+});
 assert.equal(canWarn(state({})), true);
 assert.equal(canWarn(state({ warnings: false })), false);
-assert.equal(canWarn(state({ pause })), false);
+assert.equal(canWarn(state({}, { 'ufficio-casa': eveningPause })), false, 'the trip in use is paused');
+assert.equal(canWarn(state({}, { 'casa-ufficio': eveningPause })), true, 'another trip paused does not silence this one');
 assert.equal(canWarn({ usualTrips: null }), true);
 
 // F29-R9 — the evening trip (17:12) is in use on Monday from 16:57 to 18:12; not on Tuesday.
@@ -80,5 +86,42 @@ assert.deepEqual(search({ from: 'Garbagnate, via Milano', to: 'Sesto Marelli', h
 const bus = timetable.find(o => o.id === 'via-milano-sm-0630');
 assert.deepEqual(missingDay(bus, ['lunedì', 'sabato']), { leg: bus.legs[0], day: 'sabato' });
 assert.equal(missingDay(bus, ['lunedì']), null);
+
+// F29-R8 — Modifica viaggio: the saved evening trip, renamed, is valid; each wrong or implausible value is named.
+const saved = data.trips.find(t => t.id === 'ufficio-casa');
+const ctx = { timetable, stations: knownStations(timetable, data.trips), modes: texts.labels.modes, messages: texts.messages };
+const draft = patch => ({ name: 'Torno a casa', days: saved.days, legs: saved.legs.map(l => ({ ...l })), ...patch });
+const errs = d => validateTrip(d, ctx).map(e => e.field);
+const withLeg = (i, patch) => draft({ legs: saved.legs.map((l, j) => (j === i ? { ...l, ...patch } : { ...l })) });
+assert.deepEqual(errs(draft()), []);
+assert.deepEqual(errs(draft({ name: '  ' })), ['name']);
+assert.deepEqual(errs(draft({ name: 'x'.repeat(41) })), ['name']);
+assert.deepEqual(errs(draft({ days: [] })), ['days']);
+assert.deepEqual(errs(draft({ legs: [] })), ['legs']);
+assert.deepEqual(errs(withLeg(0, { line: '' })), ['legs.0.line']);
+assert.deepEqual(errs(withLeg(0, { line: '???' })), ['legs.0.line']);
+assert.deepEqual(errs(withLeg(1, { to: 'Atlantide' })), ['legs.1.to']); // unknown stop
+assert.deepEqual(errs(withLeg(0, { arrives: '17:00' })), ['legs.0.arrives']); // arrives before it leaves
+assert.deepEqual(errs(withLeg(1, { from: 'Milano Cadorna' })), ['legs.1.from']); // not where leg 1 ends (no S1 from there in the timetable to check)
+assert.deepEqual(errs(withLeg(1, { departs: '17:20', arrives: '17:50' })), ['legs.1.departs', 'legs.1.departs']); // before leg 1 arrives; not a run
+assert.deepEqual(errs(withLeg(1, { departs: '17:50', arrives: '18:20' })), ['legs.1.departs']); // the S1 does not leave at 17:50
+assert.deepEqual(errs(withLeg(0, { arrives: '21:00' })), ['legs.0.arrives', 'legs.1.departs']); // too long, then leg 2 before it
+// E7 — a day on which a leg of the timetable does not run (the bus Z112 skips Saturday).
+const bus7 = timetable.find(o => o.id === 'via-milano-sm-0630');
+assert.deepEqual(errs({ name: 'Bus', days: ['sabato'], legs: [{ ...bus7.legs[0] }] }), ['days']);
+assert.equal(tripName({ ...saved, name: 'Torno a casa' }), 'Torno a casa');
+assert.equal(tripName(saved), 'Sesto Marelli → Garbagnate Milanese');
+
+// E8 — the S1 of 06:48 from Garbagnate now leaves at 06:50: the morning trip and the timetable follow by themselves.
+const change = { line: 'S1', from: 'Garbagnate Milanese', was: '06:48', departs: '06:50', arrives: '07:20' };
+const moved = applyTimetableChange(timetable, data.trips, change);
+assert.deepEqual(moved.updated.map(t => t.id), ['casa-ufficio']);
+const morning = moved.trips.find(t => t.id === 'casa-ufficio');
+assert.equal(morning.hour, '06:50');
+assert.deepEqual([morning.legs[0].departs, morning.legs[0].arrives, morning.legs[0].changedFrom], ['06:50', '07:20', '06:48']);
+assert.equal(morning.legs[1].changedFrom, undefined, 'the other leg is not touched');
+assert.equal(moved.trips.find(t => t.id === 'ufficio-casa'), data.trips.find(t => t.id === 'ufficio-casa'));
+assert.equal(moved.timetable.find(o => o.id === 'gm-sm-0648').departs, '06:50');
+assert.deepEqual(validateTrip({ name: 'Vado al lavoro', days: morning.days, legs: morning.legs }, { ...ctx, timetable: moved.timetable }), []);
 
 console.log('F29 usual trip: all checks passed');

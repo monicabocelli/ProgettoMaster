@@ -1,13 +1,13 @@
 // F29-R7 · setting a usual trip by hand: days, starting station, destination, hour of departure or of arrival →
 // the trips at exactly that hour (E17 if none) → one picked (E7 if a leg misses a day) → shown back as one line
 // (E18 legs with no real time; E9 already on it) → saved as a favourite with all its legs.
-// Attribute item-id: "<trip id>" changes that trip (R8, E8); "proposal" changes the proposal (R4); none adds one.
+// Only for adding a trip: a saved trip is changed in Modifica viaggio (#trip-edit/<id>), never swapped from here.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
-import { getState, set } from '../../js/store.js';
+import { getState } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
 import { searchTrips, missingDay, tripLine, legText } from '../../js/f29/usual-trip.js';
-import { saveTrip, tripsInUseNow } from '../../js/f29/controller.js';
+import { saveTrip } from '../../js/f29/controller.js';
 
 class AppScreenNewTrip extends AppElement {
   static tag = 'app-screen-new-trip';
@@ -67,21 +67,13 @@ class AppScreenNewTrip extends AppElement {
     this.$('.save').onclick = () => this.save();
   }
 
-  // The trip to change, or the proposal, fills the form (F29-R4, R8).
-  source(state) {
-    const id = this.getAttribute('item-id');
-    if (id === 'proposal') return state.usualTrips.proposal;
-    return state.usualTrips.trips.find(t => t.id === id) ?? null;
-  }
-
   fillForm(state) {
     const { labels } = this.texts;
-    const start = this.source(state);
-    this.$('.title').textContent = start ? labels.changeTitle : labels.newTitle;
+    this.$('.title').textContent = labels.newTitle;
     this.$('.days-legend').textContent = labels.days;
     this.$('.weekdays').append(...labels.weekdays.map(day => {
       const label = el('label', 'check');
-      const box = Object.assign(el('input'), { type: 'checkbox', name: 'days', value: day, checked: Boolean(start?.days.includes(day)) });
+      const box = Object.assign(el('input'), { type: 'checkbox', name: 'days', value: day, checked: false });
       label.append(box, ` ${day}`);
       return label;
     }));
@@ -99,14 +91,7 @@ class AppScreenNewTrip extends AppElement {
     this.$('.options-title').textContent = labels.pickOne;
     this.$('.check-title').textContent = labels.checkTitle;
     this.$('.save').textContent = labels.save;
-    if (start) {
-      form.elements.from.value = start.from;
-      form.elements.to.value = start.to;
-      form.elements.hourKind.value = start.hourKind;
-      form.elements.hour.value = start.hour;
-    } else {
-      form.elements.to.value = stations.find(s => s !== form.elements.from.value);
-    }
+    form.elements.to.value = stations.find(s => s !== form.elements.from.value);
   }
 
   query() {
@@ -155,18 +140,12 @@ class AppScreenNewTrip extends AppElement {
     this.picked = { days: query.days, from: option.from, to: option.to, hourKind: query.hourKind, hour: query.hour, legs };
     this.$('.line').textContent = tripLine(this.picked);
     const notes = legs.filter(leg => !leg.realTime).map(leg => fill(messages.noRealTime, leg)); // E18
-    const id = this.getAttribute('item-id');
-    if (id && tripsInUseNow(getState()).some(t => t.id === id)) notes.push(messages.fromNext); // E9
     this.$('.warnings').replaceChildren(...notes.map(text => el('li', null, text)));
     this.$('.check').hidden = false;
   }
 
   save() {
-    const state = getState();
-    const id = this.getAttribute('item-id');
-    const replaces = id === 'proposal' ? state.usualTrips.proposal?.replaces ?? null : this.source(state)?.id ?? null;
-    const saved = saveTrip({ ...this.picked, status: 'set-by-hand' }, replaces);
-    if (id === 'proposal') set('usualTrips.proposal', null);
+    const saved = saveTrip({ ...this.picked, status: 'set-by-hand' });
     location.hash = `#my-trips/${saved}`;
   }
 

@@ -1,5 +1,6 @@
 {
   "title": "F4 · E7 + E4 · Resta sul treno oltre Sesto",
+  "description": "Durante un guasto il commuter è sul treno per Monza ma non scende a Sesto: dopo Sesto il bus non c'è più e resta solo il viaggio abituale.",
   "start": "18:03",
   "steps": [
     {
@@ -24,6 +25,7 @@
     },
     {
       "at": "18:40",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

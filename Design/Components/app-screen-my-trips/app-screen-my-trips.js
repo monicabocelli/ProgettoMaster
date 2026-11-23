@@ -1,5 +1,5 @@
-// F29 · "I miei viaggi": tracking (F29-R1, R6), warnings (R10, R11), pause (R13, R15), the proposal to answer
-// (R3, R4), the usual trips (no limit) and setting one by hand (R7, E3). Reads state.usualTrips and state.usualTripTexts.
+// F29 · "I miei viaggi" (tracking R1, R6 and warnings R10, R11 are in Profilo): the proposal to answer, Conferma or No
+// (R3, R4; once confirmed it is changed with Modifica viaggio), the usual trips (no limit) and setting one by hand (R7, E3). Reads state.usualTrips and state.usualTripTexts.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { getState, subscribe, set, setMany } from '../../js/store.js';
@@ -15,33 +15,13 @@ class AppScreenMyTrips extends AppElement {
         <h1 class="title"></h1>
       </header>
       <div class="content">
-        <a class="trip in-progress" href="#journey" hidden>
-          <span class="eyebrow in-progress-title"></span>
-          <span class="trip-name in-progress-name"></span>
-        </a>
-        <section class="block switches">
-          <label class="switch"><input name="tracking" type="checkbox" role="switch"> <span class="tracking-label"></span></label>
-          <label class="switch"><input name="warnings" type="checkbox" role="switch"> <span class="warnings-label"></span></label>
-          <p class="note" role="status"></p>
-        </section>
-
-        <section class="block pause">
-          <h2 class="block-title pause-title"></h2>
-          <p class="pause-state"></p>
-          <form class="pause-form">
-            <label><span class="pause-day-label"></span> <select name="day"></select></label>
-            <label><span class="pause-time-label"></span> <input name="time" type="time" required></label>
-            <button class="secondary pause-button" type="submit"></button>
-          </form>
-          <button class="secondary resume" type="button"></button>
-        </section>
+        <p class="note" role="status"></p>
 
         <section class="block proposal" hidden>
           <h2 class="block-title proposal-title"></h2>
           <p class="proposal-line"></p>
           <div class="actions">
             <button class="primary confirm" type="button"></button>
-            <a class="secondary change"></a>
             <button class="secondary refuse" type="button"></button>
           </div>
         </section>
@@ -56,14 +36,6 @@ class AppScreenMyTrips extends AppElement {
     </div>`;
 
   connectedCallback() {
-    const content = this.$('.content');
-    content.querySelector('[name="tracking"]').onchange = event => this.setTracking(event.target.checked);
-    content.querySelector('[name="warnings"]').onchange = event => this.setWarnings(event.target.checked);
-    this.$('.pause-form').onsubmit = event => {
-      event.preventDefault();
-      this.pause();
-    };
-    this.$('.resume').onclick = () => set('usualTrips.settings.pause', null); // F29-R15; the controller says it (R14).
     this.$('.confirm').onclick = () => this.confirm();
     this.$('.refuse').onclick = () => this.refuse();
     this.unsubscribe = subscribe(state => this.render(state));
@@ -77,33 +49,6 @@ class AppScreenMyTrips extends AppElement {
   say(text) {
     this.note = text;
     this.$('.note').textContent = text;
-  }
-
-  // F29-R1 / R6: tracking alone; warnings are not touched (X11).
-  setTracking(on) {
-    const { messages } = getState().usualTripTexts;
-    if (on) set('usualTrips.settings.tracking', true);
-    else setMany({ 'usualTrips.settings.tracking': false, 'usualTrips.noted': [], 'usualTrips.proposal': null });
-    this.say(on ? messages.trackingOn : messages.trackingOff);
-  }
-
-  // F29-R10 / R11: warnings alone; tracking is not touched (X12).
-  setWarnings(on) {
-    const state = getState();
-    const { messages } = state.usualTripTexts;
-    set('usualTrips.settings.warnings', on);
-    const inUse = tripsInUseNow(state)[0];
-    this.say(!on ? messages.warningsOff
-      : inUse ? fill(messages.warningsOnNow, { trip: tripName(inUse) }) : messages.warningsOnNext);
-  }
-
-  // F29-R13: from now until the day and hour chosen. Tracking and warnings stay as they are.
-  pause() {
-    const state = getState();
-    const form = this.$('.pause-form');
-    const until = { day: form.elements.day.value, time: form.elements.time.value };
-    set('usualTrips.settings.pause', { from: { day: state.day, time: state.time ?? '00:00' }, until });
-    this.say(fill(state.usualTripTexts.messages.paused, until));
   }
 
   // F29-R4: confirmed → learned, in place of the trip it drifts from (R5).
@@ -122,7 +67,7 @@ class AppScreenMyTrips extends AppElement {
   }
 
   render(state) {
-    const { usualTrips, usualTripTexts, errors, day } = state;
+    const { usualTrips, usualTripTexts, errors } = state;
     const ok = usualTrips && usualTripTexts;
     this.$('.error').hidden = Boolean(ok);
     this.$('.content').querySelectorAll(':scope > :not(.error)').forEach(node => { node.hidden = !ok; });
@@ -132,57 +77,32 @@ class AppScreenMyTrips extends AppElement {
     }
     const { labels } = usualTripTexts;
     const { settings, trips, proposal } = usualTrips;
-    const content = this.$('.content');
 
     this.$('.title').textContent = labels.listTitle;
-    this.$('.tracking-label').textContent = labels.tracking;
-    this.$('.warnings-label').textContent = labels.warnings;
-    content.querySelector('[name="tracking"]').checked = settings.tracking;
-    content.querySelector('[name="warnings"]').checked = settings.warnings;
     this.$('.note').textContent = this.note ?? '';
-
-    this.$('.pause-title').textContent = labels.pauseTitle;
-    this.$('.pause-state').textContent = settings.pause ? fill(labels.pausedUntil, settings.pause.until) : labels.notPaused;
-    this.$('.pause-form').hidden = Boolean(settings.pause);
-    this.$('.resume').hidden = !settings.pause;
-    this.$('.resume').textContent = labels.resumeButton;
-    this.$('.pause-day-label').textContent = labels.pauseDay;
-    this.$('.pause-time-label').textContent = labels.pauseTime;
-    this.$('.pause-button').textContent = labels.pauseButton;
-    const daySelect = this.$('.pause-form').elements.day;
-    if (!daySelect.options.length) {
-      daySelect.append(...labels.weekdays.map(d => Object.assign(el('option', null, d), { value: d })));
-      daySelect.value = day;
-    }
 
     this.$('.proposal').hidden = !proposal;
     if (proposal) {
       this.$('.proposal-title').textContent = labels.proposalTitle;
       this.$('.proposal-line').textContent = tripLine(proposal);
       this.$('.confirm').textContent = labels.confirm;
-      this.$('.change').textContent = labels.change;
-      this.$('.change').href = '#trip-new/proposal'; // F29-R4: changed → set by hand
       this.$('.refuse').textContent = labels.refuse;
     }
 
-    // F29-R9: the trip in use opens Viaggio in corso, where F2 and F4 speak.
+    // F29-R9: the trip in use is marked "In corso" and comes first; its page leads to Viaggio in corso.
     const inUse = tripsInUseNow(state)[0];
-    this.$('.in-progress').hidden = !inUse;
-    if (inUse) {
-      this.$('.in-progress-title').textContent = labels.inProgressTitle;
-      this.$('.in-progress-name').textContent = `${tripName(inUse)} · ${labels.inUse}`;
-    }
-
-    const followed = trips.filter(t => t.status === 'learned' || t.status === 'set-by-hand');
+    const followed = trips.filter(t => t.status === 'learned' || t.status === 'set-by-hand')
+      .sort((a, b) => (b === inUse) - (a === inUse));
     this.$('.empty').hidden = followed.length > 0;
     this.$('.empty').text = labels.listEmpty;
     this.$('.trips').replaceChildren(...followed.map(trip => {
       const link = el('a', 'trip');
       link.href = `#my-trips/${trip.id}`;
+      if (trip === inUse) link.append(el('span', 'badge', labels.inUse));
       link.append(
         el('span', 'trip-name', tripName(trip)),
         el('span', 'trip-line', tripLine(trip)),
-        el('span', 'trip-status', labels.status[trip.status])
+        el('span', 'trip-status', labels.status[trip.status] + (trip.pause ? ` · ${fill(labels.pausedUntil, trip.pause.until)}` : ''))
       );
       const item = el('li');
       item.append(link);

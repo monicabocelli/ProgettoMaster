@@ -2,7 +2,6 @@
   "settings": {
     "tracking": false,
     "warnings": true,
-    "pause": null,
     "watchBeforeMinutes": 15,
     "repeatsForProposal": 3,
     "hourSpreadMinutes": 10,

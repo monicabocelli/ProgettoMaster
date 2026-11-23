@@ -57,7 +57,7 @@ input:not([type="checkbox"]) {
 .trip { display: grid; gap: var(--space-16); }
 .muted { color: var(--content-secondary); }
 .note:empty { display: none; }
-.gone { color: var(--color-danger); }
+.updated { color: var(--color-warning); }
 
 .primary, .secondary {
   display: block;
@@ -71,3 +71,30 @@ input:not([type="checkbox"]) {
 }
 .primary { border: 0; background: var(--brand-primary); color: var(--content-inverse); }
 .secondary { border: 2px solid var(--brand-primary); background: var(--surface-default); color: var(--brand-primary); }
+.in-use { gap: var(--space-16); }
+.badge {
+  justify-self: start;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-11);
+  background: var(--brand-primary);
+  color: var(--content-inverse);
+  font: var(--type-label-category);
+}
+.go-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--type-title-card);
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+.go-link .icon { width: 15.5px; height: 15.5px; }
+.live-legs { margin: 0; padding: 0; list-style: none; }
+.advice {
+  padding: var(--space-16);
+  border-left: 4px solid var(--color-danger);
+  border-radius: var(--radius-11);
+  background: var(--color-bg);
+  font-weight: 600;
+}

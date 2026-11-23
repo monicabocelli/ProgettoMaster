@@ -1,5 +1,6 @@
 {
   "title": "F29 · X1 · Posizione spenta: nessun viaggio notato",
+  "description": "Con la posizione spenta, tre viaggi uguali non vengono notati: nessuna proposta, e Home invita a impostare il viaggio a mano.",
   "start": "17:10",
   "steps": [
     {
@@ -40,6 +41,7 @@
     },
     {
       "at": "17:12",
+      "note": "Mercoledì: stesso viaggio, non notato.",
       "set": {
         "day": "mercoledì",
         "movement": {

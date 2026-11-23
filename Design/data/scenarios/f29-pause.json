@@ -1,13 +1,14 @@
 {
   "title": "F29 · R13 + R14 + E15 · Pausa fino alle 17:30",
+  "description": "Il viaggio di ritorno è in pausa fino alle 17:30: la coincidenza salta in silenzio. A fine pausa una notifica lo dice e F2 consiglia subito Cadorna.",
   "start": "17:20",
   "steps": [
     {
       "at": "17:21",
-      "note": "In pausa fino a lunedì alle 17:30. Home: \"In pausa\".",
+      "note": "Il viaggio Sesto Marelli → Garbagnate Milanese è in pausa fino a lunedì alle 17:30. Home: \"In pausa\".",
       "set": {
         "day": "lunedì",
-        "usualTrips.settings.pause": {
+        "usualTrips.trips.1.pause": {
           "from": {
             "day": "lunedì",
             "time": "17:21"
@@ -30,7 +31,7 @@
           "metroArrivalAtChange": "17:37",
           "connectionDeparture": "17:39",
           "sourcesAgree": true,
-          "otherRunsAsPlanned": false,
+          "otherRunsAsPlanned": true,
           "passanteOvercrowded": false,
           "slowerWalkMinutes": 0,
           "walkProblem": null
@@ -43,6 +44,7 @@
     },
     {
       "at": "17:37",
+      "note": "Scende a Porta Venezia: la verifica della coincidenza è conclusa.",
       "set": {
         "connectionLive.position": "got-off",
         "connectionLive.metroStop": "Porta Venezia"

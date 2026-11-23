@@ -1,5 +1,6 @@
 {
   "title": "F4 · E3 · Il guasto si sa quando Sesto è già passata",
+  "description": "Il guasto si scopre quando Sesto è già alle spalle: non c'è più un'ultima fermata per il bus, né altri viaggi da Monza.",
   "start": "18:13",
   "steps": [
     {
@@ -17,6 +18,7 @@
     },
     {
       "at": "18:40",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }

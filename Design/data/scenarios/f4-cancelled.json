@@ -1,5 +1,6 @@
 {
   "title": "F4 · R2 · Il treno delle 18:10 è soppresso, prima di partire",
+  "description": "Ancora in ufficio, il treno delle 18:10 viene soppresso: arriva un avviso con gli altri modi per tornare, e il viaggio abituale diventa la corsa successiva.",
   "start": "17:49",
   "steps": [
     {
@@ -24,6 +25,7 @@
     },
     {
       "at": "19:00",
+      "note": "Arrivato a casa: il viaggio è concluso.",
       "set": {
         "disruptionLive.where": "arrived"
       }
