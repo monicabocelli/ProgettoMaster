@@ -7,6 +7,9 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
 **Cosa succede a uno scenario nascosto:** non compare più nel menu, ma il suo file resta in [data/scenarios/](data/scenarios/). Il menu mostra solo gli scenari elencati in [data/scenarios/index.json](data/scenarios/index.json), nell'ordine in cui ci sono: nascondere uno scenario vuol dire toglierlo da quell'elenco, e rimetterlo vuol dire riaggiungerlo.
 
 ## Demo complete (F29 + F2 + F4)
+- [x] **Demo completa · La giornata peggiore (Worst user journey)**  
+  `demo-worst-evening` · 28 passi · 06:15–21:25  
+  Il commuter di Garbagnate nella sua giornata peggiore, dalla mattina alle 21:25 (Research/PromptSpecs/WorstUserJourney.md). Il prototipo calcola F29 (il viaggio abituale: «Parto ora» al mattino per il 7:48, la card «Il mio viaggio» con avvisi e CTA, il viaggio seguito anche oltre l'ora di arrivo durante il guasto, Notifiche › Viaggi), F2 (coincidenza a Porta Venezia, consiglio di andare a Cadorna) e F4 (treno da Cadorna in ritardo, guasto, Scendi a Bovisa, bus senza orario, nessun altro modo per tornare, linea di nuovo regolare). Le specifiche non costruite (F27, F28, F14, F1, F9, F5, F13, F3, F26) arrivano come notifiche con i messaggi della journey.
 
 - [x] **Demo completa · Il ritorno a casa: coincidenza persa, poi treno soppresso (F29 + F2 + F4)**  
   `demo-full-cancelled` · 8 passi · 16:55–18:52  
@@ -15,6 +18,7 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
 - [ ] **Demo completa · Viaggio in pausa, ripreso, poi guasto sulla linea (F29 + F2 + F4)**  
   `demo-full-paused` · 10 passi · 16:55–18:28  
   Un lunedì sera il commuter mette in pausa dal Profilo il viaggio di ritorno: la coincidenza salta e non arriva nulla. Quando lo riprende, F2 consiglia subito di andare a Cadorna; lì un guasto ferma la linea per Saronno e F4 propone gli altri modi per tornare, finché il guasto non è risolto.
+
 
 ## F29 · Il mio viaggio abituale
 
