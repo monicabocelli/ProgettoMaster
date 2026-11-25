@@ -91,7 +91,7 @@ App Trenord (360 px)
 
 Outside the screens
 ├── Notifica push (simulated, over any page)  F2 · 8, F4 · 8; F29: proposal, end of pause, timetable change
-└── Controlli di test (outside the phone)     P0-R9
+└── Controlli di test (bar under the bottom bar, opens a sheet)   P0-R9   built · see 6.1
 ```
 
 The hashes of Trenord pages that the prototype does not simulate (`#infomobility`, `#search`, `#news`, `#profile`, …) are proposals: today only `#home`, `#buy`, `#tickets`, `#journey`, `#my-trips`, `#trip-new` and the F2/F4 pages exist in [js/main.js](js/main.js).
@@ -355,7 +355,23 @@ Every push also goes into Notifiche (3.10), tab **Viaggi**. A push is sent once 
 
 ## 6 · Main journeys (to test)
 
-Each F29 journey has a scenario in the test controls (`data/scenarios/f29-*.json`).
+Each F29 journey has a scenario in the test controls (`data/scenarios/f29-*.json`; the controls are in 6.1).
+
+### 6.1 Controlli di test · `app-test-controls` · P0-R9
+
+Not part of the product: the tool to play the scenarios. Deliberately not in the Trenord style (dashed, grey).
+
+| | |
+|---|---|
+| Where | A thin bar fixed at the bottom of the screen, under the bottom bar, full page width (`--test-bar`, 32 px; the screens and the bottom bar leave room for it). On the bar: "Controlli di test", the simulated time, "in corso" while a scenario plays, "concluso" at its end, ▲/▼ |
+| Open and close | Tap the bar (or Esc): a sheet rises above it, up to 85% of the screen, scrolling inside; tap again to close, only the bar is left. The bar says whether the sheet is open (`aria-expanded`) |
+| Scenario | A menu of every scenario of `data/scenarios/index.json` (47: 2 full demos F29 + F2 + F4 first, then F4 16, F29 13, F2 14, Demo, Casi limite); long titles cut with "…" on a phone |
+| Description and steps | Under the menu, a short description of what the scenario tests, then "Passi dello scenario": each step with its time and its note; a step that has run is marked "✓ … · eseguito" |
+| Play | **Avvia** / **Pausa** · **Passo successivo** (jumps to the next step) · **Reset** |
+| Time | **Velocità** 1× (default, real time), 10×, 60×, 300× · **Ora simulata** field, which follows the scenario clock (except while the tester types) + **Vai** to jump to a time · "Ora simulata hh:mm · scenario concluso" |
+| Starting a scenario | Choosing a scenario, or Reset, brings the store back to its starting state and the prototype back to **Home**. On the first load of the page the address is kept, so a link to a page (and the UI kit previews) still opens it |
+| Log | Only the errors of a step (a wrong path in `set`); the step is skipped and the scenario goes on |
+| Scenario file | `{ title, description, start, steps: [{ at, note, set?, notify? }] }`: `start` is the simulated time when it is loaded, each step changes the store all at once (`set`, paths such as `usualTrips.trips.1.pause`) and may send a push (`notify`) |
 
 | Journey | Pages in order | Spec | Scenario |
 |---|---|---|---|
@@ -393,7 +409,7 @@ For the build (Spec-P0: one component per piece, data only from `data/`). F29 ro
 | Il viaggio | `app-screen-my-trip` | — | `usual-trips.json`, `usual-trip-texts.json` |
 | Nuovo / Cambia viaggio | `app-screen-new-trip` | — | `timetable.json`, `usual-trip-texts.json` |
 | Over every page | — | `app-push`, `app-bottom-nav` | scenario |
-| Outside the phone | — | `app-test-controls` | `scenarios/*.json` |
+| Under every page (bar + sheet) | — | `app-test-controls` | `scenarios/index.json`, `scenarios/*.json` |
 
 F29 logic: [js/f29/usual-trip.js](js/f29/usual-trip.js) (pure, checked by `node js/f29/usual-trip.test.js`) and [js/f29/controller.js](js/f29/controller.js). The F2 and F4 controllers ask F29 whether they may speak (`canWarn`).
 

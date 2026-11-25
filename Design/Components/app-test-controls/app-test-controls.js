@@ -55,8 +55,8 @@ class AppTestControls extends AppElement {
 
     this.$('.handle').onclick = () => this.toggle();
     this.shadowRoot.addEventListener('keydown', event => { if (event.key === 'Escape') this.toggle(false); });
-    this.$('.scenario').onchange = () => this.load();
-    this.$('.reset').onclick = () => this.load();
+    this.$('.scenario').onchange = () => this.load({ home: true });
+    this.$('.reset').onclick = () => this.load({ home: true });
     this.$('.play').onclick = () => (this.player.playing ? this.player.stop() : this.player.play());
     this.$('.next').onclick = () => this.player.next();
     this.$('.speed').onchange = () => this.player.setSpeed(Number(this.$('.speed').value));
@@ -73,8 +73,10 @@ class AppTestControls extends AppElement {
     if (!open) this.$('.handle').focus();
   }
 
-  // Starting a scenario, or Reset, brings the store back to its starting state (P0-R9).
-  load() {
+  // Starting a scenario, or Reset, brings the store back to its starting state (P0-R9) and, when the tester chose it,
+  // the prototype back to Home. On the first load the address is kept, so a link to a page (and the UI kit) still works.
+  load({ home = false } = {}) {
+    if (home) location.hash = '#home';
     initStore(this.initial);
     this.$('.log').replaceChildren();
     const scenario = this.scenarios.find(s => s.id === this.$('.scenario').value);
