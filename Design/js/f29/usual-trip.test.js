@@ -1,7 +1,7 @@
 // Self-check of the F29 logic against PromptSpec-F29-SettingMyUsualTrip.md. Run from Design/: node js/f29/usual-trip.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip } from './usual-trip.js';
+import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip, tripAlerts, nextTrip } from './usual-trip.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('usual-trips');
@@ -137,5 +137,29 @@ const withToday = { ...data, trips: data.trips.map(t => (t.id === 'ufficio-casa'
 assert.deepEqual(tripsInUse(withToday, { day: 'martedì', time: '18:30' }).map(t => t.legs[1].departs), ['18:09']);
 assert.deepEqual(tripsInUse(withToday, { day: 'martedì', time: '18:43' }), []);
 assert.equal(withToday.trips.find(t => t.id === 'ufficio-casa').legs[1].departs, '17:39');
+
+// Il mio viaggio — what is wrong with the trip in use, and where to weigh other ways.
+const alertState = patch => ({ usualTripTexts: texts, connection: read('connection'), connectionCheck: { lastTold: null },
+  connectionLive: { position: 'idle' }, otherWays: read('other-ways'), otherWaysTexts: read('other-ways-texts'),
+  disruptionLive: { where: 'idle' }, disruptionCheck: { lastTold: null }, time: '17:28', ...patch });
+const home = data.trips.find(t => t.id === 'ufficio-casa');
+const lostLive = { position: 'on-metro', onUsualTrip: true, metroStop: 'Loreto', metroArrivalAtChange: '17:37', connectionDeparture: '17:39', sourcesAgree: true, otherRunsAsPlanned: true, passanteOvercrowded: false, slowerWalkMinutes: 0, walkProblem: null };
+assert.deepEqual(tripAlerts(home, alertState()), { lines: [], targets: [] }, 'nothing wrong: no message, no button');
+const lost = tripAlerts(home, alertState({ connectionLive: lostLive }));
+assert.deepEqual(lost.targets, ['#connection']);
+assert.match(lost.lines[0], /Cadorna/);
+assert.deepEqual(tripAlerts(data.trips.find(t => t.id === 'casa-ufficio'), alertState({ connectionLive: lostLive })).lines, [], 'F2 speaks only for the trip going to its destination');
+const cancelled = { ...home, legs: [home.legs[0], { ...home.legs[1], status: 'cancelled' }] };
+assert.deepEqual(tripAlerts(cancelled, alertState()), { lines: ['Treno S1 delle 17:39 da Porta Venezia è soppresso.'], targets: ['#other-ways'] });
+// The F4 trip of other-ways.json goes to Lissone: its disruption is not this trip's.
+assert.deepEqual(tripAlerts(home, alertState({ disruptionLive: { where: 'station', stop: 'Milano Porta Garibaldi', disruption: { kind: 'fault' } } })).lines, []);
+
+// Il mio viaggio with no trip in use: the next one to leave (casa-ufficio 06:48, ufficio-casa 17:12, on lun/mer/gio).
+const next = (day, time) => { const n = nextTrip(data.trips, { day, time }, weekdays); return n && [n.trip.id, n.day, n.today]; };
+assert.deepEqual(next('lunedì', '05:00'), ['casa-ufficio', 'lunedì', true]);
+assert.deepEqual(next('lunedì', '12:00'), ['ufficio-casa', 'lunedì', true]);
+assert.deepEqual(next('lunedì', '20:00'), ['casa-ufficio', 'mercoledì', false]);
+assert.deepEqual(next('venerdì', '08:00'), ['casa-ufficio', 'lunedì', false], 'over the weekend');
+assert.equal(nextTrip([], { day: 'lunedì', time: '08:00' }, weekdays), null);
 
 console.log('F29 usual trip: all checks passed');

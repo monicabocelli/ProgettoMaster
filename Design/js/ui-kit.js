@@ -38,9 +38,11 @@ $('#leg-cancelled').data = { mode: 'Treno', line: 'S1', from: 'Porta Venezia', t
 
 // F29
 const evening = trips.find(t => t.id === 'ufficio-casa');
-$('#today-trip').data = { labels, trip: { id: evening.id, name: tripName(evening), legs: evening.legs.map(legText), onBoard: null } };
-$('#today-silenced').data = { labels, silenced: { title: labels.pausedTitle }, sent: [{ at: '17:28', text: 'Non riesci a prendere il passante delle 17:39 a Porta Venezia.' }] };
-$('#today-invite').data = { labels, invite: true };
+$('#today-trip').data = { labels, trip: { id: evening.id, name: tripName(evening), legs: evening.legs.map(legText), onBoard: null },
+  alerts: { lines: ['Non riesci a prendere il passante delle 17:39 a Porta Venezia. Resta sulla metro fino a Cadorna: il prossimo treno da lì parte alle 18:00.'], targets: ['#connection', '#other-ways'] } };
+$('#today-next').data = { labels, next: { id: evening.id, name: tripName(evening), when: fill(labels.nextToday, { hour: evening.legs[0].departs }), legs: evening.legs.map(legText) } };
+$('#today-silenced').data = { labels, silenced: { title: labels.pausedTitle }, trip: { id: evening.id, name: tripName(evening), paused: true }, sent: [{ at: '17:28', text: 'Non riesci a prendere il passante delle 17:39 a Porta Venezia.' }] };
+$('#today-invite').data = { labels, invite: true, tracking: false };
 $('#faster').data = { labels, text: fill(usualTripTexts.messages.faster, { arrives: '18:12', minutes: 10, line: 'Metro M1 · Sesto Marelli → Porta Venezia · 17:12–17:25 · Treno S1 · Porta Venezia → Garbagnate Milanese · 17:39–18:12' }) };
 
 // F2: the connection is lost, the train from Cadorna is suggested.

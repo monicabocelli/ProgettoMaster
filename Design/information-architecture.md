@@ -29,11 +29,11 @@ Labels are in Italian, as the app. Rule numbers such as "F2 · 7.5" point to sec
 App Trenord (360 px)
 │
 ├── Home ............................................ #home              Trenord · built       03-home
-│   ├── Header: Profilo · logo · Notifiche (dot)
+│   ├── Header: Profilo · logo · Notifiche (red dot only while trip warnings are unseen)
 │   ├── "Ciao, <nome>!"
 │   ├── Cerca viaggio (field) ....................... → Cerca viaggio
 │   ├── Prossime partenze da <stazione> (selector) .. → Tabelloni treni
-│   ├── Il mio viaggio di oggi (card) ............... F29-R9, R12, R16, E3   New · built
+│   ├── Il mio viaggio (card, app-today-trip) ....... F29-R9, R16, E3; F2, F4   New · built
 │   ├── Avviso (banner, e.g. "Sciopero nazionale") .. → Dettaglio notizia
 │   ├── Acquisti rapidi (carousel) .................. → Acquista
 │   └── Info e news (carousel) + Vedi altro ......... → Info e notizie
@@ -77,7 +77,7 @@ App Trenord (360 px)
 ├── Info e notizie (from Home) ...................... #news              Trenord · not simulated   05-info-e-notizie
 │   └── Dettaglio notizia ........................... #news/<id>         06-dettaglio-notizia
 │
-├── Notifiche (bell in the header) .................. #notifications     Trenord · planned     17-notifiche
+├── Notifiche (bell in the header) .................. #notifications     Trenord + new tab Viaggi · built     17-notifiche
 │   ├── Infomobilità | Offerte (tabs)
 │   └── <notifica> → opens the page it is about
 │
@@ -111,7 +111,7 @@ The Trenord app has two kinds of page, and the prototype keeps them apart.
 |---|---|---|---|
 | Bottom navigation: Home · Acquista · Biglietti · Viaggi · Infomobilità | Main pages | `#home`, `#buy`, `#tickets`, `#my-trips`, `#infomobility` | Built in `app-bottom-nav`, Viaggi between Biglietti and Infomobilità; Infomobilità opens its page (3.4) |
 | Profile icon | Home header, left | `#profile` | Built |
-| Bell | Home header, right; red dot when unread | `#notifications` | Exists (`hasUnreadNotifications` in `home.json`); the list is not simulated yet |
+| Bell | Home header, right; red dot only when trip warnings arrived since Notifiche was last opened, none when there are no notifications | `#notifications` | Built: the dot is `state.notifications.length > state.notificationsSeen` |
 | Push notification | Over any page, at the top | The page it is about | Simulated: drawn inside the 360 px frame, not a real browser notification (P0-R8) |
 | Back | Top left on secondary pages; browser back | The previous page | Hash routing (P0-R2) |
 
@@ -122,10 +122,13 @@ The Trenord app has two kinds of page, and the prototype keeps them apart.
 | | |
 |---|---|
 | Purpose | Start of the app. While a usual trip is in use, it shows that trip; while the rider is not warned, it shows what was already sent. |
-| Blocks, in the order of the app | Header (profile, logo, bell) · "Ciao, <nome>!" · Cerca viaggio · Prossime partenze da <stazione> · **Il mio viaggio di oggi** (new, under the header, above the avviso) · avviso banner · Acquisti rapidi · Info e news |
-| Il mio viaggio di oggi · trip in use | "<partenza> → <arrivo> · In corso" · each saved leg (mode, line, from → to, times) · when the rider said "Sono a bordo": "Sei a bordo: <tratta> (secondo l'orario)"; tap → `#my-trips/<id>` (F29-R9, R12) |
-| Il mio viaggio di oggi · warnings off or paused | "Avvisi spenti" or "In pausa fino a <giorno> alle <ora>" · every message already sent, each with its time · "Messaggi già inviati, non più aggiornati." (F29-R16, X19, X20); tap → `#my-trips` |
-| Il mio viaggio di oggi · no usual trip | "Imposta il tuo viaggio abituale…" → `#my-trips` (F29 · E3) |
+| Blocks, in the order of the app | Header (profile, logo, bell) · "Ciao, <nome>!" · Cerca viaggio · Prossime partenze da <stazione> · **Il mio viaggio** (new, `app-today-trip`, under the header, above the avviso) · avviso banner · Acquisti rapidi · Info e news |
+| Il mio viaggio (`app-today-trip`) | Title "Il mio viaggio" · the state of the trip as a **label** on the right (`app-badge`) · the trip name, tap → `#my-trips/<id>`. One of four states, below |
+| · In corso | Label **In corso** (filled green) · each leg of today's run (mode, line, from → to, times; the runs of "Parto ora" when used) (F29-R9) |
+| · In corso, something wrong | Below the legs, on a warning ground, one line for each problem: the connection lost or at risk (F2 message, e.g. "Non riesci a prendere il passante delle 17:39… Resta sulla metro fino a Cadorna"), a disruption on the line (F4 message), a leg cancelled, late ("in ritardo di N min"), its connection at risk, or a new time from the timetable (E8). F2 and F4 count only for the trip going to their destination. Then **one CTA per page that can help**: **Verifica coincidenza** → `#connection` (F2) and/or **Altri modi per tornare** → `#other-ways` (F4, also for a leg changed with no F2 or F4 problem). The first CTA is filled, the second outlined. Worked out by `tripAlerts` in `js/f29/usual-trip.js` |
+| · In pausa / Avvisi spenti | Label **In pausa** (outlined grey) for a paused trip; with warnings off the label stays In corso and the text says "Avvisi spenti" · every message already sent, each with its time · "Messaggi già inviati, non più aggiornati." (F29-R16, X19, X20); no warning lines, no CTA |
+| · In programma | No trip in use: the **next** followed trip to leave, label **In programma** (outlined grey) · "Oggi, partenza alle <ora>" or "<Giorno>, partenza alle <ora>" · its legs. Worked out by `nextTrip` in `js/f29/usual-trip.js` |
+| · Empty state | No usual trip: "Imposta il tuo viaggio abituale…" · **Aggiungi un viaggio** → `#trip-new` (F29-R7) · **Attiva la posizione** → `#profile`, where the switch explains what is noted (F29-R1), so usual trips are learned and proposed (F29-R3); with the position already on, only the first button and "quando noto un viaggio che fai spesso, te lo propongo" (F29 · E3) |
 | When the block shows | Warnings off or paused: always. Otherwise only while a trip is in use: on its days, from 15 minutes before the first leg **[untraced]** to the last arrival (F29-R9); not after the departure if tracking is on and the rider has not left (F29 · E1) |
 | Links out | Cerca viaggio → 3.6 · Prossime partenze → Tabelloni (3.7) · avviso and Info e news → 3.9 · Acquisti rapidi → Acquista (3.2) |
 | Mock data | `home.json`, `usual-trips.json`, `usual-trip-texts.json`, the scenario playing |
@@ -237,13 +240,17 @@ F2 and F4 do not write here: their messages are personal and go to Notifiche (3.
 
 | | |
 |---|---|
-| Purpose | Every message already sent, newest first. |
-| Structure of the app | Tabs **Infomobilità · Offerte** · settings icon top right · cards: severity icon, unread dot, text (key parts in bold), time "gg/mm - hh:mm" |
-| Where F2, F4 and F29 messages go | The **Infomobilità** tab, as cards of the same kind; tap → the page it is about |
-| Empty state | "Nessuna notifica" |
-| While warnings are off or paused | Nothing new arrives; what is there stays, with its time (F29-R16). In the prototype this list is shown on the Home card (3.1); the bell page is not simulated yet |
+| Purpose | Every message already sent, newest first, so the rider can find them all again in one place. |
+| Header | Green bar "Notifiche", back to Home, settings icon top right (not simulated) |
+| Tabs | **Viaggi** (new) · Infomobilità · Offerte, as a pill (`app-segmented`); Viaggi is first and open by default |
+| **Viaggi** | Every warning sent about the rider's trips: F2 (connection), F4 (other ways home), F29 (proposal, timetable change, pause and the rest), newest first. Each card opens the page it is about (`href` of the notification). Empty: "Nessun avviso sui tuoi viaggi. Quando qualcosa cambia su un tuo viaggio, lo ritrovi qui." |
+| Infomobilità | The circulation notices of the network (`infomobility.json` › `news`), as in the app |
+| Offerte | Empty in the prototype: "Nessuna offerta per te al momento." |
+| Card (`app-notification-card`) | Warning icon in an orange circle · red dot when unread · the whole text · clock + "Oggi · hh:mm" (Viaggi) or the date and time of the notice (Infomobilità) |
+| Read and unread | Opening the page marks every trip warning as seen (`state.notificationsSeen`): the red dot leaves the bell on Home. On the page, the warnings that arrived since the last visit keep their red dot until the next one. A scenario or Reset starts again from none seen |
+| While warnings are off or paused | Nothing new arrives; what is there stays, with its time (F29-R16). The Home card (3.1) shows the same list |
 | Specs | F2 · 8; F4 · 8; F29-R16 |
-| Mock data | Filled by the scenario and the controllers (`state.notifications`) |
+| Component, data | `app-screen-notifications` · `notifications-texts.json` · `state.notifications` (filled by the scenario and the controllers) · `infomobility.json` |
 
 ### 3.11 Profilo · `#profile` · `18`, `21-profilo`, widgets `19`, `20`
 
@@ -264,7 +271,7 @@ F2 and F4 do not write here: their messages are personal and go to Notifiche (3.
 | **Impara i miei viaggi dalla mia posizione** (switch, in Profilo) | On: says what is noted (start and end of each trip, trains and lines, days and times), that nothing outside those trips is kept, that it can be stopped (F29-R1). Off: stops noting, deletes the noted trips, says that the usual trips stay and every saved leg is still watched (F29-R6). Warnings are not touched (X11) |
 | **Avvisi sui miei viaggi** (switch, in Profilo) | Off: "Non ti mando più nulla sui tuoi viaggi finché non riaccendi gli avvisi…"; F2 and F4 send nothing (F29-R10). On: says from which trip they start (F29-R11). Tracking is not touched (X12) |
 | **Un viaggio che fai spesso** (proposal) | Shown when noted trips repeat (F29-R3) or drift from a known one (F29-R5): the trip as one line · Conferma (→ *learned*, replacing the old one if it drifted) · No (never proposed again, X9) (F29-R4). No Cambia: once confirmed, the trip is changed in Modifica viaggio |
-| List item | "<partenza> → <arrivo>" · days · each leg with mode, line, time and starting stop · destination · "Imparato dai tuoi spostamenti" or "Impostato da te"; tap → `#my-trips/<id>`. No limit on the number (X25). The trip in use carries the label **In corso** and comes first (F29-R9); a paused one says "In pausa fino a <giorno> alle <ora>" |
+| List item | "<partenza> → <arrivo>" · days · each leg with mode, line, time and starting stop · destination · "Imparato dai tuoi spostamenti" or "Impostato da te"; tap → `#my-trips/<id>`. No limit on the number (X25). The trip in use carries the label **In corso** and comes first (F29-R9); a paused one carries the label **In pausa** (outlined grey), next to In corso when both |
 | Empty state | "Non hai ancora un viaggio abituale." |
 | Tracking off | "Non segui la tua posizione: imposta i tuoi viaggi a mano." (F29 · E3) |
 | Action | **Aggiungi un viaggio** → `#trip-new` (F29-R7) |
@@ -300,7 +307,7 @@ Back goes to `#my-trips`. Component: `app-screen-new-trip`. Mock data: `timetabl
 
 ### 3.15 Pages not simulated
 
-Acquista, Biglietti, Cerca viaggio, Info e notizie and Dettaglio notizia, Notifiche, the widgets pages, and every item of Profilo except the I miei viaggi widget. Those with a hash in [js/main.js](js/main.js) show a short "Non disponibile in questo prototipo" (P0, E10); the others are reached through events that show the same message. The bus ticket reached from 3.5.2 is the exception (P4.5).
+Acquista, Biglietti, Cerca viaggio, Info e notizie and Dettaglio notizia, the settings of Notifiche, the widgets pages, and every item of Profilo except the I miei viaggi widget. Those with a hash in [js/main.js](js/main.js) show a short "Non disponibile in questo prototipo" (P0, E10); the others are reached through events that show the same message. The bus ticket reached from 3.5.2 is the exception (P4.5).
 
 ## 4 · Components of the Trenord app
 
@@ -314,17 +321,17 @@ The pieces the real app repeats, and where the new pages use them. Structure onl
 | Bottom navigation | Four tabs, current one marked; main pages only | Exists: `app-bottom-nav`, now five tabs with Viaggi |
 | Section title + link | "Info e news · Vedi altro >", "I tuoi preferiti · Gestisci >" | I miei viaggi sections |
 | Carousel with dots | Acquisti rapidi, Info e news, promotions | Exists: `app-carousel` |
-| Card | White card: title, text, action "Acquista →" or chevron | Il mio viaggio di oggi, Il mio viaggio in corso, trip list items |
+| Card | White card: title, text, action "Acquista →" or chevron | Il mio viaggio (`app-today-trip`), Il mio viaggio in corso, trip list items |
 | Row with icon and chevron | "Vedi info stazione…", "Digitalizza biglietto" | — |
 | Widget tile | Accesso rapido in Profilo: icon, name, optional action | I miei viaggi widget |
-| Tabs (two options) | Partenze · Arrivi, Servizi · Notizie, Infomobilità · Offerte | Notifiche; partenza / arrivo in Nuovo viaggio |
+| Tabs (pill) | Partenze · Arrivi, Servizi · Notizie, Infomobilità · Offerte | Notifiche with three: Viaggi · Infomobilità · Offerte (`app-segmented`); partenza / arrivo in Nuovo viaggio |
 | Chips | Treni · Stazioni · Linee | Days of a trip |
 | Search field | Cerca viaggio, Cerca treno, Cerca notizia | — |
 | Da / A card with swap | Cerca viaggio | Nuovo viaggio |
 | Bottom sheet | Filtri, Scegli tipologia linee: title, options, Ripristina · Conferma | Pausa (day and hour), when it moves out of the page |
 | Fixed action bar | Ricerca, Salva, Conferma at the bottom of secondary pages | Cerca viaggi / Salva tra i preferiti in Nuovo viaggio |
 | Accordion | Gestione profilo, Impostazioni e consensi, Servizi utili | — |
-| Notification card | Icon, unread dot, text, time | Notifiche items, the list on the Home card |
+| Notification card | Icon, unread dot, text, time | Exists: `app-notification-card` (Notifiche); the list on the Home card |
 | Banner | "Sciopero nazionale" with chevron | Exists: `app-info-banner` |
 | Empty state | "Personalizza la tua esperienza!" box with an action | I miei viaggi with no trip |
 
@@ -344,7 +351,7 @@ The pieces the real app repeats, and where the new pages use them. Structure onl
 
 N4 and N8 of the earlier map came from the old F29 specification (backup and next train) and are gone.
 
-Every push also goes into Notifiche (3.10), tab Infomobilità. A push is sent once for each change that changes the choice, never again for the same state (F2 · 6). **With warnings off or during a pause, N1–N7 are not sent** (F29-R10, R13, X10, X18); when warnings come back, or the pause ends, during a disruption, F2 or F4 speaks at once on it (F29 · E11, E15).
+Every push also goes into Notifiche (3.10), tab **Viaggi**. A push is sent once for each change that changes the choice, never again for the same state (F2 · 6). **With warnings off or during a pause, N1–N7 are not sent** (F29-R10, R13, X10, X18); when warnings come back, or the pause ends, during a disruption, F2 or F4 speaks at once on it (F29 · E11, E15).
 
 ## 6 · Main journeys (to test)
 
@@ -374,13 +381,13 @@ For the build (Spec-P0: one component per piece, data only from `data/`). F29 ro
 
 | Page | Screen component | Main child components | Mock data |
 |---|---|---|---|
-| Home | `app-screen-home` | `app-today-trip`, the existing header, banner and cards | `home.json`, `usual-trips.json`, `usual-trip-texts.json` |
+| Home | `app-screen-home` | `app-today-trip` (with `app-badge`, `app-button`), the existing header, banner and cards | `home.json`, `usual-trips.json`, `usual-trip-texts.json`; F2 and F4 state for the warning lines |
 | Infomobilità | `app-screen-infomobility` | `app-notice-card`, `app-carousel`, `app-bottom-nav` | `infomobility.json` |
 | Cerca treno · Cerca stazione · News per te | `app-screen-search` (one screen, chosen by the address) | `app-page-header`, `app-notice-card` | `infomobility.json` |
 | Cerca linea | `app-screen-line-search` | `app-page-header`, bottom sheet (`<dialog>`) | `infomobility.json` |
 | Tabelloni treni · Dettaglio stazione | `app-screen-board`, `app-screen-station` | `app-page-header`, `app-notice-card` | `infomobility.json` |
 | Viaggio in corso | `app-screen-trip` | `app-trip-legs`, `app-connection-check`, `app-ways-home`, `app-get-off-here`, `app-empty-state` | `journey.json`, scenario |
-| Notifiche | `app-screen-notifications` | `app-notification-item`, tabs | scenario |
+| Notifiche | `app-screen-notifications` | `app-page-header`, `app-segmented`, `app-notification-card`, `app-state-message` | `notifications-texts.json`, `infomobility.json`, scenario |
 | Profilo | `app-screen-profile` | Accesso rapido with the I miei viaggi widget; the rest "Non disponibile" | `home.json` (user) |
 | I miei viaggi (Viaggi tab) | `app-screen-my-trips` | `app-bottom-nav current="my-trips"` | `usual-trips.json`, `usual-trip-texts.json` |
 | Il viaggio | `app-screen-my-trip` | — | `usual-trips.json`, `usual-trip-texts.json` |
@@ -396,11 +403,11 @@ F29 logic: [js/f29/usual-trip.js](js/f29/usual-trip.js) (pure, checked by `node 
 2. **"Sono a bordo" does not reach F4.** F29 shows the current leg, but F4's lists do not yet start from it (F29-R12, X15).
 3. **What "no longer updated" covers.** While warnings are off or paused, only pushes stop; the blocks of Viaggio in corso still change with the scenario (F29-R16 asks that nothing shown is updated).
 4. **The pause uses weekdays, not dates.** The simulated clock has no calendar; a pause is from a day and hour to a day and hour within the week (F29-R13).
-5. **Two or more trips in use at once.** The Home card shows the first only; a disruption on a shared leg told once is not simulated (F29 · E19, X26).
+5. **Two or more trips in use at once.** The Home card (Il mio viaggio) shows the first only; a disruption on a shared leg told once is not simulated (F29 · E19, X26).
 6. **Values the F29 spec leaves [untraced]**, set in `usual-trips.json` `settings`: watching starts 15 minutes before the first leg; 3 similar trips within 10 minutes make a proposal; at most 3 trips are listed when several match.
 7. **Who speaks first.** F2-R10 and F4-R11 say which of the two speaks when both could; here Verifica coincidenza (F2) and Altri modi per tornare (F4) are blocks of the same page.
 8. **`#journey` becomes `#trip/now`.** The Infomobilità link and `main.js` would change together.
 9. **"Near home"** is [to define] in F4.
 10. **Secondary pages lose the simulated Android bar.** It is drawn by `app-bottom-nav`, so pages without the bottom navigation (Viaggio in corso, the F2/F4 pages, Il viaggio, Nuovo viaggio, Profilo) no longer show it. Splitting it into its own component would put it back. Viaggio in corso is reached from the menu only while a usual trip is in use; otherwise only from a push.
 11. **"Salva tra i preferiti".** The Save button of Nuovo viaggio points to Infomobilità › I tuoi preferiti, but the usual trips now live in Viaggi. A label such as "Salva nei miei viaggi" would match.
-12. **Avvisi switch and Notifiche settings.** The app has a settings icon on Notifiche. The F29 warnings switch could also be reached from there; today it is only in I miei viaggi.
+12. **Avvisi switch and Notifiche settings.** The app has a settings icon on Notifiche (not simulated). The F29 warnings switch could also be reached from there; today it is in Profilo › Per i tuoi viaggi.

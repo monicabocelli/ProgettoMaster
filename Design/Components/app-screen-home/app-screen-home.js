@@ -3,7 +3,7 @@ import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
-import { canWarn, tripName, legText, currentLeg } from '../../js/f29/usual-trip.js';
+import { canWarn, tripName, legText, currentLeg, tripAlerts, nextTrip } from '../../js/f29/usual-trip.js';
 import { tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenHome extends AppElement {
@@ -88,24 +88,32 @@ class AppScreenHome extends AppElement {
       return;
     }
     const { labels } = state.usualTripTexts;
-    const { warnings } = data.settings;
+    const { warnings, tracking } = data.settings;
+    const trip = tripsInUseNow(state)[0];
     today.hidden = false;
     if (!canWarn(state)) {
-      // Warnings on but silent: the trip in use is paused.
+      // Warnings off, or the trip in use paused: what was sent stays (F29-R16).
       const title = !warnings ? labels.silencedTitle : labels.pausedTitle;
-      today.data = { labels, silenced: { title }, sent: state.notifications };
+      today.data = { labels, silenced: { title }, sent: state.notifications, trip: trip && { id: trip.id, name: tripName(trip), paused: Boolean(trip.pause) } };
       return;
     }
     if (!data.trips.some(t => t.status === 'learned' || t.status === 'set-by-hand')) {
-      today.data = { labels, invite: true };
+      today.data = { labels, invite: true, tracking };
       return;
     }
-    const trip = tripsInUseNow(state)[0];
-    today.hidden = !trip;
-    if (!trip) return;
+    if (!trip) {
+      // No trip in use: the next one to leave, labelled In programma.
+      const next = nextTrip(data.trips, { day: state.day, time: state.time }, labels.weekdays);
+      today.hidden = !next;
+      if (next) today.data = { labels, next: {
+        id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs.map(legText),
+        when: fill(next.today ? labels.nextToday : labels.nextOn, { day: next.day.charAt(0).toUpperCase() + next.day.slice(1), hour: next.trip.legs[0].departs })
+      } };
+      return;
+    }
     const onBoard = data.onBoard?.tripId === trip.id
       ? fill(labels.onBoardState, { leg: legText(currentLeg(trip, state.time)) }) + labels.onBoardTimetable : null;
-    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: trip.legs.map(legText), onBoard } };
+    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: trip.legs.map(legText), onBoard }, alerts: tripAlerts(trip, state) };
   }
 
   card(tag, item) {

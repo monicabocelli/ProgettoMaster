@@ -2,7 +2,8 @@
 // F29 knows the trip; F2 and F4 speak. Pure: no DOM, no fetch. Times are "HH:MM", days are the names in
 // usual-trip-texts.json "weekdays".
 import { toMinutes, toTime } from '../scenario-player.js';
-import { fill } from '../f2/connection-check.js';
+import { fill, checkConnection } from '../f2/connection-check.js';
+import { checkOtherWays } from '../f4/other-way-check.js';
 
 // F29-R9, R10, R13: F2 and F4 may speak only with warnings on and the trip in use not paused. A pause is per trip
 // (`trip.pause`, { from: { day, time } }) and has no end: it lasts until the rider takes the trip back (R15).
@@ -88,6 +89,56 @@ export function missingDay(option, days) {
     if (day) return { leg, day };
   }
   return null;
+}
+
+// "Il mio viaggio" with no trip in use: the next followed trip to leave, today after `time` or on the next days of
+// the week. Returns { trip, day, today } or null when no trip is followed.
+export function nextTrip(trips, { day, time }, weekdays) {
+  const followed = trips.filter(isFollowed);
+  const start = weekdays.indexOf(day);
+  for (let offset = 0; offset < 8; offset++) {
+    const d = weekdays[(start + offset) % 7];
+    const leaving = followed
+      .filter(t => t.days.includes(d) && (offset > 0 || !time || toMinutes(t.legs[0].departs) > toMinutes(time)))
+      .sort((a, b) => toMinutes(a.legs[0].departs) - toMinutes(b.legs[0].departs));
+    if (leaving.length) return { trip: leaving[0], day: d, today: offset === 0 };
+  }
+  return null;
+}
+
+// "Il mio viaggio": what is wrong with the trip in use, as lines to show, and the page where other ways can be
+// weighed. F2 (connection lost or at risk) and F4 (disruption) speak only for a trip going to their destination;
+// then each leg changed by the scenario or the timetable (cancelled, late, connection at risk, new time).
+// state: the store. Returns { lines: [text], targets: ["#connection"?, "#other-ways"?] } — the pages to open, one CTA each.
+export function tripAlerts(trip, state) {
+  const m = state.usualTripTexts.messages;
+  const lines = [];
+  const targets = new Set();
+  const c = state.connection;
+  if (c && c.trip.destination === trip.to) {
+    const r = checkConnection(c, state.connectionLive, state.connectionCheck?.lastTold);
+    if (['lost', 'tight', 'walk', 'crowding'].includes(r.outcome) && r.message) {
+      lines.push(r.message);
+      targets.add('#connection');
+    }
+  }
+  const o = state.otherWays;
+  const ot = state.otherWaysTexts;
+  if (o && ot && o.trip.destination === trip.to) {
+    const { view } = checkOtherWays({ data: o, texts: ot }, state.disruptionLive, state.time, state.disruptionCheck?.lastTold);
+    if (view) {
+      const u = o.trip.usual;
+      lines.push(fill(ot.messages[view.kind], { mode: u.mode, time: u.departure, from: u.from, delay: view.delay, line: o.trip.line, destination: o.trip.destination }));
+      targets.add('#other-ways');
+    }
+  }
+  for (const leg of trip.legs) {
+    const key = { cancelled: 'legCancelled', delayed: 'legDelayed', 'at-risk': 'legAtRisk' }[leg.status] ?? (leg.changedFrom ? 'legRetimed' : null);
+    if (key) lines.push(fill(m[key], { ...leg, delay: leg.delayMinutes ?? 0, was: leg.changedFrom }));
+  }
+  // A leg changed with no F2 or F4 page about it: the other ways home are still the place to look.
+  if (lines.length && !targets.size) targets.add('#other-ways');
+  return { lines, targets: [...targets] };
 }
 
 // "Parto ora": the same legs, on the first runs from `time` on. A line runs every `headways[line]` minutes
