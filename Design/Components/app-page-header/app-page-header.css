@@ -1,31 +1,25 @@
 :host { display: block; }
 
-/* Layout of Moodboard/Bolt1: no coloured bar. On the white page, the back arrow in a light circle on the left,
-   the title large and left-aligned, the action (if any) on the right. A main page (no arrow) starts with the title. */
+/* Back on the left, the title centred on the page, the action (or an empty box of the same size) on the right. */
 .bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
   align-items: center;
-  gap: var(--space-24);
-  padding: var(--space-48) var(--space-32) var(--space-16);
-  background: var(--surface-default);
+  gap: var(--space-16);
+  padding: var(--space-24) var(--space-16);
+  border-radius: 0 0 var(--radius-24) var(--radius-24);
+  background: var(--brand-primary);
 }
-.title {
-  flex: 1;
-  min-width: 0;
-  font: var(--type-heading-section);
-  font-size: 22px;
-  color: var(--content-primary);
-  overflow-wrap: anywhere;
-}
+.title { text-align: center; font: var(--type-heading-greeting); color: var(--content-inverse); overflow-wrap: anywhere; }
 .back {
   display: grid;
   place-items: center;
-  flex-shrink: 0;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  background: var(--color-bg);
+  border-radius: var(--radius-38);
+  background: var(--surface-icon-button);
 }
-.back .icon { width: 18px; height: 18px; filter: brightness(0); } /* dark arrow on the light circle */
-.back[hidden] { display: none !important; }
+.back .icon { width: 18px; height: 18px; }
 .action { display: grid; place-items: center; }
+/* A main page has no arrow, but keeps its place so the title stays centred. */
+.back[hidden] { display: grid !important; visibility: hidden; }

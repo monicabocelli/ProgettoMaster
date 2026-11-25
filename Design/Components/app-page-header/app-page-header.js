@@ -1,5 +1,5 @@
-// Header of a page (Design-instructions.md › Header; layout of Moodboard/Bolt1): on the white page, back arrow in a light
-// circle on the left, title large and left-aligned, optional action on the right. Attributes: back — the address the arrow goes to (none: a main page, no arrow);
+// Header of a page in the Trenord app (Design.md › Header): green bar, back arrow on the left, centred title,
+// optional action on the right. Attributes: back — the address the arrow goes to (none: a main page, no arrow);
 // back-label — what the arrow says to screen readers; label — the title. Property: label. Slot "action": the right-hand button.
 import { AppElement } from '../../js/app-element.js';
 

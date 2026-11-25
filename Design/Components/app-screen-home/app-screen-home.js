@@ -1,7 +1,4 @@
-// Screen/Home. Layout from Moodboard/Bolt1 (the mockup only), in the Trenord style of Design-instructions.md:
-// a dismissible notice, the trip in use, "where to" heading, three service tiles, the journey search,
-// the list of places (departure station and usual trips), then Acquisti rapidi and Info e news.
-// Reads state.home (data/home.json) and the usual trips, and hands each child its data.
+// Screen/Home (Figma node 2:1260). Reads state.home from the store (data/home.json) and hands each child its data.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
@@ -9,30 +6,26 @@ import { fill } from '../../js/f2/connection-check.js';
 import { canWarn, tripName, legText, currentLeg } from '../../js/f29/usual-trip.js';
 import { tripsInUseNow } from '../../js/f29/controller.js';
 
-const capital = text => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-
 class AppScreenHome extends AppElement {
   static tag = 'app-screen-home';
   static template = `
     <div class="home">
-      <app-status-bar tone="dark"></app-status-bar>
-
-      <div class="top">
-        <app-info-banner class="banner"></app-info-banner>
-        <app-today-trip class="today" hidden></app-today-trip>
-
-        <div class="heading">
-          <h1 class="greeting">Ciao <span class="first-name"></span>, dove andiamo?</h1>
-          <app-icon-button class="notifications" icon="notifications" label="Notifiche" event="notifications-open"></app-icon-button>
+      <header class="header">
+        <app-status-bar></app-status-bar>
+        <div class="bar">
           <app-icon-button icon="profile" label="Profilo" event="profile-open"></app-icon-button>
+          <img class="logo" src="Assets/images/trenord-logo.png" alt="Trenord">
+          <app-icon-button class="notifications" icon="notifications" label="Notifiche" event="notifications-open"></app-icon-button>
         </div>
-
-        <ul class="services" role="list"></ul>
+        <h1 class="greeting">Ciao, <span class="first-name"></span>!</h1>
         <app-journey-search class="search"></app-journey-search>
-        <ul class="places" role="list" aria-label="I tuoi luoghi"></ul>
-      </div>
+        <app-station-selector class="station"></app-station-selector>
+      </header>
 
       <div class="content">
+        <app-today-trip class="today" hidden></app-today-trip>
+        <app-info-banner class="banner"></app-info-banner>
+
         <section class="section" aria-labelledby="home-purchases">
           <h2 class="section__title" id="home-purchases">Acquisti rapidi</h2>
           <app-carousel class="purchases" paginated></app-carousel>
@@ -54,11 +47,6 @@ class AppScreenHome extends AppElement {
 
   connectedCallback() {
     this.$('.text-action').onclick = () => this.emit('news-more');
-    // The notice is closed for this visit of Home (layout of Moodboard/Bolt1: a dismissible card).
-    this.$('.banner').addEventListener('banner-close', event => {
-      event.stopPropagation();
-      this.$('.banner').hidden = true;
-    });
     this.unsubscribe = subscribe(state => this.render(state));
   }
 
@@ -77,16 +65,10 @@ class AppScreenHome extends AppElement {
     }
 
     this.$('app-status-bar').data = home.statusBar;
-    this.$('.first-name').textContent = capital(home.user.firstName);
+    this.$('.first-name').textContent = home.user.firstName;
     this.$('.notifications').unread = home.hasUnreadNotifications;
+    this.$('.station').station = home.departureStation;
     this.$('.banner').label = home.banner.label;
-    this.$('.banner').detail = home.banner.detail;
-    this.$('.services').replaceChildren(...(home.services ?? []).map(service => {
-      const item = el('li');
-      item.append(this.card('app-service-tile', service));
-      return item;
-    }));
-    this.renderPlaces(state);
 
     const purchases = home.quickPurchases;
     this.$('.purchases').hidden = purchases.length === 0;
@@ -124,24 +106,6 @@ class AppScreenHome extends AppElement {
     const onBoard = data.onBoard?.tripId === trip.id
       ? fill(labels.onBoardState, { leg: legText(currentLeg(trip, state.time)) }) + labels.onBoardTimetable : null;
     today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: trip.legs.map(legText), onBoard } };
-  }
-
-  // The places list: the departure station (opens the station choice), then each usual trip (opens its page).
-  renderPlaces({ home, usualTrips, usualTripTexts }) {
-    const rows = [{ label: home.departureStation, detail: 'Prossime partenze · cambia stazione', icon: 'train', event: 'station-select' }];
-    const followed = (usualTrips?.trips ?? []).filter(t => t.status === 'learned' || t.status === 'set-by-hand');
-    const leaves = usualTripTexts?.labels.leaves ?? 'Partenza alle {hour}';
-    rows.push(...followed.map(trip => ({
-      label: tripName(trip),
-      detail: `${trip.days.join(', ')} · ${fill(leaves, { hour: trip.legs[0].departs })}`,
-      icon: 'route',
-      href: `#my-trips/${trip.id}`
-    })));
-    this.$('.places').replaceChildren(...rows.map(row => {
-      const item = el('li');
-      item.append(this.card('app-place-row', row));
-      return item;
-    }));
   }
 
   card(tag, item) {

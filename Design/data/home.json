@@ -7,51 +7,24 @@
     "firstName": "MONICA"
   },
   "hasUnreadNotifications": true,
-  "banner": {
-    "label": "Novità APP",
-    "detail": "Nuove notifiche per i viaggi che fai ogni giorno"
-  },
-  "services": [
-    {
-      "label": "Acquista",
-      "detail": "Biglietti e abbonamenti",
-      "icon": "cart",
-      "href": "#buy"
-    },
-    {
-      "label": "I miei viaggi",
-      "detail": "Seguiti ogni giorno",
-      "icon": "route",
-      "href": "#my-trips"
-    },
-    {
-      "label": "Partenze",
-      "detail": "Tabellone in tempo reale",
-      "icon": "train",
-      "href": "#board"
-    }
-  ],
   "departureStation": "Garbagnate Milanese",
+  "banner": {
+    "label": "Novità APP"
+  },
   "quickPurchases": [
     {
       "title": "Biglietto STIBM",
       "action": "Acquista",
       "image": "Assets/images/stibm-network-map.png"
     },
-    {
-      "placeholder": true
-    },
-    {
-      "placeholder": true
-    }
+    { "placeholder": true },
+    { "placeholder": true }
   ],
   "news": [
     {
       "category": "Modifiche alla circolazione",
       "date": "01 ottobre 2025"
     },
-    {
-      "placeholder": true
-    }
+    { "placeholder": true }
   ]
 }
