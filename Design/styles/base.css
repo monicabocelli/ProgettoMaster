@@ -31,6 +31,7 @@
   --color-border: #c9c9c9;
   --color-ok: #1e7b34;
   --color-warning: #b4501f;
+  --surface-warning: #fdf1ea;       /* sfondo dell'icona di avviso nelle notifiche */
   --color-danger: #c62828;
 
   /* Tipografia: Montserrat per titoli e orari, Open Sans per il testo; pesi e dimensioni invariati */
@@ -79,7 +80,7 @@
 
   /* Elevazioni: ombre morbide e diffuse, niente bordi netti (Design-instructions.md › Spazi, raggi, ombre) */
   --elevation-departure: 0 6px 20px rgba(0, 0, 0, 0.14); /* push e pannelli sopra il contenuto */
-  --elevation-card: 0 0 0 1px rgba(0, 0, 0, 0.1); /* card on the white page: a thin light border, no shadow (layout: Moodboard/Bolt1) */
+  --elevation-card: 0 2px 12px rgba(0, 0, 0, 0.07);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

@@ -9,19 +9,33 @@
     "otherWays": "other-ways",
     "otherWaysTexts": "other-ways-texts",
     "profile": "profile",
-    "infomobility": "infomobility"
+    "infomobility": "infomobility",
+    "notificationTexts": "notifications-texts"
   },
   "state": {
+    "notifications": [],
+    "notificationsSeen": 0,
     "time": null,
     "day": "lunedì",
-    "notifications": [],
-    "connectionLive": { "position": "idle" },
-    "connectionCheck": { "lastTold": null },
-    "tripLive": { "stayedAt": null },
+    "connectionLive": {
+      "position": "idle"
+    },
+    "connectionCheck": {
+      "lastTold": null
+    },
+    "tripLive": {
+      "stayedAt": null
+    },
     "movement": null,
     "timetableChange": null,
-    "usualTripCheck": { "lastMovement": null },
-    "disruptionLive": { "where": "idle" },
-    "disruptionCheck": { "lastTold": null }
+    "usualTripCheck": {
+      "lastMovement": null
+    },
+    "disruptionLive": {
+      "where": "idle"
+    },
+    "disruptionCheck": {
+      "lastTold": null
+    }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "title": "Notifiche",
+  "back": "Torna alla Home",
+  "tabs": {
+    "trips": "Viaggi",
+    "infomobility": "Infomobilità",
+    "offers": "Offerte"
+  },
+  "today": "Oggi",
+  "tripsEmpty": "Nessun avviso sui tuoi viaggi. Quando qualcosa cambia su un tuo viaggio, lo ritrovi qui.",
+  "infomobilityEmpty": "Nessun avviso di infomobilità.",
+  "offersEmpty": "Nessuna offerta per te al momento."
+}

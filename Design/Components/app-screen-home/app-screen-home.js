@@ -66,7 +66,7 @@ class AppScreenHome extends AppElement {
 
     this.$('app-status-bar').data = home.statusBar;
     this.$('.first-name').textContent = home.user.firstName;
-    this.$('.notifications').unread = home.hasUnreadNotifications;
+    this.$('.notifications').unread = state.notifications.length > (state.notificationsSeen ?? 0); // none, or all seen: no red dot
     this.$('.station').station = home.departureStation;
     this.$('.banner').label = home.banner.label;
 

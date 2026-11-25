@@ -6,7 +6,6 @@
   "user": {
     "firstName": "MONICA"
   },
-  "hasUnreadNotifications": true,
   "departureStation": "Garbagnate Milanese",
   "banner": {
     "label": "Novità APP"
@@ -17,14 +16,20 @@
       "action": "Acquista",
       "image": "Assets/images/stibm-network-map.png"
     },
-    { "placeholder": true },
-    { "placeholder": true }
+    {
+      "placeholder": true
+    },
+    {
+      "placeholder": true
+    }
   ],
   "news": [
     {
       "category": "Modifiche alla circolazione",
       "date": "01 ottobre 2025"
     },
-    { "placeholder": true }
+    {
+      "placeholder": true
+    }
   ]
 }

@@ -29,12 +29,13 @@ const ROUTES = {
   'news-for-you': 'app-screen-search',
   board: 'app-screen-board',
   station: 'app-screen-station',
-  profile: 'app-screen-profile'
+  profile: 'app-screen-profile',
+  notifications: 'app-screen-notifications'
 };
 
 // Events from parts the prototype does not simulate: a short message instead (E10).
 const NOT_SIMULATED = [
-  'notifications-open', 'journey-search', 'station-select',
+  'notification-settings', 'journey-search', 'station-select',
   'banner-open', 'purchase-select', 'news-more', 'profile-item', 'infomobility-item'
 ];
 
@@ -97,6 +98,7 @@ async function start() {
   NOT_SIMULATED.forEach(name =>
     app.addEventListener(name, () => push.show({ text: 'Non disponibile in questo prototipo.' })));
   app.addEventListener('profile-open', () => { location.hash = '#profile'; });
+  app.addEventListener('notifications-open', () => { location.hash = '#notifications'; });
   window.addEventListener('hashchange', route);
   route();
 

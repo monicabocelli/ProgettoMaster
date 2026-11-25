@@ -16,34 +16,23 @@ const { labels } = usualTripTexts;
 // Controls and elements
 $('#station').station = home.departureStation;
 $('#banner').label = home.banner.label;
-$('#banner').detail = home.banner.detail;
 $('#unread').unread = true;
 $('#switch-on').checked = true;
 $('#state-empty').text = labels.listEmpty;
 $('#state-error').text = 'Impossibile caricare data/home.json (404)';
 $('#state-unavailable').text = 'Non disponibile in questo prototipo.';
 
+$('#segmented').data = { selected: 'trips', options: [{ id: 'trips', label: 'Viaggi' }, { id: 'infomobility', label: 'Infomobilità' }, { id: 'offers', label: 'Offerte' }] };
+
 // Patterns
-$('#status-dark').data = home.statusBar;
 $('#status-light').data = home.statusBar;
-$('#tiles').replaceChildren(...home.services.map(service => {
-  const li = el('li');
-  li.append(item('app-service-tile', service));
-  return li;
-}));
 const trips = usualTrips.trips;
-$('#places').replaceChildren(...[
-  { label: home.departureStation, detail: 'Prossime partenze · cambia stazione', icon: 'train', event: 'station-select' },
-  ...trips.map(trip => ({ label: tripName(trip), detail: `${trip.days.join(', ')} · ${fill(labels.leaves, { hour: trip.legs[0].departs })}`, icon: 'route', href: '#' }))
-].map(row => {
-  const li = el('li');
-  li.append(item('app-place-row', row));
-  return li;
-}));
 $('#carousel').replaceChildren(...home.quickPurchases.map(purchase => item('app-ticket-card', purchase)));
 $('#ticket').data = home.quickPurchases[0];
 $('#news').data = home.news[0];
 $('#notice').data = { prefix: 'S1', updated: 'Aggiornato alle 17:28', severity: 'warning', text: 'Rallentamenti fino a 15 minuti tra Milano Porta Venezia e Milano Bovisa per un guasto tecnico.' };
+$('#notification-unread').data = { text: 'Non riesci a prendere il passante delle 17:39 a Porta Venezia. Resta sulla metro fino a Cadorna: il prossimo treno da lì parte alle 18:00.', when: 'Oggi · 17:28', unread: true, href: '#connection' };
+$('#notification-read').data = { text: 'Il treno 24326 (PAVIA 08:39 - GARBAGNATE MILANESE 09:51) oggi terminerà il viaggio nella stazione di MILANO BOVISA.', when: '19 novembre 2026 · 08:30', unread: false };
 $('#leg-delayed').data = { mode: 'Metro', line: 'M1', from: 'Sesto Marelli', to: 'Porta Venezia', departure: '17:12–17:25', status: 'delayed', delayMinutes: 12 };
 $('#leg-cancelled').data = { mode: 'Treno', line: 'S1', from: 'Porta Venezia', to: 'Garbagnate Milanese', departure: '17:39–18:12', status: 'at-risk' };
 
@@ -83,6 +72,7 @@ const SCREENS = [
   ['app-screen-other-ways', '#other-ways', 'Altri modi per tornare (F4)'],
   ['app-screen-way', `#other-ways/${otherWays.trips[0].id}`, 'Un altro modo per tornare (F4)'],
   ['app-screen-profile', '#profile', 'Profilo'],
+  ['app-screen-notifications', '#notifications', 'Notifiche: Viaggi, Infomobilità, Offerte'],
   ['app-screen-infomobility', '#infomobility', 'Infomobilità'],
   ['app-screen-search', '#train-search', 'Cerca treno / stazione / news'],
   ['app-screen-line-search', '#line-search', 'Cerca linea'],
