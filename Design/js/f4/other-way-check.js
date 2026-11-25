@@ -91,14 +91,14 @@ export function checkOtherWays({ data, texts }, live, now, prevKey = null) {
     parts.push(fill(m[d.kind], { ...usualValues, delay: d.delay, ...(d.kind === 'fault' && { line: trip.line }) }));
     for (const id of gone) {
       const t = trips.find(x => x.id === id);
-      if (t) parts.push(fill(m.gone, { mode: t.mode, line: t.line, time: t.departure }));
+      if (t) parts.push(fill(t.departure ? m.gone : m.goneTimeUnknown, { mode: t.mode, line: t.line, time: t.departure })); // E1: a way with no known time
     }
     if (!positionKnown) parts.push(fill(m.positionUnknown, { stop: live.stop }));
     const first = list[0];
     if (first.usual && rank(first) === 0) parts.push(fill(m.fastestUsual, first));
     else if (rank(first) === 0) parts.push(fill(m.fastest, first));
     if (others.length === 0) parts.push(m.noOthers); // E4
-    else if (others.length < settings.otherTrips) parts.push(fill(m.fewOthers, { count: others.length }));
+    else if (others.length < settings.otherTrips) parts.push(others.length === 1 ? m.oneOther : fill(m.fewOthers, { count: others.length }));
     if (timesUnknown) parts.push(m.timesMayBeOld); // E1
   }
   if (lastStopIsNew) {

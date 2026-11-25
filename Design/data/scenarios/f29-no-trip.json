@@ -1,14 +1,23 @@
 {
-  "title": "F29 · E3 · Nessun viaggio abituale: impostalo a mano",
-  "description": "Nessun viaggio abituale e posizione spenta: Home invita a impostarlo, da I miei viaggi → Aggiungi un viaggio.",
+  "title": "F29 · E3 + R7 · Nessun viaggio abituale: impostalo a mano (con il viaggio più veloce)",
+  "description": "Nessun viaggio abituale e posizione spenta: la card «Il mio viaggio» in Home invita ad aggiungerne uno. Il commuter lo imposta a mano e sceglie il viaggio via Cadorna; il prodotto gli suggerisce un viaggio più veloce, partendo non prima (il passante S1 da Porta Venezia), che può accettare o no. Il viaggio salvato compare in Home.",
   "start": "17:00",
   "steps": [
     {
       "at": "17:01",
-      "note": "Nessun viaggio e posizione spenta: Home invita a impostarlo; I miei viaggi → Aggiungi un viaggio (R7).",
+      "note": "Nessun viaggio e posizione spenta: la card «Il mio viaggio» in Home invita a impostarlo, con «Aggiungi un viaggio» e «Attiva la posizione» (E3).",
       "set": {
+        "day": "lunedì",
         "usualTrips.trips": []
       }
+    },
+    {
+      "at": "17:02",
+      "note": "Tocca a te · «Aggiungi un viaggio» (in Home o in I miei viaggi): lunedì, da Sesto Marelli a Garbagnate Milanese, partenza 17:12 → Cerca viaggi, e scegli quello via Cadorna (arrivo 18:22). Il prodotto suggerisce «Un viaggio più veloce»: M1 e passante S1 da Porta Venezia, arrivo 18:12, 10 minuti prima (R7). «Usa questo viaggio» lo sostituisce; «Tengo il mio» lascia quello scelto."
+    },
+    {
+      "at": "17:03",
+      "note": "«Salva tra i preferiti»: il viaggio è impostato a mano e compare in I miei viaggi. Alle 17:02 di lunedì è già in uso (dalle 16:57): la card in Home lo mostra «In corso»."
     }
   ]
 }

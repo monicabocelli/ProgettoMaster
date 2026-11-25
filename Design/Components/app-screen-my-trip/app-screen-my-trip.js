@@ -5,7 +5,7 @@ import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { getState, subscribe, set } from '../../js/store.js';
 import { fill, checkConnection } from '../../js/f2/connection-check.js';
-import { tripName, legText, canWarn, forToday, retimeTrip } from '../../js/f29/usual-trip.js';
+import { tripName, legText, canWarn, forToday } from '../../js/f29/usual-trip.js';
 import { tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenMyTrip extends AppElement {
@@ -71,10 +71,9 @@ class AppScreenMyTrip extends AppElement {
   // "Parto ora": the rider leaves now, from where they are. Today's run keeps the same legs on the first runs from now;
   // the system follows those runs (in use, F2 and F4) until they arrive. The saved trip does not change.
   leaveNow() {
-    const state = getState();
-    const trip = this.trip(state);
-    const legs = retimeTrip(trip, state.time, { headways: state.usualTrips.settings.headwayMinutes });
-    this.setToday({ day: state.day, legs }, fill(state.usualTripTexts.messages.leavingNow, { from: legs[0].from, arrives: legs.at(-1).arrives }));
+    set('leaveNow', { tripId: this.getAttribute('item-id') }); // the F29 controller works out today's run
+    const { legs } = this.trip().today;
+    this.say(fill(getState().usualTripTexts.messages.leavingNow, { from: legs[0].from, arrives: legs.at(-1).arrives }));
   }
 
   setToday(today, text) {

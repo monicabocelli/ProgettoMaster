@@ -1,0 +1,396 @@
+{
+  "title": "Demo completa · La giornata peggiore (Worst user journey)",
+  "description": "Il commuter di Garbagnate nella sua giornata peggiore, dalla mattina alle 21:25 (Research/PromptSpecs/WorstUserJourney.md). Il prototipo calcola F29 (il viaggio abituale: «Parto ora» al mattino per il 7:48, la card «Il mio viaggio» con avvisi e CTA, il viaggio seguito anche oltre l'ora di arrivo durante il guasto, Notifiche › Viaggi), F2 (coincidenza a Porta Venezia, consiglio di andare a Cadorna) e F4 (treno da Cadorna in ritardo, guasto, Scendi a Bovisa, bus senza orario, nessun altro modo per tornare, linea di nuovo regolare). Le specifiche non costruite (F27, F28, F14, F1, F9, F5, F13, F3, F26) arrivano come notifiche con i messaggi della journey.",
+  "start": "06:15",
+  "steps": [
+    {
+      "at": "06:20",
+      "note": "1.1 · A casa. F27 (non simulata): pochi giorni di storico, nessun consiglio sul treno del mattino. F29: la card «Il mio viaggio» mostra il viaggio del mattino «In programma · Oggi, partenza alle 06:48». Non lo prende: prenderà il 7:48.",
+      "set": {
+        "day": "lunedì"
+      },
+      "notify": {
+        "text": "Ci sono pochi giorni di storico per i treni della sera: il consiglio è incerto.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "07:40",
+      "note": "1.1b · F29 · Esce di casa per il 7:48 e preme «Parto ora» sul viaggio Garbagnate Milanese → Sesto Marelli: il viaggio di oggi si ricalcola (passante S1 07:48–08:18, M1 08:21–08:33) e la card lo mostra «In corso».",
+      "set": {
+        "leaveNow": {
+          "tripId": "casa-ufficio"
+        }
+      }
+    },
+    {
+      "at": "07:55",
+      "note": "1.2 · Sul passante. F28 (non simulata): le fonti non concordano sul binario, nessun consiglio su dove sedersi.",
+      "notify": {
+        "text": "Non si sa su quale binario arriverà il treno: non posso dirti dove sederti.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "08:10",
+      "note": "1.3 · Prima del cambio a Porta Venezia. F14 (non simulata): stato della scala mobile non noto.",
+      "notify": {
+        "text": "Non si sa se la scala mobile verso la M1 funzioni oggi.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "08:13",
+      "note": "1.3 · Anche l'ascensore si ferma: secondo ostacolo, senza tempo in più da contare. Arriva in ufficio 25 minuti tardi: uscirà alle 17:25.",
+      "notify": {
+        "text": "Anche l'ascensore verso la M1 a Porta Venezia è fuori servizio. Non si sa quanto tempo in più serva per il cambio.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "16:56",
+      "note": "F29 · Il viaggio di ritorno Sesto Marelli → Garbagnate Milanese entra in uso alle 16:57: Home lo mostra «In corso». (Il prototipo carica le alternative da Cadorna e da Bovisa per F4.)",
+      "set": {
+        "otherWays.trip": {
+          "name": "Cadorna → Garbagnate Milanese",
+          "destination": "Garbagnate Milanese",
+          "line": "Milano Cadorna – Saronno",
+          "lineService": "line-cadorna-saronno",
+          "stops": [
+            "Milano Cadorna",
+            "Milano Bovisa",
+            "Garbagnate Milanese"
+          ],
+          "usual": {
+            "id": "usual",
+            "mode": "treno",
+            "line": "S3",
+            "from": "Milano Cadorna",
+            "departure": "18:00",
+            "arrival": "18:28",
+            "changes": 0,
+            "service": "train-1800",
+            "nextRun": {
+              "departure": "18:30",
+              "arrival": "18:58"
+            },
+            "endsNear": "Garbagnate Milanese FS",
+            "info": {
+              "stops": [
+                "Milano Cadorna",
+                "Milano Bovisa",
+                "Garbagnate Milanese"
+              ],
+              "frequency": "Ogni 30 minuti",
+              "ticket": "Abbonamento Trenord o integrato STIBM Mi1–Mi4"
+            }
+          }
+        },
+        "otherWays.trips": [
+          {
+            "id": "mxp-1827",
+            "mode": "treno",
+            "line": "Malpensa Express + S1",
+            "from": "Milano Cadorna",
+            "departure": "18:27",
+            "arrival": "19:22",
+            "changes": 1,
+            "uses": [
+              "line-cadorna-saronno",
+              "s1"
+            ],
+            "startsWithBus": false,
+            "uncertain": false,
+            "endsNear": "Garbagnate Milanese FS",
+            "info": {
+              "stops": [
+                "Milano Cadorna",
+                "Saronno (cambio sulla S1)",
+                "Garbagnate Milanese"
+              ],
+              "frequency": "Ogni 30 minuti",
+              "ticket": "Abbonamento Trenord; il Malpensa Express fino a Saronno è compreso"
+            }
+          },
+          {
+            "id": "m2-s5-bus-1810",
+            "mode": "metro + treno + bus",
+            "line": "M2 + S5 + bus",
+            "from": "Milano Cadorna",
+            "departure": "18:10",
+            "arrival": "19:10",
+            "changes": 2,
+            "uses": [
+              "m2",
+              "s5",
+              "bus-rho"
+            ],
+            "startsWithBus": false,
+            "uncertain": false,
+            "endsNear": "Garbagnate Milanese, piazza della Croce",
+            "info": {
+              "stops": [
+                "Cadorna FN",
+                "Garibaldi FS (cambio sulla S5)",
+                "Rho (cambio sul bus)",
+                "Garbagnate Milanese, piazza della Croce"
+              ],
+              "frequency": "Metro ogni 4 minuti, treno ogni 30 minuti, bus ogni 30 minuti",
+              "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+            }
+          },
+          {
+            "id": "m2-s1-1808",
+            "mode": "metro + treno",
+            "line": "M2 + S1",
+            "from": "Milano Cadorna",
+            "departure": "18:08",
+            "arrival": "18:52",
+            "changes": 1,
+            "uses": [
+              "m2",
+              "s1"
+            ],
+            "startsWithBus": false,
+            "uncertain": false,
+            "endsNear": "Garbagnate Milanese FS",
+            "info": {
+              "stops": [
+                "Cadorna FN",
+                "Garibaldi FS (cambio sul passante S1)",
+                "Lancetti",
+                "Garbagnate Milanese"
+              ],
+              "frequency": "Metro ogni 4 minuti, passante ogni 30 minuti",
+              "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+            }
+          },
+          {
+            "id": "bus-bovisa-z113",
+            "mode": "bus",
+            "line": "Z113",
+            "from": "Milano Bovisa",
+            "departure": null,
+            "arrival": null,
+            "changes": 0,
+            "uses": [
+              "z113"
+            ],
+            "startsWithBus": true,
+            "uncertain": false,
+            "endsNear": "Garbagnate Milanese, via Milano",
+            "info": {
+              "stops": [
+                "Milano Bovisa FN",
+                "Baranzate",
+                "Bollate",
+                "Garbagnate Milanese, via Milano"
+              ],
+              "frequency": "Ogni 30 minuti",
+              "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "17:10",
+      "note": "2.1 · In ufficio. F1 (non simulata): le fonti sul passante delle 17:39 non concordano.",
+      "notify": {
+        "text": "Le informazioni sul tuo treno non concordano: potrebbe essere in ritardo o soppresso. Il tabellone in stazione sarà la fonte più affidabile.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "17:15",
+      "note": "2.2 · F9 (non simulata): c'è un problema sulla linea, causa e durata non note.",
+      "notify": {
+        "text": "C'è un problema sulla linea. Causa e durata non sono ancora note.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "17:22",
+      "note": "2.3 · Esce dall'ufficio. F1 (non simulata): il passante delle 17:39 ha 10 minuti di ritardo. F29: la card «Il mio viaggio» lo mostra sulla tratta.",
+      "set": {
+        "usualTrips.trips.1.legs.1.status": "delayed",
+        "usualTrips.trips.1.legs.1.delayMinutes": 10
+      },
+      "notify": {
+        "text": "Aggiornamento: il passante delle 17:39 è in ritardo di 10 minuti.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "17:25",
+      "note": "Sulla M1 a Turro. F2: il passante parte alle 17:49 ma la metro arriva a Porta Venezia alle 17:33: si prende ancora, nessun avviso.",
+      "set": {
+        "connectionLive": {
+          "position": "on-metro",
+          "onUsualTrip": true,
+          "metroStop": "Turro",
+          "metroArrivalAtChange": "17:33",
+          "connectionDeparture": "17:49",
+          "sourcesAgree": true,
+          "otherRunsAsPlanned": true,
+          "passanteOvercrowded": false,
+          "slowerWalkMinutes": 0,
+          "walkProblem": null
+        }
+      }
+    },
+    {
+      "at": "17:30",
+      "note": "3.1 · La metro rallenta: arriverà a Porta Venezia alle 17:46, troppo tardi per il passante delle 17:49. F2: avviso e consiglio, resta sulla metro fino a Cadorna (treno delle 18:00). La card mostra «Verifica coincidenza».",
+      "set": {
+        "connectionLive.metroStop": "Loreto",
+        "connectionLive.metroArrivalAtChange": "17:46"
+      }
+    },
+    {
+      "at": "17:41",
+      "note": "3.2 · Segue il consiglio e supera Porta Venezia: F2 tace, anche se il passante intanto è tornato in orario (il momento di scegliere è passato).",
+      "set": {
+        "connectionLive.position": "past-change",
+        "connectionLive.metroStop": "Palestro",
+        "connectionLive.connectionDeparture": "17:39"
+      }
+    },
+    {
+      "at": "17:50",
+      "note": "3.2 · A Milano Cadorna. F4: il treno delle 18:00 ha 15 minuti di ritardo: avviso con gli altri modi per tornare.",
+      "set": {
+        "disruptionLive": {
+          "where": "station",
+          "stop": "Milano Cadorna",
+          "disruption": {
+            "kind": "late",
+            "delay": 15
+          }
+        }
+      }
+    },
+    {
+      "at": "18:12",
+      "note": "4.0 · F29 · È l'ora di arrivo del viaggio abituale, ma è ancora a Cadorna: il viaggio resta «In corso» finché F4 segue la strada verso casa, con «Altri modi per tornare»."
+    },
+    {
+      "at": "18:15",
+      "note": "Sale sul treno delle 18:00, partito alle 18:15."
+    },
+    {
+      "at": "18:20",
+      "note": "4.1 · Fermo in galleria. F5 (non simulata): non si sa quando ripartirà.",
+      "notify": {
+        "text": "Il treno è fermo e non è chiaro quando ripartirà: non si può dire se prenderai la coincidenza.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "18:30",
+      "note": "4.2 · Guasto sulla linea dopo Bovisa. F4: avviso, e «Scendi a Milano Bovisa» per il bus Z113 (orario non noto). F9 (non simulata): causa e ripresa.",
+      "set": {
+        "disruptionLive.where": "on-train",
+        "disruptionLive.disruption": {
+          "kind": "fault"
+        }
+      },
+      "notify": {
+        "text": "Linea interrotta dopo Bovisa per un guasto. Ripresa prevista non prima delle 20:00.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "18:33",
+      "note": "4.2 · F9 (non simulata): la ripresa si allontana.",
+      "notify": {
+        "text": "Aggiornamento: la ripresa è prevista ora dopo le 21:00.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "18:35",
+      "note": "4.3 · F5 (non simulata): la coincidenza con il bus a Garbagnate è persa.",
+      "notify": {
+        "text": "Non prendi più la coincidenza con il bus a Garbagnate Milanese. Prima di Garbagnate ferma ancora a Milano Bovisa.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "18:38",
+      "note": "4.4 · F13 (non simulata): affollamento a Bovisa non noto.",
+      "notify": {
+        "text": "Non si sa quanto sia affollata Bovisa in questo momento.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "18:40",
+      "note": "4.5 · Il treno termina a Bovisa. F3 (non simulata): cambio al limite, due binari.",
+      "set": {
+        "disruptionLive.where": "station",
+        "disruptionLive.stop": "Milano Bovisa"
+      },
+      "notify": {
+        "text": "Il treno delle 18:47 dal binario 3 è al limite. Se lo perdi, il successivo parte alle 19:02 dal binario 4.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "18:48",
+      "note": "5.1 · Binario vuoto. F3 (non simulata): il 18:47 è partito.",
+      "notify": {
+        "text": "Il treno delle 18:47 è partito. Il prossimo per Garbagnate parte alle 19:02 dal binario 4.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "18:50",
+      "note": "5.1 · F3 (non simulata): anche il 19:02 è soppresso, la linea oltre è interrotta.",
+      "notify": {
+        "text": "Il treno delle 19:02 per Garbagnate è soppresso: la linea dopo Bovisa è interrotta.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "18:55",
+      "note": "5.2 · F4: da Bovisa resta solo il bus Z113 verso Garbagnate, con orario non noto (lo vedi in «Altri modi per tornare»)."
+    },
+    {
+      "at": "19:05",
+      "note": "5.2 · F4: anche il bus Z113 non circola: nessun altro modo per tornare con i mezzi pubblici. 5.3 · F26 (non simulata): farsi venire a prendere.",
+      "set": {
+        "disruptionLive.notRunning": [
+          "bus-bovisa-z113"
+        ]
+      },
+      "notify": {
+        "text": "Da Bovisa non partono treni per Garbagnate per almeno due ore. Puoi farti venire a prendere qui, oppure a Novate Milanese, da dove i treni circolano.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "20:15",
+      "note": "5.4 · Ripresa dopo le 22:00: chiede di farsi venire a prendere. F26 (non simulata): il punto di ritrovo.",
+      "notify": {
+        "text": "Punto di ritrovo: stazione di Bovisa, uscita principale, dalle 20:45.",
+        "href": "#notifications"
+      }
+    },
+    {
+      "at": "20:50",
+      "note": "5.4 · I treni ripartono mentre arriva l'auto. F4: il viaggio è di nuovo regolare.",
+      "set": {
+        "disruptionLive.disruption": null,
+        "disruptionLive.notRunning": []
+      }
+    },
+    {
+      "at": "21:25",
+      "note": "5.5 · A casa. La cena è finita. In Notifiche, scheda Viaggi, ci sono tutti i messaggi della giornata, ciascuno con la sua ora.",
+      "set": {
+        "disruptionLive.where": "arrived"
+      }
+    }
+  ]
+}

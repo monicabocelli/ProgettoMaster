@@ -3,10 +3,9 @@
 // a proposal (F29-R3, R5), and the timetable's own changes reach the saved trips (E8).
 import { getState, subscribe, set, setMany, addNotification } from '../store.js';
 import { fill } from '../f2/connection-check.js';
-import { findProposal, tripLine, tripName, tripsInUse, applyTimetableChange } from './usual-trip.js';
+import { findProposal, tripLine, tripName, tripsFollowed, applyTimetableChange, retimeTrip } from './usual-trip.js';
 
-export const tripsInUseNow = state =>
-  tripsInUse(state.usualTrips, { day: state.day, time: state.time, stayedAt: state.tripLive.stayedAt });
+export const tripsInUseNow = state => tripsFollowed(state);
 
 // F29-R4 (confirmed or changed), R7, R8: adds the trip, or puts it in place of `replaces`. Returns its id.
 export function saveTrip(trip, replaces = null) {
@@ -24,6 +23,16 @@ subscribe(state => {
   const texts = state.usualTripTexts;
   if (!data || !texts) return; // E2: a data file is missing.
   const { weekdays } = texts.labels;
+
+  // "Parto ora" (state.leaveNow = { tripId }), from the trip page or a scenario step: today's run of that trip is
+  // worked out again from now, on the same legs (retimeTrip); the saved trip does not change.
+  const leave = state.leaveNow;
+  if (leave) {
+    const trip = data.trips.find(t => t.id === leave.tripId);
+    const today = trip && { day: state.day, legs: retimeTrip(trip, state.time, { headways: data.settings.headwayMinutes }) };
+    setMany({ leaveNow: null, ...(trip ? { 'usualTrips.trips': data.trips.map(t => (t === trip ? { ...t, today } : t)) } : {}) });
+    return;
+  }
 
   // E8: the timetable changed by itself (state.timetableChange, set by the scenario): the saved trips follow it,
   // and the rider is told the new time of each trip changed.

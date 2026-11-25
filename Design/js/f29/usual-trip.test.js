@@ -1,7 +1,7 @@
 // Self-check of the F29 logic against PromptSpec-F29-SettingMyUsualTrip.md. Run from Design/: node js/f29/usual-trip.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip, tripAlerts, nextTrip } from './usual-trip.js';
+import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip, tripAlerts, nextTrip, tripsFollowed } from './usual-trip.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('usual-trips');
@@ -131,7 +131,9 @@ assert.equal(fasterAlternative([z112], { days: ['sabato'], legs: [{ ...z112.legs
 const homeTrip = data.trips.find(t => t.id === 'ufficio-casa');
 const late = retimeTrip(homeTrip, '17:41', { headways: settings.headwayMinutes });
 assert.deepEqual(late.map(l => `${l.line} ${l.departs}–${l.arrives}`), ['M1 17:44–17:57', 'S1 18:09–18:42']);
-assert.deepEqual(retimeTrip(homeTrip, '17:00', { headways: settings.headwayMinutes }).map(l => l.departs), ['17:12', '17:39'], 'before the saved time: as saved');
+// Leaving earlier (F4 · E9): at 16:36 the M1 of 16:36, then the S1 of 17:09 — not the usual 17:39.
+assert.deepEqual(retimeTrip(homeTrip, '16:36', { headways: settings.headwayMinutes }).map(l => `${l.line} ${l.departs}–${l.arrives}`), ['M1 16:36–16:49', 'S1 17:09–17:42']);
+assert.deepEqual(retimeTrip(homeTrip, '17:12', { headways: settings.headwayMinutes }).map(l => l.departs), ['17:12', '17:39'], 'on time: as saved');
 // Today's run is the trip in use until it arrives, on any day; the saved legs are not touched.
 const withToday = { ...data, trips: data.trips.map(t => (t.id === 'ufficio-casa' ? { ...t, today: { day: 'martedì', legs: late } } : t)) };
 assert.deepEqual(tripsInUse(withToday, { day: 'martedì', time: '18:30' }).map(t => t.legs[1].departs), ['18:09']);
@@ -161,5 +163,14 @@ assert.deepEqual(next('lunedì', '12:00'), ['ufficio-casa', 'lunedì', true]);
 assert.deepEqual(next('lunedì', '20:00'), ['casa-ufficio', 'mercoledì', false]);
 assert.deepEqual(next('venerdì', '08:00'), ['casa-ufficio', 'lunedì', false], 'over the weekend');
 assert.equal(nextTrip([], { day: 'lunedì', time: '08:00' }, weekdays), null);
+
+// WorstUserJourney 4.0 — past the arrival time (18:12) the trip stays in use while F4 follows the way home to its destination.
+const way = (where, destination = 'Garbagnate Milanese') => ({ usualTrips: data, usualTripTexts: texts, day: 'lunedì', time: '18:30',
+  tripLive: { stayedAt: null }, otherWays: { trip: { destination } }, disruptionLive: { where } });
+assert.deepEqual(tripsFollowed(way('on-train')).map(t => t.id), ['ufficio-casa']);
+assert.deepEqual(tripsFollowed(way('arrived')), [], 'arrived: no more');
+assert.deepEqual(tripsFollowed(way('idle')), [], 'no disruption followed: as the timetable says');
+assert.deepEqual(tripsFollowed(way('on-train', 'Lissone')), [], 'another destination: not this trip');
+assert.deepEqual(tripsFollowed({ ...way('on-train'), day: 'martedì' }), [], 'not a day of the trip');
 
 console.log('F29 usual trip: all checks passed');

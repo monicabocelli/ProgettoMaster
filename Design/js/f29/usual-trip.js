@@ -11,8 +11,22 @@ import { checkOtherWays } from '../f4/other-way-check.js';
 export function canWarn(state) {
   const data = state.usualTrips;
   if (!data?.settings || !state.usualTripTexts) return true;
-  const inUse = tripsInUse(data, { day: state.day, time: state.time, stayedAt: state.tripLive?.stayedAt })[0];
+  const inUse = tripsFollowed(state)[0];
   return data.settings.warnings && !inUse?.pause;
+}
+
+// The trips in use now (F29-R9). When none is, a trip of today that has left stays in use while F4 still follows a
+// way home to its destination (a disruption, the rider not arrived yet): its arrival time has passed, the rider has not
+// (WorstUserJourney 4.0). state: the store.
+export function tripsFollowed(state) {
+  const { day, time } = state;
+  const inUse = tripsInUse(state.usualTrips, { day, time, stayedAt: state.tripLive?.stayedAt });
+  const live = state.disruptionLive;
+  const destination = state.otherWays?.trip?.destination;
+  if (inUse.length || !time || !destination || !live || ['idle', 'arrived'].includes(live.where)) return inUse;
+  return state.usualTrips.trips.filter(isFollowed).map(trip => forToday(trip, day))
+    .filter(trip => trip.to === destination && (trip.today?.day === day || trip.days.includes(day))
+      && toMinutes(trip.legs[0].departs) <= toMinutes(time));
 }
 
 const isFollowed = trip => trip.status === 'learned' || trip.status === 'set-by-hand';
@@ -149,7 +163,8 @@ export function retimeTrip(trip, time, { headways = {}, fallback = 30, changeMax
     const departs = toMinutes(leg.departs);
     const length = toMinutes(leg.arrives) - departs;
     const every = headways[leg.line] ?? fallback;
-    const next = departs + Math.max(0, Math.ceil((earliest - departs) / every)) * every;
+    // The first run from `earliest`, earlier or later than the saved one (leaving earlier than usual is allowed).
+    const next = departs + Math.ceil((earliest - departs) / every) * every;
     const gap = i + 1 < trip.legs.length ? toMinutes(trip.legs[i + 1].departs) - toMinutes(leg.arrives) : 0;
     earliest = next + length + Math.min(Math.max(gap, 0), changeMax);
     return { ...leg, departs: toTime(next), arrives: toTime(next + length) };

@@ -27,7 +27,6 @@
       "stayedAt": null
     },
     "movement": null,
-    "timetableChange": null,
     "usualTripCheck": {
       "lastMovement": null
     },
@@ -36,6 +35,8 @@
     },
     "disruptionCheck": {
       "lastTold": null
-    }
+    },
+    "timetableChange": null,
+    "leaveNow": null
   }
 }

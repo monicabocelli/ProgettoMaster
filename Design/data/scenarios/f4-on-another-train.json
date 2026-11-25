@@ -1,35 +1,46 @@
 {
-  "title": "F4 · E9 · Già su un altro treno",
-  "description": "Il commuter ha preso un treno prima del solito: quando il suo treno abituale viene soppresso, non riceve nessun avviso.",
-  "start": "17:49",
+  "title": "F4 · E9 · Esce prima dal lavoro: «Parto ora» e avvisi sul viaggio anticipato",
+  "description": "Un lunedì il commuter esce dal lavoro prima del solito e lo dice all'app con «Parto ora»: il viaggio Sesto Marelli → Garbagnate Milanese di quel giorno si ricalcola sulle prime corse da adesso (M1 delle 16:36, passante delle 17:09). Gli avvisi riguardano le corse che sta davvero prendendo; quando il passante abituale delle 17:39 viene soppresso, non arriva nulla.",
+  "start": "16:30",
   "steps": [
     {
-      "at": "17:50",
-      "note": "Ha preso un treno prima del solito.",
+      "at": "16:31",
+      "note": "Lunedì, in ufficio: il viaggio abituale parte alle 17:12, ma oggi esce prima.",
       "set": {
-        "disruptionLive": {
-          "where": "on-train",
-          "stop": "Milano Porta Garibaldi",
-          "disruption": null,
-          "onAnotherTrain": true
+        "day": "lunedì"
+      }
+    },
+    {
+      "at": "16:36",
+      "note": "Preme «Parto ora» sul viaggio Sesto Marelli → Garbagnate Milanese: il viaggio di oggi si ricalcola con le stesse tratte e i nuovi orari (M1 16:36–16:49, passante S1 17:09–17:42). Home e I miei viaggi: «In corso».",
+      "set": {
+        "leaveNow": {
+          "tripId": "ufficio-casa"
         }
       }
     },
     {
-      "at": "17:55",
-      "note": "Il treno delle 18:10 viene soppresso: nessun avviso, è già su un altro treno.",
+      "at": "16:58",
+      "note": "Il passante S1 delle 17:09, quello che sta prendendo, ha 8 minuti di ritardo: notifica, e la card «Il mio viaggio» lo dice con «Altri modi per tornare».",
       "set": {
-        "disruptionLive.disruption": {
-          "kind": "cancelled"
-        }
+        "usualTrips.trips.1.today.legs.1.status": "delayed",
+        "usualTrips.trips.1.today.legs.1.delayMinutes": 8
+      },
+      "notify": {
+        "text": "Il passante S1 delle 17:09 da Porta Venezia ha 8 minuti di ritardo: arrivi a Garbagnate Milanese verso le 17:50.",
+        "href": "#my-trips/ufficio-casa"
       }
     },
     {
-      "at": "18:20",
-      "note": "Arrivato a casa: il viaggio è concluso.",
+      "at": "17:20",
+      "note": "Il passante abituale delle 17:39 viene soppresso: nessun avviso, perché oggi è già sul passante delle 17:09 (E9).",
       "set": {
-        "disruptionLive.where": "arrived"
+        "usualTrips.trips.1.legs.1.status": "cancelled"
       }
+    },
+    {
+      "at": "17:51",
+      "note": "Arrivato a Garbagnate Milanese: il viaggio di oggi è concluso. Domani torna l'orario abituale."
     }
   ]
 }
