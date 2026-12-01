@@ -1,7 +1,7 @@
 // F2 · Connection check — Requirements (F2-R1 to F2-R10) and Edge cases (E1 to E8)
 // of Research/Specifications/PromptSpec-F2-ConnectionCheck.md.
 // Pure: same connection data, live state and previous state give the same result. No DOM, no fetch.
-import { toMinutes } from '../scenario-player.js';
+import { toMinutes, toTime } from '../scenario-player.js';
 
 export const fill = (template, values) =>
   template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
@@ -77,6 +77,21 @@ export function checkConnection(connection, live, prevKey = null) {
   const waysHome = hasMove ? null : [...trip.waysHome].sort((a, b) => toMinutes(a.arrival) - toMinutes(b.arrival));
 
   return { outcome, delay, notify, key, message, ways: ways(trip, usualState, otherState, delay, hasMove), waysHome };
+}
+
+// F2-R5 · the rider stays on the metro to the other station: today's legs of the trip home become the metro to there
+// (it reaches it `metroMinutesToOther` after the change), then the other train. The legs before the metro stay.
+// legs: the trip's own legs · live: the metro's arrival at the change, when known. Null when no leg ends at the change.
+export function runViaOther(legs, { trip }, live) {
+  const index = legs.findIndex(leg => leg.to === trip.changeStation);
+  if (index < 0) return null;
+  const { status, delayMinutes, ...metro } = legs[index]; // the change it was at risk for is no longer taken
+  const atChange = toMinutes(live?.metroArrivalAtChange ?? trip.metroTimeAtChange);
+  return [
+    ...legs.slice(0, index),
+    { ...metro, to: trip.otherStation, arrives: toTime(atChange + trip.metroMinutesToOther) },
+    { mode: 'Treno', line: trip.otherLine, from: trip.otherFrom, to: trip.destination, departs: trip.otherTime, arrives: trip.otherArrival, realTime: true }
+  ];
 }
 
 // The two ways side by side, each with its state.

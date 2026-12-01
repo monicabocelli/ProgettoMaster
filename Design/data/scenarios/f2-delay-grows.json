@@ -31,7 +31,7 @@
     },
     {
       "at": "17:41",
-      "note": "La metro supera Porta Venezia (ora a Palestro): la verifica della coincidenza è conclusa.",
+      "note": "La metro supera Porta Venezia (ora a Palestro): la verifica della coincidenza è conclusa. La card Il mio viaggio mostra il viaggio di oggi: M1 fino a Cadorna, poi il treno S3 delle 18:00.",
       "set": {
         "connectionLive.position": "past-change",
         "connectionLive.metroStop": "Palestro"

@@ -47,7 +47,10 @@ $('#faster').data = { labels, text: fill(usualTripTexts.messages.faster, { arriv
 
 // F2: the connection is lost, the train from Cadorna is suggested.
 const lost = { position: 'on-metro', onUsualTrip: true, metroStop: 'Loreto', metroArrivalAtChange: '17:37', connectionDeparture: '17:39', sourcesAgree: true, otherRunsAsPlanned: true, passanteOvercrowded: false, slowerWalkMinutes: 0, walkProblem: null };
-$('#connection').data = { result: checkConnection(connection, lost, null), labels: connection.labels, destination: connection.trip.destination };
+const connectionData = { result: checkConnection(connection, lost, null), labels: connection.labels, destination: connection.trip.destination };
+$('#connection').data = connectionData;
+// The rider's choice: here it only shows the chosen way (in the prototype it also updates "Il mio viaggio").
+$('#connection').addEventListener('connection-choice', event => { $('#connection').data = { ...connectionData, choice: event.detail.choice }; });
 
 // F4: a fault on the line, on the train after Greco Pirelli.
 const f4 = checkOtherWays({ data: otherWays, texts: otherWaysTexts },

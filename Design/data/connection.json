@@ -9,6 +9,10 @@
     "otherName": "treno",
     "otherStation": "Cadorna",
     "otherTime": "18:00",
+    "otherLine": "S3",
+    "otherFrom": "Milano Cadorna",
+    "otherArrival": "18:28",
+    "metroMinutesToOther": 12,
     "walkMinutes": 4,
     "tightMarginMinutes": 2,
     "waysHome": [
@@ -31,6 +35,11 @@
     "settingsLink": "La mia coincidenza",
     "waysHomeTitle": "Per arrivare a {destination}, dal più veloce",
     "usualWay": "Il tuo viaggio abituale",
+    "choiceTitle": "Cosa fai?",
+    "chooseOther": "Resto sulla metro fino a {other}",
+    "chooseUsual": "Scendo a {change}",
+    "chosenOther": "Hai scelto di restare sulla metro fino a {other}: Il mio viaggio in Home ora mostra il treno da lì.",
+    "chosenUsual": "Hai scelto di scendere a {change}: Il mio viaggio in Home resta quello di sempre.",
     "arrival": "arrivo {arrival}",
     "states": {
       "on-time": "In orario",

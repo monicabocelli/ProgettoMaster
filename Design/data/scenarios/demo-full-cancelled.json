@@ -162,7 +162,7 @@
     },
     {
       "at": "17:38",
-      "note": "F2 · Segue il consiglio e resta sulla metro oltre Porta Venezia: la verifica della coincidenza è conclusa.",
+      "note": "F2 · Segue il consiglio e resta sulla metro oltre Porta Venezia: la verifica della coincidenza è conclusa. La card Il mio viaggio mostra il viaggio di oggi: M1 fino a Cadorna, poi il treno S3 delle 18:00.",
       "set": {
         "connectionLive.position": "past-change",
         "connectionLive.metroStop": "Palestro"

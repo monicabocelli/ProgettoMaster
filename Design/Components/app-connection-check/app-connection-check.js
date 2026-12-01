@@ -1,5 +1,7 @@
-// F2 — the message, the two ways side by side, until where the rider can decide, and (E4) the list of trips.
-// Data: { result, labels, destination } — result from js/f2/connection-check.js, labels from data/connection.json.
+// F2 — the message, the two ways side by side, until where the rider can decide, the rider's choice when the move
+// to Cadorna is suggested, and (E4) the list of trips.
+// Data: { result, labels, destination, choice } — result from js/f2/connection-check.js, labels from data/connection.json,
+// choice: 'other' | 'usual' | null. Event: connection-choice, detail { choice }.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { fill } from '../../js/f2/connection-check.js';
@@ -12,12 +14,26 @@ class AppConnectionCheck extends AppElement {
     <p class="message" hidden></p>
     <ul class="ways" role="list"></ul>
     <p class="until"></p>
+    <section class="choice" aria-labelledby="choice-title" hidden>
+      <h2 class="choice-title" id="choice-title"></h2>
+      <div class="choice-buttons">
+        <app-button class="choose-other"></app-button>
+        <app-button class="choose-usual" variant="secondary"></app-button>
+      </div>
+      <p class="chosen" role="status"></p>
+    </section>
     <section class="home" hidden>
       <h2 class="home-title"></h2>
       <ol class="home-list"></ol>
     </section>`;
 
-  set data({ result, labels, destination }) {
+  connectedCallback() {
+    this.$('.choose-other').onclick = () => this.emit('connection-choice', { choice: 'other' });
+    this.$('.choose-usual').onclick = () => this.emit('connection-choice', { choice: 'usual' });
+  }
+
+  set data({ result, labels, destination, choice = null }) {
+    this.renderChoice(result, labels, choice);
     const message = this.$('.message');
     message.hidden = !result.message;
     message.textContent = result.message ?? '';
@@ -36,6 +52,21 @@ class AppConnectionCheck extends AppElement {
       item.append(el('span', 'home-text', way.text), el('span', 'place', fill(labels.arrival, way)));
       return item;
     }));
+  }
+
+  // F2-R5: with the move suggested, the rider says what they do; once chosen, only the choice made is said.
+  renderChoice(result, labels, choice) {
+    const [usual, other] = result.ways ?? [];
+    const section = this.$('.choice');
+    section.hidden = !other?.suggested;
+    if (section.hidden) return;
+    const values = { other: other.station, change: usual.station };
+    this.$('.choice-title').hidden = Boolean(choice);
+    this.$('.choice-buttons').hidden = Boolean(choice);
+    this.$('.choice-title').textContent = labels.choiceTitle;
+    this.$('.choose-other').textContent = fill(labels.chooseOther, values);
+    this.$('.choose-usual').textContent = fill(labels.chooseUsual, values);
+    this.$('.chosen').textContent = choice ? fill(choice === 'other' ? labels.chosenOther : labels.chosenUsual, values) : '';
   }
 
   way(way, labels) {

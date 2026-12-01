@@ -249,7 +249,7 @@
     },
     {
       "at": "17:41",
-      "note": "3.2 · Segue il consiglio e supera Porta Venezia: F2 tace, anche se il passante intanto è tornato in orario (il momento di scegliere è passato).",
+      "note": "3.2 · Segue il consiglio e supera Porta Venezia: F2 tace, anche se il passante intanto è tornato in orario (il momento di scegliere è passato). La card Il mio viaggio mostra il viaggio di oggi: M1 fino a Cadorna, poi il treno S3 delle 18:00.",
       "set": {
         "connectionLive.position": "past-change",
         "connectionLive.metroStop": "Palestro",

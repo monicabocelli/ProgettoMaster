@@ -41,6 +41,12 @@
 
 .until { font: var(--type-body-action); color: var(--content-primary); text-align: center; }
 
+/* F2-R5: the rider's choice, one action per way; once chosen, only the message */
+.choice { display: grid; gap: var(--space-16); }
+.choice-title { font: var(--type-title-card); color: var(--content-primary); }
+.choice-buttons { display: grid; gap: var(--space-12); }.chosen { font: var(--type-body-default); color: var(--content-primary); }
+.chosen:empty { display: none; }
+
 /* E4: the list of trips, fastest first */
 .home { display: grid; gap: var(--space-16); }
 .home-title { font: var(--type-title-card); color: var(--content-primary); }

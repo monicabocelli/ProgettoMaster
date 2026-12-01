@@ -3,6 +3,7 @@
 import { AppElement } from '../../js/app-element.js';
 import { subscribe } from '../../js/store.js';
 import { checkConnection, fill } from '../../js/f2/connection-check.js';
+import { chooseWay } from '../../js/f2/controller.js';
 
 class AppScreenConnection extends AppElement {
   static tag = 'app-screen-connection';
@@ -18,6 +19,11 @@ class AppScreenConnection extends AppElement {
     </div>`;
 
   connectedCallback() {
+    // F2-R5: the rider's choice updates "Il mio viaggio" (js/f2/controller.js), then Home shows it.
+    this.addEventListener('connection-choice', event => {
+      chooseWay(event.detail.choice);
+      location.hash = '#home';
+    });
     this.unsubscribe = subscribe(state => this.render(state));
   }
 
@@ -46,7 +52,7 @@ class AppScreenConnection extends AppElement {
 
     const check = this.$('app-connection-check');
     check.hidden = !result.ways;
-    if (result.ways) check.data = { result, labels, destination: trip.destination };
+    if (result.ways) check.data = { result, labels, destination: trip.destination, choice: connectionCheck.choice };
   }
 }
 

@@ -2,7 +2,7 @@
 // Run from Design/: node js/f2/connection-check.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkConnection } from './connection-check.js';
+import { checkConnection, runViaOther } from './connection-check.js';
 
 const connection = JSON.parse(readFileSync(new URL('../../data/connection.json', import.meta.url)));
 const onMetro = patch => ({
@@ -92,5 +92,19 @@ for (const position of ['got-off', 'past-change']) {
 r = check({ onUsualTrip: false, metroArrivalAtChange: '17:37' });
 assert.equal(r.outcome, 'not-usual');
 assert.equal(r.notify, false);
+
+// F2-R5 · staying on to Cadorna: today's legs are the metro to Cadorna, then the train from there.
+const usualLegs = [
+  { mode: 'Metro', line: 'M1', from: 'Sesto Marelli', to: 'Porta Venezia', departs: '17:12', arrives: '17:25', status: 'delayed', delayMinutes: 12 },
+  { mode: 'Treno', line: 'S1', from: 'Porta Venezia', to: 'Garbagnate Milanese', departs: '17:39', arrives: '18:12', status: 'at-risk' }
+];
+const via = runViaOther(usualLegs, connection, { metroArrivalAtChange: '17:37' });
+assert.deepEqual(via.map(l => [l.line, l.from, l.to, l.departs, l.arrives]), [
+  ['M1', 'Sesto Marelli', 'Cadorna', '17:12', '17:49'],
+  ['S3', 'Milano Cadorna', 'Garbagnate Milanese', '18:00', '18:28']
+]);
+assert.equal(via[0].status, undefined);
+assert.equal(runViaOther(usualLegs, connection, {})[0].arrives, '17:45'); // E2: the metro's scheduled time at the change
+assert.equal(runViaOther(usualLegs.slice(1), connection, {}), null);
 
 console.log('F2 connection check: all checks passed');

@@ -21,7 +21,8 @@
       "position": "idle"
     },
     "connectionCheck": {
-      "lastTold": null
+      "lastTold": null,
+      "choice": null
     },
     "tripLive": {
       "stayedAt": null
