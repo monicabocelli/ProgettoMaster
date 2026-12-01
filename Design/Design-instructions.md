@@ -72,7 +72,7 @@ Tutte in [Moodboard/Trenord/](Moodboard/Trenord/). Le schermate del profilo most
 | Positivo | `#1E7B34` | `--color-ok` | Spunte, "ATTIVO", "In orario" |
 | Avviso | `#B4501F` (testo e bordo; più scuro dell'arancione delle reference per il contrasto sul bianco), `#FDF1EA` (sfondo) | `--color-warning` | Banner "Cantieri", icona di pericolo, "In ritardo" |
 | Errore | `#C62828` (testo), `#FDE8E8` (sfondo) | `--color-danger`, `--surface-danger` | Croci, "Soppresso", chip del ritardo "+6'", pallino "non letto" (`--status-unread`) |
-| Informazione | `#1A5FB4` (testo e bordo), `#E6F0FA` (sfondo) | `--content-information`, `--surface-information` | Chip del binario confermato, categorie informative, barra laterale blu delle card di linea e Phone Pass / IVOL |
+| Informazione | `#1564C0` (testo e bordo; campionato dalla barra delle card di linea in 10-cerca-linea), `#E4F2FD` (sfondo dei chip in 05 e 07) | `--content-information`, `--surface-information` | Chip del binario confermato, categorie informative, barra laterale blu delle card di linea e Phone Pass / IVOL |
 
 Regole:
 - Testo bianco solo su verde primario o verde scuro; mai testo bianco su verde chiaro o verde accento.

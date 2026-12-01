@@ -14,7 +14,7 @@ class AppScreenStation extends AppElement {
         <p class="address"></p>
         <span class="zone"></span>
         <button class="reset-button sales not-simulated" type="button"></button>
-        <div class="tabs" role="tablist"></div>
+        <app-segmented class="tabs"></app-segmented>
         <div class="panel"></div>
       </div>
       <app-state-message class="error" kind="error" hidden></app-state-message>
@@ -25,6 +25,10 @@ class AppScreenStation extends AppElement {
     this.tab = 'services';
     this.$('app-page-header').setAttribute('back', `#board/${this.stationId}`);
     this.$('.sales').onclick = () => this.emit('infomobility-item');
+    this.$('.tabs').addEventListener('select', event => {
+      this.tab = event.detail.id;
+      this.renderPanel();
+    });
     this.unsubscribe = subscribe(state => this.render(state));
   }
 
@@ -53,17 +57,7 @@ class AppScreenStation extends AppElement {
 
   renderPanel() {
     const { labels } = this.data;
-    this.$('.tabs').replaceChildren(...[['services', labels.services], ['news', labels.stationNews]].map(([tab, text]) => {
-      const button = el('button', 'reset-button tab', text);
-      button.type = 'button';
-      button.setAttribute('role', 'tab');
-      button.setAttribute('aria-selected', String(tab === this.tab));
-      button.onclick = () => {
-        this.tab = tab;
-        this.renderPanel();
-      };
-      return button;
-    }));
+    this.$('.tabs').data = { options: [{ id: 'services', label: labels.services }, { id: 'news', label: labels.stationNews }], selected: this.tab };
 
     if (this.tab === 'news') {
       const { news } = this.station;
@@ -78,18 +72,9 @@ class AppScreenStation extends AppElement {
       return;
     }
     // Servizi: each group with its services; one not offered is shown dimmed, as in the app.
-    this.$('.panel').replaceChildren(...this.station.services.map(({ group, items }) => {
-      const section = el('section', 'group');
-      const list = el('ul', 'services');
-      list.setAttribute('role', 'list');
-      list.append(...items.map(({ label, available }) => {
-        const item = el('li', `service${available ? '' : ' service--off'}`);
-        item.append(el('span', 'service-icon'), el('span', 'service-label', label));
-        return item;
-      }));
-      section.append(el('h3', 'group-title', group), list);
-      return section;
-    }));
+    const services = el('app-station-services');
+    services.data = { groups: this.station.services };
+    this.$('.panel').replaceChildren(services);
   }
 }
 

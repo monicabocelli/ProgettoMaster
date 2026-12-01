@@ -2,7 +2,6 @@
 // Times shown are the timetable's; the list screen shows today's.
 // Attribute: item-id (from #other-ways/<id>). Buying is not simulated: it leads to Acquista (E10).
 import { AppElement } from '../../js/app-element.js';
-import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
 
@@ -19,7 +18,7 @@ class AppScreenWay extends AppElement {
         </section>
         <section class="block">
           <h2 class="block-title stops-title"></h2>
-          <ol class="stops"></ol>
+          <app-stop-list class="stops"></app-stop-list>
         </section>
         <section class="block">
           <h2 class="block-title frequency-title"></h2>
@@ -59,7 +58,7 @@ class AppScreenWay extends AppElement {
       : labels.timeUnknown;
     this.$('.ends').textContent = fill(labels.endsNear, { place: way.endsNear });
     this.$('.stops-title').textContent = labels.stops;
-    this.$('.stops').replaceChildren(...way.info.stops.map(stop => el('li', null, stop)));
+    this.$('.stops').data = { stops: way.info.stops };
     this.$('.frequency-title').textContent = labels.frequency;
     this.$('.frequency').textContent = way.info.frequency;
     this.$('.ticket-title').textContent = labels.ticket;

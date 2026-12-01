@@ -36,19 +36,14 @@
 .account-action { grid-column: 2; justify-self: end; }
 
 .section { display: grid; gap: var(--space-16); }
-.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-16); }
 .section-title { font: var(--type-heading-section); }
 .link { font: var(--type-title-card); color: var(--brand-primary); }
 
 /* Accesso rapido: two widget tiles per row, as in the app. */
 .widgets { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); }
 .widgets li { display: grid; }
-.widget { align-content: space-between; min-height: 72px; }
-.widget-label { font: var(--type-title-card); }
 
 .cards, .sections { display: grid; gap: var(--space-16); }
-.card-title { font: var(--type-title-card); }
-.row { font: var(--type-body-action); }
 
 .logout {
   padding: var(--space-24);

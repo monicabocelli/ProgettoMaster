@@ -10,10 +10,7 @@ class AppScreenLineSearch extends AppElement {
     <div class="screen">
       <app-page-header back="#infomobility"></app-page-header>
       <div class="content">
-        <label class="field">
-          <img class="icon" src="Assets/icons/search.svg" alt="">
-          <input class="query" type="search" autocomplete="off">
-        </label>
+        <app-search-field class="query"></app-search-field>
         <h2 class="section-title"></h2>
         <button class="reset-button selector" type="button" aria-haspopup="dialog">
           <span class="kind"></span>
@@ -26,30 +23,15 @@ class AppScreenLineSearch extends AppElement {
       <app-state-message class="error" kind="error" hidden></app-state-message>
     </div>
 
-    <dialog class="sheet" aria-labelledby="line-kind-title">
-      <form class="sheet-form" method="dialog">
-        <span class="handle" aria-hidden="true"></span>
-        <h2 class="sheet-title" id="line-kind-title"></h2>
-        <fieldset class="kinds"></fieldset>
-        <div class="sheet-actions">
-          <app-button variant="secondary" class="reset"></app-button>
-          <app-button class="confirm" type="submit" value="confirm"></app-button>
-        </div>
-      </form>
-    </dialog>`;
+    <app-bottom-sheet class="sheet"></app-bottom-sheet>`;
 
   connectedCallback() {
     this.$('.query').oninput = () => this.renderLines();
     this.$('.selector').onclick = () => this.openSheet();
-    this.$('.reset').onclick = () => this.checkKind(this.data.defaultLineKind);
-    this.$('.sheet').onclose = () => {
-      if (this.$('.sheet').returnValue !== 'confirm') return;
-      this.kind = this.$('.sheet-form').elements.kind.value;
+    this.$('.sheet').addEventListener('sheet-confirm', event => {
+      this.kind = event.detail.value;
       this.renderLines();
-    };
-    this.$('.sheet').onclick = event => { // a tap on the backdrop closes the sheet without choosing
-      if (event.target === this.$('.sheet')) this.$('.sheet').close();
-    };
+    });
     this.shadowRoot.addEventListener('click', event => {
       if (event.target.closest('.not-simulated')) this.emit('infomobility-item');
     });
@@ -72,28 +54,15 @@ class AppScreenLineSearch extends AppElement {
     const { labels } = infomobility;
     this.$('app-page-header').label = labels.lineSearchTitle;
     this.$('.query').placeholder = labels.lineSearchPlaceholder;
-    this.$('.query').setAttribute('aria-label', labels.lineSearchPlaceholder);
     this.$('.section-title').textContent = labels.lineStatusTitle;
     this.$('.map').textContent = labels.lineMap;
-    this.$('.sheet-title').textContent = labels.lineKindTitle;
-    this.$('.reset').textContent = labels.reset;
-    this.$('.confirm').textContent = labels.confirm;
     this.renderLines();
   }
 
   openSheet() {
-    this.$('.kinds').replaceChildren(...this.data.lineKinds.map(kind => {
-      const label = el('label', 'option');
-      const radio = Object.assign(el('input'), { type: 'radio', name: 'kind', value: kind });
-      label.append(radio, el('span', null, kind));
-      return label;
-    }));
-    this.checkKind(this.kind);
-    this.$('.sheet').showModal();
-  }
-
-  checkKind(kind) {
-    this.$('.sheet-form').elements.kind.value = kind;
+    const { labels, lineKinds, defaultLineKind } = this.data;
+    this.$('.sheet').data = { title: labels.lineKindTitle, options: lineKinds, selected: this.kind, resetTo: defaultLineKind, resetLabel: labels.reset, confirmLabel: labels.confirm };
+    this.$('.sheet').open();
   }
 
   renderLines() {
@@ -102,13 +71,10 @@ class AppScreenLineSearch extends AppElement {
     this.$('.kind').textContent = this.kind;
     const shown = lines.filter(line => line.kind === this.kind && line.name.toLowerCase().includes(query));
     this.$('.lines').replaceChildren(...shown.map(line => {
-      const button = el('button', 'reset-button line not-simulated');
-      button.type = 'button';
-      button.append(el('span', 'line-name', line.name));
-      if (line.notices) button.append(el('span', 'notices', `${line.notices} ${labels.notices}`));
-      button.append(Object.assign(el('img', 'icon chevron'), { src: 'Assets/icons/chevron-right.svg', alt: '' }));
+      const card = el('app-line-card', 'not-simulated');
+      card.data = { name: line.name, notices: line.notices ? `${line.notices} ${labels.notices}` : null };
       const item = el('li');
-      item.append(button);
+      item.append(card);
       return item;
     }));
     this.$('.none').hidden = shown.length > 0;

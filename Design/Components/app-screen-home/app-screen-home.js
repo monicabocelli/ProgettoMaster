@@ -32,11 +32,10 @@ class AppScreenHome extends AppElement {
           <app-state-message class="purchases-empty" kind="empty" hidden></app-state-message>
         </section>
 
-        <section class="section section--news" aria-labelledby="home-news">
-          <div class="section__head">
-            <h2 class="section__title" id="home-news">Info e news</h2>
-            <app-text-action class="text-action">Vedi altro</app-text-action>
-          </div>
+        <section class="section section--news" aria-label="Info e news">
+          <app-section-head class="section__head" label="Info e news">
+            <app-text-action slot="action" class="text-action">Vedi altro</app-text-action>
+          </app-section-head>
           <app-carousel class="news"></app-carousel>
         </section>
       </div>

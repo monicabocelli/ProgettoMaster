@@ -1,0 +1,19 @@
+:host { display: grid; }
+.slot { display: grid; }
+
+.card {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--space-24);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+  color: var(--content-primary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.label { font: var(--type-title-card); }
+.action { font: var(--type-title-card); color: var(--brand-primary); }

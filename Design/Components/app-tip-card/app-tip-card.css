@@ -1,0 +1,12 @@
+:host { display: block; }
+
+.tip {
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-32);
+  border-radius: var(--radius-28);
+  background: var(--surface-action-bar);
+  font: var(--type-body-default);
+}
+.title { font: var(--type-title-card); }
+.action { justify-self: center; font: var(--type-title-card); color: var(--brand-primary); text-decoration: none; }

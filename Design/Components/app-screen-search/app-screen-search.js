@@ -45,10 +45,7 @@ class AppScreenSearch extends AppElement {
     <div class="screen">
       <app-page-header back="#infomobility"></app-page-header>
       <div class="content">
-        <label class="field">
-          <img class="icon" src="Assets/icons/search.svg" alt="">
-          <input class="query" type="search" autocomplete="off">
-        </label>
+        <app-search-field class="query"></app-search-field>
         <button class="reset-button extra" type="button" hidden></button>
         <ul class="results" role="list"></ul>
         <app-state-message class="none" kind="empty" hidden></app-state-message>
@@ -58,7 +55,7 @@ class AppScreenSearch extends AppElement {
 
   connectedCallback() {
     this.page = PAGES[this.getAttribute('current')];
-    if (this.page.inputMode) this.$('.query').inputMode = this.page.inputMode;
+    if (this.page.inputMode) this.$('.query').keyboard = this.page.inputMode;
     this.$('.query').oninput = () => this.renderResults();
     this.$('.extra').onclick = () => this.emit('journey-search'); // "Cerca per tratte da - a" → Cerca viaggio, not simulated
     this.unsubscribe = subscribe(state => this.render(state));
@@ -79,7 +76,6 @@ class AppScreenSearch extends AppElement {
     this.texts = this.page.texts(infomobility.labels);
     this.$('app-page-header').label = this.texts.title;
     this.$('.query').placeholder = this.texts.placeholder;
-    this.$('.query').setAttribute('aria-label', this.texts.placeholder);
     this.$('.extra').hidden = !this.texts.extra;
     this.$('.extra').textContent = this.texts.extra ?? '';
     this.renderResults();

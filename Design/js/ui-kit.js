@@ -4,13 +4,13 @@ import { loadData } from './data-loader.js';
 import { el } from './dom.js';
 import { checkConnection, fill } from './f2/connection-check.js';
 import { checkOtherWays } from './f4/other-way-check.js';
-import { tripName, legText } from './f29/usual-trip.js';
+import { tripName, legText, tripLine } from './f29/usual-trip.js';
 
 const $ = selector => document.querySelector(selector);
 const item = (tag, data) => Object.assign(el(tag), { data });
 
-const [home, connection, otherWays, otherWaysTexts, usualTrips, usualTripTexts] = await Promise.all(
-  ['home', 'connection', 'other-ways', 'other-ways-texts', 'usual-trips', 'usual-trip-texts'].map(loadData));
+const [home, connection, otherWays, otherWaysTexts, usualTrips, usualTripTexts, infomobility, profile] = await Promise.all(
+  ['home', 'connection', 'other-ways', 'other-ways-texts', 'usual-trips', 'usual-trip-texts', 'infomobility', 'profile'].map(loadData));
 const { labels } = usualTripTexts;
 
 // Controls and elements
@@ -24,7 +24,27 @@ $('#state-unavailable').text = 'Non disponibile in questo prototipo.';
 
 $('#segmented').data = { selected: 'trips', options: [{ id: 'trips', label: 'Viaggi' }, { id: 'infomobility', label: 'Infomobilità' }, { id: 'offers', label: 'Offerte' }] };
 
+const info = infomobility.labels;
+const station = infomobility.stations[0];
+$('#search-field').placeholder = info.lineSearchPlaceholder;
+const chips = ['trains', 'stations', 'lines'].map(id => ({ id, label: info.favouriteKinds[id] }));
+$('#filter-chips').data = { options: chips, selected: 'trains' };
+$('#filter-chips').addEventListener('select', event => { $('#filter-chips').data = { options: chips, selected: event.detail.id }; });
+$('#sheet').data = { title: info.lineKindTitle, options: infomobility.lineKinds, selected: infomobility.defaultLineKind, resetTo: infomobility.defaultLineKind, resetLabel: info.reset, confirmLabel: info.confirm };
+$('#sheet-button').onclick = () => $('#sheet').open();
+$('#sheet').addEventListener('sheet-confirm', event => { $('#sheet-result').textContent = `Scelta: ${event.detail.value}`; });
+
 // Patterns
+$('#info-row').data = { text: info.stationInfo, href: '#' };
+$('#tip-card').data = { title: info.favouritesEmptyTitle, text: info.favouritesEmptyText, action: info.favouritesAdd.trains, href: '#' };
+[['train', 'trains'], ['station', 'stations'], ['line', 'lines']].forEach(([id, kind]) => { $(`#tile-${id}`).data = { label: info.searchBy[kind], href: '#' }; });
+$('#line-card').data = { name: infomobility.lines[0].name, notices: `${infomobility.lines[0].notices} ${info.notices}` };
+$('#departure-board').data = { labels: info, tab: 'departures', rows: station.departures.slice(0, 3) };
+$('#station-services').data = { groups: station.services };
+$('#stop-list').data = { stops: otherWays.trip.usual.info.stops };
+$('#quick-action').data = profile.quickAccess.widgets[0];
+$('#quick-link').data = { ...profile.quickAccess.widgets.at(-1), href: '#' };
+$('#accordion-row').data = { label: profile.sections[0] };
 $('#status-light').data = home.statusBar;
 const trips = usualTrips.trips;
 $('#carousel').replaceChildren(...home.quickPurchases.map(purchase => item('app-ticket-card', purchase)));
@@ -38,6 +58,10 @@ $('#leg-cancelled').data = { mode: 'Treno', line: 'S1', from: 'Porta Venezia', t
 
 // F29
 const evening = trips.find(t => t.id === 'ufficio-casa');
+$('#trip-row').data = { href: '#', name: tripName(evening), line: tripLine(evening), status: labels.status[evening.status], badges: [{ label: labels.inUse }, { label: labels.pausedState, quiet: true }] };
+const leave = { title: labels.leaveNowTitle, leaveLabel: labels.leaveNow, backLabel: labels.backToUsual };
+$('#leave-now').data = { ...leave, text: labels.leaveNowHint, left: false };
+$('#leave-now-left').data = { ...leave, text: fill(labels.leftNow, { from: 'Sesto Marelli', departs: '17:44', arrives: '18:42' }), left: true };
 $('#today-trip').data = { labels, trip: { id: evening.id, name: tripName(evening), legs: evening.legs.map(legText), onBoard: null },
   alerts: { lines: ['Non riesci a prendere il passante delle 17:39 a Porta Venezia. Resta sulla metro fino a Cadorna: il prossimo treno da lì parte alle 18:00.'], targets: ['#connection', '#other-ways'] } };
 $('#today-next').data = { labels, next: { id: evening.id, name: tripName(evening), when: fill(labels.nextToday, { hour: evening.legs[0].departs }), legs: evening.legs.map(legText) } };

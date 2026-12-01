@@ -16,7 +16,7 @@
   --surface-icon-button: #00502d;    /* cerchi dei pulsanti nell'header */
   --surface-navigation: #00502d;     /* bottom bar */
   --surface-departure: #d1e7da;      /* verde chiaro: Prossime partenze, selettori a tendina, chip non selezionati, servizi presenti */
-  --surface-information: #e6f0fa;    /* chip del binario, categorie informative */
+  --surface-information: #e4f2fd;    /* chip del binario, categorie informative (sfondo dei chip blu in Moodboard/Trenord/05, 07) */
   --surface-action-bar: #e8f3ec;     /* verde chiarissimo: barra d'azione in fondo, piede dei pannelli dal basso, card di suggerimento */
   --surface-neutral: #f2f2f2;        /* cerchi dei servizi assenti, etichette neutre */
   --surface-disabled: #e0e0e0;       /* pulsante disattivato */
@@ -24,7 +24,7 @@
   --content-primary: #1f1f1f;
   --content-secondary: #5c5c5c;
   --content-system: #8a8a8a;
-  --content-information: #00502d;
+  --content-information: #1564c0;    /* blu informativo Trenord: barra delle card di linea in Moodboard/Trenord/10-cerca-linea.jpg */
   --content-inverse: #ffffff;
   --indicator-active: #3d3d3d;       /* carosello: pillola della pagina attiva */
   --indicator-inactive: #c4c4c4;

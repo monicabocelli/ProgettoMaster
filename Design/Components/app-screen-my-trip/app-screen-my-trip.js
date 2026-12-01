@@ -24,12 +24,7 @@ class AppScreenMyTrip extends AppElement {
             <app-text-action href="#connection">Verifica coincidenza</app-text-action>
             <app-text-action href="#other-ways">Altri modi per tornare</app-text-action>
           </section>
-          <section class="block leave-now" hidden>
-            <h2 class="block-title leave-title"></h2>
-            <p class="leave-text"></p>
-            <app-button class="leave-button"></app-button>
-            <app-button variant="secondary" class="back-to-usual"></app-button>
-          </section>
+          <app-leave-now class="leave-now" hidden></app-leave-now>
           <section class="block">
             <h2 class="block-title days-title"></h2>
             <p class="days"></p>
@@ -49,8 +44,8 @@ class AppScreenMyTrip extends AppElement {
     </div>`;
 
   connectedCallback() {
-    this.$('.leave-button').onclick = () => this.leaveNow();
-    this.$('.back-to-usual').onclick = () => this.setToday(null, getState().usualTripTexts.messages.backToUsualDone);
+    this.$('.leave-now').addEventListener('leave-now', () => this.leaveNow());
+    this.$('.leave-now').addEventListener('back-to-usual', () => this.setToday(null, getState().usualTripTexts.messages.backToUsualDone));
     this.$('.delete').onclick = () => this.remove();
     this.unsubscribe = subscribe(state => this.render(state));
   }
@@ -144,14 +139,13 @@ class AppScreenMyTrip extends AppElement {
     // "Parto ora": on the trip's days (or once used today), with the simulated time known.
     const leftToday = trip.today?.day === state.day;
     this.$('.leave-now').hidden = !state.time || !(leftToday || trip.days.includes(state.day));
-    this.$('.leave-title').textContent = labels.leaveNowTitle;
-    this.$('.leave-text').textContent = leftToday
-      ? fill(labels.leftNow, { from: run.legs[0].from, departs: run.legs[0].departs, arrives: run.legs.at(-1).arrives })
-      : labels.leaveNowHint;
-    this.$('.leave-button').textContent = labels.leaveNow;
-    this.$('.leave-button').hidden = leftToday;
-    this.$('.back-to-usual').textContent = labels.backToUsual;
-    this.$('.back-to-usual').hidden = !leftToday;
+    this.$('.leave-now').data = {
+      title: labels.leaveNowTitle,
+      text: leftToday
+        ? fill(labels.leftNow, { from: run.legs[0].from, departs: run.legs[0].departs, arrives: run.legs.at(-1).arrives })
+        : labels.leaveNowHint,
+      left: leftToday, leaveLabel: labels.leaveNow, backLabel: labels.backToUsual
+    };
 
     this.$('.change').textContent = labels.edit;
     this.$('.change').href = `#trip-edit/${trip.id}`;

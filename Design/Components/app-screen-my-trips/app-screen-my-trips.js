@@ -94,20 +94,14 @@ class AppScreenMyTrips extends AppElement {
     this.$('.empty').hidden = followed.length > 0;
     this.$('.empty').text = labels.listEmpty;
     this.$('.trips').replaceChildren(...followed.map(trip => {
-      const link = el('a', 'trip');
-      link.href = `#my-trips/${trip.id}`;
+      const row = el('app-trip-row');
       // Labels on the card: In corso (F29-R9) and In pausa (R13), side by side when both.
-      const badges = el('span', 'badges');
-      if (trip.id === inUse?.id) badges.append(el('app-badge', null, labels.inUse));
-      if (trip.pause) badges.append(Object.assign(el('app-badge', null, labels.pausedState), { variant: 'quiet' }));
-      if (badges.children.length) link.append(badges);
-      link.append(
-        el('span', 'trip-name', tripName(trip)),
-        el('span', 'trip-line', tripLine(trip)),
-        el('span', 'trip-status', labels.status[trip.status])
-      );
+      const badges = [];
+      if (trip.id === inUse?.id) badges.push({ label: labels.inUse });
+      if (trip.pause) badges.push({ label: labels.pausedState, quiet: true });
+      row.data = { href: `#my-trips/${trip.id}`, name: tripName(trip), line: tripLine(trip), status: labels.status[trip.status], badges };
       const item = el('li');
-      item.append(link);
+      item.append(row);
       return item;
     }));
     this.$('.hand-hint').hidden = settings.tracking; // E3

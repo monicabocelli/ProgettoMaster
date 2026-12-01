@@ -1,0 +1,25 @@
+:host { display: block; }
+
+.stops { display: grid; gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+.stop { position: relative; padding-left: var(--space-48); font: var(--type-title-card); overflow-wrap: anywhere; }
+/* The circle of the stop, and the line down to the next one. */
+.stop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--brand-primary);
+  border-radius: 50%;
+  background: var(--surface-default);
+}
+.stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: calc(0.2em + 12px);
+  bottom: calc(-1 * var(--space-16) - 0.2em);
+  width: 2px;
+  background: var(--brand-primary);
+}

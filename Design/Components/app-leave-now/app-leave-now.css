@@ -1,0 +1,13 @@
+:host { display: block; }
+
+.block {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+  font: var(--type-body-default);
+  overflow-wrap: anywhere;
+}
+.title { font: var(--type-title-card); color: var(--brand-primary); }

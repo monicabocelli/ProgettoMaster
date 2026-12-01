@@ -13,18 +13,13 @@ class AppScreenInfomobility extends AppElement {
     <div class="screen">
       <app-page-header></app-page-header>
       <div class="content">
-        <section class="section" aria-labelledby="info-favourites">
-          <div class="section-head">
-            <h2 class="section-title" id="info-favourites"></h2>
-            <button class="reset-button link manage" type="button"></button>
-          </div>
-          <div class="chips" role="radiogroup"></div>
+        <section class="section favourites-section">
+          <app-section-head class="section-head favourites-head">
+            <app-text-action slot="action" class="manage"></app-text-action>
+          </app-section-head>
+          <app-filter-chips class="chips"></app-filter-chips>
           <ul class="favourites" role="list"></ul>
-          <div class="empty">
-            <p class="empty-title"></p>
-            <p class="empty-text"></p>
-            <a class="link empty-add"></a>
-          </div>
+          <app-tip-card class="empty"></app-tip-card>
         </section>
 
         <section class="section" aria-labelledby="info-search">
@@ -32,12 +27,10 @@ class AppScreenInfomobility extends AppElement {
           <ul class="tiles" role="list"></ul>
         </section>
 
-        <section class="section" aria-labelledby="info-news">
-          <div class="section-head">
-            <h2 class="section-title" id="info-news"></h2>
-            <a class="link" href="#news-for-you"><span class="see-all"></span>
-              <img class="icon" src="Assets/icons/chevron-right.svg" alt=""></a>
-          </div>
+        <section class="section news-section">
+          <app-section-head class="section-head news-head">
+            <app-text-action slot="action" class="see-all" href="#news-for-you"></app-text-action>
+          </app-section-head>
           <app-carousel class="news"></app-carousel>
         </section>
       </div>
@@ -48,6 +41,10 @@ class AppScreenInfomobility extends AppElement {
   connectedCallback() {
     this.kind = 'trains';
     this.$('.manage').onclick = () => this.emit('infomobility-item');
+    this.$('.chips').addEventListener('select', event => {
+      this.kind = event.detail.id;
+      this.renderFavourites();
+    });
     this.unsubscribe = subscribe(state => this.render(state));
   }
 
@@ -65,15 +62,18 @@ class AppScreenInfomobility extends AppElement {
     this.state = infomobility;
     const { labels } = infomobility;
     this.$('app-page-header').label = labels.title;
-    this.$('#info-favourites').textContent = labels.favouritesTitle;
+    this.$('.favourites-head').label = labels.favouritesTitle;
+    this.$('.favourites-section').setAttribute('aria-label', labels.favouritesTitle);
     this.$('.manage').textContent = labels.manage;
+    this.$('.chips').label = labels.favouritesTitle;
     this.$('#info-search').textContent = labels.searchTitle;
-    this.$('#info-news').textContent = labels.newsTitle;
+    this.$('.news-head').label = labels.newsTitle;
+    this.$('.news-section').setAttribute('aria-label', labels.newsTitle);
     this.$('.see-all').textContent = labels.seeAll;
 
     this.$('.tiles').replaceChildren(...KINDS.map(kind => {
-      const tile = el('a', 'tile', labels.searchBy[kind]);
-      tile.href = SEARCH[kind];
+      const tile = el('app-search-tile');
+      tile.data = { label: labels.searchBy[kind], href: SEARCH[kind] };
       const item = el('li');
       item.append(tile);
       return item;
@@ -89,17 +89,7 @@ class AppScreenInfomobility extends AppElement {
   // The chip chosen shows that kind of favourite, or the box that invites to add one.
   renderFavourites() {
     const { labels, favourites, stations } = this.state;
-    this.$('.chips').replaceChildren(...KINDS.map(kind => {
-      const chip = el('button', 'reset-button chip', labels.favouriteKinds[kind]);
-      chip.type = 'button';
-      chip.setAttribute('role', 'radio');
-      chip.setAttribute('aria-checked', String(kind === this.kind));
-      chip.onclick = () => {
-        this.kind = kind;
-        this.renderFavourites();
-      };
-      return chip;
-    }));
+    this.$('.chips').data = { options: KINDS.map(id => ({ id, label: labels.favouriteKinds[id] })), selected: this.kind };
     const list = favourites[this.kind];
     this.$('.favourites').replaceChildren(...list.map(id => {
       const station = stations.find(s => s.id === id);
@@ -110,10 +100,7 @@ class AppScreenInfomobility extends AppElement {
       return item;
     }));
     this.$('.empty').hidden = list.length > 0;
-    this.$('.empty-title').textContent = labels.favouritesEmptyTitle;
-    this.$('.empty-text').textContent = labels.favouritesEmptyText;
-    this.$('.empty-add').textContent = labels.favouritesAdd[this.kind];
-    this.$('.empty-add').href = SEARCH[this.kind];
+    this.$('.empty').data = { title: labels.favouritesEmptyTitle, text: labels.favouritesEmptyText, action: labels.favouritesAdd[this.kind], href: SEARCH[this.kind] };
   }
 }
 

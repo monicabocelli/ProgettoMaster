@@ -1,0 +1,16 @@
+:host { display: block; }
+
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-8) var(--space-16);
+  width: 100%;
+  padding: var(--space-28);
+  border-left: 6px solid var(--content-information);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+}
+.name { min-width: 0; font: var(--type-title-card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notices { grid-column: 1; font: var(--type-body-default); color: var(--content-information); }
+.chevron { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 15.5px; height: 15.5px; }

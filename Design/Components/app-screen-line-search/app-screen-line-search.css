@@ -3,18 +3,6 @@
 .screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--test-bar, 0px)); }
 .content { flex: 1; display: grid; align-content: start; gap: var(--space-32); padding: var(--space-32) var(--space-16); }
 
-.field {
-  display: flex;
-  align-items: center;
-  gap: var(--space-16);
-  padding: var(--space-24) var(--space-32);
-  border: 1px solid var(--content-secondary);
-  border-radius: var(--radius-49);
-  background: var(--surface-default);
-}
-.query { flex: 1; min-width: 0; border: 0; background: none; font: var(--type-body-action); color: var(--content-primary); }
-.query:focus { outline: none; }
-.field:focus-within { outline: 2px solid var(--content-information); outline-offset: 2px; }
 
 .section-title { font: var(--type-heading-section); }
 
@@ -33,42 +21,3 @@
 .map { justify-self: start; font: var(--type-title-card); color: var(--brand-primary); text-decoration: underline; }
 
 .lines { display: grid; gap: var(--space-16); }
-.line {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--space-8) var(--space-16);
-  width: 100%;
-  padding: var(--space-28);
-  border-left: 6px solid var(--content-information);
-  border-radius: var(--radius-28);
-  background: var(--surface-default);
-  box-shadow: var(--elevation-card);
-}
-.line-name { font: var(--type-title-card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.notices { grid-column: 1; font: var(--type-body-default); color: var(--content-information); }
-.chevron { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 15.5px; height: 15.5px; }
-
-/* Bottom sheet: title, radio options, Ripristina · Conferma. */
-.sheet {
-  width: 100%;
-  max-width: 480px;
-  margin: auto auto 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-49) var(--radius-49) 0 0;
-  background: var(--surface-default);
-}
-.sheet::backdrop { background: rgb(0 0 0 / 0.6); }
-.sheet-form { display: grid; gap: var(--space-32); padding: var(--space-24) 0 0; }
-.handle { justify-self: center; width: 70px; height: 4px; border-radius: 2px; background: var(--brand-primary); }
-.sheet-title { text-align: center; font: var(--type-heading-section); }
-.kinds { display: grid; gap: var(--space-32); margin: 0; padding: 0 var(--space-32); border: 0; }
-.option { display: flex; align-items: center; gap: var(--space-24); font: var(--type-body-action); }
-.option input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand-primary); }
-.sheet-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-28);
-  padding: var(--space-32);
-  background: var(--surface-action-bar);
-}

@@ -44,12 +44,7 @@
 .section { margin-top: 28px; padding-top: 2px; }
 .section--news { margin-top: 41.5px; padding-top: 3px; }
 .section--news .news { margin-top: 6px; padding-bottom: 24px; }
-.section__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-right: 20px;
-}
+.section__head { padding: 0 20px 0 18px; }
 .section__title { padding-left: 18px; font: var(--type-heading-section); color: var(--content-primary); }
 .purchases-empty { margin: 15px 23px 0; }
 

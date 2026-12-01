@@ -1,0 +1,16 @@
+:host { display: block; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+  width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+  font: var(--type-body-action);
+  color: var(--content-primary);
+}
+.chevron { width: 18px; height: 18px; }

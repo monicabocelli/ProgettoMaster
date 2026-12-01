@@ -1,0 +1,12 @@
+:host { display: block; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-16); }
+.chip {
+  padding: var(--space-12) var(--space-32);
+  border: 1px solid var(--brand-primary);
+  border-radius: var(--radius-49);
+  font: var(--type-title-card);
+  background: var(--surface-departure);
+  color: var(--brand-primary);
+}
+.chip[aria-checked="true"] { background: var(--brand-primary); color: var(--content-inverse); }
