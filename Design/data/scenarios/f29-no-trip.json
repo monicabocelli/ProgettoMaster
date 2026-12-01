@@ -13,7 +13,14 @@
     },
     {
       "at": "17:02",
-      "note": "Tocca a te · «Aggiungi un viaggio» (in Home o in I miei viaggi): lunedì, da Sesto Marelli a Garbagnate Milanese, partenza 17:12 → Cerca viaggi, e scegli quello via Cadorna (arrivo 18:22). Il prodotto suggerisce «Un viaggio più veloce»: M1 e passante S1 da Porta Venezia, arrivo 18:12, 10 minuti prima (R7). «Usa questo viaggio» lo sostituisce; «Tengo il mio» lascia quello scelto."
+      "note": "Tocca a te · «Aggiungi un viaggio» (in Home o in I miei viaggi): lunedì, da Sesto Marelli a Garbagnate Milanese, partenza 17:12 → Cerca viaggi, e scegli quello via Cadorna (arrivo 18:22). Il prodotto suggerisce «Un viaggio più veloce»: M1 e passante S1 da Porta Venezia, arrivo 18:12, 10 minuti prima (R7). «Usa questo viaggio» lo sostituisce; «Tengo il mio» lascia quello scelto.",
+      "expect": {
+        "hint": "«Aggiungi un viaggio», cerca e salva il viaggio",
+        "when": {
+          "path": "usualTrips.trips.length",
+          "min": 1
+        }
+      }
     },
     {
       "at": "17:03",

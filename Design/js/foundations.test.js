@@ -1,7 +1,7 @@
 // Self-check of the store and the scenario player (no DOM). Run from Design/: node js/foundations.test.js
 import assert from 'node:assert/strict';
 import { initStore, getState, set, addNotification, subscribe } from './store.js';
-import { createPlayer, toMinutes, toTime } from './scenario-player.js';
+import { createPlayer, toMinutes, toTime, expectMet } from './scenario-player.js';
 
 // Store: deep set, refused unknown path, notifications newest first, reset to the starting state.
 const initial = { journey: { legs: [{ delayMinutes: 0 }] }, notifications: [] };
@@ -38,5 +38,15 @@ assert.equal(player.time, '07:50');
 assert.equal(player.done, true);
 player.next();
 assert.deepEqual(applied, ['a', 'b', 'c'], 'nothing more after the end');
+
+// What a step asks the tester to do, checked on the store.
+const sample = { connectionCheck: { choice: null }, usualTrips: { trips: [{ today: null }, { today: { day: 'lunedì' } }], proposal: null } };
+assert.equal(expectMet(undefined, sample), true, 'a step that asks nothing');
+assert.equal(expectMet({ when: { path: 'connectionCheck.choice' } }, sample), false);
+assert.equal(expectMet({ when: { path: 'connectionCheck.choice' } }, { ...sample, connectionCheck: { choice: 'usual' } }), true);
+assert.equal(expectMet({ when: { path: 'usualTrips.trips.1.today' } }, sample), true);
+assert.equal(expectMet({ when: { path: 'usualTrips.trips.length', min: 3 } }, sample), false);
+assert.equal(expectMet({ when: { path: 'usualTrips.proposal', equals: null } }, sample), true);
+assert.equal(expectMet({ when: { path: 'missing.path' } }, sample), false);
 
 console.log('Foundations: all checks passed');

@@ -13,9 +13,11 @@
     {
       "at": "16:36",
       "note": "Preme «Parto ora» sul viaggio Sesto Marelli → Garbagnate Milanese: il viaggio di oggi si ricalcola con le stesse tratte e i nuovi orari (M1 16:36–16:49, passante S1 17:09–17:42). Home e I miei viaggi: «In corso».",
-      "set": {
-        "leaveNow": {
-          "tripId": "ufficio-casa"
+      "set": {},
+      "expect": {
+        "hint": "apri I miei viaggi → Sesto Marelli → Garbagnate Milanese e premi «Parto ora»",
+        "when": {
+          "path": "usualTrips.trips.1.today"
         }
       }
     },

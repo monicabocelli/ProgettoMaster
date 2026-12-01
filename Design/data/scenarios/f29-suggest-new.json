@@ -7,8 +7,14 @@
       "at": "09:01",
       "note": "Dal Profilo attiva \"Impara i miei viaggi dalla mia posizione\". I due viaggi abituali restano; da ora il prodotto nota dove inizia e finisce ogni viaggio con i mezzi pubblici.",
       "set": {
-        "day": "sabato",
-        "usualTrips.settings.tracking": true
+        "day": "sabato"
+      },
+      "expect": {
+        "hint": "apri il Profilo e attiva «Impara i miei viaggi dalla mia posizione»",
+        "when": {
+          "path": "usualTrips.settings.tracking",
+          "equals": true
+        }
       }
     },
     {
@@ -85,6 +91,13 @@
               "realTime": true
             }
           ]
+        }
+      },
+      "expect": {
+        "hint": "in I miei viaggi rispondi alla proposta: «Conferma» o «No»",
+        "when": {
+          "path": "usualTrips.proposal",
+          "equals": null
         }
       }
     }

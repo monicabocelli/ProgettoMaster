@@ -78,3 +78,8 @@ h3 { font: var(--type-body-default); font-weight: 600; }
 .step.done { color: var(--content-secondary); }
 .step.done .step-time::before { content: "✓ "; }
 .log:empty { display: none; }
+/* The step the scenario is waiting on, and what it waits for. */
+.step.current { font-weight: 600; color: var(--content-primary); }
+.step-todo { color: var(--color-warning); }
+.waiting { font-weight: 600; color: var(--color-warning); }
+.waiting:empty { display: none; }

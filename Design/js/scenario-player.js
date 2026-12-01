@@ -9,7 +9,20 @@ export const toTime = minutes =>
 
 const REAL_MS_PER_SIMULATED_MINUTE = 60000;
 
-export function createPlayer({ onStep, onTime, onChange }) {
+// What a step asks the tester to do, as a check on the store: step.expect = { hint, when: { path, set | equals | min } }.
+// path: in the store, e.g. "connectionCheck.choice" or "usualTrips.trips.length"; set: any value but null;
+// equals: that value; min: a number at least that. A step with no expect asks nothing.
+export function expectMet(expect, state) {
+  if (!expect) return true;
+  const { path, ...test } = expect.when;
+  const value = path.split('.').reduce((node, key) => node?.[key], state);
+  if ('equals' in test) return value === test.equals;
+  if ('min' in test) return value >= test.min;
+  return value !== null && value !== undefined;
+}
+
+// hold(): true while the step reached waits for the tester; the clock does not run meanwhile.
+export function createPlayer({ onStep, onTime, onChange, hold = () => false }) {
   let steps = [];
   let index = 0;
   let time = 0;
@@ -41,9 +54,14 @@ export function createPlayer({ onStep, onTime, onChange }) {
     changed();
   }
 
+  // While playing, the clock runs but stops just before the next step: the step comes with next(), once the tester has
+  // done what the step reached asks and left the prototype alone for a moment (js test controls).
   function start() {
     clearInterval(timer);
-    timer = setInterval(() => setMinutes(time + 1), REAL_MS_PER_SIMULATED_MINUTE / speed);
+    timer = setInterval(() => {
+      const limit = done() ? Infinity : toMinutes(steps[index].at) - 1;
+      if (time < limit && !hold()) setMinutes(time + 1);
+    }, REAL_MS_PER_SIMULATED_MINUTE / speed);
     changed();
   }
 

@@ -12,7 +12,13 @@
     },
     {
       "at": "17:41",
-      "note": "Esce ora. Apri I miei viaggi → Sesto Marelli → Garbagnate Milanese e premi \"Parto ora\": M1 alle 17:44 (arrivo a Porta Venezia 17:57), passante S1 alle 18:09, arrivo a Garbagnate Milanese alle 18:42. La card resta \"In corso\" e Home mostra le nuove corse. \"Torna all'orario abituale\" annulla."
+      "note": "Esce ora. Apri I miei viaggi → Sesto Marelli → Garbagnate Milanese e premi \"Parto ora\": M1 alle 17:44 (arrivo a Porta Venezia 17:57), passante S1 alle 18:09, arrivo a Garbagnate Milanese alle 18:42. La card resta \"In corso\" e Home mostra le nuove corse. \"Torna all'orario abituale\" annulla.",
+      "expect": {
+        "hint": "apri I miei viaggi → Sesto Marelli → Garbagnate Milanese e premi «Parto ora»",
+        "when": {
+          "path": "usualTrips.trips.1.today"
+        }
+      }
     },
     {
       "at": "18:43",

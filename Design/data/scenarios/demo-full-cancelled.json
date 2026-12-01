@@ -158,6 +158,12 @@
         "usualTrips.trips.1.legs.0.status": "delayed",
         "usualTrips.trips.1.legs.0.delayMinutes": 12,
         "usualTrips.trips.1.legs.1.status": "at-risk"
+      },
+      "expect": {
+        "hint": "dalla card «Il mio viaggio» in Home apri «Verifica coincidenza» e scegli cosa fai",
+        "when": {
+          "path": "connectionCheck.choice"
+        }
       }
     },
     {

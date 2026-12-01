@@ -17,9 +17,11 @@
     {
       "at": "07:40",
       "note": "1.1b · F29 · Esce di casa per il 7:48 e preme «Parto ora» sul viaggio Garbagnate Milanese → Sesto Marelli: il viaggio di oggi si ricalcola (passante S1 07:48–08:18, M1 08:21–08:33) e la card lo mostra «In corso».",
-      "set": {
-        "leaveNow": {
-          "tripId": "casa-ufficio"
+      "set": {},
+      "expect": {
+        "hint": "apri I miei viaggi → Garbagnate Milanese → Sesto Marelli e premi «Parto ora»",
+        "when": {
+          "path": "usualTrips.trips.0.today"
         }
       }
     },
@@ -245,6 +247,12 @@
       "set": {
         "connectionLive.metroStop": "Loreto",
         "connectionLive.metroArrivalAtChange": "17:46"
+      },
+      "expect": {
+        "hint": "dalla card «Il mio viaggio» in Home apri «Verifica coincidenza» e scegli cosa fai",
+        "when": {
+          "path": "connectionCheck.choice"
+        }
       }
     },
     {
