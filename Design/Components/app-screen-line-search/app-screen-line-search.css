@@ -26,7 +26,7 @@
   padding: var(--space-24) var(--space-32);
   border: 1px solid var(--brand-primary);
   border-radius: var(--radius-49);
-  background: var(--surface-information);
+  background: var(--surface-departure);
   font: var(--type-title-card);
   color: var(--brand-primary);
 }
@@ -39,7 +39,7 @@
   gap: var(--space-8) var(--space-16);
   width: 100%;
   padding: var(--space-28);
-  border-left: 6px solid var(--brand-primary);
+  border-left: 6px solid var(--content-information);
   border-radius: var(--radius-28);
   background: var(--surface-default);
   box-shadow: var(--elevation-card);
@@ -70,5 +70,5 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--space-28);
   padding: var(--space-32);
-  background: var(--surface-information);
+  background: var(--surface-action-bar);
 }

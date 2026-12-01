@@ -14,7 +14,7 @@
   text-transform: uppercase;
   padding: var(--space-8) var(--space-16);
   border-radius: var(--radius-11);
-  background: var(--color-bg);
+  background: var(--surface-neutral);
 }
 .route { min-width: 0; overflow-wrap: anywhere; }
 .status { grid-column: 2 / -1; font-size: 0.875rem; font-weight: 600; }

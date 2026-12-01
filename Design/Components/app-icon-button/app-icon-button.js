@@ -1,5 +1,5 @@
 // Control/Icon button. Attributes: icon (file name in Assets/icons), label (accessible name), event (sent on tap).
-// Property: unread (red dot, Figma "toggle unread").
+// Property: unread (red dot).
 import { AppElement } from '../../js/app-element.js';
 
 class AppIconButton extends AppElement {

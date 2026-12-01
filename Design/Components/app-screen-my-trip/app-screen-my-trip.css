@@ -24,6 +24,7 @@
   padding: var(--space-24);
   border-radius: var(--radius-28);
   background: var(--surface-default);
+  box-shadow: var(--elevation-card);
 }
 fieldset { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); margin: 0; padding: 0; border: 0; }
 legend { margin-bottom: var(--space-8); padding: 0; font: var(--type-title-card); }
@@ -47,6 +48,6 @@ input:not([type="checkbox"]) {
   padding: var(--space-16);
   border-left: 4px solid var(--color-danger);
   border-radius: var(--radius-11);
-  background: var(--color-bg);
+  background: var(--surface-danger);
   font-weight: 600;
 }

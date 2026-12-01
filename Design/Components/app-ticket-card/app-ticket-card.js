@@ -1,4 +1,4 @@
-// Pattern/Ticket card. Data: { title, action, image } or { placeholder: true } (empty preview, as in the Figma).
+// Pattern/Ticket card. Data: { title, action, image } or { placeholder: true } (empty preview).
 // Sends "purchase-select" with the title on tap.
 import { AppElement } from '../../js/app-element.js';
 

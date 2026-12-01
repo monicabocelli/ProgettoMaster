@@ -1,4 +1,4 @@
-// Screen/Home (Figma node 2:1260). Reads state.home from the store (data/home.json) and hands each child its data.
+// Screen/Home. Reads state.home from the store (data/home.json) and hands each child its data.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';

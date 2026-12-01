@@ -12,10 +12,10 @@ Regole di base per costruire il prototipo. Valgono per ogni file e ogni modifica
 ## 1bis. Riferimento: l'app Trenord
 
 - Il prototipo simula funzioni nuove **dentro l'app Trenord** (Android, versione 5.1.6). L'app reale è il riferimento per **struttura, pagine, navigazione e componenti**.
-- Le schermate di riferimento sono in [`References/trenord-app/`](References/trenord-app/), una per pagina (`03-home.jpg`, `09-infomobilita.jpg`, `17-notifiche.jpg`, …). La mappa delle pagine che ne deriva è in [information-architecture.md](information-architecture.md).
+- Le schermate di riferimento sono in [`Moodboard/Trenord/`](Moodboard/Trenord/), una per pagina (`03-home.jpg`, `09-infomobilita.jpg`, `17-notifiche.jpg`, …). La mappa delle pagine che ne deriva è in [information-architecture.md](information-architecture.md).
 - Ogni pagina nuova si inserisce nell'architettura esistente: stessa barra in basso (Home · Acquista · Biglietti · Infomobilità, più la scheda nuova **Viaggi** per i viaggi abituali), stesso header (Profilo a sinistra, Notifiche a destra), stesse pagine di dettaglio con freccia indietro e senza barra in basso.
 - Riusa i componenti che l'app ha già (card, carousel, schede a due opzioni, bottom sheet con Ripristina/Conferma, barra d'azione in fondo, accordion) prima di inventarne di nuovi.
-- **Lo stile visivo** (colori, font, ombre) delle schermate **per ora non va preso**: vale solo la struttura. Lo stile resta quello dei token in `styles/`.
+- Le schermate sono anche il riferimento per **lo stile visivo** (colori, font, ombre, componenti): le regole che ne derivano sono in [Design-instructions.md](Design-instructions.md) e si applicano tramite i token in `styles/`.
 - Le schermate del profilo mostrano dati personali reali: non vanno copiate nei dati mock.
 
 ## 2. Stack tecnologico: HTML, CSS, JS vanilla
@@ -44,8 +44,8 @@ Design/
 ├── Components/           # Frammenti HTML / componenti riutilizzabili
 ├── Assets/               # Immagini, icone, font
 ├── data/                 # Dati mock (JSON)
-├── References/           # Materiale di riferimento, non usato dal prototipo
-│   └── trenord-app/      # Schermate dell'app Trenord reale
+├── Moodboard/            # Materiale di riferimento, non usato dal prototipo
+│   └── Trenord/          # Schermate dell'app Trenord reale
 └── Instructions/         # Istruzioni e documentazione di progetto
 ```
 

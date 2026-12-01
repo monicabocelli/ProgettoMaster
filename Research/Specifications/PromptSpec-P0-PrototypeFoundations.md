@@ -21,7 +21,7 @@ Specification written in the format of [PromptSpec_Instructions.md](PromptSpec_I
 |---|---|
 | [index.html](../../Design/index.html) | App shell `<main id="app">`, three `<template>`s (home, ticket card, news card) |
 | [js/](../../Design/js/) | `main.js` (hash routing, two screens), `home.js` (`renderHome`), `data-loader.js` (`loadData(name)`), `dom.js` (`el`, `cloneTemplate`, `fillSlots`) |
-| [styles/](../../Design/styles/) | `base.css`: fonts, design tokens from the Figma "Trenord · Design system" (values ÷ 2, 360 px wide); `components.css`, `screens.css` |
+| [styles/](../../Design/styles/) | `base.css`: fonts, design tokens (values ÷ 2, 360 px wide); `components.css`, `screens.css` |
 | [data/](../../Design/data/) | `journey.json` (one trip with three legs and their status); `home.json` (the home screen) |
 | [Assets/](../../Design/Assets/) | Fonts, SVG icons, Trenord logo, network map |
 | [Components/](../../Design/Components/) | Empty — the place for the web components |
@@ -78,9 +78,9 @@ Terms used below:
 - **Actor:** Builder.
 - **Action:** The builder styles a component.
 - **Response:** The component's styles live in its Shadow DOM, loaded from its own `<name>.css`. Colours, type, spacing, radii and elevations come only from the custom properties of [styles/base.css](../../Design/styles/base.css) (e.g. `var(--brand-primary)`, `var(--space-16)`), which reach inside the Shadow DOM.
-- **Conditions:** No hard-coded colour, size or font in a component. A value missing from the tokens is added to `base.css` first, with its Figma name. The layout stays mobile-first, 360 px wide, as in `base.css`.
+- **Conditions:** No hard-coded colour, size or font in a component. A value missing from the tokens is added to `base.css` first, with a name in the same scheme. The layout stays mobile-first, 360 px wide, as in `base.css`.
 - **State change:** No change.
-- **Source:** [styles/base.css](../../Design/styles/base.css) (tokens from the Figma design system); your request.
+- **Source:** [styles/base.css](../../Design/styles/base.css) (design tokens); your request.
 
 #### P0-R5 · Components get their content from data, never write it
 

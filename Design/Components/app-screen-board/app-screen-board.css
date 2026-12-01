@@ -37,7 +37,7 @@ td { padding: var(--space-24) var(--space-8); border-bottom: 1px dashed var(--co
 tr:has(+ .note-row) td { border-bottom: 0; }
 .time-value, .place-name, .train { display: block; }
 .time-value { font: var(--type-heading-section); }
-.delay { display: inline-block; margin-top: var(--space-4); padding: 0 var(--space-8); border-radius: var(--radius-23); background: var(--surface-information); font: var(--type-caption-date); }
+.delay { display: inline-block; margin-top: var(--space-4); padding: 0 var(--space-8); border-radius: var(--radius-23); background: var(--surface-danger); font: var(--type-caption-date); color: var(--color-danger); }
 .place-name { font: var(--type-title-card); }
 .train { font: var(--type-body-default); }
 .platform {
@@ -48,7 +48,7 @@ tr:has(+ .note-row) td { border-bottom: 0; }
   font: var(--type-caption-date);
   white-space: nowrap;
 }
-.platform--confirmed { border-style: solid; background: var(--surface-information); }
+.platform--confirmed { border-style: solid; border-color: var(--content-information); background: var(--surface-information); color: var(--content-information); }
 .buy { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--brand-primary); }
 .buy .icon { width: 18px; height: 18px; }
 .note { padding-top: 0; font: var(--type-body-default); color: var(--content-secondary); }

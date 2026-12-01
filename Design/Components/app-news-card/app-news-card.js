@@ -1,4 +1,4 @@
-// Pattern/News preview: category and date only, as in the Figma. Data: { category, date } or { placeholder: true }.
+// Pattern/News preview: category and date only. Data: { category, date } or { placeholder: true }.
 import { AppElement } from '../../js/app-element.js';
 
 class AppNewsCard extends AppElement {

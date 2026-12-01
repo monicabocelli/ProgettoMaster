@@ -24,6 +24,7 @@
   border: 1px solid var(--brand-primary);
   border-radius: var(--radius-49);
   font: var(--type-title-card);
+  background: var(--surface-departure);
   color: var(--brand-primary);
 }
 .chip[aria-checked="true"] { background: var(--brand-primary); color: var(--content-inverse); }
@@ -47,7 +48,7 @@
   gap: var(--space-16);
   padding: var(--space-32);
   border-radius: var(--radius-28);
-  background: var(--surface-information);
+  background: var(--surface-action-bar);
   font: var(--type-body-default);
 }
 .empty-title { font: var(--type-title-card); }

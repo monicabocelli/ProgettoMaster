@@ -4,7 +4,7 @@ h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 [hidden] { display: none !important; }
 
-/* Icons (Figma "02 / Assets"): SVGs are in the Brand tone; .icon--inverse makes them white. */
+/* Icons: SVGs are in the Brand tone; .icon--inverse makes them white. */
 .icon {
   display: inline-block;
   width: 24px;

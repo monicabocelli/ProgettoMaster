@@ -4,7 +4,7 @@
 The pages of the prototype app, what each one holds, how they connect, and which rule of the specifications each one answers.
 
 **Sources:**
-- **The Trenord app** (Android, version 5.1.6), the app the prototype lives in. Its screens are in [References/trenord-app/](References/trenord-app/); the map below follows its pages, navigation and components. Only the structure is taken from it, not the style ([Project-foundations.md](Project-foundations.md) §1bis).
+- **The Trenord app** (Android, version 5.1.6), the app the prototype lives in. Its screens are in [Moodboard/Trenord/](Moodboard/Trenord/); the map below follows its pages, navigation and components. They are also the reference for the visual style, described in [Design-instructions.md](Design-instructions.md) ([Project-foundations.md](Project-foundations.md) §1bis).
 - [Spec-F2-ConnectionCheck.md](../Research/PromptSpecs/Spec-F2-ConnectionCheck.md) and [Spec-F4-OtherWayHomeDuringADisruption.md](../Research/PromptSpecs/Spec-F4-OtherWayHomeDuringADisruption.md) (in `Research/PromptSpecs/`), their section 13 "Prototype proposals" and the **Keep** column.
 - [PromptSpec-F29-SettingMyUsualTrip.md](../Research/Specifications/PromptSpec-F29-SettingMyUsualTrip.md) for F29 (it replaces `Research/PromptSpecs/Spec-F29-MyUsualTripWithItsBackups.md` and its proposals P29.1–P29.6).
 - The current prototype ([index.html](index.html), [js/main.js](js/main.js), [data/](data/)) and the build rules in [Project-foundations.md](Project-foundations.md) and [Spec-P0-PrototypeFoundations.md](../Research/Specifications/Spec-P0-PrototypeFoundations.md).

@@ -1,4 +1,4 @@
-// Control/Traffic category (Figma "03 / Controls"): the kind of a circulation notice, e.g. "Modifiche alla circolazione".
+// Control/Traffic category: the kind of a circulation notice, e.g. "Modifiche alla circolazione".
 // The label is the element's text; content-sized.
 import { AppElement } from '../../js/app-element.js';
 

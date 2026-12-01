@@ -18,8 +18,8 @@
   cursor: pointer;
 }
 :host([variant="secondary"]) .btn {
-  border: 2px solid var(--brand-primary);
+  border: 1px solid var(--brand-primary);
   background: var(--surface-default);
   color: var(--brand-primary);
 }
-:host([disabled]) .btn { opacity: 0.5; cursor: default; }
+:host([disabled]) .btn { border-color: transparent; background: var(--surface-disabled); color: var(--content-secondary); cursor: default; }

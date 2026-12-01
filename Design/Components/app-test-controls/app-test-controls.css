@@ -22,7 +22,7 @@
   border: 0;
   border-top: 2px dashed var(--content-system);
   border-radius: 0;
-  background: var(--color-bg);
+  background: var(--surface-neutral);
   font: var(--type-caption-date);
   font-weight: 600;
   cursor: pointer;
@@ -38,7 +38,7 @@
   padding: var(--space-24);
   border-top: 2px dashed var(--content-system);
   border-radius: var(--radius-11) var(--radius-11) 0 0;
-  background: var(--color-bg);
+  background: var(--surface-neutral);
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15);
 }
 

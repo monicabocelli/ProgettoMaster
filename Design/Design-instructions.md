@@ -1,8 +1,7 @@
 # Design — istruzioni di stile
 
-Istruzioni per dare al prototipo l'aspetto dell'app Trenord, ricavate dalle reference della cartella [Moodboard](Moodboard/) il cui nome contiene "Trenord". Valgono per tutte le schermate e i componenti in `Components/`, e si applicano cambiando i valori dei token in [styles/base.css](styles/base.css): i nomi dei token restano quelli di oggi, così i componenti non cambiano.
+Istruzioni per dare al prototipo l'aspetto dell'app Trenord, ricavate dalle reference della cartella [Trenord](Moodboard/Trenord). Valgono per tutte le schermate e i componenti in `Components/`, e si applicano cambiando i valori dei token in [styles/base.css](styles/base.css): i nomi dei token restano quelli di oggi, così i componenti non cambiano.
 
-> **Valori stimati.** Il verde primario `#006338` viene dal Figma; gli altri colori, le misure e i raggi sono letti a occhio da screenshot promozionali (immagini compresse, telefono in prospettiva). Prima di considerarli definitivi vanno verificati sul Figma o sul brand book Trenord.
 
 ## Le reference
 
@@ -28,7 +27,7 @@ Istruzioni per dare al prototipo l'aspetto dell'app Trenord, ricavate dalle refe
 
 | Ruolo | Valore stimato | Token in `base.css` | Dove |
 |---|---|---|---|
-| Verde primario | `#006338` (dal Figma: è il colore delle icone in `Assets/icons`) | `--brand-primary` | Header, pulsante primario, segmento selezionato, link, titoli di blocco |
+| Verde primario | `#006338` (è il colore delle icone in `Assets/icons`) | `--brand-primary` | Header, pulsante primario, segmento selezionato, link, titoli di blocco |
 | Verde scuro | `#00502D` | `--surface-navigation` | Bottom bar |
 | Verde dei pulsanti-icona | `#00502D` | `--surface-icon-button` | Cerchi dei pulsanti indietro e azione nell'header |
 | Bianco | `#FFFFFF` | `--surface-default` | Card, pagine, testo su verde |
@@ -151,7 +150,7 @@ Le illustrazioni delle reference (persone e treni in linea bianca su verde, camp
 
 ## Applicazione nel prototipo
 
-Applicato in [styles/base.css](styles/base.css) e [styles/shadow-base.css](styles/shadow-base.css) (prima il prototipo era un wireframe in scala di grigi con un font di sistema). Le misure restano ÷ 2 rispetto al Figma. I passi seguiti:
+Applicato in [styles/base.css](styles/base.css) e [styles/shadow-base.css](styles/shadow-base.css) (prima il prototipo era un wireframe in scala di grigi con un font di sistema). I passi seguiti:
 
 1. Sostituire i valori dei token colore con quelli della tabella *Colori*.
 2. Caricare Montserrat e Open Sans da `Assets/fonts/` e assegnarli a `--font-heading` e `--font-body`.

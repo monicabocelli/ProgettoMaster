@@ -1,8 +1,9 @@
 /* Reset e variabili di design */
 
-/* Stile Trenord: vedi Design-instructions.md. Verde del brand dal Figma (#006338, lo stesso delle icone in Assets/icons);
-   gli altri valori sono stimati dalle reference in Moodboard/Trenord*. I nomi dei token non cambiano, così i componenti
-   restano gli stessi. Dimensioni e spaziature restano ÷ 2 rispetto al Figma. */
+/* Stile Trenord: vedi Design-instructions.md. Verde del brand #006338 (lo stesso delle icone in Assets/icons);
+   gli altri valori sono stimati dalle reference in Moodboard/Trenord/ (le schermate dell'app
+   vincono sulle immagini promozionali). I nomi dei token non cambiano, così i componenti
+   restano gli stessi. */
 
 /* Font dell'interfaccia (Design-instructions.md › Tipografia): Montserrat per titoli e orari, Open Sans per il testo. */
 @font-face { font-family: "Montserrat"; src: url("../Assets/fonts/montserrat-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
@@ -14,12 +15,16 @@
   --surface-default: #ffffff;        /* card e pagine */
   --surface-icon-button: #00502d;    /* cerchi dei pulsanti nell'header */
   --surface-navigation: #00502d;     /* bottom bar */
-  --surface-departure: #d7eedb;      /* verde chiaro: banner, cerchi delle icone, chip positivi */
-  --surface-information: #e8eef7;    /* chip del binario, superfici informative */
+  --surface-departure: #d1e7da;      /* verde chiaro: Prossime partenze, selettori a tendina, chip non selezionati, servizi presenti */
+  --surface-information: #e6f0fa;    /* chip del binario, categorie informative */
+  --surface-action-bar: #e8f3ec;     /* verde chiarissimo: barra d'azione in fondo, piede dei pannelli dal basso, card di suggerimento */
+  --surface-neutral: #f2f2f2;        /* cerchi dei servizi assenti, etichette neutre */
+  --surface-disabled: #e0e0e0;       /* pulsante disattivato */
+  --surface-danger: #fde8e8;         /* chip del ritardo ("+6'"), riquadri di errore */
   --content-primary: #1f1f1f;
   --content-secondary: #5c5c5c;
   --content-system: #8a8a8a;
-  --content-information: #3a5a8c;
+  --content-information: #1a5fb4;
   --content-inverse: #ffffff;
   --indicator-active: #3d3d3d;       /* carosello: pillola della pagina attiva */
   --indicator-inactive: #c4c4c4;
@@ -27,7 +32,7 @@
   --accent: #c5db8d;                 /* verde accento: solo illustrazioni e promo, mai per testo o pulsanti */
 
   /* Stati del viaggio, sfondo pagina, bordi (contrasto del testo ≥ 4,5:1 sul bianco) */
-  --color-bg: #eef5ef;               /* sfondo pagina verde chiarissimo, dietro le card */
+  --color-bg: #ffffff;               /* sfondo pagina bianco, come nelle schermate dell'app: le card si staccano con l'ombra */
   --color-border: #c9c9c9;
   --color-ok: #1e7b34;
   --color-warning: #b4501f;
@@ -52,7 +57,7 @@
   --type-system-network: 400 8.5px/normal var(--font-body);
   --tracking-label-search: 0;
 
-  /* Spaziature (nome = valore Figma, valore = ÷ 2) */
+  /* Spaziature (nome = misura di riferimento, valore = ÷ 2) */
   --space-4: 2px;
   --space-8: 4px;
   --space-12: 6px;
@@ -66,7 +71,7 @@
   --space-48: 24px;
   --space-64: 32px;
 
-  /* Raggi (nome = valore Figma, valore = ÷ 2) */
+  /* Raggi (nome = misura di riferimento, valore = ÷ 2) */
   --radius-9: 4.5px;
   --radius-11: 5.5px;
   --radius-23: 11.5px;
@@ -94,7 +99,7 @@ body {
   font-size: 14px; /* Body/Default */
   color: var(--content-primary);
   background: var(--color-bg);
-  line-height: 1.4; /* i testi Figma sono a riga singola (interlinea auto); per paragrafi serve aria */
+  line-height: 1.4; /* per i paragrafi serve aria tra le righe */
   padding-bottom: var(--test-bar);
 }
 
