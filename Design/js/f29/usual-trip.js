@@ -135,7 +135,8 @@ export function tripAlerts(trip, state) {
   }
   const o = state.otherWays;
   const ot = state.otherWaysTexts;
-  if (o && ot && o.trip.destination === trip.to) {
+  // Once a way home is chosen (js/f4/controller.js), the card shows that way, no longer the disruption.
+  if (o && ot && o.trip.destination === trip.to && !state.disruptionCheck?.choice) {
     const { view } = checkOtherWays({ data: o, texts: ot }, state.disruptionLive, state.time, state.disruptionCheck?.lastTold);
     if (view) {
       const u = o.trip.usual;

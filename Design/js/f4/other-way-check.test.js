@@ -2,7 +2,7 @@
 // Run from Design/: node js/f4/other-way-check.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkOtherWays } from './other-way-check.js';
+import { checkOtherWays, runViaWay } from './other-way-check.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('other-ways');
@@ -119,5 +119,22 @@ assert.equal(check({ disruption: null }, '18:21', r.key).notify, false);
 
 // Closed at the destination.
 assert.equal(check({ where: 'arrived' }, '19:05', faultKey).outcome, 'ended');
+
+// The rider's choice — full demo at 17:52: today's legs after F2 (M1 to Cadorna, S3 at 18:00) end with the way chosen,
+// at today's times; the usual way is its 18:30 run. A way from a stop not on the trip changes nothing.
+const demo = JSON.parse(readFileSync(new URL('../../data/scenarios/demo-full-cancelled.json', import.meta.url))).steps[0].set;
+const demoData = { ...data, trip: demo['otherWays.trip'], trips: demo['otherWays.trips'] };
+const chosenList = checkOtherWays({ data: demoData, texts }, { where: 'station', stop: 'Milano Cadorna', disruption: { kind: 'cancelled' } }, '17:52').view.list;
+const todayLegs = [
+  { mode: 'Metro', line: 'M1', from: 'Sesto Marelli', to: 'Cadorna', departs: '17:12', arrives: '17:47' },
+  { mode: 'Treno', line: 'S3', from: 'Milano Cadorna', to: 'Garbagnate Milanese', departs: '18:00', arrives: '18:28' }
+];
+const via = id => runViaWay(todayLegs, chosenList.find(w => w.id === id), 'Garbagnate Milanese');
+assert.deepEqual(via('m2-s1-1808').map(l => [l.mode, l.line, l.from, l.to, l.departs, l.arrives]), [
+  ['Metro', 'M1', 'Sesto Marelli', 'Cadorna', '17:12', '17:47'],
+  ['Metro + treno', 'M2 + S1', 'Milano Cadorna', 'Garbagnate Milanese', '18:08', '18:52']
+]);
+assert.deepEqual(via('usual').at(-1).departs + '–' + via('usual').at(-1).arrives, '18:30–18:58');
+assert.equal(runViaWay(todayLegs, { ...chosenList[0], from: 'Saronno' }, 'Garbagnate Milanese'), null);
 
 console.log('F4 other way home: all checks passed');

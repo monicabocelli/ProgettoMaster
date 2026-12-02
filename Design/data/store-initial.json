@@ -35,7 +35,8 @@
       "where": "idle"
     },
     "disruptionCheck": {
-      "lastTold": null
+      "lastTold": null,
+      "choice": null
     },
     "timetableChange": null,
     "leaveNow": null

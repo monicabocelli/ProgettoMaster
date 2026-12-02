@@ -18,6 +18,9 @@
 .summary .times { font-weight: 600; }
 .block-title { font: var(--type-title-card); color: var(--brand-primary); }
 
+.chosen, .covered { font: var(--type-body-default); }
+.covered.warning { font-weight: 600; color: var(--color-warning); }
+
 .buy {
   display: block;
   padding: var(--space-24);

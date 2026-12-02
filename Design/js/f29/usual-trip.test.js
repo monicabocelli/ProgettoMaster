@@ -159,6 +159,11 @@ const cancelled = { ...home, legs: [home.legs[0], { ...home.legs[1], status: 'ca
 assert.deepEqual(tripAlerts(cancelled, alertState()), { lines: ['Treno S1 delle 17:39 da Porta Venezia è soppresso.'], targets: ['#other-ways'] });
 // The F4 trip of other-ways.json goes to Lissone: its disruption is not this trip's.
 assert.deepEqual(tripAlerts(home, alertState({ disruptionLive: { where: 'station', stop: 'Milano Porta Garibaldi', disruption: { kind: 'fault' } } })).lines, []);
+// F4 on a trip going to Lissone: the disruption is told, with Altri modi per tornare, until a way home is chosen.
+const lissone = { ...home, to: 'Lissone' };
+const fault = { disruptionLive: { where: 'station', stop: 'Milano Porta Garibaldi', disruption: { kind: 'fault' } } };
+assert.deepEqual(tripAlerts(lissone, alertState(fault)).targets, ['#other-ways']);
+assert.deepEqual(tripAlerts(lissone, alertState({ ...fault, disruptionCheck: { lastTold: null, choice: 'usual' } })), { lines: [], targets: [] });
 
 // Il mio viaggio with no trip in use: the next one to leave (casa-ufficio 06:48, ufficio-casa 17:12, on lun/mer/gio).
 const next = (day, time) => { const n = nextTrip(data.trips, { day, time }, weekdays); return n && [n.trip.id, n.day, n.today]; };

@@ -65,6 +65,7 @@
             "startsWithBus": false,
             "uncertain": false,
             "endsNear": "Garbagnate Milanese FS",
+            "extraTicket": true,
             "info": {
               "stops": [
                 "Milano Cadorna",
@@ -72,7 +73,7 @@
                 "Garbagnate Milanese"
               ],
               "frequency": "Ogni 30 minuti",
-              "ticket": "Abbonamento Trenord; il Malpensa Express fino a Saronno è compreso"
+              "ticket": "Abbonamento Trenord per la S1; per il Malpensa Express fino a Saronno serve un biglietto aggiuntivo"
             }
           },
           {
@@ -91,6 +92,7 @@
             "startsWithBus": false,
             "uncertain": false,
             "endsNear": "Garbagnate Milanese, piazza della Croce",
+            "extraTicket": true,
             "info": {
               "stops": [
                 "Cadorna FN",
@@ -99,7 +101,7 @@
                 "Garbagnate Milanese, piazza della Croce"
               ],
               "frequency": "Metro ogni 4 minuti, treno ogni 30 minuti, bus ogni 30 minuti",
-              "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+              "ticket": "Abbonamento integrato per la metro e il treno; per il bus da Rho serve un biglietto extraurbano"
             }
           },
           {

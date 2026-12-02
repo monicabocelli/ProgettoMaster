@@ -134,7 +134,7 @@ The Trenord app has two kinds of page, and the prototype keeps them apart.
 
 ### 3.2 Acquista · `#buy` · `01-acquista` · not simulated
 
-Main page. Blocks: **Acquista per titolo di viaggio** (four tiles: Biglietti, Carnet, Abbonamenti, Malpensa, each with an icon and one line) · **Acquista** (list of products, each with "Acquista →"). The extra-urban bus ticket reached from Altri modi per tornare (3.5.2) belongs here (F4 · P4.5, outside the F4 rules).
+Main page. Blocks: **Acquista per titolo di viaggio** (four tiles: Biglietti, Carnet, Abbonamenti, Malpensa, each with an icon and one line) · **Acquista** (list of products, each with "Acquista →").
 
 ### 3.3 Biglietti · `#tickets` · `02-biglietti` · not simulated
 
@@ -186,7 +186,7 @@ Not a page of its own: the page of the usual trip in use (3.13) shows it, so the
 |---|---|
 | Purpose | During a disruption, the other ways home from where the commuter is, buses and trams included (F4 · 3). |
 | Content | Header "Treni per <destinazione> fermi per un guasto" · list of ways: mode icons (treno, metro, tram, bus), where it starts, departure, where it ends near home · each way with its state |
-| Per way | Tap → detail of the way (stops, times); for a bus outside Milan, line info and a link "Acquista il biglietto" → `#buy` (P4.5 ✅, outside the F4 rules) |
+| Per way | Tap → detail of the way (stops, times, ticket) · "Torno con questo": the choice, shown on Il mio viaggio in Home · a line saying the subscription covers the whole way · a way with an extra-urban bus (`extraTicket`): on its card and here, a line saying an extra ticket is needed, and here "Acquista il biglietto" → `#buy` (P4.5) |
 | Variants | A way stops running → replaced by the next (F4 · 7.5) · last stop passed → ways from the next places (7.6) · disruption ends → "La linea è tornata regolare" (7.7, text only: P4.4 ❌ is not a page) |
 | Specs | F4 · P4.1 ✅, P4.5 ✅ (out of spec). Not here: P4.3 ❌ |
 
@@ -306,7 +306,7 @@ Back goes to `#my-trips`. Component: `app-screen-new-trip`. Mock data: `timetabl
 
 ### 3.15 Pages not simulated
 
-Acquista, Biglietti, Cerca viaggio, Info e notizie and Dettaglio notizia, the settings of Notifiche, the widgets pages, and every item of Profilo except the I miei viaggi widget. Those with a hash in [js/main.js](js/main.js) show a short "Non disponibile in questo prototipo" (P0, E10); the others are reached through events that show the same message. The bus ticket reached from 3.5.2 is the exception (P4.5).
+Acquista, Biglietti, Cerca viaggio, Info e notizie and Dettaglio notizia, the settings of Notifiche, the widgets pages, and every item of Profilo except the I miei viaggi widget. Those with a hash in [js/main.js](js/main.js) show a short "Non disponibile in questo prototipo" (P0, E10); the others are reached through events that show the same message.
 
 ## 4 · Components of the Trenord app
 

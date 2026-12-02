@@ -14,7 +14,8 @@ class AppWayCard extends AppElement {
       <span class="departure"></span>
       <span class="duration"></span>
       <span class="ends"></span>
-      <span class="note" hidden></span>
+      <span class="note uncertain" hidden></span>
+      <span class="note extra-ticket" hidden></span>
     </a>`;
 
   set data({ way, labels }) {
@@ -33,8 +34,10 @@ class AppWayCard extends AppElement {
     this.$('.duration').hidden = way.minutes == null;
     this.$('.duration').textContent = fill(labels.duration, { minutes: way.minutes });
     this.$('.ends').textContent = fill(labels.endsNear, { place: way.endsNear });
-    this.$('.note').hidden = !way.uncertain;
-    this.$('.note').textContent = labels.uncertain;
+    this.$('.uncertain').hidden = !way.uncertain;
+    this.$('.uncertain').textContent = labels.uncertain;
+    this.$('.extra-ticket').hidden = !way.extraTicket; // an extra-urban bus: the subscription does not cover it all
+    this.$('.extra-ticket').textContent = labels.extraTicket;
   }
 }
 

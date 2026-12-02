@@ -12,6 +12,16 @@ const byDuration = (a, b) => rank(a) - rank(b)
   || (rank(a) === 0 ? toMinutes(a.arrival) - toMinutes(b.arrival) : 0)
   || a.changes - b.changes;
 
+// The rider's choice from the list: today's legs of the trip home, from the way's start on, become that way (one leg,
+// with today's times). legs: today's legs · way: an entry of view.list. Null when no leg leaves from the way's start
+// or the way has no time today (the card then stays as it was).
+export function runViaWay(legs, way, destination) {
+  const index = legs.findIndex(leg => leg.from === way.from);
+  if (index < 0 || !way.departure || !way.arrival) return null;
+  const mode = way.mode.charAt(0).toUpperCase() + way.mode.slice(1);
+  return [...legs.slice(0, index), { mode, line: way.line, from: way.from, to: destination, departs: way.departure, arrives: way.arrival, realTime: true }];
+}
+
 const readKey = key => { try { return key ? JSON.parse(key) : null; } catch { return null; } };
 
 // data: data/other-ways.json · texts: data/other-ways-texts.json · live: the scenario · now: "HH:MM" · prevKey: last told.

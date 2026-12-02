@@ -40,11 +40,12 @@
       "uses": ["m5", "z222"],
       "startsWithBus": false,
       "uncertain": false,
+      "extraTicket": true,
       "endsNear": "Lissone, via Bottego",
       "info": {
         "stops": ["Garibaldi FS", "Bignami (cambio sul bus Z222)", "Cinisello Balsamo", "Muggiò", "Lissone, via Bottego"],
         "frequency": "Metro ogni 4 minuti, bus ogni 30 minuti",
-        "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+        "ticket": "Abbonamento integrato per la metro; per il bus Z222 serve un biglietto extraurbano"
       }
     },
     {
@@ -58,11 +59,12 @@
       "uses": ["m2", "m1", "z221"],
       "startsWithBus": false,
       "uncertain": false,
+      "extraTicket": true,
       "endsNear": "Lissone, piazza Libertà",
       "info": {
         "stops": ["Garibaldi FS", "Loreto (cambio sulla M1)", "Sesto 1° Maggio FS (cambio sul bus Z221)", "Muggiò", "Lissone, piazza Libertà"],
         "frequency": "Metro ogni 4 minuti, bus ogni 30 minuti",
-        "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+        "ticket": "Abbonamento integrato per la metro; per il bus Z221 serve un biglietto extraurbano"
       }
     },
     {
@@ -76,11 +78,12 @@
       "uses": ["line-milano-monza", "z228"],
       "startsWithBus": false,
       "uncertain": false,
+      "extraTicket": true,
       "endsNear": "Lissone, via Matteotti",
       "info": {
         "stops": ["Milano Porta Garibaldi", "Monza (cambio sul bus Z228)", "Lissone, via Matteotti"],
         "frequency": "Treno ogni 30 minuti, bus ogni 20 minuti",
-        "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+        "ticket": "Abbonamento Trenord per il treno; per il bus Z228 serve un biglietto extraurbano"
       }
     },
     {
@@ -94,11 +97,12 @@
       "uses": ["z221"],
       "startsWithBus": true,
       "uncertain": false,
+      "extraTicket": true,
       "endsNear": "Lissone, piazza Libertà",
       "info": {
         "stops": ["Sesto San Giovanni FS", "Sesto Rondò", "Monza San Fruttuoso", "Muggiò", "Lissone, piazza Libertà"],
         "frequency": "Ogni 30 minuti",
-        "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+        "ticket": "Biglietto extraurbano per il bus Z221"
       }
     },
     {
@@ -112,11 +116,12 @@
       "uses": ["z221"],
       "startsWithBus": true,
       "uncertain": false,
+      "extraTicket": true,
       "endsNear": "Lissone, piazza Libertà",
       "info": {
         "stops": ["Sesto San Giovanni FS", "Sesto Rondò", "Monza San Fruttuoso", "Muggiò", "Lissone, piazza Libertà"],
         "frequency": "Ogni 30 minuti",
-        "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
+        "ticket": "Biglietto extraurbano per il bus Z221"
       }
     }
   ]

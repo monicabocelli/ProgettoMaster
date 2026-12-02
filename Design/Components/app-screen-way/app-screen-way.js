@@ -1,8 +1,9 @@
-// F4 — one trip of the list (the usual trip or another): its stops, frequency and ticket, and buying its ticket.
-// Times shown are the timetable's; the list screen shows today's.
-// Attribute: item-id (from #other-ways/<id>). Buying is not simulated: it leads to Acquista (E10).
+// F4 — one trip of the list (the usual trip or another): its stops, frequency and ticket, choosing it, and whether the
+// subscription covers it all or an extra ticket is needed, with Acquista. Times shown are the timetable's; the list screen shows today's.
+// Attribute: item-id (from #other-ways/<id>).
 import { AppElement } from '../../js/app-element.js';
 import { subscribe } from '../../js/store.js';
+import { chooseOtherWay } from '../../js/f4/controller.js';
 import { fill } from '../../js/f2/connection-check.js';
 
 class AppScreenWay extends AppElement {
@@ -26,6 +27,9 @@ class AppScreenWay extends AppElement {
           <h2 class="block-title ticket-title"></h2>
           <p class="ticket"></p>
         </section>
+        <app-button class="choose"></app-button>
+        <p class="chosen" role="status"></p>
+        <p class="covered"></p>
         <a class="buy" href="#buy"></a>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
@@ -39,12 +43,12 @@ class AppScreenWay extends AppElement {
     this.unsubscribe?.();
   }
 
-  render({ otherWays, otherWaysTexts, errors }) {
+  render({ otherWays, otherWaysTexts, errors, disruptionCheck }) {
     const id = this.getAttribute('item-id');
     const way = [otherWays?.trip.usual, ...(otherWays?.trips ?? [])].find(w => w?.id === id);
     const ok = way && otherWaysTexts;
     this.$('.error').hidden = Boolean(ok);
-    this.$('.content').querySelectorAll('section, .buy').forEach(node => { node.hidden = !ok; });
+    this.$('.content').querySelectorAll('section, .choose, .chosen, .covered, .buy').forEach(node => { node.hidden = !ok; });
     if (!ok) {
       this.$('.error').text = errors.otherWays ?? 'Questo modo per tornare non è più disponibile.';
       return;
@@ -63,6 +67,17 @@ class AppScreenWay extends AppElement {
     this.$('.frequency').textContent = way.info.frequency;
     this.$('.ticket-title').textContent = labels.ticket;
     this.$('.ticket').textContent = way.info.ticket;
+    // The rider's choice among the ways: it updates "Il mio viaggio" (js/f4/controller.js); the full demo waits for it.
+    const chosen = disruptionCheck.choice === way.id;
+    this.$('.choose').hidden = chosen;
+    this.$('.choose').textContent = labels.choose;
+    this.$('.choose').onclick = () => chooseOtherWay(way.id);
+    this.$('.chosen').hidden = !chosen;
+    this.$('.chosen').textContent = labels.chosen;
+    // An extra-urban bus (way.extraTicket): the subscription does not cover it all, so a ticket to buy (not simulated: Acquista, E10).
+    this.$('.covered').textContent = way.extraTicket ? labels.extraTicket : labels.covered;
+    this.$('.covered').classList.toggle('warning', Boolean(way.extraTicket));
+    this.$('.buy').hidden = !way.extraTicket;
     this.$('.buy').textContent = labels.buyTicket;
   }
 }
