@@ -22,7 +22,19 @@
       "nextRun": { "departure": "18:40", "arrival": "19:08" },
       "endsNear": "Lissone-Muggiò FS",
       "info": {
-        "stops": ["Milano Porta Garibaldi", "Milano Greco Pirelli", "Sesto San Giovanni", "Monza", "Lissone-Muggiò"],
+        "legs": [
+          {
+            "mode": "treno",
+            "line": "R",
+            "stops": [
+              { "name": "Milano Porta Garibaldi", "time": "18:10" },
+              { "name": "Milano Greco Pirelli", "time": "18:15" },
+              { "name": "Sesto San Giovanni", "time": "18:20" },
+              { "name": "Monza", "time": "18:28" },
+              { "name": "Lissone-Muggiò", "time": "18:38" }
+            ]
+          }
+        ],
         "frequency": "Ogni 30 minuti",
         "ticket": "Abbonamento Trenord o integrato STIBM Mi1–Mi4"
       }
@@ -43,14 +55,36 @@
       "extraTicket": true,
       "endsNear": "Lissone, via Bottego",
       "info": {
-        "stops": ["Garibaldi FS", "Bignami (cambio sul bus Z222)", "Cinisello Balsamo", "Muggiò", "Lissone, via Bottego"],
+        "legs": [
+          {
+            "mode": "metro",
+            "line": "M5",
+            "stops": [
+              { "name": "Garibaldi FS", "time": "18:12" },
+              { "name": "Isola", "time": "18:13" },
+              { "name": "Zara", "time": "18:16" },
+              { "name": "Istria", "time": "18:19" },
+              { "name": "Bignami", "time": "18:25" }
+            ]
+          },
+          {
+            "mode": "bus",
+            "line": "Z222",
+            "stops": [
+              { "name": "Bignami", "time": "18:35" },
+              { "name": "Cinisello Balsamo", "time": "18:50" },
+              { "name": "Muggiò", "time": "19:08" },
+              { "name": "Lissone, via Bottego", "time": "19:20" }
+            ]
+          }
+        ],
         "frequency": "Metro ogni 4 minuti, bus ogni 30 minuti",
         "ticket": "Abbonamento integrato per la metro; per il bus Z222 serve un biglietto extraurbano"
       }
     },
     {
       "id": "m2-m1-z221-1808",
-      "mode": "metro + bus",
+      "mode": "metro + metro + bus",
       "line": "M2 + M1 + Z221",
       "from": "Milano Porta Garibaldi",
       "departure": "18:08",
@@ -62,7 +96,39 @@
       "extraTicket": true,
       "endsNear": "Lissone, piazza Libertà",
       "info": {
-        "stops": ["Garibaldi FS", "Loreto (cambio sulla M1)", "Sesto 1° Maggio FS (cambio sul bus Z221)", "Muggiò", "Lissone, piazza Libertà"],
+        "legs": [
+          {
+            "mode": "metro",
+            "line": "M2",
+            "stops": [
+              { "name": "Garibaldi FS", "time": "18:08" },
+              { "name": "Gioia", "time": "18:09" },
+              { "name": "Centrale FS", "time": "18:11" },
+              { "name": "Caiazzo", "time": "18:13" },
+              { "name": "Loreto", "time": "18:15" }
+            ]
+          },
+          {
+            "mode": "metro",
+            "line": "M1",
+            "stops": [
+              { "name": "Loreto", "time": "18:18" },
+              { "name": "Precotto", "time": "18:23" },
+              { "name": "Sesto Marelli", "time": "18:28" },
+              { "name": "Sesto 1° Maggio FS", "time": "18:32" }
+            ]
+          },
+          {
+            "mode": "bus",
+            "line": "Z221",
+            "stops": [
+              { "name": "Sesto 1° Maggio FS", "time": "18:40" },
+              { "name": "Monza San Fruttuoso", "time": "18:52" },
+              { "name": "Muggiò", "time": "19:02" },
+              { "name": "Lissone, piazza Libertà", "time": "19:12" }
+            ]
+          }
+        ],
         "frequency": "Metro ogni 4 minuti, bus ogni 30 minuti",
         "ticket": "Abbonamento integrato per la metro; per il bus Z221 serve un biglietto extraurbano"
       }
@@ -81,7 +147,25 @@
       "extraTicket": true,
       "endsNear": "Lissone, via Matteotti",
       "info": {
-        "stops": ["Milano Porta Garibaldi", "Monza (cambio sul bus Z228)", "Lissone, via Matteotti"],
+        "legs": [
+          {
+            "mode": "treno",
+            "line": "S9",
+            "stops": [
+              { "name": "Milano Porta Garibaldi", "time": "18:18" },
+              { "name": "Sesto San Giovanni", "time": "18:27" },
+              { "name": "Monza", "time": "18:34" }
+            ]
+          },
+          {
+            "mode": "bus",
+            "line": "Z228",
+            "stops": [
+              { "name": "Monza", "time": "18:42" },
+              { "name": "Lissone, via Matteotti", "time": "19:00" }
+            ]
+          }
+        ],
         "frequency": "Treno ogni 30 minuti, bus ogni 20 minuti",
         "ticket": "Abbonamento Trenord per il treno; per il bus Z228 serve un biglietto extraurbano"
       }
@@ -100,7 +184,19 @@
       "extraTicket": true,
       "endsNear": "Lissone, piazza Libertà",
       "info": {
-        "stops": ["Sesto San Giovanni FS", "Sesto Rondò", "Monza San Fruttuoso", "Muggiò", "Lissone, piazza Libertà"],
+        "legs": [
+          {
+            "mode": "bus",
+            "line": "Z221",
+            "stops": [
+              { "name": "Sesto San Giovanni FS", "time": "18:25" },
+              { "name": "Sesto Rondò", "time": "18:30" },
+              { "name": "Monza San Fruttuoso", "time": "18:42" },
+              { "name": "Muggiò", "time": "18:55" },
+              { "name": "Lissone, piazza Libertà", "time": "19:05" }
+            ]
+          }
+        ],
         "frequency": "Ogni 30 minuti",
         "ticket": "Biglietto extraurbano per il bus Z221"
       }
@@ -119,7 +215,19 @@
       "extraTicket": true,
       "endsNear": "Lissone, piazza Libertà",
       "info": {
-        "stops": ["Sesto San Giovanni FS", "Sesto Rondò", "Monza San Fruttuoso", "Muggiò", "Lissone, piazza Libertà"],
+        "legs": [
+          {
+            "mode": "bus",
+            "line": "Z221",
+            "stops": [
+              { "name": "Sesto San Giovanni FS", "time": "18:55" },
+              { "name": "Sesto Rondò", "time": "19:00" },
+              { "name": "Monza San Fruttuoso", "time": "19:12" },
+              { "name": "Muggiò", "time": "19:25" },
+              { "name": "Lissone, piazza Libertà", "time": "19:35" }
+            ]
+          }
+        ],
         "frequency": "Ogni 30 minuti",
         "ticket": "Biglietto extraurbano per il bus Z221"
       }

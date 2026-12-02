@@ -1,7 +1,7 @@
 // F4 — "Altri modi per tornare": during a disruption, the list of trips from where the rider is (the usual trip and
 // 3 others, fastest first, F4-R5), and the last stop for the bus (F4-R6). Reads state.otherWays, otherWaysTexts, disruptionLive.
 import { AppElement } from '../../js/app-element.js';
-import { el, sentences } from '../../js/dom.js';
+import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
 import { checkDisruption } from '../../js/f4/controller.js';
@@ -12,7 +12,6 @@ class AppScreenOtherWays extends AppElement {
     <div class="screen">
       <app-page-header back="#journey" back-label="Torna al viaggio in corso"></app-page-header>
       <div class="content">
-        <p class="alert" hidden></p>
         <p class="position"></p>
         <app-get-off-here hidden></app-get-off-here>
         <section class="group" hidden>
@@ -39,19 +38,12 @@ class AppScreenOtherWays extends AppElement {
       this.$('.error').text = state.errors.otherWays ?? state.errors.otherWaysTexts; // E2
       return;
     }
-    const { labels, messages } = state.otherWaysTexts;
-    const { trip } = state.otherWays;
-    const { usual, destination } = trip;
+    const { labels } = state.otherWaysTexts;
+    const { destination } = state.otherWays.trip;
     const result = checkDisruption(state);
     const view = result.view;
 
     this.$('app-page-header').label = labels.screenTitle;
-    // F4-R9: what the warning said, then the list from where the rider is now.
-    this.$('.alert').hidden = !view;
-    if (view) {
-      const values = { mode: usual.mode, time: usual.departure, from: usual.from, delay: view.delay, line: trip.line, destination };
-      sentences(this.$('.alert'), fill(messages[view.kind], values));
-    }
 
     const position = this.$('.position');
     if (result.outcome === 'idle') position.textContent = labels.idle;

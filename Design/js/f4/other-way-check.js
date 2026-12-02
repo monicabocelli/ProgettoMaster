@@ -18,9 +18,26 @@ const byDuration = (a, b) => rank(a) - rank(b)
 export function runViaWay(legs, way, destination) {
   const index = legs.findIndex(leg => leg.from === way.from);
   if (index < 0 || !way.departure || !way.arrival) return null;
-  const mode = way.mode.charAt(0).toUpperCase() + way.mode.slice(1);
-  return [...legs.slice(0, index), { mode, line: way.line, from: way.from, to: destination, departs: way.departure, arrives: way.arrival, realTime: true }];
+  // One leg for the whole way: the first mode is the leg's mode, the rest goes in its line ("Metro" · "M2 + Treno S1").
+  const [first, ...rest] = wayParts(way);
+  const mode = capital(first.mode);
+  const line = [first.line, ...rest.map(p => [capital(p.mode), p.line].filter(Boolean).join(' '))].filter(Boolean).join(' + ');
+  return [...legs.slice(0, index), { mode, line, from: way.from, to: destination, departs: way.departure, arrives: way.arrival, realTime: true }];
 }
+
+const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+// A way's modes and lines, paired in order: mode "metro + treno", line "M2 + S1" → metro M2, treno S1.
+// A line that only repeats its mode ("bus") is dropped. Counts that differ: the two kept whole.
+function wayParts({ mode, line }) {
+  const modes = mode.split(' + ');
+  const lines = line.split(' + ');
+  if (modes.length !== lines.length) return [{ mode, line }];
+  return modes.map((m, i) => ({ mode: m, line: lines[i] === m ? null : lines[i] }));
+}
+
+// The name of a way as said to the rider: "metro M2 + treno S1", "treno R", "metro M2 + treno S5 + bus".
+export const wayName = way => wayParts(way).map(p => [p.mode, p.line].filter(Boolean).join(' ')).join(' + ');
 
 const readKey = key => { try { return key ? JSON.parse(key) : null; } catch { return null; } };
 
@@ -101,12 +118,12 @@ export function checkOtherWays({ data, texts }, live, now, prevKey = null) {
     parts.push(fill(m[d.kind], { ...usualValues, delay: d.delay, ...(d.kind === 'fault' && { line: trip.line }) }));
     for (const id of gone) {
       const t = trips.find(x => x.id === id);
-      if (t) parts.push(fill(t.departure ? m.gone : m.goneTimeUnknown, { mode: t.mode, line: t.line, time: t.departure })); // E1: a way with no known time
+      if (t) parts.push(fill(t.departure ? m.gone : m.goneTimeUnknown, { name: wayName(t), time: t.departure })); // E1: a way with no known time
     }
     if (!positionKnown) parts.push(fill(m.positionUnknown, { stop: live.stop }));
     const first = list[0];
     if (first.usual && rank(first) === 0) parts.push(fill(m.fastestUsual, first));
-    else if (rank(first) === 0) parts.push(fill(m.fastest, first));
+    else if (rank(first) === 0) parts.push(fill(m.fastest, { ...first, name: wayName(first) }));
     if (others.length === 0) parts.push(m.noOthers); // E4
     else if (others.length < settings.otherTrips) parts.push(others.length === 1 ? m.oneOther : fill(m.fewOthers, { count: others.length }));
     if (timesUnknown) parts.push(m.timesMayBeOld); // E1

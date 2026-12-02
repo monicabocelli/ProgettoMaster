@@ -2,7 +2,7 @@
 // Run from Design/: node js/f4/other-way-check.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkOtherWays, runViaWay } from './other-way-check.js';
+import { checkOtherWays, runViaWay, wayName } from './other-way-check.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('other-ways');
@@ -132,9 +132,20 @@ const todayLegs = [
 const via = id => runViaWay(todayLegs, chosenList.find(w => w.id === id), 'Garbagnate Milanese');
 assert.deepEqual(via('m2-s1-1808').map(l => [l.mode, l.line, l.from, l.to, l.departs, l.arrives]), [
   ['Metro', 'M1', 'Sesto Marelli', 'Cadorna', '17:12', '17:47'],
-  ['Metro + treno', 'M2 + S1', 'Milano Cadorna', 'Garbagnate Milanese', '18:08', '18:52']
+  ['Metro', 'M2 + Treno S1', 'Milano Cadorna', 'Garbagnate Milanese', '18:08', '18:52']
 ]);
 assert.deepEqual(via('usual').at(-1).departs + '–' + via('usual').at(-1).arrives, '18:30–18:58');
 assert.equal(runViaWay(todayLegs, { ...chosenList[0], from: 'Saronno' }, 'Garbagnate Milanese'), null);
+
+// Each mode with its own line: never "metro + treno M2 + S1".
+assert.equal(wayName({ mode: 'metro + treno', line: 'M2 + S1' }), 'metro M2 + treno S1');
+assert.equal(wayName({ mode: 'metro + treno + bus', line: 'M2 + S5 + bus' }), 'metro M2 + treno S5 + bus');
+assert.equal(wayName({ mode: 'treno', line: 'R' }), 'treno R');
+
+// The stops of each way, leg by leg (app-way-stops): from its departure to its arrival, as in the timetable.
+for (const way of [data.trip.usual, ...data.trips, demo['otherWays.trip'].usual, ...demo['otherWays.trips']]) {
+  const { legs } = way.info;
+  assert.deepEqual([legs[0].stops[0].time, legs.at(-1).stops.at(-1).time], [way.departure, way.arrival], way.id);
+}
 
 console.log('F4 other way home: all checks passed');

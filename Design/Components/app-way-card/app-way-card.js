@@ -4,6 +4,7 @@
 // The card opens the trip's detail.
 import { AppElement } from '../../js/app-element.js';
 import { fill } from '../../js/f2/connection-check.js';
+import { wayName } from '../../js/f4/other-way-check.js';
 
 class AppWayCard extends AppElement {
   static tag = 'app-way-card';
@@ -28,7 +29,7 @@ class AppWayCard extends AppElement {
     this.$('.suggested').textContent = labels.suggested;
     this.$('.tag').hidden = !way.usual;
     this.$('.tag').textContent = labels.usualTag;
-    this.$('.line').textContent = `${way.mode} ${way.line}`;
+    this.$('.line').textContent = wayName(way);
     this.$('.from').textContent = fill(labels.from, { stop: way.from });
 
     // E10: not available today, no duration. Fault: waiting for the line. E1: unknown time, shown as such.

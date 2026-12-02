@@ -1,10 +1,11 @@
-// F4 — one trip of the list (the usual trip or another): its stops, frequency and ticket, choosing it, and whether the
+// F4 — one trip of the list (the usual trip or another): its stops leg by leg with their times (app-way-stops), frequency and ticket, choosing it, and whether the
 // subscription covers it all or an extra ticket is needed, with Acquista. Times shown are the timetable's; the list screen shows today's.
 // Attribute: item-id (from #other-ways/<id>).
 import { AppElement } from '../../js/app-element.js';
 import { subscribe } from '../../js/store.js';
 import { chooseOtherWay } from '../../js/f4/controller.js';
 import { fill } from '../../js/f2/connection-check.js';
+import { wayName } from '../../js/f4/other-way-check.js';
 
 class AppScreenWay extends AppElement {
   static tag = 'app-screen-way';
@@ -19,7 +20,7 @@ class AppScreenWay extends AppElement {
         </section>
         <section class="block">
           <h2 class="block-title stops-title"></h2>
-          <app-stop-list class="stops"></app-stop-list>
+          <app-way-stops class="stops"></app-way-stops>
         </section>
         <section class="block">
           <h2 class="block-title frequency-title"></h2>
@@ -55,14 +56,14 @@ class AppScreenWay extends AppElement {
     }
     const { labels } = otherWaysTexts;
     this.$('app-page-header').setAttribute('back-label', labels.back);
-    this.$('app-page-header').label = `${way.mode} ${way.line}`;
+    this.$('app-page-header').label = wayName(way);
     this.$('.from').textContent = way.from;
     this.$('.times').textContent = way.departure
       ? `${fill(labels.departure, { time: way.departure })} · ${fill(labels.arrival, { time: way.arrival })}`
       : labels.timeUnknown;
     this.$('.ends').textContent = fill(labels.endsNear, { place: way.endsNear });
     this.$('.stops-title').textContent = labels.stops;
-    this.$('.stops').data = { stops: way.info.stops };
+    this.$('.stops').data = { legs: way.info.legs, labels };
     this.$('.frequency-title').textContent = labels.frequency;
     this.$('.frequency').textContent = way.info.frequency;
     this.$('.ticket-title').textContent = labels.ticket;

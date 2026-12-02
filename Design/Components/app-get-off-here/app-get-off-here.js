@@ -3,6 +3,7 @@
 import { AppElement } from '../../js/app-element.js';
 import { sentences } from '../../js/dom.js';
 import { fill } from '../../js/f2/connection-check.js';
+import { wayName } from '../../js/f4/other-way-check.js';
 
 class AppGetOffHere extends AppElement {
   static tag = 'app-get-off-here';
@@ -21,8 +22,8 @@ class AppGetOffHere extends AppElement {
     this.$('.box').href = `#other-ways/${way.id}`;
     this.$('.title').textContent = fill(labels.getOffTitle, { stop });
     sentences(this.$('.body'), way.departure
-      ? fill(labels.getOffBody, { mode: way.mode, line: way.line, home, time: way.departure })
-      : `${way.mode} ${way.line} · ${labels.timeUnknown}`);
+      ? fill(labels.getOffBody, { name: wayName(way), home, time: way.departure })
+      : `${wayName(way)} · ${labels.timeUnknown}`);
     this.$('.last').textContent = labels.getOffLast;
   }
 }

@@ -41,7 +41,8 @@ $('#tip-card').data = { title: info.favouritesEmptyTitle, text: info.favouritesE
 $('#line-card').data = { name: infomobility.lines[0].name, notices: `${infomobility.lines[0].notices} ${info.notices}` };
 $('#departure-board').data = { labels: info, tab: 'departures', rows: station.departures.slice(0, 3) };
 $('#station-services').data = { groups: station.services };
-$('#stop-list').data = { stops: otherWays.trip.usual.info.stops };
+$('#stop-list').data = { stops: otherWays.trip.usual.info.legs.flatMap(leg => leg.stops.map(stop => stop.name)) };
+$('#way-stops').data = { legs: otherWays.trips.find(way => way.info.legs.length > 1).info.legs, labels: otherWaysTexts.labels };
 $('#quick-action').data = profile.quickAccess.widgets[0];
 $('#quick-link').data = { ...profile.quickAccess.widgets.at(-1), href: '#' };
 $('#accordion-row').data = { label: profile.sections[0] };

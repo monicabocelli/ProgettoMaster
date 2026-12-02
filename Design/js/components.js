@@ -58,3 +58,4 @@ import '../Components/app-section-head/app-section-head.js';
 import '../Components/app-quick-card/app-quick-card.js';
 import '../Components/app-accordion-row/app-accordion-row.js';
 import '../Components/app-stop-list/app-stop-list.js';
+import '../Components/app-way-stops/app-way-stops.js';

@@ -1,0 +1,50 @@
+:host { display: block; }
+
+.legs { display: grid; gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+.leg { display: grid; gap: var(--space-12); }
+.leg-title { font: var(--type-title-card); color: var(--brand-primary); }
+
+/* The stops as in app-stop-list: a circle each on a green vertical line; the time before the circle. */
+.stops { display: grid; gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: var(--space-32);
+  font: var(--type-body-default);
+  color: var(--content-primary);
+  overflow-wrap: anywhere;
+}
+.time { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The first and last stop of a leg: where you get on and off. */
+.stop:first-child .name,
+.stop:last-child .name { font-weight: 600; }
+.stop::before {
+  content: "";
+  position: absolute;
+  left: 54px;
+  top: 0.25em;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--brand-primary);
+  border-radius: 50%;
+  background: var(--surface-default);
+}
+.stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 59px;
+  top: calc(0.25em + 12px);
+  bottom: calc(-1 * var(--space-12) - 0.25em);
+  width: 2px;
+  background: var(--brand-primary);
+}
+
+/* The change between two legs: said in words, on a dashed line (a walk, not a ride). */
+.change {
+  margin-left: 59px;
+  padding: var(--space-4) 0 var(--space-4) var(--space-24);
+  border-left: 2px dashed var(--color-border);
+  font: var(--type-body-default);
+  color: var(--content-secondary);
+}

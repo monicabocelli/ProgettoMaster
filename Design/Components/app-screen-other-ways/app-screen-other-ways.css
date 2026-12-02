@@ -5,14 +5,6 @@
 
 .content { flex: 1; display: grid; align-content: start; gap: var(--space-24); padding: var(--space-32) var(--space-16); }
 
-.alert {
-  padding: var(--space-16) var(--space-24);
-  border-left: 4px solid var(--color-danger);
-  border-radius: var(--radius-11);
-  background: var(--surface-default);
-  font: var(--type-title-card);
-  color: var(--color-danger);
-}
 .position { font: var(--type-body-default); color: var(--content-secondary); }
 
 .group { display: grid; gap: var(--space-12); }

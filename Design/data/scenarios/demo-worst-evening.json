@@ -78,10 +78,19 @@
             },
             "endsNear": "Garbagnate Milanese FS",
             "info": {
-              "stops": [
-                "Milano Cadorna",
-                "Milano Bovisa",
-                "Garbagnate Milanese"
+              "legs": [
+                {
+                  "mode": "treno",
+                  "line": "S3",
+                  "stops": [
+                    { "name": "Milano Cadorna", "time": "18:00" },
+                    { "name": "Milano Domodossola", "time": "18:03" },
+                    { "name": "Milano Bovisa", "time": "18:08" },
+                    { "name": "Novate Milanese", "time": "18:15" },
+                    { "name": "Bollate Centro", "time": "18:20" },
+                    { "name": "Garbagnate Milanese", "time": "18:28" }
+                  ]
+                }
               ],
               "frequency": "Ogni 30 minuti",
               "ticket": "Abbonamento Trenord o integrato STIBM Mi1–Mi4"
@@ -91,7 +100,7 @@
         "otherWays.trips": [
           {
             "id": "mxp-1827",
-            "mode": "treno",
+            "mode": "treno + treno",
             "line": "Malpensa Express + S1",
             "from": "Milano Cadorna",
             "departure": "18:27",
@@ -106,10 +115,26 @@
             "endsNear": "Garbagnate Milanese FS",
             "extraTicket": true,
             "info": {
-              "stops": [
-                "Milano Cadorna",
-                "Saronno (cambio sulla S1)",
-                "Garbagnate Milanese"
+              "legs": [
+                {
+                  "mode": "treno",
+                  "line": "Malpensa Express",
+                  "stops": [
+                    { "name": "Milano Cadorna", "time": "18:27" },
+                    { "name": "Milano Bovisa", "time": "18:34" },
+                    { "name": "Saronno", "time": "18:50" }
+                  ]
+                },
+                {
+                  "mode": "treno",
+                  "line": "S1",
+                  "stops": [
+                    { "name": "Saronno", "time": "19:05" },
+                    { "name": "Caronno Pertusella", "time": "19:10" },
+                    { "name": "Cesate", "time": "19:15" },
+                    { "name": "Garbagnate Milanese", "time": "19:22" }
+                  ]
+                }
               ],
               "frequency": "Ogni 30 minuti",
               "ticket": "Abbonamento Trenord per la S1; per il Malpensa Express fino a Saronno serve un biglietto aggiuntivo"
@@ -133,11 +158,34 @@
             "endsNear": "Garbagnate Milanese, piazza della Croce",
             "extraTicket": true,
             "info": {
-              "stops": [
-                "Cadorna FN",
-                "Garibaldi FS (cambio sulla S5)",
-                "Rho (cambio sul bus)",
-                "Garbagnate Milanese, piazza della Croce"
+              "legs": [
+                {
+                  "mode": "metro",
+                  "line": "M2",
+                  "stops": [
+                    { "name": "Cadorna FN", "time": "18:10" },
+                    { "name": "Lanza", "time": "18:12" },
+                    { "name": "Moscova", "time": "18:13" },
+                    { "name": "Garibaldi FS", "time": "18:15" }
+                  ]
+                },
+                {
+                  "mode": "treno",
+                  "line": "S5",
+                  "stops": [
+                    { "name": "Milano Porta Garibaldi", "time": "18:24" },
+                    { "name": "Milano Certosa", "time": "18:30" },
+                    { "name": "Rho", "time": "18:38" }
+                  ]
+                },
+                {
+                  "mode": "bus",
+                  "line": "bus",
+                  "stops": [
+                    { "name": "Rho", "time": "18:45" },
+                    { "name": "Garbagnate Milanese, piazza della Croce", "time": "19:10" }
+                  ]
+                }
               ],
               "frequency": "Metro ogni 4 minuti, treno ogni 30 minuti, bus ogni 30 minuti",
               "ticket": "Abbonamento integrato per la metro e il treno; per il bus da Rho serve un biglietto extraurbano"
@@ -159,11 +207,29 @@
             "uncertain": false,
             "endsNear": "Garbagnate Milanese FS",
             "info": {
-              "stops": [
-                "Cadorna FN",
-                "Garibaldi FS (cambio sul passante S1)",
-                "Lancetti",
-                "Garbagnate Milanese"
+              "legs": [
+                {
+                  "mode": "metro",
+                  "line": "M2",
+                  "stops": [
+                    { "name": "Cadorna FN", "time": "18:08" },
+                    { "name": "Lanza", "time": "18:10" },
+                    { "name": "Moscova", "time": "18:11" },
+                    { "name": "Garibaldi FS", "time": "18:13" }
+                  ]
+                },
+                {
+                  "mode": "treno",
+                  "line": "S1",
+                  "stops": [
+                    { "name": "Milano Porta Garibaldi", "time": "18:22" },
+                    { "name": "Milano Lancetti", "time": "18:24" },
+                    { "name": "Milano Bovisa", "time": "18:28" },
+                    { "name": "Novate Milanese", "time": "18:35" },
+                    { "name": "Bollate Centro", "time": "18:40" },
+                    { "name": "Garbagnate Milanese", "time": "18:52" }
+                  ]
+                }
               ],
               "frequency": "Metro ogni 4 minuti, passante ogni 30 minuti",
               "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
@@ -185,11 +251,17 @@
             "endsNear": "Garbagnate Milanese, via Milano",
             "extraTicket": true,
             "info": {
-              "stops": [
-                "Milano Bovisa FN",
-                "Baranzate",
-                "Bollate",
-                "Garbagnate Milanese, via Milano"
+              "legs": [
+                {
+                  "mode": "bus",
+                  "line": "Z113",
+                  "stops": [
+                    { "name": "Milano Bovisa FN", "time": null },
+                    { "name": "Baranzate", "time": null },
+                    { "name": "Bollate", "time": null },
+                    { "name": "Garbagnate Milanese, via Milano", "time": null }
+                  ]
+                }
               ],
               "frequency": "Ogni 30 minuti",
               "ticket": "Biglietto extraurbano per il bus Z113"
