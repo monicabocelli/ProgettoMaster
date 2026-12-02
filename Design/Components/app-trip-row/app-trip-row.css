@@ -12,5 +12,9 @@
 }
 .badges { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .name { font: var(--type-title-card); color: var(--brand-primary); }
-.line { font: var(--type-body-default); overflow-wrap: anywhere; }
+.days { font: var(--type-body-default); color: var(--content-secondary); }
+.days:empty, .legs:empty { display: none; }
+/* Legs as app-leg, with the line between them as in app-today-trip. */
+.legs { display: grid; margin: 0; padding: 0; list-style: none; font: var(--type-body-default); overflow-wrap: anywhere; }
+.leg-item + .leg-item { border-top: 1px solid var(--color-border); }
 .status { font: var(--type-body-default); color: var(--content-secondary); }

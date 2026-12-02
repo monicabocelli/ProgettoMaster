@@ -31,3 +31,14 @@ class AppLeg extends AppElement {
 }
 
 AppLeg.define();
+
+// A usual-trip leg { mode, line, from, to, departs, arrives, delayMinutes? } as a list item holding an app-leg, for the
+// lists of legs in app-today-trip and app-trip-row. status: the leg's status, or none (timetable only).
+export function legItem({ mode, line, from, to, departs, arrives, delayMinutes }, status) {
+  const leg = document.createElement('app-leg');
+  leg.data = { mode, line, from, to, departure: `${departs}–${arrives}`, status, delayMinutes };
+  const item = document.createElement('li');
+  item.className = 'leg-item';
+  item.append(leg);
+  return item;
+}

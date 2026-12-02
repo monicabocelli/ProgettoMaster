@@ -7,16 +7,11 @@
 // { labels, next: { id, name, when, legs } } — no trip in use: the next one to leave, labelled In programma.
 import { AppElement } from '../../js/app-element.js';
 import { el, sentences } from '../../js/dom.js';
+import { legItem } from '../app-leg/app-leg.js';
 
-// Each leg shown as app-leg: mode, line · from → to, times, status in words. A trip in use with no status set is on time;
+// Each leg shown as app-leg, with its status in words. A trip in use with no status set is on time;
 // the next trip (not running yet) shows a status only when one is set.
-const legItem = inUse => ({ mode, line, from, to, departs, arrives, status, delayMinutes }) => {
-  const leg = el('app-leg');
-  leg.data = { mode, line, from, to, departure: `${departs}–${arrives}`, status: status ?? (inUse ? 'on-time' : undefined), delayMinutes };
-  const item = el('li', 'leg-item');
-  item.append(leg);
-  return item;
-};
+const legStatus = inUse => leg => legItem(leg, leg.status ?? (inUse ? 'on-time' : undefined));
 
 class AppTodayTrip extends AppElement {
   static tag = 'app-today-trip';
@@ -63,7 +58,7 @@ class AppTodayTrip extends AppElement {
       name.href = `#my-trips/${next.id}`;
       name.textContent = next.name;
       sentences(this.$('.text'), next.when);
-      list.replaceChildren(...next.legs.map(legItem(false)));
+      list.replaceChildren(...next.legs.map(legStatus(false)));
     } else if (invite) {
       // Empty state: add a trip by hand, or let the position teach the usual trips (F29-R1, R3, R7).
       name.removeAttribute('href');
@@ -82,7 +77,7 @@ class AppTodayTrip extends AppElement {
     } else {
       name.textContent = trip.name;
       sentences(this.$('.text'), trip.onBoard ?? '');
-      list.replaceChildren(...trip.legs.map(legItem(true)));
+      list.replaceChildren(...trip.legs.map(legStatus(true)));
       // Something wrong with a leg or the connection: said, with the way to the other ways home.
       this.$('.alert').hidden = !alerts?.lines.length;
       if (alerts?.lines.length) {

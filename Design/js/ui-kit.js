@@ -4,7 +4,7 @@ import { loadData } from './data-loader.js';
 import { el } from './dom.js';
 import { checkConnection, fill } from './f2/connection-check.js';
 import { checkOtherWays } from './f4/other-way-check.js';
-import { tripName, tripLine } from './f29/usual-trip.js';
+import { tripName } from './f29/usual-trip.js';
 
 const $ = selector => document.querySelector(selector);
 const item = (tag, data) => Object.assign(el(tag), { data });
@@ -58,7 +58,7 @@ $('#leg-cancelled').data = { mode: 'Treno', line: 'S1', from: 'Porta Venezia', t
 
 // F29
 const evening = trips.find(t => t.id === 'ufficio-casa');
-$('#trip-row').data = { href: '#', name: tripName(evening), line: tripLine(evening), status: labels.status[evening.status], badges: [{ label: labels.inUse, variant: 'in-use' }, { label: labels.pausedState, variant: 'quiet' }] };
+$('#trip-row').data = { href: '#', name: tripName(evening), days: evening.days, legs: evening.legs, status: labels.status[evening.status], badges: [{ label: labels.inUse, variant: 'in-use' }, { label: labels.pausedState, variant: 'quiet' }] };
 const leave = { title: labels.leaveNowTitle, leaveLabel: labels.leaveNow, backLabel: labels.backToUsual };
 $('#leave-now').data = { ...leave, text: labels.leaveNowHint, left: false };
 $('#leave-now-left').data = { ...leave, text: fill(labels.leftNow, { from: 'Sesto Marelli', departs: '17:44', arrives: '18:42' }), left: true };
