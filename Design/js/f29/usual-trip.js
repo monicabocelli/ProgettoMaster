@@ -128,13 +128,10 @@ export function tripAlerts(trip, state) {
   const m = state.usualTripTexts.messages;
   const lines = [];
   const targets = new Set();
-  const c = state.connection;
-  if (c && c.trip.destination === trip.to) {
-    const r = checkConnection(c, state.connectionLive, state.connectionCheck?.lastTold);
-    if (['lost', 'tight', 'walk', 'crowding'].includes(r.outcome) && r.message) {
-      lines.push(r.message);
-      targets.add('#connection');
-    }
+  const risk = connectionRisk(trip, state);
+  if (risk) {
+    lines.push(risk.message);
+    targets.add('#connection');
   }
   const o = state.otherWays;
   const ot = state.otherWaysTexts;
@@ -153,6 +150,22 @@ export function tripAlerts(trip, state) {
   // A leg changed with no F2 or F4 page about it: the other ways home are still the place to look.
   if (lines.length && !targets.size) targets.add('#other-ways');
   return { lines, targets: [...targets] };
+}
+
+// F2 on a trip going to its destination: the connection lost or at risk, with its message; or null.
+function connectionRisk(trip, state) {
+  const c = state.connection;
+  if (!c || c.trip.destination !== trip.to) return null;
+  const r = checkConnection(c, state.connectionLive, state.connectionCheck?.lastTold);
+  return ['lost', 'tight', 'walk', 'crowding'].includes(r.outcome) && r.message ? r : null;
+}
+
+// "Il mio viaggio": the legs with their status; when F2 says the connection is at risk, the leg leaving from the
+// change station is "at-risk" too (a status of its own, e.g. cancelled, stays).
+export function legsWithStatus(trip, state) {
+  if (!connectionRisk(trip, state)) return trip.legs;
+  const change = state.connection.trip.changeStation;
+  return trip.legs.map(leg => (leg.from === change && !leg.status ? { ...leg, status: 'at-risk' } : leg));
 }
 
 // "Parto ora": the same legs, on the first runs from `time` on. A line runs every `headways[line]` minutes

@@ -3,7 +3,7 @@ import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
-import { canWarn, tripName, legText, currentLeg, tripAlerts, nextTrip } from '../../js/f29/usual-trip.js';
+import { canWarn, tripName, legText, currentLeg, tripAlerts, legsWithStatus, nextTrip } from '../../js/f29/usual-trip.js';
 import { tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenHome extends AppElement {
@@ -105,14 +105,14 @@ class AppScreenHome extends AppElement {
       const next = nextTrip(data.trips, { day: state.day, time: state.time }, labels.weekdays);
       today.hidden = !next;
       if (next) today.data = { labels, next: {
-        id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs.map(legText),
+        id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs,
         when: fill(next.today ? labels.nextToday : labels.nextOn, { day: next.day.charAt(0).toUpperCase() + next.day.slice(1), hour: next.trip.legs[0].departs })
       } };
       return;
     }
     const onBoard = data.onBoard?.tripId === trip.id
       ? fill(labels.onBoardState, { leg: legText(currentLeg(trip, state.time)) }) + labels.onBoardTimetable : null;
-    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: trip.legs.map(legText), onBoard }, alerts: tripAlerts(trip, state) };
+    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: legsWithStatus(trip, state), onBoard }, alerts: tripAlerts(trip, state) };
   }
 
   card(tag, item) {

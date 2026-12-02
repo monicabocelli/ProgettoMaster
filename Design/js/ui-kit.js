@@ -4,7 +4,7 @@ import { loadData } from './data-loader.js';
 import { el } from './dom.js';
 import { checkConnection, fill } from './f2/connection-check.js';
 import { checkOtherWays } from './f4/other-way-check.js';
-import { tripName, legText, tripLine } from './f29/usual-trip.js';
+import { tripName, tripLine } from './f29/usual-trip.js';
 
 const $ = selector => document.querySelector(selector);
 const item = (tag, data) => Object.assign(el(tag), { data });
@@ -62,9 +62,9 @@ $('#trip-row').data = { href: '#', name: tripName(evening), line: tripLine(eveni
 const leave = { title: labels.leaveNowTitle, leaveLabel: labels.leaveNow, backLabel: labels.backToUsual };
 $('#leave-now').data = { ...leave, text: labels.leaveNowHint, left: false };
 $('#leave-now-left').data = { ...leave, text: fill(labels.leftNow, { from: 'Sesto Marelli', departs: '17:44', arrives: '18:42' }), left: true };
-$('#today-trip').data = { labels, trip: { id: evening.id, name: tripName(evening), legs: evening.legs.map(legText), onBoard: null },
+$('#today-trip').data = { labels, trip: { id: evening.id, name: tripName(evening), legs: evening.legs.map((leg, i) => (i === evening.legs.length - 1 ? { ...leg, status: 'at-risk' } : leg)), onBoard: null },
   alerts: { lines: ['Rischi di perdere il passante delle 17:39 a Porta Venezia. Ti conviene restare sulla metro fino a Cadorna: da lì il treno parte alle 18:00.'], targets: ['#connection', '#other-ways'] } };
-$('#today-next').data = { labels, next: { id: evening.id, name: tripName(evening), when: fill(labels.nextToday, { hour: evening.legs[0].departs }), legs: evening.legs.map(legText) } };
+$('#today-next').data = { labels, next: { id: evening.id, name: tripName(evening), when: fill(labels.nextToday, { hour: evening.legs[0].departs }), legs: evening.legs } };
 $('#today-silenced').data = { labels, silenced: { title: labels.pausedTitle }, trip: { id: evening.id, name: tripName(evening), paused: true }, sent: [{ at: '17:28', text: 'Rischi di perdere il passante delle 17:39 a Porta Venezia.' }] };
 $('#today-invite').data = { labels, invite: true, tracking: false };
 $('#faster').data = { labels, text: fill(usualTripTexts.messages.faster, { arrives: '18:12', minutes: 10, line: 'Metro M1 · Sesto Marelli → Porta Venezia · 17:12–17:25 · Treno S1 · Porta Venezia → Garbagnate Milanese · 17:39–18:12' }) };

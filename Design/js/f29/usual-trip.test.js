@@ -1,7 +1,7 @@
 // Self-check of the F29 logic against PromptSpec-F29-SettingMyUsualTrip.md. Run from Design/: node js/f29/usual-trip.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip, tripAlerts, nextTrip, tripsFollowed } from './usual-trip.js';
+import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip, tripAlerts, legsWithStatus, nextTrip, tripsFollowed } from './usual-trip.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('usual-trips');
@@ -150,6 +150,10 @@ assert.deepEqual(tripAlerts(home, alertState()), { lines: [], targets: [] }, 'no
 const lost = tripAlerts(home, alertState({ connectionLive: lostLive }));
 assert.deepEqual(lost.targets, ['#connection']);
 assert.match(lost.lines[0], /Cadorna/);
+// The leg from the change station follows F2; with nothing wrong, the legs stay as they are.
+assert.deepEqual(legsWithStatus(home, alertState({ connectionLive: lostLive })).map(l => l.status), [undefined, 'at-risk']);
+assert.equal(legsWithStatus(home, alertState()), home.legs);
+assert.equal(legsWithStatus({ ...home, legs: [home.legs[0], { ...home.legs[1], status: 'cancelled' }] }, alertState({ connectionLive: lostLive }))[1].status, 'cancelled');
 assert.deepEqual(tripAlerts(data.trips.find(t => t.id === 'casa-ufficio'), alertState({ connectionLive: lostLive })).lines, [], 'F2 speaks only for the trip going to its destination');
 const cancelled = { ...home, legs: [home.legs[0], { ...home.legs[1], status: 'cancelled' }] };
 assert.deepEqual(tripAlerts(cancelled, alertState()), { lines: ['Treno S1 delle 17:39 da Porta Venezia è soppresso.'], targets: ['#other-ways'] });
