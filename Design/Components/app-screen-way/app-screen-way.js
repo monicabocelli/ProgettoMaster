@@ -70,9 +70,14 @@ class AppScreenWay extends AppElement {
     this.$('.ticket').textContent = way.info.ticket;
     // The rider's choice among the ways: it updates "Il mio viaggio" (js/f4/controller.js); the full demo waits for it.
     const chosen = disruptionCheck.choice === way.id;
-    this.$('.choose').hidden = chosen;
+    // An extra ticket needed: only "Acquista il biglietto", no "Conferma viaggio".
+    this.$('.choose').hidden = chosen || Boolean(way.extraTicket);
     this.$('.choose').textContent = labels.choose;
-    this.$('.choose').onclick = () => chooseOtherWay(way.id);
+    // As the choice of F2: the store first, then Home, where Il mio viaggio shows the way chosen.
+    this.$('.choose').onclick = () => {
+      chooseOtherWay(way.id);
+      location.hash = '#home';
+    };
     this.$('.chosen').hidden = !chosen;
     this.$('.chosen').textContent = labels.chosen;
     // An extra-urban bus (way.extraTicket): the subscription does not cover it all, so a ticket to buy (not simulated: Acquista, E10).

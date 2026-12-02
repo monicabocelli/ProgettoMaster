@@ -262,7 +262,7 @@
         }
       },
       "expect": {
-        "hint": "dalla notifica apri «Altri modi per tornare», tocca un modo e scegli «Torno con questo»",
+        "hint": "dalla notifica apri «Altri modi per tornare», tocca un modo e poi «Conferma viaggio»",
         "when": {
           "path": "disruptionCheck.choice"
         }
