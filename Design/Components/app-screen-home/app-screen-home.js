@@ -11,7 +11,6 @@ class AppScreenHome extends AppElement {
   static template = `
     <div class="home">
       <header class="header">
-        <app-status-bar></app-status-bar>
         <div class="bar">
           <app-icon-button icon="profile" label="Profilo" event="profile-open"></app-icon-button>
           <img class="logo" src="Assets/images/trenord-logo.png" alt="Trenord">
@@ -62,7 +61,6 @@ class AppScreenHome extends AppElement {
       return;
     }
 
-    this.$('app-status-bar').data = home.statusBar;
     this.$('.first-name').textContent = home.user.firstName;
     this.$('.notifications').unread = state.notifications.length > (state.notificationsSeen ?? 0); // none, or all seen: no red dot
     this.$('.station').station = home.departureStation;

@@ -2,7 +2,7 @@
 import './components.js';
 import { loadData } from './data-loader.js';
 import { el } from './dom.js';
-import { initStore, getState } from './store.js';
+import { initStore, getState, subscribe } from './store.js';
 import './f2/controller.js';
 import { tripsInUseNow } from './f29/controller.js';
 import './f4/controller.js';
@@ -10,6 +10,7 @@ import './f4/controller.js';
 const app = document.getElementById('app');
 const push = document.querySelector('app-push');
 const controls = document.querySelector('app-test-controls');
+const statusBar = document.querySelector('app-status-bar');
 
 // #<screen> or #<screen>/<id> → screen component (P0-R2). An unknown address shows Home (E3).
 const ROUTES = {
@@ -95,6 +96,8 @@ async function start() {
   }
 
   initStore(initial);
+  // The clock follows the scenario playing (state.time), else the time in home.json.
+  subscribe(({ home, time }) => { if (home) statusBar.data = { ...home.statusBar, time: time ?? home.statusBar.time }; });
   NOT_SIMULATED.forEach(name =>
     app.addEventListener(name, () => push.show({ text: 'Non disponibile in questo prototipo.' })));
   app.addEventListener('profile-open', () => { location.hash = '#profile'; });

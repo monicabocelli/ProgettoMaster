@@ -149,7 +149,13 @@ const lostLive = { position: 'on-metro', onUsualTrip: true, metroStop: 'Loreto',
 assert.deepEqual(tripAlerts(home, alertState()), { lines: [], targets: [] }, 'nothing wrong: no message, no button');
 const lost = tripAlerts(home, alertState({ connectionLive: lostLive }));
 assert.deepEqual(lost.targets, ['#connection']);
-assert.match(lost.lines[0], /Cadorna/);
+assert.deepEqual(lost.lines, ['La coincidenza con il Treno S1 delle 17:39 a Porta Venezia è a rischio.']);
+// Demo completa · Il ritorno a casa, 17:28: the metro late first, then the risk, said once.
+const lateMetro = { ...home, legs: [{ ...home.legs[0], status: 'delayed', delayMinutes: 12 }, { ...home.legs[1], status: 'at-risk' }] };
+assert.deepEqual(tripAlerts(lateMetro, alertState({ connectionLive: lostLive })).lines, [
+  'La Metro M1 delle 17:12 da Sesto Marelli è in ritardo di 12 min.',
+  'La coincidenza con il Treno S1 delle 17:39 a Porta Venezia è a rischio.'
+]);
 // The leg from the change station follows F2; with nothing wrong, the legs stay as they are.
 assert.deepEqual(legsWithStatus(home, alertState({ connectionLive: lostLive })).map(l => l.status), [undefined, 'at-risk']);
 assert.equal(legsWithStatus(home, alertState()), home.legs);

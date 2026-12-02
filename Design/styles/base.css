@@ -91,7 +91,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 /* The bar of the test controls (P0-R9), under the bottom bar: the screens leave room for it. */
-:root { --test-bar: 32px; }
+:root { --test-bar: 32px; --status-bar: 47px; }
+
+/* Simulated status bar, above every screen: green like the headers. */
+app-status-bar { max-width: 480px; margin: 0 auto; background: var(--brand-primary); }
 
 body {
   margin: 0;

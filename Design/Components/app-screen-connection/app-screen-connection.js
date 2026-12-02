@@ -53,6 +53,8 @@ class AppScreenConnection extends AppElement {
     const check = this.$('app-connection-check');
     check.hidden = !result.ways;
     if (result.ways) check.data = { result, labels, destination: trip.destination, choice: connectionCheck.choice };
+    // While the rider has a choice to make (F2-R5, as in app-connection-check), no way out to the settings.
+    this.$('.settings').hidden = Boolean(result.ways?.[1]?.suggested && !connectionCheck.choice);
   }
 }
 

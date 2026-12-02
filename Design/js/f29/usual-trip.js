@@ -129,8 +129,17 @@ export function tripAlerts(trip, state) {
   const lines = [];
   const targets = new Set();
   const risk = connectionRisk(trip, state);
+  const chosen = Boolean(state.connectionCheck?.choice);
+  // The legs first (e.g. the metro late), then the connection at risk.
+  for (const leg of trip.legs) {
+    // With F2 at risk, its line below says the at-risk leg: not said twice. Once chosen, not said at all.
+    const key = { cancelled: 'legCancelled', delayed: 'legDelayed', 'at-risk': risk || chosen ? null : 'legAtRisk' }[leg.status] ?? (leg.changedFrom ? 'legRetimed' : null);
+    if (key) lines.push(fill(m[key], { ...leg, article: m.articles?.[leg.mode] ?? '', delay: leg.delayMinutes ?? 0, was: leg.changedFrom }).trim());
+  }
   if (risk) {
-    lines.push(risk.message);
+    // Only the risk, on the leg leaving the change station: F2's full message, with its advice, is on #connection.
+    const leg = trip.legs.find(l => l.from === state.connection.trip.changeStation);
+    lines.push(leg ? fill(m.legAtRisk, leg) : risk.message);
     targets.add('#connection');
   }
   const o = state.otherWays;
@@ -144,19 +153,16 @@ export function tripAlerts(trip, state) {
       targets.add('#other-ways');
     }
   }
-  for (const leg of trip.legs) {
-    const key = { cancelled: 'legCancelled', delayed: 'legDelayed', 'at-risk': 'legAtRisk' }[leg.status] ?? (leg.changedFrom ? 'legRetimed' : null);
-    if (key) lines.push(fill(m[key], { ...leg, delay: leg.delayMinutes ?? 0, was: leg.changedFrom }));
-  }
   // A leg changed with no F2 or F4 page about it: the other ways home are still the place to look.
   if (lines.length && !targets.size) targets.add('#other-ways');
   return { lines, targets: [...targets] };
 }
 
 // F2 on a trip going to its destination: the connection lost or at risk, with its message; or null.
+// Once the rider has chosen in Verifica coincidenza (F2-R5), the risk is answered: null, as F4 after its choice.
 function connectionRisk(trip, state) {
   const c = state.connection;
-  if (!c || c.trip.destination !== trip.to) return null;
+  if (!c || c.trip.destination !== trip.to || state.connectionCheck?.choice) return null;
   const r = checkConnection(c, state.connectionLive, state.connectionCheck?.lastTold);
   return ['lost', 'tight', 'walk', 'crowding'].includes(r.outcome) && r.message ? r : null;
 }
@@ -164,6 +170,8 @@ function connectionRisk(trip, state) {
 // "Il mio viaggio": the legs with their status; when F2 says the connection is at risk, the leg leaving from the
 // change station is "at-risk" too (a status of its own, e.g. cancelled, stays).
 export function legsWithStatus(trip, state) {
+  // Chosen: the "at-risk" a scenario set is answered too.
+  if (state.connectionCheck?.choice) return trip.legs.map(leg => (leg.status === 'at-risk' ? { ...leg, status: undefined } : leg));
   if (!connectionRisk(trip, state)) return trip.legs;
   const change = state.connection.trip.changeStation;
   return trip.legs.map(leg => (leg.from === change && !leg.status ? { ...leg, status: 'at-risk' } : leg));
