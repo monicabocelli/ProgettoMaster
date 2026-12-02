@@ -10,7 +10,7 @@ import { initStore, getState, subscribe, set, setMany, addNotification } from '.
 import { createPlayer, expectMet } from '../../js/scenario-player.js';
 
 const SPEEDS = [1, 10, 60, 300];
-const IDLE_MS = 3000;
+const IDLE_MS = 5000;
 const ACTIVITY = ['pointerdown', 'keydown', 'input', 'wheel', 'touchstart'];
 
 class AppTestControls extends AppElement {
@@ -110,7 +110,7 @@ class AppTestControls extends AppElement {
     const waiting = this.player?.playing && !this.player.done;
     this.$('.waiting').textContent = !waiting ? ''
       : step?.expect && !this.expectDone ? `In attesa: ${step.expect.hint}`
-      : 'Il passo successivo arriva dopo 3 secondi senza toccare il prototipo.';
+      : 'Il passo successivo arriva dopo 5 secondi senza toccare il prototipo.';
   }
 
   // Opens or closes the sheet; closed, only the bar is left.
