@@ -12,17 +12,33 @@ const byDuration = (a, b) => rank(a) - rank(b)
   || (rank(a) === 0 ? toMinutes(a.arrival) - toMinutes(b.arrival) : 0)
   || a.changes - b.changes;
 
-// The rider's choice from the list: today's legs of the trip home, from the way's start on, become that way (one leg,
-// with today's times). legs: today's legs · way: an entry of view.list. Null when no leg leaves from the way's start
+// The rider's choice from the list: today's legs of the trip home, from the way's start on, become that way: one leg
+// per mode of info.legs (its line, first and last stop, times moved to today's departure; the last arrives at today's
+// arrival). legs: today's legs · way: an entry of view.list. Null when no leg leaves from the way's start
 // or the way has no time today (the card then stays as it was).
 export function runViaWay(legs, way, destination) {
   const index = legs.findIndex(leg => leg.from === way.from);
   if (index < 0 || !way.departure || !way.arrival) return null;
-  // One leg for the whole way: the first mode is the leg's mode, the rest goes in its line ("Metro" · "M2 + Treno S1").
-  const [first, ...rest] = wayParts(way);
-  const mode = capital(first.mode);
-  const line = [first.line, ...rest.map(p => [capital(p.mode), p.line].filter(Boolean).join(' '))].filter(Boolean).join(' + ');
-  return [...legs.slice(0, index), { mode, line, from: way.from, to: destination, departs: way.departure, arrives: way.arrival, realTime: true }];
+  return [...legs.slice(0, index), ...wayLegs(way, destination)];
+}
+
+function wayLegs(way, destination) {
+  const parts = way.info?.legs;
+  if (!parts?.length || parts.some(p => p.stops.some(s => !s.time))) {
+    // shortcut: no stops with times in the data → one leg named after the whole way; add info.legs to split it.
+    return [{ mode: capital(way.mode), line: way.line, from: way.from, to: destination, departs: way.departure, arrives: way.arrival, realTime: true }];
+  }
+  const shift = toMinutes(way.departure) - toMinutes(parts[0].stops[0].time);
+  const moved = time => toTime(toMinutes(time) + shift);
+  return parts.map((p, i) => ({
+    mode: capital(p.mode),
+    line: p.line === p.mode ? '' : p.line, // "bus" with no number: the mode says it all
+    from: p.stops[0].name,
+    to: p.stops.at(-1).name,
+    departs: moved(p.stops[0].time),
+    arrives: i === parts.length - 1 ? way.arrival : moved(p.stops.at(-1).time),
+    realTime: true
+  }));
 }
 
 const capital = text => text.charAt(0).toUpperCase() + text.slice(1);

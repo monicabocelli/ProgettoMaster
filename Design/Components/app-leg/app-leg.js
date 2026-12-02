@@ -21,7 +21,7 @@ class AppLeg extends AppElement {
 
   set data(leg) {
     this.$('.mode').textContent = leg.mode;
-    this.$('.route').textContent = `${leg.line} · ${leg.from} → ${leg.to}`;
+    this.$('.route').textContent = [leg.line, `${leg.from} → ${leg.to}`].filter(Boolean).join(' · '); // a bus with no number: no line
     this.$('.departure').textContent = leg.departure;
     const status = this.$('.status');
     status.hidden = !leg.status; // usual-trip legs carry the timetable only, no live status

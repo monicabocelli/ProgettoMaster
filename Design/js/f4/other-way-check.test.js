@@ -132,8 +132,11 @@ const todayLegs = [
 const via = id => runViaWay(todayLegs, chosenList.find(w => w.id === id), 'Garbagnate Milanese');
 assert.deepEqual(via('m2-s1-1808').map(l => [l.mode, l.line, l.from, l.to, l.departs, l.arrives]), [
   ['Metro', 'M1', 'Sesto Marelli', 'Cadorna', '17:12', '17:47'],
-  ['Metro', 'M2 + Treno S1', 'Milano Cadorna', 'Garbagnate Milanese', '18:08', '18:52']
+  ['Metro', 'M2', 'Cadorna FN', 'Garibaldi FS', '18:08', '18:13'],
+  ['Treno', 'S1', 'Milano Porta Garibaldi', 'Garbagnate Milanese', '18:22', '18:52']
 ]);
+// One leg per mode, each with its stations and times; a bus with no number has no line.
+assert.deepEqual(via('m2-s5-bus-1810').map(l => [l.mode, l.line]), [['Metro', 'M1'], ['Metro', 'M2'], ['Treno', 'S5'], ['Bus', '']]);
 assert.deepEqual(via('usual').at(-1).departs + '–' + via('usual').at(-1).arrives, '18:30–18:58');
 assert.equal(runViaWay(todayLegs, { ...chosenList[0], from: 'Saronno' }, 'Garbagnate Milanese'), null);
 
