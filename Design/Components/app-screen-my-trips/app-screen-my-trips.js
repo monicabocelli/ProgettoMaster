@@ -97,8 +97,8 @@ class AppScreenMyTrips extends AppElement {
       const row = el('app-trip-row');
       // Labels on the card: In corso (F29-R9) and In pausa (R13), side by side when both.
       const badges = [];
-      if (trip.id === inUse?.id) badges.push({ label: labels.inUse });
-      if (trip.pause) badges.push({ label: labels.pausedState, quiet: true });
+      if (trip.id === inUse?.id) badges.push({ label: labels.inUse, variant: 'in-use' });
+      if (trip.pause) badges.push({ label: labels.pausedState, variant: 'quiet' });
       row.data = { href: `#my-trips/${trip.id}`, name: tripName(trip), line: tripLine(trip), status: labels.status[trip.status], badges };
       const item = el('li');
       item.append(row);

@@ -16,7 +16,7 @@ class AppScreenMyTrip extends AppElement {
       <div class="content">
         <div class="trip">
           <section class="block in-use" hidden>
-            <app-badge class="in-use-label"></app-badge>
+            <app-badge class="in-use-label" variant="in-use"></app-badge>
             <h2 class="block-title in-use-title">Viaggio in corso</h2>
             <p class="arrival muted"></p>
             <ul class="live-legs" role="list"></ul>

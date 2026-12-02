@@ -1,5 +1,6 @@
 // A small label on a card (Design-instructions.md › Chip ed etichette): the state said in words, the colour only adds to it.
-// The text is the element's text. Attribute: variant — "" (filled green, e.g. "In corso", "Consigliato") or "quiet" (outlined grey, e.g. "In pausa").
+// The text is the element's text. Attribute: variant — "" (filled green, e.g. "Consigliato"), "quiet" (outlined grey, "In pausa"),
+// "in-use" (black text on light green, no border: "In corso"), "scheduled" (blue, as app-traffic-category: "In programma").
 import { AppElement } from '../../js/app-element.js';
 
 class AppBadge extends AppElement {

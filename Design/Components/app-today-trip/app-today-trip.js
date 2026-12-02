@@ -53,13 +53,13 @@ class AppTodayTrip extends AppElement {
 
     if (trip) {
       badge.textContent = trip.paused ? labels.pausedState : labels.inUse;
-      badge.variant = trip.paused ? 'quiet' : '';
+      badge.variant = trip.paused ? 'quiet' : 'in-use';
       name.href = `#my-trips/${trip.id}`;
     }
 
     if (next) {
       badge.textContent = labels.scheduled;
-      badge.variant = 'quiet';
+      badge.variant = 'scheduled';
       name.href = `#my-trips/${next.id}`;
       name.textContent = next.name;
       sentences(this.$('.text'), next.when);

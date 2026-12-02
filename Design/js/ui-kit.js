@@ -58,7 +58,7 @@ $('#leg-cancelled').data = { mode: 'Treno', line: 'S1', from: 'Porta Venezia', t
 
 // F29
 const evening = trips.find(t => t.id === 'ufficio-casa');
-$('#trip-row').data = { href: '#', name: tripName(evening), line: tripLine(evening), status: labels.status[evening.status], badges: [{ label: labels.inUse }, { label: labels.pausedState, quiet: true }] };
+$('#trip-row').data = { href: '#', name: tripName(evening), line: tripLine(evening), status: labels.status[evening.status], badges: [{ label: labels.inUse, variant: 'in-use' }, { label: labels.pausedState, variant: 'quiet' }] };
 const leave = { title: labels.leaveNowTitle, leaveLabel: labels.leaveNow, backLabel: labels.backToUsual };
 $('#leave-now').data = { ...leave, text: labels.leaveNowHint, left: false };
 $('#leave-now-left').data = { ...leave, text: fill(labels.leftNow, { from: 'Sesto Marelli', departs: '17:44', arrives: '18:42' }), left: true };

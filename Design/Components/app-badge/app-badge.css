@@ -13,3 +13,15 @@
   color: var(--content-secondary);
   box-shadow: inset 0 0 0 1px var(--content-secondary);
 }
+/* Only the colours change; layout and font stay the badge's. The border is an inset shadow, so the size does not change. */
+/* "In corso": the light green of an app-filter-chips chip not selected, with black text, no border. */
+:host([variant="in-use"]) .badge {
+  background: var(--surface-departure);
+  color: var(--content-primary);
+}
+/* "In programma": as app-traffic-category. */
+:host([variant="scheduled"]) .badge {
+  background: var(--surface-information);
+  color: var(--content-information);
+  box-shadow: inset 0 0 0 1px var(--content-information);
+}
