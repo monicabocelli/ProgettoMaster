@@ -34,7 +34,6 @@ App Trenord (360 px)
 │   ├── Cerca viaggio (field) ....................... → Cerca viaggio
 │   ├── Prossime partenze da <stazione> (selector) .. → Tabelloni treni
 │   ├── Il mio viaggio (card, app-today-trip) ....... F29-R9, R16, E3; F2, F4   New · built
-│   ├── Avviso (banner, e.g. "Sciopero nazionale") .. → Dettaglio notizia
 │   ├── Acquisti rapidi (carousel) .................. → Acquista
 │   └── Info e news (carousel) + Vedi altro ......... → Info e notizie
 │
@@ -122,7 +121,7 @@ The Trenord app has two kinds of page, and the prototype keeps them apart.
 | | |
 |---|---|
 | Purpose | Start of the app. While a usual trip is in use, it shows that trip; while the rider is not warned, it shows what was already sent. |
-| Blocks, in the order of the app | Header (profile, logo, bell) · "Ciao, <nome>!" · Cerca viaggio · Prossime partenze da <stazione> · **Il mio viaggio** (new, `app-today-trip`, under the header, above the avviso) · avviso banner · Acquisti rapidi · Info e news |
+| Blocks, in the order of the app | Header (profile, logo, bell) · "Ciao, <nome>!" · Cerca viaggio · Prossime partenze da <stazione> · **Il mio viaggio** (new, `app-today-trip`, under the header) · Acquisti rapidi · Info e news |
 | Il mio viaggio (`app-today-trip`) | Title "Il mio viaggio" · the state of the trip as a **label** on the right (`app-badge`) · the trip name, tap → `#my-trips/<id>`. One of four states, below |
 | · In corso | Label **In corso** (filled green) · each leg of today's run (mode, line, from → to, times; the runs of "Parto ora" when used) (F29-R9) |
 | · In corso, something wrong | Below the legs, on a warning ground, one line for each problem: the connection lost or at risk (F2 message, e.g. "Rischi di perdere il passante delle 17:39… Ti conviene restare sulla metro fino a Cadorna"), a disruption on the line (F4 message), a leg cancelled, late ("in ritardo di N min"), its connection at risk, or a new time from the timetable (E8). F2 and F4 count only for the trip going to their destination. Then **one CTA per page that can help**: **Verifica coincidenza** → `#connection` (F2) and/or **Altri modi per tornare** → `#other-ways` (F4, also for a leg changed with no F2 or F4 problem). The first CTA is filled, the second outlined. Worked out by `tripAlerts` in `js/f29/usual-trip.js` |
@@ -332,7 +331,7 @@ The pieces the real app repeats, and where the new pages use them. Structure onl
 | Fixed action bar | Ricerca, Salva, Conferma at the bottom of secondary pages | Cerca viaggi / Salva tra i preferiti in Nuovo viaggio |
 | Accordion | Gestione profilo, Impostazioni e consensi, Servizi utili | — |
 | Notification card | Icon, unread dot, text, time | Exists: `app-notification-card` (Notifiche); the list on the Home card |
-| Banner | "Sciopero nazionale" with chevron | Exists: `app-info-banner` |
+| Banner | "Sciopero nazionale" with chevron | Exists: `app-info-banner` (in the UI kit; not on Home) |
 | Empty state | "Personalizza la tua esperienza!" box with an action | I miei viaggi with no trip |
 
 ## 5 · Notifications (push, simulated)
@@ -397,7 +396,7 @@ For the build (Spec-P0: one component per piece, data only from `data/`). F29 ro
 
 | Page | Screen component | Main child components | Mock data |
 |---|---|---|---|
-| Home | `app-screen-home` | `app-today-trip` (with `app-badge`, `app-button`), the existing header, banner and cards | `home.json`, `usual-trips.json`, `usual-trip-texts.json`; F2 and F4 state for the warning lines |
+| Home | `app-screen-home` | `app-today-trip` (with `app-badge`, `app-button`), the existing header and cards (no banner) | `home.json`, `usual-trips.json`, `usual-trip-texts.json`; F2 and F4 state for the warning lines |
 | Infomobilità | `app-screen-infomobility` | `app-notice-card`, `app-carousel`, `app-bottom-nav` | `infomobility.json` |
 | Cerca treno · Cerca stazione · News per te | `app-screen-search` (one screen, chosen by the address) | `app-page-header`, `app-notice-card` | `infomobility.json` |
 | Cerca linea | `app-screen-line-search` | `app-page-header`, bottom sheet (`<dialog>`) | `infomobility.json` |

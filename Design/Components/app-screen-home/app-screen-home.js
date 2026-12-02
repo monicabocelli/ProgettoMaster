@@ -24,7 +24,6 @@ class AppScreenHome extends AppElement {
 
       <div class="content">
         <app-today-trip class="today" hidden></app-today-trip>
-        <app-info-banner class="banner"></app-info-banner>
 
         <section class="section" aria-labelledby="home-purchases">
           <h2 class="section__title" id="home-purchases">Acquisti rapidi</h2>
@@ -67,7 +66,6 @@ class AppScreenHome extends AppElement {
     this.$('.first-name').textContent = home.user.firstName;
     this.$('.notifications').unread = state.notifications.length > (state.notificationsSeen ?? 0); // none, or all seen: no red dot
     this.$('.station').station = home.departureStation;
-    this.$('.banner').label = home.banner.label;
 
     const purchases = home.quickPurchases;
     this.$('.purchases').hidden = purchases.length === 0;

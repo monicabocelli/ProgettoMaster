@@ -12,8 +12,11 @@
 }
 .badges { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .name { font: var(--type-title-card); color: var(--brand-primary); }
-.days { font: var(--type-body-default); color: var(--content-secondary); }
-.days:empty, .legs:empty { display: none; }
+.days { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-8); /* 4px more below the title */ font: var(--type-body-default); color: var(--content-secondary); }
+/* The icon as tall as the line of text. */
+.days .icon { flex: none; width: 1lh; height: 1lh; }
+.days[hidden] { display: none; }
+.legs:empty { display: none; }
 /* Legs as app-leg, with the line between them as in app-today-trip. */
 .legs { display: grid; margin: 0; padding: 0; list-style: none; font: var(--type-body-default); overflow-wrap: anywhere; }
 .leg-item + .leg-item { border-top: 1px solid var(--color-border); }
