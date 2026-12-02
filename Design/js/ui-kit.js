@@ -79,9 +79,9 @@ $('#connection').addEventListener('connection-choice', event => { $('#connection
 // F4: a fault on the line, on the train after Greco Pirelli.
 const f4 = checkOtherWays({ data: otherWays, texts: otherWaysTexts },
   { where: 'on-train', stop: 'Milano Greco Pirelli', disruption: { kind: 'fault' } }, '18:16', null);
-$('#ways').replaceChildren(...f4.view.list.slice(0, 2).map(way => {
+$('#ways').replaceChildren(...f4.view.list.slice(0, 2).map((way, i) => {
   const li = el('li');
-  li.append(item('app-way-card', { way, labels: otherWaysTexts.labels }));
+  li.append(item('app-way-card', { way, labels: otherWaysTexts.labels, suggested: i === 0 }));
   return li;
 }));
 if (f4.view.lastStop) $('#get-off').data = { lastStop: f4.view.lastStop, home: otherWays.trip.destination, labels: otherWaysTexts.labels };

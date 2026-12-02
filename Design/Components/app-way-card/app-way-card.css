@@ -11,9 +11,15 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+.card--suggested { border: 2px solid var(--brand-primary); }
+.suggested { margin-bottom: var(--space-8); } /* 4px more between "Consigliato" and what follows, as in app-connection-check */
+app-badge[hidden] { display: none; }
 .line { font: var(--type-title-card); color: var(--brand-primary); text-transform: capitalize; }
 .from, .ends { font: var(--type-body-default); color: var(--content-secondary); }
 .departure { font: var(--type-body-default); font-weight: 600; }
-.duration { font: var(--type-title-card); color: var(--content-primary); }
-.tag { justify-self: start; font: var(--type-label-category); color: var(--content-secondary); }
+.duration { display: flex; align-items: center; gap: var(--space-8); font: var(--type-title-card); color: var(--content-primary); }
+.duration[hidden] { display: none; }
+/* Material "schedule", green, as tall as the line of text. */
+.duration::before { content: ""; flex: none; width: 1lh; height: 1lh; background: url("../../Assets/icons/schedule.svg") center / contain no-repeat; }
+.tag { margin-bottom: var(--space-8); } /* the usual trip: outlined grey badge, as "Viaggio abituale" in app-connection-check */
 .note { font: var(--type-body-default); font-weight: 600; color: var(--color-warning); }

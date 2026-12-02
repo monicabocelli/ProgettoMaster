@@ -12,6 +12,7 @@
     "getOffBody": "Da lì il {mode} {line} per {home} parte alle {time}.",
     "getOffLast": "È l'ultima fermata da cui c'è un bus per casa.",
     "listTitle": "Per arrivare a {destination}, dal più veloce",
+    "suggested": "Consigliato",
     "usualTag": "Il tuo viaggio abituale",
     "from": "Da {stop}",
     "departure": "Parte alle {time}",

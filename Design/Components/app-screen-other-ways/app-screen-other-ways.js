@@ -70,10 +70,11 @@ class AppScreenOtherWays extends AppElement {
     this.$('.group').hidden = !view;
     if (!view) return;
     this.$('.group-title').textContent = fill(labels.listTitle, { destination });
-    this.$('.ways').replaceChildren(...view.list.map(way => {
+    this.$('.ways').replaceChildren(...view.list.map((way, i) => {
       const card = el('app-way-card');
       card.setAttribute('role', 'listitem');
-      card.data = { way, labels };
+      // The fastest, first in the list, is suggested, when its arrival is known and it runs today (as m.fastest).
+      card.data = { way, labels, suggested: i === 0 && way.arrival != null && !way.unavailable };
       return card;
     }));
     // E4: fewer than 3 other trips, or none. E1: times that may not be up to date.

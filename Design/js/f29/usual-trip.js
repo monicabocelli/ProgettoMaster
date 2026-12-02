@@ -142,20 +142,25 @@ export function tripAlerts(trip, state) {
     lines.push(leg ? fill(m.legAtRisk, leg) : risk.message);
     targets.add('#connection');
   }
-  const o = state.otherWays;
-  const ot = state.otherWaysTexts;
-  // Once a way home is chosen (js/f4/controller.js), the card shows that way, no longer the disruption.
-  if (o && ot && o.trip.destination === trip.to && !state.disruptionCheck?.choice) {
-    const { view } = checkOtherWays({ data: o, texts: ot }, state.disruptionLive, state.time, state.disruptionCheck?.lastTold);
-    if (view) {
-      const u = o.trip.usual;
-      lines.push(fill(ot.messages[view.kind], { mode: u.mode, time: u.departure, from: u.from, delay: view.delay, line: o.trip.line, destination: o.trip.destination }));
-      targets.add('#other-ways');
-    }
+  const view = disruption(trip, state);
+  if (view) {
+    const o = state.otherWays;
+    const u = o.trip.usual;
+    lines.push(fill(state.otherWaysTexts.messages[view.kind], { mode: u.mode, time: u.departure, from: u.from, delay: view.delay, line: o.trip.line, destination: o.trip.destination }));
+    targets.add('#other-ways');
   }
   // A leg changed with no F2 or F4 page about it: the other ways home are still the place to look.
   if (lines.length && !targets.size) targets.add('#other-ways');
   return { lines, targets: [...targets] };
+}
+
+// F4 on a trip going to its destination: the disruption view, or null. Once a way home is chosen
+// (js/f4/controller.js), the card shows that way, no longer the disruption.
+function disruption(trip, state) {
+  const o = state.otherWays;
+  const ot = state.otherWaysTexts;
+  if (!o || !ot || o.trip.destination !== trip.to || state.disruptionCheck?.choice) return null;
+  return checkOtherWays({ data: o, texts: ot }, state.disruptionLive, state.time, state.disruptionCheck?.lastTold).view ?? null;
 }
 
 // F2 on a trip going to its destination: the connection lost or at risk, with its message; or null.
@@ -170,6 +175,9 @@ function connectionRisk(trip, state) {
 // "Il mio viaggio": the legs with their status; when F2 says the connection is at risk, the leg leaving from the
 // change station is "at-risk" too (a status of its own, e.g. cancelled, stays).
 export function legsWithStatus(trip, state) {
+  // F4: the usual train cancelled → its leg is "Soppresso".
+  const u = disruption(trip, state)?.kind === 'cancelled' && state.otherWays.trip.usual;
+  if (u) trip = { ...trip, legs: trip.legs.map(leg => (leg.from === u.from && leg.departs === u.departure ? { ...leg, status: 'cancelled' } : leg)) };
   // Chosen: the "at-risk" a scenario set is answered too.
   if (state.connectionCheck?.choice) return trip.legs.map(leg => (leg.status === 'at-risk' ? { ...leg, status: undefined } : leg));
   if (!connectionRisk(trip, state)) return trip.legs;

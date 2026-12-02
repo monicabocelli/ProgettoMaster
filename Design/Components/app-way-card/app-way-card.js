@@ -1,5 +1,6 @@
 // One trip of the F4 list (F4-R5): mode and line, where it starts, departure, arrival and duration, where it ends.
-// The usual trip is marked, with its state (waiting for the line, not available today). Data: { way, labels }.
+// The usual trip is marked, with its state (waiting for the line, not available today). Data: { way, labels, suggested }:
+// suggested, the fastest (first of the list), has the "Consigliato" badge and a green border.
 // The card opens the trip's detail.
 import { AppElement } from '../../js/app-element.js';
 import { fill } from '../../js/f2/connection-check.js';
@@ -8,7 +9,8 @@ class AppWayCard extends AppElement {
   static tag = 'app-way-card';
   static template = `
     <a class="card">
-      <span class="tag" hidden></span>
+      <app-badge class="suggested" hidden></app-badge>
+      <app-badge class="tag" variant="quiet" hidden></app-badge>
       <span class="line"></span>
       <span class="from"></span>
       <span class="departure"></span>
@@ -18,8 +20,12 @@ class AppWayCard extends AppElement {
       <span class="note extra-ticket" hidden></span>
     </a>`;
 
-  set data({ way, labels }) {
+  set data({ way, labels, suggested = false }) {
     this.$('.card').href = `#other-ways/${way.id}`;
+    // The fastest way: "Consigliato" and the green border, as in app-connection-check.
+    this.$('.card').classList.toggle('card--suggested', suggested);
+    this.$('.suggested').hidden = !suggested;
+    this.$('.suggested').textContent = labels.suggested;
     this.$('.tag').hidden = !way.usual;
     this.$('.tag').textContent = labels.usualTag;
     this.$('.line').textContent = `${way.mode} ${way.line}`;

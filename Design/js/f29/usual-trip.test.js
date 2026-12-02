@@ -170,6 +170,11 @@ const lissone = { ...home, to: 'Lissone' };
 const fault = { disruptionLive: { where: 'station', stop: 'Milano Porta Garibaldi', disruption: { kind: 'fault' } } };
 assert.deepEqual(tripAlerts(lissone, alertState(fault)).targets, ['#other-ways']);
 assert.deepEqual(tripAlerts(lissone, alertState({ ...fault, disruptionCheck: { lastTold: null, choice: 'usual' } })), { lines: [], targets: [] });
+// F4: the usual train cancelled → its leg on the card is "Soppresso"; once a way is chosen, no longer.
+const lissoneTrain = { ...lissone, legs: [home.legs[0], { ...home.legs[1], from: 'Milano Porta Garibaldi', departs: '18:10' }] };
+const cancelledLive = { disruptionLive: { where: 'station', stop: 'Milano Porta Garibaldi', disruption: { kind: 'cancelled' } } };
+assert.deepEqual(legsWithStatus(lissoneTrain, alertState(cancelledLive)).map(l => l.status), [undefined, 'cancelled']);
+assert.deepEqual(legsWithStatus(lissoneTrain, alertState({ ...cancelledLive, disruptionCheck: { lastTold: null, choice: 'usual' } })).map(l => l.status), [undefined, undefined]);
 
 // Il mio viaggio with no trip in use: the next one to leave (casa-ufficio 06:48, ufficio-casa 17:12, on lun/mer/gio).
 const next = (day, time) => { const n = nextTrip(data.trips, { day, time }, weekdays); return n && [n.trip.id, n.day, n.today]; };
