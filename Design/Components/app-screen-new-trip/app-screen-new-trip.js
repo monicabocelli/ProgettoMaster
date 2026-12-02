@@ -3,7 +3,7 @@
 // (E18 legs with no real time; E9 already on it) → saved as a favourite with all its legs.
 // Only for adding a trip: a saved trip is changed in Modifica viaggio (#trip-edit/<id>), never swapped from here.
 import { AppElement } from '../../js/app-element.js';
-import { el } from '../../js/dom.js';
+import { el, sentences } from '../../js/dom.js';
 import { getState } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
 import { searchTrips, missingDay, tripLine, legText, fasterAlternative } from '../../js/f29/usual-trip.js';
@@ -167,7 +167,7 @@ class AppScreenNewTrip extends AppElement {
   }
 
   show(text) {
-    this.$('.message').textContent = text;
+    sentences(this.$('.message'), text);
   }
 }
 

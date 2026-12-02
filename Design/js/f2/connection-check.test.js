@@ -26,7 +26,7 @@ r = check({ metroArrivalAtChange: '17:37' });
 assert.equal(r.outcome, 'lost');
 assert.equal(r.notify, true);
 assert.equal(r.key, 'move');
-assert.match(r.message, /^Non riesci a prendere il passante delle 17:39 a Porta Venezia/);
+assert.match(r.message, /^Rischi di perdere il passante delle 17:39 a Porta Venezia/);
 assert.match(r.message, /fino a Cadorna.*18:00/);
 assert.equal(r.ways[1].suggested, true);
 const moved = r.key;

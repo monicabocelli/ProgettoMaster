@@ -1,6 +1,7 @@
 // A simulated push notification, drawn inside the prototype — never a real browser notification (P0-R8).
 // Shows each new notification of the store; the shell can also call show() for short messages (E10).
 import { AppElement } from '../../js/app-element.js';
+import { sentences } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
 
 const VISIBLE_MS = 8000;
@@ -33,7 +34,7 @@ class AppPush extends AppElement {
   }
 
   show({ text, href }) {
-    this.$('.text').textContent = text;
+    sentences(this.$('.text'), text);
     const open = this.$('.open');
     open.hidden = !href;
     if (href) open.href = href;

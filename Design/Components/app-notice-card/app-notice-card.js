@@ -1,6 +1,7 @@
 // A circulation notice (News per te, Notizie of a station). Data: { prefix, updated, severity, text },
 // severity = "warning" | "info" | "ok"; the text is cut to three lines, as in the app.
 import { AppElement } from '../../js/app-element.js';
+import { sentences } from '../../js/dom.js';
 
 const ICONS = { warning: 'warning.svg', info: 'check-circle-information.svg', ok: 'check-circle.svg' };
 
@@ -16,7 +17,7 @@ class AppNoticeCard extends AppElement {
   set data({ prefix, updated, severity, text }) {
     this.$('.icon').src = `Assets/icons/${ICONS[severity] ?? ICONS.info}`;
     this.$('.updated').textContent = `${prefix} ${updated}`;
-    this.$('.text').textContent = text;
+    sentences(this.$('.text'), text);
   }
 }
 

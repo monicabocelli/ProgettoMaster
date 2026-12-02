@@ -9,7 +9,9 @@
   <script type="module" src="js/ui-kit.js"></script>
   <style>
     /* Only the layout of this reference page: every item is one of the prototype's web components (Components/<tag>/). */
-    body { padding-bottom: 140px; background: var(--color-bg); }
+    body { background: var(--color-bg); }
+    /* transform makes this box the containing block of the bar's position: fixed, so the bar stays in its card */
+    .demo .in-place { transform: translateZ(0); }
     .kit { max-width: 1120px; margin: 0 auto; padding: var(--space-48) var(--space-32); display: grid; gap: var(--space-64); }
     .kit > header h1 { font: var(--type-heading-section); font-size: 28px; color: var(--content-primary); }
     .kit > header p { margin-top: var(--space-16); max-width: 70ch; color: var(--content-secondary); }
@@ -113,7 +115,7 @@
       <h2>Struttura dell'app</h2>
       <div class="grid">
         <article class="item"><span class="name">app-push</span><div class="demo"><app-button id="push-button" variant="secondary">Mostra una notifica push</app-button></div><span class="what">Notifica push simulata, in alto sullo schermo. Metodo: <code>show({ text, href })</code>.</span></article>
-        <article class="item"><span class="name">app-bottom-nav</span><div class="demo"><p class="what">Fissa in fondo alla pagina, come nell'app ↓</p></div><span class="what">Barra di navigazione. Attributo: <code>current</code> (la schermata in uso).</span></article>
+        <article class="item"><span class="name">app-bottom-nav</span><div class="demo"><div class="in-place"><app-bottom-nav current="home"></app-bottom-nav></div></div><span class="what">Barra di navigazione. Attributo: <code>current</code> (la schermata in uso).</span></article>
         <article class="item"><span class="name">app-test-controls</span><div class="demo"><p class="what">Visibile in fondo a ogni schermata qui sotto: la barra "Controlli di test" apre il pannello.</p></div><span class="what">Controlli di test, fuori dal prodotto (P0-R9): scenario, passi, ora simulata, velocità. Con «Avvia» lo scenario segue il prototipo: il passo raggiunto aspetta l'azione che chiede (<code>expect</code> nel file dello scenario, segnata «fatto»), poi 3 secondi senza toccare il prototipo; allora arriva il passo successivo.</span></article>
       </div>
     </section>
@@ -125,6 +127,5 @@
   </main>
 
   <app-push></app-push>
-  <app-bottom-nav current="home"></app-bottom-nav>
 </body>
 </html>

@@ -1,6 +1,7 @@
 // F29-R7, R8 — a faster way for the trip being set or edited, to accept or not.
 // Data: { labels, text }. Sends "faster-accept" or "faster-decline".
 import { AppElement } from '../../js/app-element.js';
+import { sentences } from '../../js/dom.js';
 
 class AppFasterWay extends AppElement {
   static tag = 'app-faster-way';
@@ -21,7 +22,7 @@ class AppFasterWay extends AppElement {
 
   set data({ labels, text }) {
     this.$('.title').textContent = labels.fasterTitle;
-    this.$('.text').textContent = text;
+    sentences(this.$('.text'), text);
     this.$('.accept').textContent = labels.useFaster;
     this.$('.decline').textContent = labels.keepMine;
   }

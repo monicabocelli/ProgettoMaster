@@ -1,6 +1,7 @@
 // F4 · P4.2 — "Scendi a <fermata>": the last stop where getting off still leads to a bus near home.
 // Data: { lastStop: { stop, way }, home, labels }.
 import { AppElement } from '../../js/app-element.js';
+import { sentences } from '../../js/dom.js';
 import { fill } from '../../js/f2/connection-check.js';
 
 class AppGetOffHere extends AppElement {
@@ -19,9 +20,9 @@ class AppGetOffHere extends AppElement {
     const { stop, way } = lastStop;
     this.$('.box').href = `#other-ways/${way.id}`;
     this.$('.title').textContent = fill(labels.getOffTitle, { stop });
-    this.$('.body').textContent = way.departure
+    sentences(this.$('.body'), way.departure
       ? fill(labels.getOffBody, { mode: way.mode, line: way.line, home, time: way.departure })
-      : `${way.mode} ${way.line} · ${labels.timeUnknown}`;
+      : `${way.mode} ${way.line} · ${labels.timeUnknown}`);
     this.$('.last').textContent = labels.getOffLast;
   }
 }

@@ -1,21 +1,25 @@
 :host { display: grid; gap: var(--space-24); }
 
+/* As the alert of app-today-trip: said in words on a warning ground. */
 .message {
-  padding: var(--space-24);
+  padding: var(--space-16) var(--space-24);
   border-left: 4px solid var(--color-warning);
-  border-radius: var(--radius-24);
-  background: var(--surface-information);
+  border-radius: var(--radius-11);
+  background: var(--surface-warning);
   font: var(--type-body-default);
+  font-weight: 600;
   color: var(--content-primary);
+  overflow-wrap: anywhere;
 }
-.message--ok { border-left-color: var(--color-ok); }
+/* The connection holds: not a warning, so no warning ground. */
+.message--ok { border-left-color: var(--color-ok); background: var(--surface-information); }
 
 /* P2.2: the two ways side by side */
 .ways { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); }
 
 .way {
-  display: grid;
-  align-content: start;
+  display: flex; /* column, so the action can sit at the bottom of the card */
+  flex-direction: column;
   gap: var(--space-4);
   padding: var(--space-24) var(--space-16);
   border: 1px solid var(--color-border);
@@ -39,12 +43,10 @@
 .way--lost .state,
 .way--not-as-planned .state { color: var(--color-danger); }
 
-.until { font: var(--type-body-action); color: var(--content-primary); text-align: center; }
-
-/* F2-R5: the rider's choice, one action per way; once chosen, only the message */
-.choice { display: grid; gap: var(--space-16); }
+/* F2-R5: the rider's choice, the question above the ways, one action at the bottom of each way's card; once chosen, only the message */
 .choice-title { font: var(--type-title-card); color: var(--content-primary); }
-.choice-buttons { display: grid; gap: var(--space-12); }.chosen { font: var(--type-body-default); color: var(--content-primary); }
+.way-action { margin-top: auto; padding-top: var(--space-12); }
+.chosen { font: var(--type-body-default); color: var(--content-primary); }
 .chosen:empty { display: none; }
 
 /* E4: the list of trips, fastest first */

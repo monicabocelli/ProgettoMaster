@@ -105,7 +105,7 @@ class AppScreenMyTrip extends AppElement {
     const run = forToday(trip, state.day); // today's legs: retimed after "Parto ora", or as saved
     this.$('.in-use').hidden = !inUse;
     this.$('.in-use-label').textContent = labels.inUse;
-    // F2: what the connection check says now (e.g. connection lost → "Resta sulla metro fino a Cadorna…"),
+    // F2: what the connection check says now (e.g. connection lost → "Ti conviene restare sulla metro fino a Cadorna…"),
     // only when it has something to tell and warnings may speak (F29-R10, R13).
     const f2 = inUse && state.connection && canWarn(state)
       ? checkConnection(state.connection, state.connectionLive, state.connectionCheck.lastTold) : null;

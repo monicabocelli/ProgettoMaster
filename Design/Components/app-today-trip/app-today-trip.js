@@ -6,7 +6,7 @@
 //   (F29-R9): a leg changed, late or cancelled, or the connection at risk, is said, with one CTA per page to open: Verifica coincidenza (F2), Altri modi per tornare (F4);
 // { labels, next: { id, name, when, legs: [text] } } — no trip in use: the next one to leave, labelled In programma.
 import { AppElement } from '../../js/app-element.js';
-import { el } from '../../js/dom.js';
+import { el, sentences } from '../../js/dom.js';
 
 class AppTodayTrip extends AppElement {
   static tag = 'app-today-trip';
@@ -52,13 +52,13 @@ class AppTodayTrip extends AppElement {
       badge.variant = 'quiet';
       name.href = `#my-trips/${next.id}`;
       name.textContent = next.name;
-      this.$('.text').textContent = next.when;
+      sentences(this.$('.text'), next.when);
       list.replaceChildren(...next.legs.map(text => el('li', null, text)));
     } else if (invite) {
       // Empty state: add a trip by hand, or let the position teach the usual trips (F29-R1, R3, R7).
       name.removeAttribute('href');
       name.textContent = '';
-      this.$('.text').textContent = `${labels.setTripInvite} ${tracking ? labels.trackingOnInvite : labels.trackingInvite}`;
+      sentences(this.$('.text'), `${labels.setTripInvite} ${tracking ? labels.trackingOnInvite : labels.trackingInvite}`);
       list.replaceChildren();
       this.$('.add').textContent = labels.addTrip;
       this.$('.tracking').textContent = labels.enableTracking;
@@ -67,16 +67,16 @@ class AppTodayTrip extends AppElement {
       if (!trip) name.removeAttribute('href');
       name.textContent = trip?.name ?? silenced.title;
       const status = sent.length ? labels.notUpdated : labels.noMessages;
-      this.$('.text').textContent = trip && !trip.paused ? `${silenced.title}. ${status}` : status;
+      sentences(this.$('.text'), trip && !trip.paused ? `${silenced.title}. ${status}` : status);
       list.replaceChildren(...sent.map(({ at, text }) => el('li', 'sent', `${at ?? ''} · ${text}`)));
     } else {
       name.textContent = trip.name;
-      this.$('.text').textContent = trip.onBoard ?? '';
+      sentences(this.$('.text'), trip.onBoard ?? '');
       list.replaceChildren(...trip.legs.map(text => el('li', null, text)));
       // Something wrong with a leg or the connection: said, with the way to the other ways home.
       this.$('.alert').hidden = !alerts?.lines.length;
       if (alerts?.lines.length) {
-        this.$('.alert-lines').replaceChildren(...alerts.lines.map(text => el('li', null, text)));
+        this.$('.alert-lines').replaceChildren(...alerts.lines.map(text => sentences(el('li'), text)));
         // One CTA for each page that can help: the connection (F2), the other ways home (F4).
         this.$('.cta-connection').hidden = !alerts.targets.includes('#connection');
         this.$('.cta-connection').textContent = labels.checkConnection;

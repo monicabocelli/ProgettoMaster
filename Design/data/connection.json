@@ -29,7 +29,6 @@
     "tripEnded": "Hai lasciato la metro o superato Porta Venezia: la verifica della coincidenza è conclusa.",
     "notUsual": "Non è il tuo viaggio abituale verso casa: la verifica della coincidenza non è attiva.",
     "idle": "Nessun viaggio in corso sulla metro. Avvia uno scenario F2 dai controlli di test.",
-    "until": "Puoi decidere fino a {until}",
     "from": "da {station}",
     "suggested": "Consigliato",
     "settingsLink": "La mia coincidenza",
@@ -44,7 +43,7 @@
     "states": {
       "on-time": "In orario",
       "delayed": "In ritardo di {delay} min",
-      "lost": "Non fai in tempo",
+      "lost": "Coincidenza a rischio",
       "tight": "Solo di corsa",
       "crowding": "Molto affollato",
       "walk": "Binario più lontano oggi",
@@ -53,11 +52,11 @@
     }
   },
   "messages": {
-    "lost": "Non riesci a prendere il {connection} delle {time} a {change}.",
+    "lost": "Rischi di perdere il {connection} delle {time} a {change}.",
     "tight": "Il {connection} delle {time} a {change} si prende solo correndo al binario.",
     "crowding": "Il {connection} delle {time} è molto affollato: rischi di non riuscire a salire a {change}.",
     "walk": "A {change} {problem}: arrivare al binario del {connection} delle {time} richiede più tempo.",
-    "move": "Resta sulla metro fino a {other}: il prossimo {otherName} da lì parte alle {otherTime}. Puoi deciderlo fino a {change}.",
+    "move": "Ti conviene restare sulla metro fino a {other}: da lì il {otherName} parte alle {otherTime}. Puoi deciderlo fino a {change}.",
     "noMove": "Anche il {otherName} delle {otherTime} da {other} non è disponibile. Ecco i modi per arrivare a {destination}, dal più veloce.",
     "unknown": "Non so dirti se riesci a prendere il {connection} delle {time}: l'orario aggiornato manca o non concorda con il tabellone.",
     "inTimeAgain": "Il {connection} delle {time} si prende di nuovo: puoi scendere a {change} come sempre.",

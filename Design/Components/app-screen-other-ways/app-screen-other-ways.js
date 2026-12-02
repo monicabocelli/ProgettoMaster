@@ -1,7 +1,7 @@
 // F4 — "Altri modi per tornare": during a disruption, the list of trips from where the rider is (the usual trip and
 // 3 others, fastest first, F4-R5), and the last stop for the bus (F4-R6). Reads state.otherWays, otherWaysTexts, disruptionLive.
 import { AppElement } from '../../js/app-element.js';
-import { el } from '../../js/dom.js';
+import { el, sentences } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
 import { checkDisruption } from '../../js/f4/controller.js';
@@ -50,7 +50,7 @@ class AppScreenOtherWays extends AppElement {
     this.$('.alert').hidden = !view;
     if (view) {
       const values = { mode: usual.mode, time: usual.departure, from: usual.from, delay: view.delay, line: trip.line, destination };
-      this.$('.alert').textContent = fill(messages[view.kind], values);
+      sentences(this.$('.alert'), fill(messages[view.kind], values));
     }
 
     const position = this.$('.position');

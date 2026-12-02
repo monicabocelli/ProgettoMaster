@@ -2,6 +2,7 @@
 // now, on the same legs), or, once left, goes back to the usual timetable.
 // Data: { title, text, left, leaveLabel, backLabel } — left: today's run already retimed. Events: leave-now, back-to-usual.
 import { AppElement } from '../../js/app-element.js';
+import { sentences } from '../../js/dom.js';
 
 class AppLeaveNow extends AppElement {
   static tag = 'app-leave-now';
@@ -20,7 +21,7 @@ class AppLeaveNow extends AppElement {
 
   set data({ title, text, left, leaveLabel, backLabel }) {
     this.$('.title').textContent = title;
-    this.$('.text').textContent = text;
+    sentences(this.$('.text'), text);
     this.$('.leave').textContent = leaveLabel;
     this.$('.leave').hidden = left;
     this.$('.back').textContent = backLabel;

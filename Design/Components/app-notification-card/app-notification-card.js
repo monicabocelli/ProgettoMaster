@@ -1,6 +1,7 @@
 // A notification (reference 17-notifiche): the warning icon in a circle, a red dot when unread, the whole text,
 // the date and time with a clock. Data: { text, when, unread, href? } — with href the card opens that address.
 import { AppElement } from '../../js/app-element.js';
+import { sentences } from '../../js/dom.js';
 
 class AppNotificationCard extends AppElement {
   static tag = 'app-notification-card';
@@ -22,7 +23,7 @@ class AppNotificationCard extends AppElement {
     if (href) card.href = href;
     else card.removeAttribute('href');
     this.$('.unread').hidden = !unread;
-    this.$('.text').textContent = text;
+    sentences(this.$('.text'), text);
     this.$('.time').textContent = when;
   }
 }

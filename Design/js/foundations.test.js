@@ -50,3 +50,9 @@ assert.equal(expectMet({ when: { path: 'usualTrips.proposal', equals: null } }, 
 assert.equal(expectMet({ when: { path: 'missing.path' } }, sample), false);
 
 console.log('Foundations: all checks passed');
+
+// Messages: one line per sentence, abbreviations and times stay whole.
+const { splitSentences } = await import('./dom.js');
+assert.deepEqual(splitSentences('Linea interrotta dopo Bovisa. Ripresa alle 20:00.'), ['Linea interrotta dopo Bovisa.', 'Ripresa alle 20:00.']);
+assert.deepEqual(splitSentences('Sesto S. Giovanni alle 17.39. Ok'), ['Sesto S. Giovanni alle 17.39.', 'Ok']);
+assert.deepEqual(splitSentences(null), []);
