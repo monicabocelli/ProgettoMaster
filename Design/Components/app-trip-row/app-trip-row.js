@@ -12,7 +12,7 @@ class AppTripRow extends AppElement {
     <a class="trip">
       <span class="badges"></span>
       <span class="name"></span>
-      <span class="days"><img class="icon" src="Assets/icons/calendar-month.svg" alt=""><span class="days-text"></span></span>
+      <span class="days"><span class="icon" aria-hidden="true"></span><span class="days-text"></span></span>
       <ul class="legs" role="list"></ul>
       <span class="status"></span>
     </a>`;

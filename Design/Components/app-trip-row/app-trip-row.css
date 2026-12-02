@@ -10,11 +10,18 @@
   color: var(--content-primary);
   text-decoration: none;
 }
-.badges { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.badges { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-bottom: var(--space-8); } /* 4px more above the title */
 .name { font: var(--type-title-card); color: var(--brand-primary); }
 .days { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-8); /* 4px more below the title */ font: var(--type-body-default); color: var(--content-secondary); }
-/* The icon as tall as the line of text. */
-.days .icon { flex: none; width: 1lh; height: 1lh; }
+/* The icon as tall as the line of text, in the colour of the days (a mask filled with the text colour). */
+.days .icon {
+  flex: none;
+  width: 1lh;
+  height: 1lh;
+  background: currentColor;
+  -webkit-mask: url("../../Assets/icons/calendar-month.svg") center / contain no-repeat;
+  mask: url("../../Assets/icons/calendar-month.svg") center / contain no-repeat;
+}
 .days[hidden] { display: none; }
 .legs:empty { display: none; }
 /* Legs as app-leg, with the line between them as in app-today-trip. */

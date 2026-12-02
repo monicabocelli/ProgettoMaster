@@ -28,6 +28,7 @@
   box-shadow: var(--elevation-card);
 }
 .way--suggested { border: 2px solid var(--brand-primary); }
+.way app-badge { margin-bottom: var(--space-8); } /* 4px more between "Consigliato" and the title */
 
 .title { font: var(--type-title-card); color: var(--content-primary); }
 .place { font: var(--type-body-default); color: var(--content-secondary); overflow-wrap: anywhere; }
