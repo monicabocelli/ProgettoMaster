@@ -59,6 +59,7 @@
     "change": "Cambio a {stop} · {minutes} min",
     "changeAt": "Cambio a {stop}",
     "daysAndHour": "Giorni e ora",
+    "tripDetails": "Dettagli viaggio",
     "leaves": "Partenza alle {hour}",
     "arrives": "Arrivo alle {hour}",
     "noRealTime": "senza tempo reale",

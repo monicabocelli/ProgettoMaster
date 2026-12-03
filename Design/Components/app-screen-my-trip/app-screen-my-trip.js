@@ -24,15 +24,11 @@ class AppScreenMyTrip extends AppElement {
             <app-text-action href="#connection">Verifica coincidenza</app-text-action>
             <app-text-action href="#other-ways">Altri modi per tornare</app-text-action>
           </section>
-          <section class="block">
-            <h2 class="block-title days-title"></h2>
-            <p class="days"></p>
-            <p class="hour"></p>
-            <p class="status muted"></p>
-          </section>
-          <section class="block">
-            <h2 class="block-title legs-title"></h2>
+          <section class="block details">
+            <h2 class="block-title details-title"></h2>
+            <p class="days"><span class="icon" aria-hidden="true"></span><span class="days-text"></span></p>
             <app-way-stops class="legs"></app-way-stops>
+            <p class="status muted"></p>
           </section>
           <app-button class="change"></app-button>
           <app-button variant="secondary" class="delete"></app-button>
@@ -104,12 +100,11 @@ class AppScreenMyTrip extends AppElement {
       return item;
     }));
     this.$('.arrival').textContent = `Arrivo previsto ${run.legs.at(-1).arrives}`;
-    this.$('.days-title').textContent = labels.daysAndHour;
-    this.$('.days').textContent = trip.days.join(', ');
-    this.$('.hour').textContent = fill(trip.hourKind === 'arrival' ? labels.arrives : labels.leaves, trip);
+    // Dettagli viaggio: days and hour, the legs, and how the trip came to be known.
+    this.$('.details-title').textContent = labels.tripDetails;
+    this.$('.days-text').textContent = trip.days.join(', ');
     this.$('.status').textContent = labels.status[trip.status];
 
-    this.$('.legs-title').textContent = labels.legs;
     // Laid out as the stops of a way in F4 (app-way-stops): where each leg starts and ends, with its times, and the change between.
     this.$('.legs').data = {
       labels,

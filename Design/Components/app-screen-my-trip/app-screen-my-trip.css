@@ -16,6 +16,19 @@
   overflow-wrap: anywhere;
 }
 .block-title { font: var(--type-title-card); color: var(--brand-primary); }
+.details { gap: var(--space-16); }
+.details-title { color: var(--content-primary); }
+/* The days with the calendar icon, as in app-trip-row (a mask filled with the text colour). */
+.details .days { display: flex; align-items: center; gap: var(--space-8); color: var(--content-secondary); }
+.details .days .icon {
+  flex: none;
+  width: 1lh;
+  height: 1lh;
+  background: currentColor;
+  -webkit-mask: url("../../Assets/icons/calendar-month.svg") center / contain no-repeat;
+  mask: url("../../Assets/icons/calendar-month.svg") center / contain no-repeat;
+}
+.details .status { margin-top: var(--space-8); } /* 24px from the legs */
 
 .form {
   display: grid;
