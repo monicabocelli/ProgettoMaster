@@ -5,7 +5,7 @@ import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { getState, subscribe, set } from '../../js/store.js';
 import { fill, checkConnection } from '../../js/f2/connection-check.js';
-import { tripName, legText, canWarn, forToday } from '../../js/f29/usual-trip.js';
+import { tripName, canWarn, forToday } from '../../js/f29/usual-trip.js';
 import { tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenMyTrip extends AppElement {
@@ -33,7 +33,7 @@ class AppScreenMyTrip extends AppElement {
           </section>
           <section class="block">
             <h2 class="block-title legs-title"></h2>
-            <ol class="legs"></ol>
+            <app-way-stops class="legs"></app-way-stops>
           </section>
           <app-button variant="secondary" class="change"></app-button>
           <app-button variant="secondary" class="delete"></app-button>
@@ -127,12 +127,18 @@ class AppScreenMyTrip extends AppElement {
     this.$('.status').textContent = labels.status[trip.status];
 
     this.$('.legs-title').textContent = labels.legs;
-    this.$('.legs').replaceChildren(...trip.legs.map(leg => {
-      const item = el('li', null, legText(leg));
-      if (!leg.realTime) item.append(el('span', 'muted', ` · ${labels.noRealTime}`)); // E18
-      if (leg.changedFrom) item.append(el('strong', 'updated', ` · ${fill(labels.legUpdated, { was: leg.changedFrom })}`)); // E8
-      return item;
-    }));
+    // Laid out as the stops of a way in F4 (app-way-stops): where each leg starts and ends, with its times, and the change between.
+    this.$('.legs').data = {
+      labels,
+      legs: trip.legs.map(leg => ({
+        mode: leg.mode, line: leg.line,
+        stops: [{ name: leg.from, time: leg.departs }, { name: leg.to, time: leg.arrives }],
+        notes: [
+          ...(leg.changedFrom ? [{ text: fill(labels.legUpdated, { was: leg.changedFrom }), strong: true }] : []), // E8
+          ...(leg.realTime ? [] : [{ text: labels.noRealTime }]) // E18
+        ]
+      }))
+    };
 
     if (trip.pause) this.$('.status').textContent += ` · ${labels.pausedState}`; // set in Profilo
 

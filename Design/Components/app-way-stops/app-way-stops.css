@@ -1,31 +1,48 @@
-:host { display: block; }
+:host {
+  display: block;
+  --time-width: 3em; /* em of the body text, where it is used */
+  --dot: 14px;
+  --line-left: calc(var(--time-width) + var(--space-12) + var(--dot) / 2 - 1px); /* the line through the circles' centre */
+}
 
 .legs { display: grid; gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
 .leg { display: grid; gap: var(--space-12); }
 .leg-title { font: var(--type-title-card); color: var(--brand-primary); }
+.note { margin-top: calc(-1 * var(--space-8)); font: var(--type-body-default); color: var(--content-secondary); }
+.note--strong { font-weight: 600; color: var(--color-warning); }
 
-/* The stops as in app-stop-list: a circle each on a green vertical line; the time before the circle. */
-.stops { display: grid; gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
+/* The stops as in app-stop-list: a circle each on a green vertical line; the time before the circle.
+   Three columns — time, circle, name — so the name always starts 12px after the circle, whatever the time's width. */
+.stops {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-body-default);
+}
 .stop {
   position: relative;
   display: grid;
-  grid-template-columns: 44px 1fr;
-  column-gap: var(--space-32);
-  font: var(--type-body-default);
+  grid-template-columns: var(--time-width) var(--dot) 1fr;
+  column-gap: var(--space-12);
+  align-items: start;
   color: var(--content-primary);
   overflow-wrap: anywhere;
 }
-.time { font-weight: 600; font-variant-numeric: tabular-nums; }
-/* The first and last stop of a leg: where you get on and off. */
-.stop:first-child .name,
-.stop:last-child .name { font-weight: 600; }
+.time { grid-column: 1; grid-row: 1; font-variant-numeric: tabular-nums; }
+.name { grid-column: 3; grid-row: 1; }
+/* The first and last stop of a leg, where you get on and off: name and time in bold; the stops between, regular. */
+.stop:first-child > *,
+.stop:last-child > * { font-weight: 600; }
 .stop::before {
   content: "";
-  position: absolute;
-  left: 54px;
-  top: 0.25em;
-  width: 12px;
-  height: 12px;
+  grid-column: 2;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: var(--dot);
+  height: var(--dot);
+  margin-top: 0.25em;
   border: 2px solid var(--brand-primary);
   border-radius: 50%;
   background: var(--surface-default);
@@ -33,8 +50,8 @@
 .stop:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 59px;
-  top: calc(0.25em + 12px);
+  left: var(--line-left);
+  top: calc(0.25em + var(--dot));
   bottom: calc(-1 * var(--space-12) - 0.25em);
   width: 2px;
   background: var(--brand-primary);
@@ -42,7 +59,7 @@
 
 /* The change between two legs: said in words, on a dashed line (a walk, not a ride). */
 .change {
-  margin-left: 59px;
+  margin-left: var(--line-left);
   padding: var(--space-4) 0 var(--space-4) var(--space-24);
   border-left: 2px dashed var(--color-border);
   font: var(--type-body-default);

@@ -29,7 +29,7 @@ select, input[type="time"] {
 }
 .learning[hidden] { display: none; }
 .learning-badge { justify-self: start; }
-.learning-title { font: var(--type-title-card); color: var(--brand-primary); }
+.learning-title { font: var(--type-title-card); color: var(--content-primary); }
 .learning-text { font: var(--type-body-default); overflow-wrap: anywhere; }
 .text-link { color: var(--brand-primary); font-weight: 600; text-decoration: underline; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }

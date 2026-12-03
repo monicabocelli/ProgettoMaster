@@ -10,9 +10,20 @@
   color: var(--content-primary);
 }
 .head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); }
-.eyebrow { font: var(--type-label-category); color: var(--content-secondary); }
+.eyebrow { display: flex; align-items: center; gap: var(--space-8); font: var(--type-label-category); color: var(--content-secondary); }
+/* The icon of Viaggi in the bottom bar, in the colour of the label (a mask filled with the text colour). */
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1lh;
+  height: 1lh;
+  background: currentColor;
+  -webkit-mask: url("../../Assets/icons/route.svg") center / contain no-repeat;
+  mask: url("../../Assets/icons/route.svg") center / contain no-repeat;
+}
 .badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); }
 .name { font: var(--type-title-card); color: var(--brand-primary); text-decoration: none; overflow-wrap: anywhere; }
+.name.plain { color: var(--content-primary); }
 .name:empty, .text:empty, .list:empty { display: none; }
 .text { font: var(--type-body-default); }
 .text-link { color: var(--brand-primary); font-weight: 600; text-decoration: underline; }
@@ -49,7 +60,7 @@
 }
 .proposal-legs { display: grid; margin: 0; padding: 0; list-style: none; font: var(--type-body-default); overflow-wrap: anywhere; }
 .proposal-details { margin-top: var(--space-12); }
-.actions { display: grid; gap: var(--space-12); margin-top: var(--space-4); }
+.actions { display: grid; gap: var(--space-12); margin-top: var(--space-12); }
 /* Adding a trip by hand, set apart from the position text above it. */
 .add-hint { padding-top: var(--space-16); border-top: 1px solid var(--color-border); font: var(--type-body-default); color: var(--content-secondary); }
 .add-hint:empty { display: none; }

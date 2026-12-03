@@ -16,7 +16,6 @@
   overflow-wrap: anywhere;
 }
 .block-title { font: var(--type-title-card); color: var(--brand-primary); }
-.legs { margin: 0; padding-left: var(--space-32); display: grid; gap: var(--space-4); }
 
 .form {
   display: grid;
@@ -40,7 +39,6 @@ input:not([type="checkbox"]) {
 .trip { display: grid; gap: var(--space-16); }
 .muted { color: var(--content-secondary); }
 .note:empty { display: none; }
-.updated { color: var(--color-warning); }
 
 .in-use { gap: var(--space-16); }
 .live-legs { margin: 0; padding: 0; list-style: none; }

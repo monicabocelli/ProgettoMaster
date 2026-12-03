@@ -66,6 +66,7 @@ class AppTodayTrip extends AppElement {
     // (what the position does stays in I miei viaggi).
     const learning = tracking && !proposal;
     badge.hidden = !trip && !next && !(invite && learning);
+    name.classList.toggle('plain', Boolean(!next && invite)); // the invite's titles are not a trip's name: black, not green
 
     if (trip) {
       badge.textContent = trip.paused ? labels.pausedState : labels.inUse;
@@ -84,12 +85,12 @@ class AppTodayTrip extends AppElement {
       // Empty state: add a trip by hand, or let the position teach the usual trips (F29-R1, R3, R7).
       // Position on: that comes first (on, what it will do, where to turn it off), then adding a trip by hand.
       name.removeAttribute('href');
-      name.textContent = learning ? labels.trackingOnTitle : '';
+      name.textContent = tracking ? (learning ? labels.trackingOnTitle : '') : labels.inviteTitle;
       if (learning) {
         badge.textContent = labels.trackingOnBadge;
         badge.variant = '';
       }
-      sentences(this.$('.text'), tracking ? (learning ? labels.trackingOnInvite : '') : `${labels.setTripInvite} ${labels.trackingInvite}`);
+      sentences(this.$('.text'), tracking ? (learning ? labels.trackingOnInvite : '') : labels.inviteText);
       // "Profilo" is a link to the page where the position is turned off.
       if (learning) this.$('.text').append(el('br'), ...textWithLink(labels.trackingOffHint, labels.profileLink, '#profile'));
       this.$('.add-hint').textContent = tracking ? labels.addTripHint : '';
