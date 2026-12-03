@@ -102,7 +102,7 @@ class AppScreenHome extends AppElement {
       const next = nextTrip(data.trips, { day: state.day, time: state.time }, labels.weekdays);
       today.hidden = !next && !proposal;
       if (next || proposal) today.data = { labels, proposal, next: next && {
-        id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs,
+        id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs, today: next.today,
         when: fill(next.today ? labels.nextToday : labels.nextOn, { day: next.day.charAt(0).toUpperCase() + next.day.slice(1), hour: next.trip.legs[0].departs })
       } };
       return;

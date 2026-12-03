@@ -60,6 +60,12 @@
 }
 .proposal-legs { display: grid; margin: 0; padding: 0; list-style: none; font: var(--type-body-default); overflow-wrap: anywhere; }
 .proposal-details { margin-top: var(--space-12); }
+/* "Parti più tardi?" for today's trip, set apart from the legs by a line. */
+.leave { display: grid; gap: var(--space-8); padding-top: var(--space-16); border-top: 1px solid var(--color-border); font: var(--type-body-default); }
+.leave[hidden] { display: none; }
+.leave-title { font-weight: 600; }
+.leave-text { color: var(--content-secondary); }
+.leave-now { margin-top: var(--space-8); }
 .actions { display: grid; gap: var(--space-12); margin-top: var(--space-12); }
 /* Adding a trip by hand, set apart from the position text above it. */
 .add-hint { padding-top: var(--space-16); border-top: 1px solid var(--color-border); font: var(--type-body-default); color: var(--content-secondary); }

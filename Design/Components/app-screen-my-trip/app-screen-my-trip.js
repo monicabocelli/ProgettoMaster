@@ -1,5 +1,5 @@
 // F29 · one usual trip — and, while it is in use, the trip in progress (F29-R9: leg states, F2 and F4 links): how it came to be known, days and hour, every saved leg (F29-R7; E8 a time changed by the timetable, updated by itself; E18 no
-// real time), whether it is paused (set in Profilo, R13), "Parto ora" (left later than usual: today's run retimed from now, same legs), Modifica viaggio (R8 → #trip-edit/<id>) and delete (R8).
+// real time), whether it is paused (set in Profilo, R13), Modifica viaggio (R8 → #trip-edit/<id>) and delete (R8).
 // Attribute: item-id (from #my-trips/<id>).
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
@@ -24,7 +24,6 @@ class AppScreenMyTrip extends AppElement {
             <app-text-action href="#connection">Verifica coincidenza</app-text-action>
             <app-text-action href="#other-ways">Altri modi per tornare</app-text-action>
           </section>
-          <app-leave-now class="leave-now" hidden></app-leave-now>
           <section class="block">
             <h2 class="block-title days-title"></h2>
             <p class="days"></p>
@@ -35,7 +34,7 @@ class AppScreenMyTrip extends AppElement {
             <h2 class="block-title legs-title"></h2>
             <app-way-stops class="legs"></app-way-stops>
           </section>
-          <app-button variant="secondary" class="change"></app-button>
+          <app-button class="change"></app-button>
           <app-button variant="secondary" class="delete"></app-button>
         </div>
         <p class="note" role="status"></p>
@@ -44,8 +43,6 @@ class AppScreenMyTrip extends AppElement {
     </div>`;
 
   connectedCallback() {
-    this.$('.leave-now').addEventListener('leave-now', () => this.leaveNow());
-    this.$('.leave-now').addEventListener('back-to-usual', () => this.setToday(null, getState().usualTripTexts.messages.backToUsualDone));
     this.$('.delete').onclick = () => this.remove();
     this.unsubscribe = subscribe(state => this.render(state));
   }
@@ -61,20 +58,6 @@ class AppScreenMyTrip extends AppElement {
   say(text) {
     this.note = text;
     this.$('.note').textContent = text;
-  }
-
-  // "Parto ora": the rider leaves now, from where they are. Today's run keeps the same legs on the first runs from now;
-  // the system follows those runs (in use, F2 and F4) until they arrive. The saved trip does not change.
-  leaveNow() {
-    set('leaveNow', { tripId: this.getAttribute('item-id') }); // the F29 controller works out today's run
-    const { legs } = this.trip().today;
-    this.say(fill(getState().usualTripTexts.messages.leavingNow, { from: legs[0].from, arrives: legs.at(-1).arrives }));
-  }
-
-  setToday(today, text) {
-    const id = this.getAttribute('item-id');
-    set('usualTrips.trips', getState().usualTrips.trips.map(t => (t.id === id ? { ...t, today } : t)));
-    this.say(text);
   }
 
   // F29-R8: deleted → no longer followed, its legs no longer watched.
@@ -141,17 +124,6 @@ class AppScreenMyTrip extends AppElement {
     };
 
     if (trip.pause) this.$('.status').textContent += ` · ${labels.pausedState}`; // set in Profilo
-
-    // "Parto ora": on the trip's days (or once used today), with the simulated time known.
-    const leftToday = trip.today?.day === state.day;
-    this.$('.leave-now').hidden = !state.time || !(leftToday || trip.days.includes(state.day));
-    this.$('.leave-now').data = {
-      title: labels.leaveNowTitle,
-      text: leftToday
-        ? fill(labels.leftNow, { from: run.legs[0].from, departs: run.legs[0].departs, arrives: run.legs.at(-1).arrives })
-        : labels.leaveNowHint,
-      left: leftToday, leaveLabel: labels.leaveNow, backLabel: labels.backToUsual
-    };
 
     this.$('.change').textContent = labels.edit;
     this.$('.change').href = `#trip-edit/${trip.id}`;

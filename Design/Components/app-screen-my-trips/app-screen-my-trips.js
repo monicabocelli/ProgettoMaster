@@ -116,7 +116,7 @@ class AppScreenMyTrips extends AppElement {
       return item;
     }));
     this.$('.hand-hint').hidden = settings.tracking; // E3
-    this.$('.hand-hint').textContent = labels.setByHandHint;
+    this.$('.hand-hint').replaceChildren(...textWithLink(labels.setByHandHint, labels.profileLink, '#profile')); // "Profilo" opens the page where the position is turned on
     this.$('.add').textContent = labels.addTrip;
   }
 }
