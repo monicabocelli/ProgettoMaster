@@ -14,6 +14,7 @@
 .name { font: var(--type-title-card); color: var(--brand-primary); text-decoration: none; overflow-wrap: anywhere; }
 .name:empty, .text:empty, .list:empty { display: none; }
 .text { font: var(--type-body-default); }
+.profile-link { color: var(--brand-primary); font-weight: 600; text-decoration: underline; }
 .list { display: grid; gap: var(--space-4); font: var(--type-body-default); overflow-wrap: anywhere; }
 .sent { color: var(--content-secondary); }
 
@@ -29,6 +30,9 @@
 .alert-lines { display: grid; gap: var(--space-8); font: var(--type-body-default); font-weight: 600; overflow-wrap: anywhere; }
 
 .actions { display: grid; gap: var(--space-12); margin-top: var(--space-4); }
+/* Adding a trip by hand, set apart from the position text above it. */
+.add-hint { padding-top: var(--space-16); border-top: 1px solid var(--color-border); font: var(--type-body-default); color: var(--content-secondary); }
+.add-hint:empty { display: none; }
 .ctas { display: grid; gap: var(--space-12); }
 /* Legs as app-leg, with the line between them as in a journey. */
 .leg-item + .leg-item { border-top: 1px solid var(--color-border); }

@@ -244,6 +244,12 @@ export function tripLine(trip) {
 // The rider's own name for the trip (e.g. "Torno a casa"), or start → destination.
 export const tripName = trip => trip.name || `${trip.from} → ${trip.to}`;
 
+// F29-R3: the proposal as app-trip-row data, labelled "Un viaggio che fai spesso"; href only where it opens I miei viaggi (Home).
+export const proposalCard = (proposal, labels, href) => ({
+  href, name: tripName(proposal), days: proposal.days, legs: proposal.legs,
+  status: labels.proposalAsk, badges: [{ label: labels.proposalTitle, variant: 'scheduled' }]
+});
+
 // F29-R8 · Modifica viaggio: limits of a plausible trip.
 export const EDIT_LIMITS = { nameMax: 40, legMax: 180, waitMax: 60, legsMax: 6 };
 const LINE = /^[\p{L}\d][\p{L}\d -]{0,19}$/u;

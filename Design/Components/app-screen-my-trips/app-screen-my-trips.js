@@ -4,7 +4,7 @@ import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { getState, subscribe, set, setMany } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
-import { tripName, tripLine } from '../../js/f29/usual-trip.js';
+import { tripName, tripLine, proposalCard } from '../../js/f29/usual-trip.js';
 import { saveTrip, tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenMyTrips extends AppElement {
@@ -15,14 +15,12 @@ class AppScreenMyTrips extends AppElement {
       <div class="content">
         <p class="note" role="status"></p>
 
-        <section class="block proposal" hidden>
-          <h2 class="block-title proposal-title"></h2>
-          <p class="proposal-line"></p>
+        <app-trip-row class="proposal" hidden>
           <div class="actions">
             <app-button class="confirm"></app-button>
             <app-button variant="secondary" class="refuse"></app-button>
           </div>
-        </section>
+        </app-trip-row>
 
         <ul class="trips" role="list"></ul>
         <app-state-message class="empty" kind="empty" hidden></app-state-message>
@@ -81,8 +79,7 @@ class AppScreenMyTrips extends AppElement {
 
     this.$('.proposal').hidden = !proposal;
     if (proposal) {
-      this.$('.proposal-title').textContent = labels.proposalTitle;
-      this.$('.proposal-line').textContent = tripLine(proposal);
+      this.$('.proposal').data = proposalCard(proposal, labels);
       this.$('.confirm').textContent = labels.confirm;
       this.$('.refuse').textContent = labels.refuse;
     }

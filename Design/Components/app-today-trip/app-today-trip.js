@@ -8,6 +8,7 @@
 import { AppElement } from '../../js/app-element.js';
 import { el, sentences } from '../../js/dom.js';
 import { legItem } from '../app-leg/app-leg.js';
+import { set } from '../../js/store.js';
 
 // Each leg shown as app-leg, with its status in words. A trip in use with no status set is on time;
 // the next trip (not running yet) shows a status only when one is set.
@@ -32,10 +33,16 @@ class AppTodayTrip extends AppElement {
         </div>
       </div>
       <div class="actions" hidden>
+        <p class="add-hint"></p>
         <app-button class="add" href="#trip-new"></app-button>
-        <app-button class="tracking" variant="secondary" href="#profile"></app-button>
+        <app-button class="tracking" variant="secondary"></app-button>
       </div>
     </div>`;
+
+  // F29-R1: turns the position on here, as the switch in Profilo does; the invite then says it is on.
+  connectedCallback() {
+    this.$('.tracking').onclick = () => set('usualTrips.settings.tracking', true);
+  }
 
   set data({ labels, invite, tracking, silenced, sent, trip, alerts, next }) {
     this.$('.eyebrow').textContent = labels.todayTitle;
@@ -44,7 +51,7 @@ class AppTodayTrip extends AppElement {
     const list = this.$('.list');
     this.$('.alert').hidden = true;
     this.$('.actions').hidden = !invite;
-    badge.hidden = !trip && !next;
+    badge.hidden = !trip && !next && !(invite && tracking);
 
     if (trip) {
       badge.textContent = trip.paused ? labels.pausedState : labels.inUse;
@@ -61,9 +68,22 @@ class AppTodayTrip extends AppElement {
       list.replaceChildren(...next.legs.map(legStatus(false)));
     } else if (invite) {
       // Empty state: add a trip by hand, or let the position teach the usual trips (F29-R1, R3, R7).
+      // Position on: that comes first (on, what it will do, where to turn it off), then adding a trip by hand.
       name.removeAttribute('href');
-      name.textContent = '';
-      sentences(this.$('.text'), `${labels.setTripInvite} ${tracking ? labels.trackingOnInvite : labels.trackingInvite}`);
+      name.textContent = tracking ? labels.trackingOnTitle : '';
+      if (tracking) {
+        badge.textContent = labels.trackingOnBadge;
+        badge.variant = '';
+      }
+      sentences(this.$('.text'), tracking ? labels.trackingOnInvite : `${labels.setTripInvite} ${labels.trackingInvite}`);
+      if (tracking) {
+        // "Profilo" is a link to the page where the position is turned off.
+        const [before, after] = labels.trackingOffHint.split('{profile}');
+        const link = el('a', 'profile-link', labels.profileLink);
+        link.href = '#profile';
+        this.$('.text').append(el('br'), before, link, after);
+      }
+      this.$('.add-hint').textContent = tracking ? labels.addTripHint : '';
       list.replaceChildren();
       this.$('.add').textContent = labels.addTrip;
       this.$('.tracking').textContent = labels.enableTracking;

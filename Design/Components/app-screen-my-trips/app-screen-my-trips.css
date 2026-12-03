@@ -8,17 +8,6 @@
 
 .muted { font: var(--type-body-default); color: var(--content-secondary); }
 
-.block {
-  display: grid;
-  gap: var(--space-16);
-  padding: var(--space-24);
-  border-radius: var(--radius-28);
-  background: var(--surface-default);
-  box-shadow: var(--elevation-card);
-  font: var(--type-body-default);
-  overflow-wrap: anywhere;
-}
-.block-title { font: var(--type-title-card); color: var(--brand-primary); }
 .note:empty { display: none; }
 .note { color: var(--content-secondary); }
 select, input[type="time"] {
@@ -27,4 +16,5 @@ select, input[type="time"] {
   border-radius: var(--radius-11);
   font: var(--type-body-action);
 }
+.proposal[hidden] { display: none; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }

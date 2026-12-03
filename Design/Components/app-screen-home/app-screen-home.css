@@ -38,7 +38,8 @@
 .station { margin: 14px 13.5px 0; }
 
 .content { flex: 1; display: flex; flex-direction: column; }
-.today { margin: 12px 14px 0; }
+.today, .proposal { margin: 12px 14px 0; }
+.proposal[hidden] { display: none; }
 
 .section { margin-top: 28px; padding-top: 2px; }
 .section--news { margin-top: 41.5px; padding-top: 3px; }

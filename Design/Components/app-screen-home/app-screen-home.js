@@ -3,7 +3,7 @@ import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
 import { subscribe } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
-import { canWarn, tripName, legText, currentLeg, tripAlerts, legsWithStatus, nextTrip } from '../../js/f29/usual-trip.js';
+import { canWarn, tripName, legText, currentLeg, tripAlerts, legsWithStatus, nextTrip, proposalCard } from '../../js/f29/usual-trip.js';
 import { tripsInUseNow } from '../../js/f29/controller.js';
 
 class AppScreenHome extends AppElement {
@@ -22,6 +22,7 @@ class AppScreenHome extends AppElement {
       </header>
 
       <div class="content">
+        <app-trip-row class="proposal" hidden></app-trip-row>
         <app-today-trip class="today" hidden></app-today-trip>
 
         <section class="section" aria-labelledby="home-purchases">
@@ -54,6 +55,10 @@ class AppScreenHome extends AppElement {
   render(state) {
     const { home, errors } = state;
     this.renderTodayTrip(state);
+    // F29-R3: the proposal waiting for an answer, opening I miei viaggi where it is confirmed or refused.
+    const proposal = state.usualTripTexts && state.usualTrips?.proposal;
+    this.$('.proposal').hidden = !proposal;
+    if (proposal) this.$('.proposal').data = proposalCard(proposal, state.usualTripTexts.labels, '#my-trips');
     this.$('.home').hidden = !home;
     this.$('.error').hidden = Boolean(home);
     if (!home) {

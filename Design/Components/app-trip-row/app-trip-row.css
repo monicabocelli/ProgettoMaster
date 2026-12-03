@@ -28,3 +28,5 @@
 .legs { display: grid; margin: 0; padding: 0; list-style: none; font: var(--type-body-default); overflow-wrap: anywhere; }
 .leg-item + .leg-item { border-top: 1px solid var(--color-border); }
 .status { font: var(--type-body-default); color: var(--content-secondary); }
+.status:empty { display: none; }
+::slotted(*) { margin-top: var(--space-16); }
