@@ -1,7 +1,7 @@
 // F29 · "I miei viaggi" (tracking R1, R6 and warnings R10, R11 are in Profilo): the proposal to answer, Conferma or No
 // (R3, R4; once confirmed it is changed with Modifica viaggio), the usual trips (no limit) and setting one by hand (R7, E3). Reads state.usualTrips and state.usualTripTexts.
 import { AppElement } from '../../js/app-element.js';
-import { el } from '../../js/dom.js';
+import { el, textWithLink } from '../../js/dom.js';
 import { getState, subscribe, set, setMany } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
 import { tripName, tripLine, proposalCard } from '../../js/f29/usual-trip.js';
@@ -14,6 +14,12 @@ class AppScreenMyTrips extends AppElement {
       <app-page-header></app-page-header>
       <div class="content">
         <p class="note" role="status"></p>
+
+        <section class="learning" hidden>
+          <app-badge class="learning-badge"></app-badge>
+          <h2 class="learning-title"></h2>
+          <p class="learning-text"></p>
+        </section>
 
         <app-trip-row class="proposal" hidden>
           <div class="actions">
@@ -76,6 +82,14 @@ class AppScreenMyTrips extends AppElement {
 
     this.$('app-page-header').label = labels.listTitle;
     this.$('.note').textContent = this.note ?? '';
+
+    // F29-R1: position on — what it does and where to turn it off (Profilo), as Home says before a trip is proposed.
+    this.$('.learning').hidden = !settings.tracking;
+    if (settings.tracking) {
+      this.$('.learning-badge').textContent = labels.trackingOnBadge;
+      this.$('.learning-title').textContent = labels.trackingOnTitle;
+      this.$('.learning-text').replaceChildren(labels.trackingOnInvite, el('br'), ...textWithLink(labels.trackingOffHint, labels.profileLink, '#profile'));
+    }
 
     this.$('.proposal').hidden = !proposal;
     if (proposal) {

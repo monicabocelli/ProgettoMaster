@@ -17,4 +17,19 @@ select, input[type="time"] {
   font: var(--type-body-action);
 }
 .proposal[hidden] { display: none; }
+
+/* Position on (F29-R1): a card as the trips', with its label, title and text. */
+.learning {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-card);
+}
+.learning[hidden] { display: none; }
+.learning-badge { justify-self: start; }
+.learning-title { font: var(--type-title-card); color: var(--brand-primary); }
+.learning-text { font: var(--type-body-default); overflow-wrap: anywhere; }
+.text-link { color: var(--brand-primary); font-weight: 600; text-decoration: underline; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }

@@ -5,8 +5,9 @@
 // { labels, trip: { id, name, legs: [{ mode, line, from, to, departs, arrives, status?, delayMinutes? }], onBoard: text | null }, alerts: { lines, targets } } — the trip in use today
 //   (F29-R9): a leg changed, late or cancelled, or the connection at risk, is said, with one CTA per page to open: Verifica coincidenza (F2), Altri modi per tornare (F4);
 // { labels, next: { id, name, when, legs } } — no trip in use: the next one to leave, labelled In programma.
+// Any of them, or alone, can carry proposal (proposalCard in js/f29/usual-trip.js): the trip noticed, shown in this card (F29-R3).
 import { AppElement } from '../../js/app-element.js';
-import { el, sentences } from '../../js/dom.js';
+import { el, sentences, textWithLink } from '../../js/dom.js';
 import { legItem } from '../app-leg/app-leg.js';
 import { set } from '../../js/store.js';
 
@@ -20,7 +21,10 @@ class AppTodayTrip extends AppElement {
     <div class="card">
       <div class="head">
         <span class="eyebrow"></span>
-        <app-badge class="state" hidden></app-badge>
+        <span class="badges">
+          <app-badge class="state" hidden></app-badge>
+          <app-badge class="proposal-badge" variant="scheduled" hidden></app-badge>
+        </span>
       </div>
       <a class="name"></a>
       <span class="text"></span>
@@ -31,6 +35,12 @@ class AppTodayTrip extends AppElement {
           <app-button class="cta-connection" href="#connection" hidden></app-button>
           <app-button class="cta-other-ways" href="#other-ways" hidden></app-button>
         </div>
+      </div>
+      <div class="proposal" hidden>
+        <span class="proposal-name"></span>
+        <span class="days"><span class="icon" aria-hidden="true"></span><span class="days-text"></span></span>
+        <ul class="proposal-legs" role="list"></ul>
+        <app-button class="proposal-details" variant="secondary" href="#my-trips"></app-button>
       </div>
       <div class="actions" hidden>
         <p class="add-hint"></p>
@@ -44,14 +54,18 @@ class AppTodayTrip extends AppElement {
     this.$('.tracking').onclick = () => set('usualTrips.settings.tracking', true);
   }
 
-  set data({ labels, invite, tracking, silenced, sent, trip, alerts, next }) {
+  set data({ labels, invite, tracking, silenced, sent, trip, alerts, next, proposal }) {
     this.$('.eyebrow').textContent = labels.todayTitle;
+    this.renderProposal(proposal, labels);
     const badge = this.$('.state');
     const name = this.$('.name');
     const list = this.$('.list');
     this.$('.alert').hidden = true;
     this.$('.actions').hidden = !invite;
-    badge.hidden = !trip && !next && !(invite && tracking);
+    // Position on and nothing proposed yet: said here. Once a trip is proposed, the proposal takes its place
+    // (what the position does stays in I miei viaggi).
+    const learning = tracking && !proposal;
+    badge.hidden = !trip && !next && !(invite && learning);
 
     if (trip) {
       badge.textContent = trip.paused ? labels.pausedState : labels.inUse;
@@ -70,19 +84,14 @@ class AppTodayTrip extends AppElement {
       // Empty state: add a trip by hand, or let the position teach the usual trips (F29-R1, R3, R7).
       // Position on: that comes first (on, what it will do, where to turn it off), then adding a trip by hand.
       name.removeAttribute('href');
-      name.textContent = tracking ? labels.trackingOnTitle : '';
-      if (tracking) {
+      name.textContent = learning ? labels.trackingOnTitle : '';
+      if (learning) {
         badge.textContent = labels.trackingOnBadge;
         badge.variant = '';
       }
-      sentences(this.$('.text'), tracking ? labels.trackingOnInvite : `${labels.setTripInvite} ${labels.trackingInvite}`);
-      if (tracking) {
-        // "Profilo" is a link to the page where the position is turned off.
-        const [before, after] = labels.trackingOffHint.split('{profile}');
-        const link = el('a', 'profile-link', labels.profileLink);
-        link.href = '#profile';
-        this.$('.text').append(el('br'), before, link, after);
-      }
+      sentences(this.$('.text'), tracking ? (learning ? labels.trackingOnInvite : '') : `${labels.setTripInvite} ${labels.trackingInvite}`);
+      // "Profilo" is a link to the page where the position is turned off.
+      if (learning) this.$('.text').append(el('br'), ...textWithLink(labels.trackingOffHint, labels.profileLink, '#profile'));
       this.$('.add-hint').textContent = tracking ? labels.addTripHint : '';
       list.replaceChildren();
       this.$('.add').textContent = labels.addTrip;
@@ -94,6 +103,12 @@ class AppTodayTrip extends AppElement {
       const status = sent.length ? labels.notUpdated : labels.noMessages;
       sentences(this.$('.text'), trip && !trip.paused ? `${silenced.title}. ${status}` : status);
       list.replaceChildren(...sent.map(({ at, text }) => el('li', 'sent', `${at ?? ''} · ${text}`)));
+    } else if (!trip) {
+      // Only a proposal to show.
+      name.removeAttribute('href');
+      name.textContent = '';
+      this.$('.text').textContent = '';
+      list.replaceChildren();
     } else {
       name.textContent = trip.name;
       sentences(this.$('.text'), trip.onBoard ?? '');
@@ -112,6 +127,18 @@ class AppTodayTrip extends AppElement {
         else this.$('.cta-other-ways').removeAttribute('variant');
       }
     }
+  }
+
+  // F29-R3: the trip noticed, in the same card; Vedi dettagli opens I miei viaggi, where it is confirmed or refused.
+  renderProposal(proposal, labels) {
+    this.$('.proposal').hidden = !proposal;
+    this.$('.proposal-badge').hidden = !proposal; // in the head, at the right, in line with "Il mio viaggio"
+    if (!proposal) return;
+    this.$('.proposal-badge').textContent = proposal.badges[0].label;
+    this.$('.proposal-name').textContent = proposal.name;
+    this.$('.days-text').textContent = proposal.days.join(', ');
+    this.$('.proposal-legs').replaceChildren(...proposal.legs.map(leg => legItem(leg)));
+    this.$('.proposal-details').textContent = labels.seeDetails;
   }
 }
 

@@ -22,7 +22,6 @@ class AppScreenHome extends AppElement {
       </header>
 
       <div class="content">
-        <app-trip-row class="proposal" hidden></app-trip-row>
         <app-today-trip class="today" hidden></app-today-trip>
 
         <section class="section" aria-labelledby="home-purchases">
@@ -55,10 +54,6 @@ class AppScreenHome extends AppElement {
   render(state) {
     const { home, errors } = state;
     this.renderTodayTrip(state);
-    // F29-R3: the proposal waiting for an answer, opening I miei viaggi where it is confirmed or refused.
-    const proposal = state.usualTripTexts && state.usualTrips?.proposal;
-    this.$('.proposal').hidden = !proposal;
-    if (proposal) this.$('.proposal').data = proposalCard(proposal, state.usualTripTexts.labels, '#my-trips');
     this.$('.home').hidden = !home;
     this.$('.error').hidden = Boolean(home);
     if (!home) {
@@ -79,7 +74,7 @@ class AppScreenHome extends AppElement {
   }
 
   // F29: an invite with no usual trip (E3); what was sent, when warnings are off or paused (F29-R16);
-  // the trip in use today (F29-R9, R12); nothing otherwise.
+  // the trip in use today (F29-R9, R12); nothing otherwise. Each carries the proposal waiting for an answer (F29-R3), if any.
   renderTodayTrip(state) {
     const today = this.$('.today');
     const data = state.usualTrips;
@@ -90,22 +85,23 @@ class AppScreenHome extends AppElement {
     const { labels } = state.usualTripTexts;
     const { warnings, tracking } = data.settings;
     const trip = tripsInUseNow(state)[0];
+    const proposal = data.proposal && proposalCard(data.proposal, labels, '#my-trips');
     today.hidden = false;
     if (!canWarn(state)) {
       // Warnings off, or the trip in use paused: what was sent stays (F29-R16).
       const title = !warnings ? labels.silencedTitle : labels.pausedTitle;
-      today.data = { labels, silenced: { title }, sent: state.notifications, trip: trip && { id: trip.id, name: tripName(trip), paused: Boolean(trip.pause) } };
+      today.data = { labels, silenced: { title }, sent: state.notifications, trip: trip && { id: trip.id, name: tripName(trip), paused: Boolean(trip.pause) }, proposal };
       return;
     }
     if (!data.trips.some(t => t.status === 'learned' || t.status === 'set-by-hand')) {
-      today.data = { labels, invite: true, tracking };
+      today.data = { labels, invite: true, tracking, proposal };
       return;
     }
     if (!trip) {
       // No trip in use: the next one to leave, labelled In programma.
       const next = nextTrip(data.trips, { day: state.day, time: state.time }, labels.weekdays);
-      today.hidden = !next;
-      if (next) today.data = { labels, next: {
+      today.hidden = !next && !proposal;
+      if (next || proposal) today.data = { labels, proposal, next: next && {
         id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs,
         when: fill(next.today ? labels.nextToday : labels.nextOn, { day: next.day.charAt(0).toUpperCase() + next.day.slice(1), hour: next.trip.legs[0].departs })
       } };
@@ -113,7 +109,7 @@ class AppScreenHome extends AppElement {
     }
     const onBoard = data.onBoard?.tripId === trip.id
       ? fill(labels.onBoardState, { leg: legText(currentLeg(trip, state.time)) }) + labels.onBoardTimetable : null;
-    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: legsWithStatus(trip, state), onBoard }, alerts: tripAlerts(trip, state) };
+    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: legsWithStatus(trip, state), onBoard }, alerts: tripAlerts(trip, state), proposal };
   }
 
   card(tag, item) {
