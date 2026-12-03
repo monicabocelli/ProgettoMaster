@@ -87,8 +87,8 @@
     "fasterTitle": "Un viaggio più veloce",
     "useFaster": "Usa questo viaggio",
     "keepMine": "Tengo il mio",
-    "leaveNowTitle": "Parti più tardi?",
-    "leaveNowHint": "Se esci più tardi del solito, dimmelo quando parti: ricalcolo il viaggio di oggi da dove sei, con le stesse tratte e gli orari di adesso.",
+    "leaveNowTitle": "Parti prima o più tardi del solito?",
+    "leaveNowHint": "Ricalcolo il viaggio da dove sei, con le stesse tratte e gli orari di adesso.",
     "leaveNow": "Parto ora",
     "leftNow": "Oggi parti da {from} alle {departs}: arrivo previsto alle {arrives}.",
     "backToUsual": "Torna all'orario abituale"

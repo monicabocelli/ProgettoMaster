@@ -29,7 +29,9 @@
     },
     "movement": null,
     "usualTripCheck": {
-      "lastMovement": null
+      "lastMovement": null,
+      "day": null,
+      "trip": null
     },
     "disruptionLive": {
       "where": "idle"

@@ -2,10 +2,10 @@
 // { labels, invite: true, tracking } — no usual trip yet (E3): add one, or turn on the position so trips are learned and proposed;
 // { labels, silenced: { title }, sent: [{ at, text }], trip?: { id, name, paused } } — warnings off or paused: what was
 //   sent stays, with its time, marked as no longer updated (F29-R16);
-// { labels, trip: { id, name, legs: [{ mode, line, from, to, departs, arrives, status?, delayMinutes? }], onBoard: text | null }, alerts: { lines, targets } } — the trip in use today
+// { labels, trip: { id, name, legs: [{ mode, line, from, to, departs, arrives, status?, delayMinutes? }], onBoard: text | null, leaveNow }, alerts: { lines, targets } } — the trip in use today
 //   (F29-R9): a leg changed, late or cancelled, or the connection at risk, is said, with one CTA per page to open: Verifica coincidenza (F2), Altri modi per tornare (F4);
-// { labels, next: { id, name, when, legs, today } } — no trip in use: the next one to leave, labelled In programma; today's
-//   with "Parti più tardi?" and Parto ora.
+// { labels, next: { id, name, when, legs, leaveNow } } — no trip in use: the next one to leave, labelled In programma; with
+//   leaveNow, "Parti prima o più tardi del solito?" and Parto ora.
 // Any of them, or alone, can carry proposal (proposalCard in js/f29/usual-trip.js): the trip noticed, shown in this card (F29-R3).
 import { AppElement } from '../../js/app-element.js';
 import { el, sentences, textWithLink } from '../../js/dom.js';
@@ -30,17 +30,17 @@ class AppTodayTrip extends AppElement {
       <a class="name"></a>
       <span class="text"></span>
       <ul class="list" role="list"></ul>
-      <div class="leave" hidden>
-        <span class="leave-title"></span>
-        <span class="leave-text"></span>
-        <app-button class="leave-now" variant="secondary"></app-button>
-      </div>
       <div class="alert" role="status" hidden>
         <ul class="alert-lines" role="list"></ul>
         <div class="ctas">
           <app-button class="cta-connection" href="#connection" hidden></app-button>
           <app-button class="cta-other-ways" href="#other-ways" hidden></app-button>
         </div>
+      </div>
+      <div class="leave" hidden>
+        <span class="leave-title"></span>
+        <span class="leave-text"></span>
+        <app-button class="leave-now" variant="secondary"></app-button>
       </div>
       <div class="proposal" hidden>
         <span class="proposal-name"></span>
@@ -59,7 +59,7 @@ class AppTodayTrip extends AppElement {
   connectedCallback() {
     this.$('.tracking').onclick = () => set('usualTrips.settings.tracking', true);
     // "Parto ora", as on the trip page: the F29 controller works out today's run from now, on the same legs.
-    this.$('.leave-now').onclick = () => set('leaveNow', { tripId: this.nextId });
+    this.$('.leave-now').onclick = () => set('leaveNow', { tripId: this.leaveId });
   }
 
   set data({ labels, invite, tracking, silenced, sent, trip, alerts, next, proposal }) {
@@ -69,7 +69,13 @@ class AppTodayTrip extends AppElement {
     const name = this.$('.name');
     const list = this.$('.list');
     this.$('.alert').hidden = true;
-    this.$('.leave').hidden = true;
+    // Today's trip, scheduled or in use: "Parti prima o più tardi del solito?" and Parto ora, when Home says so.
+    const leaving = next ?? trip;
+    this.leaveId = leaving?.id;
+    this.$('.leave').hidden = !leaving?.leaveNow;
+    this.$('.leave-title').textContent = labels.leaveNowTitle;
+    this.$('.leave-text').textContent = labels.leaveNowHint;
+    this.$('.leave-now').textContent = labels.leaveNow;
     this.$('.actions').hidden = !invite;
     // Position on and nothing proposed yet: said here. Once a trip is proposed, the proposal takes its place
     // (what the position does stays in I miei viaggi).
@@ -90,12 +96,6 @@ class AppTodayTrip extends AppElement {
       name.textContent = next.name;
       sentences(this.$('.text'), next.when);
       list.replaceChildren(...next.legs.map(legStatus(false)));
-      // Today's trip: "Parti più tardi?", to tell the system the rider leaves later than usual.
-      this.nextId = next.id;
-      this.$('.leave').hidden = !next.today;
-      this.$('.leave-title').textContent = labels.leaveNowTitle;
-      this.$('.leave-text').textContent = labels.leaveNowHint;
-      this.$('.leave-now').textContent = labels.leaveNow;
     } else if (invite) {
       // Empty state: add a trip by hand, or let the position teach the usual trips (F29-R1, R3, R7).
       // Position on: that comes first (on, what it will do, where to turn it off), then adding a trip by hand.

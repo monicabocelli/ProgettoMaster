@@ -22,6 +22,22 @@ subscribe(state => {
   const data = state.usualTrips;
   const texts = state.usualTripTexts;
   if (!data || !texts) return; // E2: a data file is missing.
+
+  // Each trip stands alone, even two on the same day: the choices made in F2 and F4 belong to the trip in use
+  // when they were made. A new day, or another trip in use, starts again as the trip is set; the rider may choose
+  // otherwise this time. (Today's legs those choices changed already belong to that trip and day: forToday.)
+  // A choice made before any trip was in use that day is kept for the first one.
+  const check = state.usualTripCheck;
+  const inUse = tripsInUseNow(state)[0]?.id ?? null;
+  const newDay = check.day !== state.day;
+  if (newDay || (inUse && inUse !== check.trip)) {
+    setMany({
+      'usualTripCheck.day': state.day,
+      'usualTripCheck.trip': inUse,
+      ...(newDay || check.trip ? { 'connectionCheck.choice': null, 'disruptionCheck.choice': null } : {})
+    });
+    return;
+  }
   const { weekdays } = texts.labels;
 
   // "Parto ora" (state.leaveNow = { tripId }), from the trip page or a scenario step: today's run of that trip is

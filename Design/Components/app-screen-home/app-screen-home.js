@@ -86,6 +86,9 @@ class AppScreenHome extends AppElement {
     const { warnings, tracking } = data.settings;
     const trip = tripsInUseNow(state)[0];
     const proposal = data.proposal && proposalCard(data.proposal, labels, '#my-trips');
+    // "Parti prima o più tardi?", for today's trip, scheduled or in use, until the rider chose a way in F2 or F4 (then
+    // they are already travelling at the usual time) or today's run was set (Parto ora, or that choice).
+    const leaveNow = t => !state.connectionCheck.choice && !state.disruptionCheck.choice && t.today?.day !== state.day;
     today.hidden = false;
     if (!canWarn(state)) {
       // Warnings off, or the trip in use paused: what was sent stays (F29-R16).
@@ -102,14 +105,15 @@ class AppScreenHome extends AppElement {
       const next = nextTrip(data.trips, { day: state.day, time: state.time }, labels.weekdays);
       today.hidden = !next && !proposal;
       if (next || proposal) today.data = { labels, proposal, next: next && {
-        id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs, today: next.today,
+        id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs,
+        leaveNow: next.today && leaveNow(next.trip),
         when: fill(next.today ? labels.nextToday : labels.nextOn, { day: next.day.charAt(0).toUpperCase() + next.day.slice(1), hour: next.trip.legs[0].departs })
       } };
       return;
     }
     const onBoard = data.onBoard?.tripId === trip.id
       ? fill(labels.onBoardState, { leg: legText(currentLeg(trip, state.time)) }) + labels.onBoardTimetable : null;
-    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: legsWithStatus(trip, state), onBoard }, alerts: tripAlerts(trip, state), proposal };
+    today.data = { labels, trip: { id: trip.id, name: tripName(trip), legs: legsWithStatus(trip, state), onBoard, leaveNow: leaveNow(trip) }, alerts: tripAlerts(trip, state), proposal };
   }
 
   card(tag, item) {
