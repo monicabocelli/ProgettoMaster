@@ -1,12 +1,14 @@
 // F29-R7 · setting a usual trip by hand: days, starting station, destination, hour of departure or of arrival →
-// the trips at exactly that hour (E17 if none) → one picked (E7 if a leg misses a day) → shown back as one line
+// the trips between the two stations, moved to that hour in the prototype (tripsNear; E17 only with none) → one picked → shown back
 // (E18 legs with no real time; E9 already on it) → saved as a favourite with all its legs.
+// The trips found open in a page of their own, #trip-new/options (the one arriving first marked "Viaggio più veloce"); its
+// back arrow returns to the form, filled in. A trip found opens in a card from the bottom: its legs, and Salva viaggio.
 // Only for adding a trip: a saved trip is changed in Modifica viaggio (#trip-edit/<id>), never swapped from here.
 import { AppElement } from '../../js/app-element.js';
 import { el, sentences } from '../../js/dom.js';
-import { getState } from '../../js/store.js';
+import { getState, set } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
-import { searchTrips, missingDay, tripLine, legText, fasterAlternative } from '../../js/f29/usual-trip.js';
+import { tripsNear, legText, fasterAlternative } from '../../js/f29/usual-trip.js';
 import { toMinutes } from '../../js/scenario-player.js';
 import { saveTrip } from '../../js/f29/controller.js';
 
@@ -31,32 +33,38 @@ class AppScreenNewTrip extends AppElement {
               <img class="icon" src="Assets/icons/chevron-down.svg" alt="">
             </button>
           </div>
-          <fieldset class="kind">
-            <legend class="kind-legend"></legend>
-            <label class="check"><input type="radio" name="hourKind" value="departure" checked> <span class="departure"></span></label>
-            <label class="check"><input type="radio" name="hourKind" value="arrival"> <span class="arrival"></span></label>
-          </fieldset>
-          <label><span class="hour-label"></span> <input name="hour" type="time" required></label>
+          <button class="reset-button selector hour-selector" type="button" aria-haspopup="dialog">
+            <span class="hour-text"><span class="hour-kind"></span><span class="hour-chosen"></span></span>
+            <img class="icon" src="Assets/icons/chevron-down.svg" alt="">
+          </button>
           <app-button class="search-button" type="submit"></app-button>
         </form>
 
         <p class="message" role="status"></p>
-        <section class="options-block" hidden>
-          <h2 class="block-title options-title"></h2>
-          <ul class="options" role="list"></ul>
-        </section>
+        <ul class="options" role="list" hidden></ul>
 
-        <section class="block check" hidden>
-          <h2 class="block-title check-title"></h2>
-          <p class="line"></p>
+        <!-- Dettagli viaggio: a card from the bottom, laid out as a way of F4 (app-screen-way), Salva viaggio at the bottom. -->
+        <dialog class="picked" aria-labelledby="picked-title">
+          <span class="handle" aria-hidden="true"></span>
+          <h2 class="picked-title" id="picked-title"></h2>
+          <section class="block summary">
+            <app-badge class="fastest" hidden></app-badge>
+            <p class="route-text"></p>
+            <p class="times"></p>
+            <p class="days-text"></p>
+          </section>
+          <section class="block">
+            <h2 class="block-title legs-title"></h2>
+            <app-way-stops class="stops"></app-way-stops>
+          </section>
           <app-faster-way hidden></app-faster-way>
-          <ul class="warnings" role="list"></ul>
           <app-button class="save"></app-button>
-        </section>
+        </dialog>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
     </div>
-    <app-bottom-sheet class="sheet"></app-bottom-sheet>`;
+    <app-bottom-sheet class="sheet"></app-bottom-sheet>
+    <app-time-sheet class="time-sheet"></app-time-sheet>`;
 
   connectedCallback() {
     const state = getState();
@@ -74,9 +82,16 @@ class AppScreenNewTrip extends AppElement {
       this.search();
     };
     this.$('.save').onclick = () => this.save();
+    const sheet = this.$('.picked');
+    sheet.onclick = event => { // a tap on the backdrop closes the card without choosing
+      if (event.target === sheet) sheet.close();
+    };
     // The days are chosen in a bottom sheet with check boxes, as the kind of lines in Cerca linea.
     this.$('.selector').onclick = () => this.$('.sheet').open();
     this.$('.sheet').addEventListener('sheet-confirm', event => this.setDays(event.detail.value));
+    // The hour, of departure or of arrival, in a bottom sheet with two wheels (Moodboard/Trenord/SelezioneOrario.jpg).
+    this.$('.hour-selector').onclick = () => this.$('.time-sheet').open();
+    this.$('.time-sheet').addEventListener('time-confirm', event => this.setHour(event.detail.kind, event.detail.hour));
     const box = this.$('app-faster-way');
     box.addEventListener('faster-decline', () => { box.hidden = true; });
     box.addEventListener('faster-accept', () => {
@@ -84,13 +99,15 @@ class AppScreenNewTrip extends AppElement {
       // The hour follows the faster way: its departure, or its arrival for a trip set by arrival.
       this.pick(faster, { ...query, hour: query.hourKind === 'arrival' ? faster.arrives : faster.departs });
     });
+    if (this.getAttribute('item-id')) this.showOptions(state);
   }
 
   fillForm(state) {
     const { labels } = this.texts;
     this.$('app-page-header').label = labels.newTitle;
-    this.$('.days-legend').textContent = labels.days;
-    this.setDays([]);
+    this.$('.days-legend').textContent = labels.daysAndHours;
+    const last = state.newTripQuery;
+    this.setDays(last?.days ?? []);
     // Free fields: from the 3rd character, the stations and metro stops of the timetable that contain the text.
     this.stations = [...new Set(state.timetable.flatMap(o => [o.from, o.to, ...o.legs.flatMap(leg => [leg.from, leg.to])]))].sort();
     const form = this.$('.search');
@@ -104,19 +121,17 @@ class AppScreenNewTrip extends AppElement {
       };
       this.$(`.${name}-label`).textContent = `${labels[name]}:`;
     }
+    if (last) {
+      for (const name of ['from', 'to']) form.elements[name].value = last[name];
+    }
+    this.setHour(last?.hourKind ?? 'departure', last?.hour ?? null);
     // Da · A as in Cerca viaggio (Moodboard/Trenord/14): the round button swaps the two stations.
     this.$('.swap').setAttribute('aria-label', labels.swapStations);
     this.$('.swap').onclick = () => {
       [form.elements.from.value, form.elements.to.value] = [form.elements.to.value, form.elements.from.value];
     };
-    this.$('.kind-legend').textContent = labels.hourKind;
-    this.$('.departure').textContent = labels.departure;
-    this.$('.arrival').textContent = labels.arrival;
-    this.$('.hour-label').textContent = labels.hour;
     this.$('.search-button').textContent = labels.search;
-    this.$('.options-title').textContent = labels.pickOne;
-    this.$('.check-title').textContent = labels.checkTitle;
-    this.$('.save').textContent = labels.save;
+    this.$('.save').textContent = labels.confirmTrip;
   }
 
   setDays(days) {
@@ -129,55 +144,116 @@ class AppScreenNewTrip extends AppElement {
     };
   }
 
+  // hour: "HH:MM", or null before one is chosen. The sheet opens on it, or on the time now.
+  setHour(kind, hour) {
+    const { labels } = this.texts;
+    this.hourKind = kind;
+    this.hour = hour;
+    this.$('.hour-kind').textContent = labels[kind];
+    this.$('.hour-chosen').textContent = hour ? fill(labels.hourAt, { hour }) : labels.hourPlaceholder;
+    this.$('.time-sheet').data = {
+      title: labels.hourSheetTitle, kinds: ['departure', 'arrival'].map(id => ({ id, label: labels[`${id}Tab`] })),
+      kind, hour: hour ?? getState().time ?? '08:00', hoursLabel: labels.hours, minutesLabel: labels.minutes,
+      cancelLabel: labels.cancel, confirmLabel: labels.confirm
+    };
+  }
+
   query() {
     const form = this.$('.search');
     return {
       days: this.days,
       from: form.elements.from.value,
       to: form.elements.to.value,
-      hourKind: form.elements.hourKind.value,
-      hour: form.elements.hour.value
+      hourKind: this.hourKind,
+      hour: this.hour
     };
   }
 
+  // The form: a search with trips opens them in #trip-new/options; one without (E17) says so here.
   search() {
     const { messages, labels } = this.texts;
     const query = this.query();
-    this.$('.check').hidden = true;
-    this.$('.options-block').hidden = true;
     if (![query.from, query.to].every(name => this.stations.includes(name))) return this.show(messages.pickStation);
     if (query.days.length === 0) return this.show(messages.pickDays);
+    if (!query.hour) return this.show(messages.pickHour);
     const { timetable, usualTrips } = getState();
-    const options = searchTrips(timetable, query, usualTrips.settings.listSize);
+    const options = tripsNear(timetable, query, usualTrips.settings.listSize);
     if (options.length === 0) return this.show(fill(messages.noMatch, { kind: labels[query.hourKind], hour: query.hour })); // E17
-    this.show('');
-    this.$('.options-block').hidden = false;
-    this.$('.options').replaceChildren(...options.map(option => {
-      const button = el('button', 'option reset-button');
-      button.type = 'button';
-      button.append(el('strong', null, `${option.departs} → ${option.arrives}`), ...option.legs.map(leg => el('span', null, legText(leg))));
-      button.onclick = () => this.pick(option, query);
+    set('newTripQuery', query);
+    location.hash = '#trip-new/options';
+  }
+
+  // The trips found for the last search, each as a card: its hours, its legs and, for the one arriving before all
+  // the others, "Viaggio più veloce".
+  found(state) {
+    const query = state.newTripQuery;
+    if (!query) return null;
+    const options = tripsNear(state.timetable, query, state.usualTrips.settings.listSize);
+    const arrival = option => toMinutes(option.arrives);
+    const cards = options.map(option => ({
+      option,
+      card: {
+        name: `${option.departs} → ${option.arrives}`, legs: option.legs,
+        badges: options.every(o => o === option || arrival(option) < arrival(o)) && options.length > 1
+          ? [{ label: this.texts.labels.fastest }] : []
+      }
+    }));
+    return { query, cards };
+  }
+
+  // Another page than the form: its title and where its back arrow goes.
+  page(title, back, backLabel) {
+    this.$('.search').hidden = true;
+    const header = this.$('app-page-header');
+    header.label = title;
+    header.setAttribute('back', back);
+    header.setAttribute('back-label', backLabel);
+  }
+
+  // #trip-new/options: the trips found, to open one. With no search made, the form.
+  showOptions(state) {
+    const found = this.found(state);
+    if (!found) return location.replace('#trip-new');
+    const { labels } = this.texts;
+    this.page(labels.pickOne, '#trip-new', labels.newTitle);
+    this.$('.options').hidden = false;
+    this.$('.options').replaceChildren(...found.cards.map(({ card, option }) => {
+      const row = el('app-trip-row');
+      // A link, to reach and open with the keyboard too; it opens the card from the bottom, not another page.
+      row.data = { ...card, href: '#trip-new/options' };
+      row.onclick = event => {
+        event.preventDefault();
+        this.pick(option, found.query, card.badges);
+      };
       const item = el('li');
-      item.append(button);
+      item.append(row);
       return item;
     }));
   }
 
-  // E7: a leg that misses one of the days is named, and the trip is not kept until corrected.
-  pick(option, query) {
-    const { messages } = this.texts;
-    const missing = missingDay(option, query.days);
-    if (missing) {
-      this.$('.check').hidden = true;
-      return this.show(fill(messages.notRunning, { ...missing.leg, day: missing.day }));
-    }
+  // The trip found, in the card from the bottom. In the prototype any day goes (tripsNear): no E7 here.
+  pick(option, query, badges = []) {
     this.show('');
     const legs = option.legs.map(({ days, ...leg }) => leg); // The saved legs are watched on the trip's days.
     this.picked = { days: query.days, from: option.from, to: option.to, hourKind: query.hourKind, hour: query.hour, legs };
-    this.$('.line').textContent = tripLine(this.picked);
-    const notes = legs.filter(leg => !leg.realTime).map(leg => fill(messages.noRealTime, leg)); // E18
-    this.$('.warnings').replaceChildren(...notes.map(text => el('li', null, text)));
-    this.$('.check').hidden = false;
+    const { labels } = this.texts;
+    this.$('.picked-title').textContent = labels.checkTitle;
+    this.$('.fastest').hidden = !badges.length;
+    this.$('.fastest').textContent = badges[0]?.label ?? '';
+    this.$('.route-text').textContent = `${option.from} → ${option.to}`;
+    this.$('.times').textContent = `${fill(labels.leaves, { hour: legs[0].departs })} · ${fill(labels.arrives, { hour: legs.at(-1).arrives })}`;
+    this.$('.days-text').textContent = query.days.join(', ');
+    this.$('.legs-title').textContent = labels.legs;
+    // As in the page of a saved trip: where each leg starts and ends, with its times, and the change between.
+    this.$('.stops').data = {
+      labels,
+      legs: legs.map(leg => ({
+        mode: leg.mode, line: leg.line,
+        stops: [{ name: leg.from, time: leg.departs }, { name: leg.to, time: leg.arrives }],
+        notes: leg.realTime ? [] : [{ text: labels.noRealTime }] // E18
+      }))
+    };
+    if (!this.$('.picked').open) this.$('.picked').showModal();
     this.suggestFaster(query);
   }
 
@@ -195,6 +271,7 @@ class AppScreenNewTrip extends AppElement {
 
   save() {
     const saved = saveTrip({ ...this.picked, status: 'set-by-hand' });
+    set('newTripQuery', null); // a new trip starts from an empty form
     location.hash = `#my-trips/${saved}`;
   }
 

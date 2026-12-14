@@ -1,19 +1,6 @@
 [
   "demo-full-cancelled",
   "demo-worst-evening",
-  "f4-garibaldi-sesto",
-  "f4-cancelled",
-  "f4-late",
-  "f4-missed",
-  "f4-on-another-train",
   "f29-suggest-new",
-  "f29-drift",
-  "f29-no-trip",
-  "f29-leave-later",
-  "f2-metro-late",
-  "f2-tight",
-  "f2-crowding",
-  "f2-slower-walk",
-  "f2-other-late-after",
-  "f2-gets-off-anyway"
+  "f29-no-trip"
 ]

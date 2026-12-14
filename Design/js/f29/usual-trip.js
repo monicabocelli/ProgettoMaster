@@ -109,6 +109,25 @@ export function missingDay(option, days) {
   return null;
 }
 
+// Nuovo viaggio in the prototype: whatever the days and hour chosen, the rider goes on. The runs between the two
+// stations nearest to the hour (of departure or of arrival), moved to that hour, every leg by the same minutes.
+// shortcut: the mock timetable has a few runs only, so they stand in for any hour and day; with a real timetable, searchTrips (and E7, E17).
+export function tripsNear(timetable, { from, to, hourKind, hour }, listSize) {
+  const at = option => toMinutes(hourKind === 'arrival' ? option.arrives : option.departs);
+  const wanted = toMinutes(hour);
+  const runs = timetable.filter(o => o.from === from && o.to === to);
+  const gap = option => Math.abs(at(option) - wanted);
+  const nearest = Math.min(...runs.map(gap));
+  const move = (time, by) => toTime((toMinutes(time) + by + 1440) % 1440);
+  return runs.filter(o => gap(o) === nearest).slice(0, listSize).map(option => {
+    const by = wanted - at(option);
+    return {
+      ...option, departs: move(option.departs, by), arrives: move(option.arrives, by),
+      legs: option.legs.map(leg => ({ ...leg, departs: move(leg.departs, by), arrives: move(leg.arrives, by) }))
+    };
+  });
+}
+
 // "Il mio viaggio" with no trip in use: the next followed trip to leave, today after `time` or on the next days of
 // the week. Returns { trip, day, today } or null when no trip is followed.
 export function nextTrip(trips, { day, time }, weekdays) {

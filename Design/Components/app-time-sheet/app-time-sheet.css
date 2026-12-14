@@ -1,0 +1,55 @@
+:host { display: contents; }
+
+/* The sheet as app-bottom-sheet; its body on the light green of Moodboard/Trenord/SelezioneOrario.jpg. */
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-49) var(--radius-49) 0 0;
+  background: var(--surface-action-bar);
+}
+.sheet::backdrop { background: rgb(0 0 0 / 0.6); }
+.sheet-form { display: grid; gap: var(--space-32); padding: var(--space-24) var(--space-16) 0; }
+.handle { justify-self: center; width: 70px; height: 4px; border-radius: 2px; background: var(--brand-primary); }
+.sheet-title { text-align: center; font: var(--type-heading-section); }
+
+/* Two wheels in a white card: five values show, the middle one is chosen. */
+.wheels {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-32);
+  padding: var(--space-16) 0;
+  border-radius: var(--radius-28);
+  background: var(--surface-default);
+}
+.wheel {
+  width: 4ch;
+  height: 240px; /* 5 × 48px */
+  padding: 96px 0; /* the first and the last value can reach the middle */
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  box-sizing: border-box;
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+}
+.wheel::-webkit-scrollbar { display: none; }
+.wheel:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.value {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  scroll-snap-align: center;
+  font: var(--type-heading-section);
+  color: var(--content-secondary);
+  cursor: pointer;
+}
+.value[aria-selected="true"] { color: var(--brand-primary); }
+
+.sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-28);
+  padding: 0 var(--space-16) var(--space-32);
+}

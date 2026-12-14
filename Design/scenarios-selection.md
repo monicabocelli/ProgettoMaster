@@ -1,13 +1,13 @@
 # Scenari e demo dei Controlli di test
 
-Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (47 visibili, 1 già nascosto), raggruppati per funzione.
+Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4 visibili, 44 nascosti), raggruppati per funzione.
 
 **Come scegliere:** lascia `[x]` sugli scenari da tenere nel prototipo e metti `[ ]` su quelli da nascondere. Poi chiedimi di applicare la scelta.
 
 **Cosa succede a uno scenario nascosto:** non compare più nel menu, ma il suo file resta in [data/scenarios/](data/scenarios/). Il menu mostra solo gli scenari elencati in [data/scenarios/index.json](data/scenarios/index.json), nell'ordine in cui ci sono: nascondere uno scenario vuol dire toglierlo da quell'elenco, e rimetterlo vuol dire riaggiungerlo.
 
 ## Demo complete (F29 + F2 + F4)
-- [x] **Demo completa · La giornata peggiore (Worst user journey)**  
+- [] **Demo completa · La giornata peggiore (Worst user journey)**  
   `demo-worst-evening` · 28 passi · 06:15–21:25  
   Il commuter di Garbagnate nella sua giornata peggiore, dalla mattina alle 21:25 (Research/PromptSpecs/WorstUserJourney.md). Il prototipo calcola F29 (il viaggio abituale: «Parto ora» al mattino per il 7:48, la card «Il mio viaggio» con avvisi e CTA, il viaggio seguito anche oltre l'ora di arrivo durante il guasto, Notifiche › Viaggi), F2 (coincidenza a Porta Venezia, consiglio di andare a Cadorna) e F4 (treno da Cadorna in ritardo, guasto, Scendi a Bovisa, bus senza orario, nessun altro modo per tornare, linea di nuovo regolare). Le specifiche non costruite (F27, F28, F14, F1, F9, F5, F13, F3, F26) arrivano come notifiche con i messaggi della journey.
 

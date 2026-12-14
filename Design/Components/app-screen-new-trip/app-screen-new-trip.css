@@ -32,6 +32,7 @@ label { display: grid; gap: var(--space-8); font: var(--type-body-default); colo
 /* Da · A as in Cerca viaggio (Moodboard/Trenord/14): two rows in one card, the swap button on the left across them. */
 .route {
   position: relative;
+  margin-bottom: var(--space-16); /* 8px more than the form's gap, before Giorni e orari */
   border: 1px solid var(--color-border);
   border-radius: var(--radius-24);
   background: var(--surface-default);
@@ -74,6 +75,7 @@ label { display: grid; gap: var(--space-8); font: var(--type-body-default); colo
   transform: translateY(-50%);
 }
 .swap .icon { width: 20px; height: 20px; }
+.search-button { margin-top: var(--space-16); } /* 8px more than the form's gap, after Giorni e orari */
 
 /* Days: a selector that opens the bottom sheet, as the kind of lines in Cerca linea. */
 .field { display: grid; gap: var(--space-8); }
@@ -91,7 +93,9 @@ label { display: grid; gap: var(--space-8); font: var(--type-body-default); colo
   color: var(--brand-primary);
   cursor: pointer;
 }
-label.check { display: inline-flex; align-items: center; gap: var(--space-8); color: var(--content-primary); }
+/* Hour: the same selector, "PARTENZA" or "ARRIVO" above the hour chosen (Moodboard/Trenord/SelezioneOrario.jpg). */
+.hour-text { display: grid; gap: var(--space-4); text-align: left; }
+.hour-kind { font: var(--type-caption-date); text-transform: uppercase; color: var(--content-secondary); }
 input:not([type="checkbox"], [type="radio"]) {
   padding: var(--space-16) var(--space-24);
   border: 1px solid var(--color-border);
@@ -112,17 +116,22 @@ select {
   font: var(--type-body-action);
 }
 .message:empty { display: none; }
-.options-block { display: grid; gap: var(--space-8); }
 .options { display: grid; gap: var(--space-8); }
-.option {
-  display: grid;
-  gap: var(--space-4);
+/* Controlla il viaggio: a card from the bottom, as app-bottom-sheet; its blocks on the page's background. */
+.picked {
   width: 100%;
-  padding: var(--space-16) var(--space-24);
-  border-radius: var(--radius-28);
-  background: var(--surface-default);
-  box-shadow: var(--elevation-card);
-  font: var(--type-body-default);
-  overflow-wrap: anywhere;
+  max-width: 480px;
+  max-height: 90dvh;
+  margin: auto auto 0;
+  padding: var(--space-24) var(--space-16) var(--space-32);
+  border: 0;
+  border-radius: var(--radius-49) var(--radius-49) 0 0;
+  background: var(--color-bg);
+  overflow-y: auto;
 }
-.warnings { display: grid; gap: var(--space-4); color: var(--content-secondary); }
+.picked[open] { display: grid; gap: var(--space-24); } /* [open]: a closed dialog stays hidden */
+.picked::backdrop { background: rgb(0 0 0 / 0.6); }
+.handle { justify-self: center; width: 70px; height: 4px; border-radius: 2px; background: var(--brand-primary); }
+.picked-title { text-align: center; font: var(--type-heading-section); }
+.summary .times { font-weight: 600; }
+.fastest { justify-self: start; }

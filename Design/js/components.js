@@ -48,6 +48,7 @@ import '../Components/app-trip-row/app-trip-row.js';
 import '../Components/app-search-field/app-search-field.js';
 import '../Components/app-line-card/app-line-card.js';
 import '../Components/app-bottom-sheet/app-bottom-sheet.js';
+import '../Components/app-time-sheet/app-time-sheet.js';
 import '../Components/app-info-row/app-info-row.js';
 import '../Components/app-departure-board/app-departure-board.js';
 import '../Components/app-station-services/app-station-services.js';

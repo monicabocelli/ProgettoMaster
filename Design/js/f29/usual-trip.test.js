@@ -1,7 +1,7 @@
 // Self-check of the F29 logic against PromptSpec-F29-SettingMyUsualTrip.md. Run from Design/: node js/f29/usual-trip.test.js
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { canWarn, tripsInUse, findProposal, searchTrips, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip, tripAlerts, legsWithStatus, nextTrip, tripsFollowed } from './usual-trip.js';
+import { canWarn, tripsInUse, findProposal, searchTrips, tripsNear, missingDay, currentLeg, tripKey, validateTrip, knownStations, tripName, applyTimetableChange, fasterAlternative, retimeTrip, tripAlerts, legsWithStatus, nextTrip, tripsFollowed } from './usual-trip.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url)));
 const data = read('usual-trips');
@@ -74,6 +74,14 @@ assert.deepEqual(search({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour
 assert.deepEqual(search({ from: 'Garbagnate Milanese', to: 'Sesto Marelli', hourKind: 'arrival', hour: '07:33' }), ['gm-sm-0648']);
 // Every leg must run on at least one of the days: a weekday bus is not offered for Sunday only.
 assert.deepEqual(search({ from: 'Garbagnate, via Milano', to: 'Sesto Marelli', hour: '06:30', days: ['domenica'] }), []);
+
+// Nuovo viaggio in the prototype: any hour finds the nearest runs, moved to it; another pair of stations, nothing.
+const near = q => tripsNear(timetable, { hourKind: 'departure', ...q }, settings.listSize);
+assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '17:12' }).map(o => o.id), ['sm-gm-1712', 'sm-gm-1712-cadorna']);
+const later18 = near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '18:00' });
+assert.deepEqual(later18.map(o => [o.departs, o.arrives, o.legs[0].departs, o.legs.at(-1).arrives]), [['18:00', '19:00', '18:00', '19:00'], ['18:00', '19:10', '18:00', '19:10']]);
+assert.deepEqual(near({ from: 'Garbagnate Milanese', to: 'Sesto Marelli', hourKind: 'arrival', hour: '08:00' }).map(o => [o.id, o.arrives]), [['gm-sm-0703', '08:00']]);
+assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Milano Cadorna', hour: '08:00' }), []);
 
 // E7 — the bus Z112 does not run on Saturday.
 const bus = timetable.find(o => o.id === 'via-milano-sm-0630');
