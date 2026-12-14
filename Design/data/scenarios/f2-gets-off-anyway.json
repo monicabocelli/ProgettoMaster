@@ -35,6 +35,10 @@
       "set": {
         "connectionLive.connectionDeparture": "17:45"
       }
+    },
+    {
+      "at": "18:30",
+      "note": "Arriva a casa: il viaggio è concluso. In I miei viaggi non è più «In corso»; la Home mostra il prossimo viaggio, «In programma»."
     }
   ]
 }

@@ -38,7 +38,7 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
   `f29-not-counted` · 3 passi · 17:10–17:13  
   Un viaggio incompleto (posizione persa in galleria) e uno preso da un'alternativa suggerita non contano: nessuna proposta.
 
-- [x] **F29 · R5 + E6 · Il viaggio di sempre cambia: il passante delle 07:03**  
+- [] **F29 · R5 + E6 · Il viaggio di sempre cambia: il passante delle 07:03**  
   `f29-drift` · 3 passi · 07:00–07:05  
   Il commuter inizia a prendere un passante più tardi del solito: dopo tre volte il prodotto propone il nuovo orario al posto di quello imparato.
 
@@ -58,7 +58,7 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
   `f29-day-off` · 2 passi · 17:00–17:13  
   Un giorno di lavoro da casa, con la posizione attiva: il commuter non si muove, e passata l'ora di partenza il viaggio non è più in uso.
 
-- [x] **F29 · Esci più tardi: "Parto ora" ricalcola il viaggio**  
+- [] **F29 · Esci più tardi: "Parto ora" ricalcola il viaggio**  
   `f29-leave-later` · 3 passi · 17:38–18:43  
   Un lunedì il commuter esce dal lavoro mezz'ora più tardi del solito e perde il viaggio delle 17:12. Dalla pagina del viaggio preme "Parto ora": il prodotto ricalcola il viaggio di oggi da dove si trova, con le stesse tratte (M1 e passante S1) e le prime corse utili, e lo segue fino all'arrivo. Il viaggio salvato non cambia.
 
@@ -88,7 +88,7 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
   `f2-holds` · 3 passi · 17:27–17:33  
   Il passante ha un piccolo ritardo ma la coincidenza regge: nessun avviso fino a Porta Venezia.
 
-- [x] **F2 · R3 + R5 · La metro si ferma: il passante non si prende più**  
+- [] **F2 · R3 + R5 · La metro si ferma: il passante non si prende più**  
   `f2-metro-late` · 3 passi · 17:27–17:38  
   La metro si ferma a Loreto e arriverà a Porta Venezia troppo tardi per il passante: avviso e consiglio di restare sulla metro fino a Cadorna.
 
@@ -96,15 +96,15 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
   `f2-delay-grows` · 3 passi · 17:27–17:41  
   Dopo il consiglio di andare a Cadorna, la metro rallenta ancora: il consiglio resta valido e non arriva un nuovo messaggio.
 
-- [x] **F2 · R6 · Il passante si prende solo di corsa**  
+- [] **F2 · R6 · Il passante si prende solo di corsa**  
   `f2-tight` · 3 passi · 17:27–17:35  
   Il passante si prenderebbe solo correndo al binario: il prodotto consiglia di restare sulla metro fino a Cadorna.
 
-- [x] **F2 · R7 · Passante molto affollato**  
+- [] **F2 · R7 · Passante molto affollato**  
   `f2-crowding` · 3 passi · 17:27–17:34  
   Il passante è molto affollato e si rischia di non salire: il prodotto consiglia di restare sulla metro fino a Cadorna.
 
-- [x] **F2 · R8 · Scale mobili ferme a Porta Venezia**  
+- [] **F2 · R8 · Scale mobili ferme a Porta Venezia**  
   `f2-slower-walk` · 3 passi · 17:27–17:34  
   Le scale mobili sono ferme a Porta Venezia e il cambio richiede più tempo: il prodotto consiglia di restare sulla metro fino a Cadorna.
 
@@ -116,7 +116,7 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
   `f2-both-fail` · 2 passi · 17:26–17:37  
   La coincidenza salta e anche il treno da Cadorna è soppresso: l'avviso non dà consigli e mostra gli altri modi per tornare, dal più veloce.
 
-- [x] **F2 · X4 · Dopo il consiglio, il treno da Cadorna viene soppresso**  
+- [] **F2 · X4 · Dopo il consiglio, il treno da Cadorna viene soppresso**  
   `f2-other-late-after` · 3 passi · 17:26–17:37  
   Dopo il consiglio di andare a Cadorna, il treno da Cadorna viene soppresso: un aggiornamento sostituisce il consiglio con l'elenco dei viaggi.
 
@@ -128,7 +128,7 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
   `f2-position-unknown` · 3 passi · 17:27–17:34  
   In metro non c'è segnale: il prodotto usa l'orario previsto della metro e, con un ascensore guasto al cambio, avvisa e consiglia Cadorna.
 
-- [x] **F2 · E7 · Scende comunque a Porta Venezia**  
+- [] **F2 · E7 · Scende comunque a Porta Venezia**  
   `f2-gets-off-anyway` · 3 passi · 17:26–17:38  
   Il commuter riceve il consiglio di andare a Cadorna ma scende comunque a Porta Venezia: da lì in poi non arriva più nulla.
 
@@ -138,7 +138,7 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
 
 ## F4 · Altri modi per tornare
 
-- [x] **F4 · R1 + R6 · Guasto a Garibaldi, treno per Monza, bus da Sesto**  
+- [] **F4 · R1 + R6 · Guasto a Garibaldi, treno per Monza, bus da Sesto**  
   `f4-garibaldi-sesto` · 6 passi · 17:59–19:05  
   Sulla strada di casa un guasto ferma la linea a Garibaldi. Il prodotto avvisa con il viaggio abituale e gli altri modi per tornare, segue il commuter sul treno per Monza e gli dice di scendere a Sesto, ultima fermata per prendere il bus.
 
@@ -146,15 +146,15 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
   `f4-no-disruption` · 3 passi · 17:59–18:44  
   Il viaggio abituale verso casa è regolare; anche un piccolo ritardo, sotto la soglia, non fa partire nessun avviso.
 
-- [x] **F4 · R2 · Il treno delle 18:10 è soppresso, prima di partire**  
+- [] **F4 · R2 · Il treno delle 18:10 è soppresso, prima di partire**  
   `f4-cancelled` · 3 passi · 17:49–19:00  
   Ancora in ufficio, il treno delle 18:10 viene soppresso: arriva un avviso con gli altri modi per tornare, e il viaggio abituale diventa la corsa successiva.
 
-- [x] **F4 · R3 + E6 · Il treno è in ritardo, poi di più**  
+- [] **F4 · R3 + E6 · Il treno è in ritardo, poi di più**  
   `f4-late` · 4 passi · 18:00–19:05  
   Il treno accumula ritardo: il primo ritardo importante porta un avviso con la lista, un piccolo aumento no, un aumento grande sì, con la lista riordinata.
 
-- [x] **F4 · R4 · Coincidenza persa a Garibaldi**  
+- [] **F4 · R4 · Coincidenza persa a Garibaldi**  
   `f4-missed` · 3 passi · 18:09–19:08  
   Il commuter arriva a Garibaldi quando il treno delle 18:10 è già partito: avviso con gli altri modi per tornare.
 
@@ -194,7 +194,7 @@ Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4
   `f4-position-unknown` · 2 passi · 18:08–19:05  
   Sul treno la posizione non è disponibile: la lista parte dalla fermata prevista dall'orario, detta come tale, senza ultima fermata per il bus.
 
-- [x] **F4 · E9 · Già su un altro treno**  
+- [] **F4 · E9 · Già su un altro treno**  
   `f4-on-another-train` · 3 passi · 17:49–18:20  
   Il commuter ha preso un treno prima del solito: quando il suo treno abituale viene soppresso, non riceve nessun avviso.
 
