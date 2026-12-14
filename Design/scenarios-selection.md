@@ -1,6 +1,6 @@
 # Scenari e demo dei Controlli di test
 
-Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (4 visibili, 44 nascosti), raggruppati per funzione.
+Tutti gli scenari che si possono scegliere dal menu dei **Controlli di test** (3 visibili, 45 nascosti), raggruppati per funzione.
 
 **Come scegliere:** lascia `[x]` sugli scenari da tenere nel prototipo e metti `[ ]` su quelli da nascondere. Poi chiedimi di applicare la scelta.
 

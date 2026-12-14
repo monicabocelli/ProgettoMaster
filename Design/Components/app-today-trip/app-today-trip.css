@@ -24,6 +24,11 @@
 .badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); }
 .name { font: var(--type-title-card); color: var(--brand-primary); text-decoration: none; overflow-wrap: anywhere; }
 .name.plain { color: var(--content-primary); }
+/* The whole card opens the trip, as a card of I miei viaggi: the name's link covers it. Buttons, links and the
+   proposal (another trip) stay above it, each with its own action. */
+.card { position: relative; }
+.name[href]::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-28); }
+.card app-button, .text-link, .proposal { position: relative; z-index: 1; }
 .name:empty, .text:empty, .list:empty { display: none; }
 .text { font: var(--type-body-default); }
 .text-link { color: var(--brand-primary); font-weight: 600; text-decoration: underline; }
