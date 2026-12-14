@@ -1,6 +1,6 @@
 :host { display: block; background: var(--color-bg); }
 
-.screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--test-bar, 0px) - var(--status-bar, 0px)); }
+.screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--test-bar, 0px)); }
 
 
 .content { flex: 1; display: grid; align-content: start; gap: var(--space-32); padding: var(--space-32) var(--space-16); }
