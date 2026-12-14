@@ -3,7 +3,7 @@
 
 .home { display: flex; flex-direction: column; min-height: calc(100dvh - var(--test-bar, 0px)); }
 
-/* Pattern/Home header: green ground 247 px high; the station selector sticks out at the bottom. */
+/* Pattern/Home header: green ground 255 px high (247 + 8 of top space); the station selector sticks out at the bottom. */
 .header {
   position: relative;
   isolation: isolate;
@@ -15,7 +15,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 247px;
+  height: 255px;
   z-index: -1;
   border-radius: 0 0 var(--radius-24) var(--radius-24);
   background: var(--brand-primary);
@@ -24,7 +24,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 3px;
+  margin-top: calc(3px + var(--space-16));
   padding: 0 15px 0 14px;
 }
 .logo { display: block; width: 145.5px; height: auto; }
