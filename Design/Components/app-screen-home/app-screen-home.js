@@ -101,8 +101,9 @@ class AppScreenHome extends AppElement {
       return;
     }
     if (!trip) {
-      // No trip in use: the next one to leave, labelled In programma.
-      const next = nextTrip(data.trips, { day: state.day, time: state.time }, labels.weekdays);
+      // No trip in use: the next one to leave, labelled In programma; the day a trip is added by hand, that one.
+      const added = data.trips.filter(t => t.added?.day === state.day).at(-1);
+      const next = nextTrip(added ? [added] : data.trips, { day: state.day, time: state.time }, labels.weekdays);
       today.hidden = !next && !proposal;
       if (next || proposal) today.data = { labels, proposal, next: next && {
         id: next.trip.id, name: tripName(next.trip), legs: next.trip.legs,

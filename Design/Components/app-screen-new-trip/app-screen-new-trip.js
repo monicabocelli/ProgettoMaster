@@ -54,7 +54,6 @@ class AppScreenNewTrip extends AppElement {
             <p class="days-text"></p>
           </section>
           <section class="block">
-            <h2 class="block-title legs-title"></h2>
             <app-way-stops class="stops"></app-way-stops>
           </section>
           <app-faster-way hidden></app-faster-way>
@@ -243,7 +242,6 @@ class AppScreenNewTrip extends AppElement {
     this.$('.route-text').textContent = `${option.from} → ${option.to}`;
     this.$('.times').textContent = `${fill(labels.leaves, { hour: legs[0].departs })} · ${fill(labels.arrives, { hour: legs.at(-1).arrives })}`;
     this.$('.days-text').textContent = query.days.join(', ');
-    this.$('.legs-title').textContent = labels.legs;
     // As in the page of a saved trip: where each leg starts and ends, with its times, and the change between.
     this.$('.stops').data = {
       labels,
@@ -270,9 +268,12 @@ class AppScreenNewTrip extends AppElement {
   }
 
   save() {
-    const saved = saveTrip({ ...this.picked, status: 'set-by-hand' });
+    const { day, time } = getState();
+    // When it was added: a trip saved while its run of today is on is not "In corso" (js/f29/usual-trip.js tripsInUse).
+    // Home shows it, In programma, the day it is added.
+    saveTrip({ ...this.picked, status: 'set-by-hand', added: { day, time } });
     set('newTripQuery', null); // a new trip starts from an empty form
-    location.hash = `#my-trips/${saved}`;
+    location.hash = '#my-trips'; // I miei viaggi, with the trip just added
   }
 
   show(text) {

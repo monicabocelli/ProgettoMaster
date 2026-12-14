@@ -37,6 +37,11 @@ assert.deepEqual(tripsInUse(tracking, { day: 'lunedì', time: '17:13', stayedAt:
 assert.deepEqual(at('lunedì', '17:13', 'Sesto Marelli'), ['ufficio-casa']);
 
 // F29-R12, E14 — "I'm on board" off the trip's day: in use until taken back; on its day it ends at arrival.
+// Set by hand during today's run (watched from 16:57): not in use today; set before it, in use.
+const added = time => tripsInUse({ ...data, trips: data.trips.map(t => (t.id === 'ufficio-casa' ? { ...t, added: { day: 'lunedì', time } } : t)) }, { day: 'lunedì', time: '17:30' }).map(t => t.id);
+assert.deepEqual(added('17:20'), []);
+assert.deepEqual(added('16:57'), []);
+assert.deepEqual(added('10:00'), ['ufficio-casa']);
 const aboard = onBoard => tripsInUse({ ...data, onBoard }, { day: 'martedì', time: '20:00' }).map(t => t.id);
 assert.deepEqual(aboard({ tripId: 'ufficio-casa', day: 'martedì', offHours: true }), ['ufficio-casa']);
 assert.deepEqual(aboard({ tripId: 'ufficio-casa', day: 'martedì' }), []);

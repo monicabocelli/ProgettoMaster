@@ -53,6 +53,8 @@ export function tripsInUse({ trips, settings, onBoard }, { day, time, stayedAt }
     const aboard = onBoard?.tripId === trip.id && onBoard.day === day;
     if (aboard && (onBoard.offHours || now <= end)) return true;
     if (!trip.days.includes(day) || now < start - settings.watchBeforeMinutes || now > end) return false;
+    // Just set by hand (`trip.added` = { day, time }) while today's run was already watched: not in use, from its next run on.
+    if (trip.added?.day === day && trip.added.time && toMinutes(trip.added.time) >= start - settings.watchBeforeMinutes) return false;
     return !(settings.tracking && stayedAt === trip.from && now > start);
   });
 }
