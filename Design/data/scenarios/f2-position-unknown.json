@@ -26,7 +26,7 @@
       "note": "Ascensore fuori servizio a Porta Venezia: dall'orario previsto della metro (17:33) più il cambio più lungo, il passante è a rischio. Avviso e consiglio.",
       "set": {
         "connectionLive.slowerWalkMinutes": 3,
-        "connectionLive.walkProblem": "l'ascensore verso il passante è fuori servizio"
+        "connectionLive.walkProblem": "l'ascensore verso il treno è fuori servizio"
       }
     },
     {

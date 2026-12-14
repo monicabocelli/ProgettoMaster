@@ -231,7 +231,7 @@
                   ]
                 }
               ],
-              "frequency": "Metro ogni 4 minuti, passante ogni 30 minuti",
+              "frequency": "Metro ogni 4 minuti, treno ogni 30 minuti",
               "ticket": "Biglietto integrato STIBM Mi1–Mi4, valido anche con l'abbonamento integrato"
             }
           },
@@ -294,7 +294,7 @@
         "usualTrips.trips.1.legs.1.delayMinutes": 10
       },
       "notify": {
-        "text": "Aggiornamento: il passante delle 17:39 è in ritardo di 10 minuti.",
+        "text": "Aggiornamento: il treno delle 17:39 è in ritardo di 10 minuti.",
         "href": "#notifications"
       }
     },

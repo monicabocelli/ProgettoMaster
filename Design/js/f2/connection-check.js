@@ -97,7 +97,7 @@ export function runViaOther(legs, { trip }, live) {
 // The two ways side by side, each with its state.
 function ways(trip, usualState, otherState, delay, otherSuggested) {
   return [
-    { id: 'usual', name: trip.connectionName, time: trip.connectionTime, station: trip.changeStation, state: usualState, delay, suggested: false },
-    { id: 'other', name: trip.otherName, time: trip.otherTime, station: trip.otherStation, state: otherState, delay: 0, suggested: otherSuggested }
+    { id: 'usual', name: trip.connectionName, line: trip.connectionLine, time: trip.connectionTime, station: trip.changeStation, state: usualState, delay, suggested: false },
+    { id: 'other', name: trip.otherName, line: trip.otherLine, time: trip.otherTime, station: trip.otherStation, state: otherState, delay: 0, suggested: otherSuggested }
   ];
 }

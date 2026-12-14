@@ -6,8 +6,6 @@ import { AppElement } from '../../js/app-element.js';
 import { el, sentences } from '../../js/dom.js';
 import { fill } from '../../js/f2/connection-check.js';
 
-const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
-
 class AppConnectionCheck extends AppElement {
   static tag = 'app-connection-check';
   static template = `
@@ -69,7 +67,8 @@ class AppConnectionCheck extends AppElement {
       item.append(badge);
     }
     item.append(
-      el('span', 'title', `${capital(way.name)} ${way.time}`),
+      el('span', 'title', fill(labels.wayTitle, way)),
+      el('span', 'place', fill(labels.line, way)),
       el('span', 'place', fill(labels.from, { station: way.station })),
       el('span', 'state', fill(labels.states[way.state], { delay: way.delay }))
     );

@@ -8,7 +8,6 @@ import { tripsInUseNow } from './f29/controller.js';
 import './f4/controller.js';
 
 const app = document.getElementById('app');
-const push = document.querySelector('app-push');
 const controls = document.querySelector('app-test-controls');
 
 // #<screen> or #<screen>/<id> → screen component (P0-R2). An unknown address shows Home (E3).
@@ -32,12 +31,6 @@ const ROUTES = {
   profile: 'app-screen-profile',
   notifications: 'app-screen-notifications'
 };
-
-// Events from parts the prototype does not simulate: a short message instead (E10).
-const NOT_SIMULATED = [
-  'notification-settings', 'journey-search', 'station-select',
-  'banner-open', 'purchase-select', 'news-more', 'profile-item', 'infomobility-item'
-];
 
 function route() {
   const [name, id] = location.hash.slice(1).split('/');
@@ -95,8 +88,6 @@ async function start() {
   }
 
   initStore(initial);
-  NOT_SIMULATED.forEach(name =>
-    app.addEventListener(name, () => push.show({ text: 'Non disponibile in questo prototipo.' })));
   app.addEventListener('profile-open', () => { location.hash = '#profile'; });
   app.addEventListener('notifications-open', () => { location.hash = '#notifications'; });
   window.addEventListener('hashchange', route);

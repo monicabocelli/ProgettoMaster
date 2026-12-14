@@ -29,7 +29,7 @@
         "usualTrips.trips.1.today.legs.1.delayMinutes": 8
       },
       "notify": {
-        "text": "Il passante S1 delle 17:09 da Porta Venezia ha 8 minuti di ritardo: arrivi a Garbagnate Milanese verso le 17:50.",
+        "text": "Il treno S1 delle 17:09 da Porta Venezia ha 8 minuti di ritardo: arrivi a Garbagnate Milanese verso le 17:50.",
         "href": "#my-trips/ufficio-casa"
       }
     },

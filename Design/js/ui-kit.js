@@ -52,7 +52,7 @@ $('#carousel').replaceChildren(...home.quickPurchases.map(purchase => item('app-
 $('#ticket').data = home.quickPurchases[0];
 $('#news').data = home.news[0];
 $('#notice').data = { prefix: 'S1', updated: 'Aggiornato alle 17:28', severity: 'warning', text: 'Rallentamenti fino a 15 minuti tra Milano Porta Venezia e Milano Bovisa per un guasto tecnico.' };
-$('#notification-unread').data = { text: 'Rischi di perdere il passante delle 17:39 a Porta Venezia. Ti conviene restare sulla metro fino a Cadorna: da lì il treno parte alle 18:00.', when: 'Oggi · 17:28', unread: true, href: '#connection' };
+$('#notification-unread').data = { text: 'Rischi di perdere il treno delle 17:39 a Porta Venezia. Ti conviene restare sulla metro fino a Cadorna: da lì il treno parte alle 18:00.', when: 'Oggi · 17:28', unread: true, href: '#connection' };
 $('#notification-read').data = { text: 'Il treno 24326 (PAVIA 08:39 - GARBAGNATE MILANESE 09:51) oggi terminerà il viaggio nella stazione di MILANO BOVISA.', when: '19 novembre 2026 · 08:30', unread: false };
 $('#leg-delayed').data = { mode: 'Metro', line: 'M1', from: 'Sesto Marelli', to: 'Porta Venezia', departure: '17:12–17:25', status: 'delayed', delayMinutes: 12 };
 $('#leg-cancelled').data = { mode: 'Treno', line: 'S1', from: 'Porta Venezia', to: 'Garbagnate Milanese', departure: '17:39–18:12', status: 'at-risk' };
@@ -64,9 +64,9 @@ const leave = { title: labels.leaveNowTitle, leaveLabel: labels.leaveNow, backLa
 $('#leave-now').data = { ...leave, text: labels.leaveNowHint, left: false };
 $('#leave-now-left').data = { ...leave, text: fill(labels.leftNow, { from: 'Sesto Marelli', departs: '17:44', arrives: '18:42' }), left: true };
 $('#today-trip').data = { labels, trip: { id: evening.id, name: tripName(evening), legs: evening.legs.map((leg, i) => (i === evening.legs.length - 1 ? { ...leg, status: 'at-risk' } : leg)), onBoard: null },
-  alerts: { lines: ['Rischi di perdere il passante delle 17:39 a Porta Venezia. Ti conviene restare sulla metro fino a Cadorna: da lì il treno parte alle 18:00.'], targets: ['#connection', '#other-ways'] } };
+  alerts: { lines: ['Rischi di perdere il treno delle 17:39 a Porta Venezia. Ti conviene restare sulla metro fino a Cadorna: da lì il treno parte alle 18:00.'], targets: ['#connection', '#other-ways'] } };
 $('#today-next').data = { labels, next: { id: evening.id, name: tripName(evening), when: fill(labels.nextToday, { hour: evening.legs[0].departs }), legs: evening.legs } };
-$('#today-silenced').data = { labels, silenced: { title: labels.pausedTitle }, trip: { id: evening.id, name: tripName(evening), paused: true }, sent: [{ at: '17:28', text: 'Rischi di perdere il passante delle 17:39 a Porta Venezia.' }] };
+$('#today-silenced').data = { labels, silenced: { title: labels.pausedTitle }, trip: { id: evening.id, name: tripName(evening), paused: true }, sent: [{ at: '17:28', text: 'Rischi di perdere il treno delle 17:39 a Porta Venezia.' }] };
 $('#today-invite').data = { labels, invite: true, tracking: false };
 $('#faster').data = { labels, text: fill(usualTripTexts.messages.faster, { arrives: '18:12', minutes: 10, line: 'Metro M1 · Sesto Marelli → Porta Venezia · 17:12–17:25 · Treno S1 · Porta Venezia → Garbagnate Milanese · 17:39–18:12' }) };
 
@@ -88,7 +88,7 @@ $('#ways').replaceChildren(...f4.view.list.slice(0, 2).map((way, i) => {
 if (f4.view.lastStop) $('#get-off').data = { lastStop: f4.view.lastStop, home: otherWays.trip.destination, labels: otherWaysTexts.labels };
 
 // Shell
-$('#push-button').onclick = () => $('app-push').show({ text: 'Rischi di perdere il passante delle 17:39 a Porta Venezia. Ti conviene restare sulla metro fino a Cadorna.' });
+$('#push-button').onclick = () => $('app-push').show({ text: 'Rischi di perdere il treno delle 17:39 a Porta Venezia. Ti conviene restare sulla metro fino a Cadorna.' });
 
 // Screens, live: each one in a frame of the prototype at its address.
 const SCREENS = [

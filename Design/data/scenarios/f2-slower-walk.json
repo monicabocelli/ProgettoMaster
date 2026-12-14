@@ -27,7 +27,7 @@
       "set": {
         "connectionLive.metroStop": "Loreto",
         "connectionLive.slowerWalkMinutes": 4,
-        "connectionLive.walkProblem": "le scale mobili verso il passante sono ferme"
+        "connectionLive.walkProblem": "le scale mobili verso il treno sono ferme"
       },
       "expect": {
         "hint": "dalla card «Il mio viaggio» in Home apri «Verifica coincidenza» e scegli cosa fai",
