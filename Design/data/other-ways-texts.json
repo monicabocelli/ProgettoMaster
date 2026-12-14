@@ -13,7 +13,7 @@
     "getOffLast": "È l'ultima fermata da cui c'è un bus per casa.",
     "listTitle": "Per arrivare a {destination}, dal più veloce",
     "suggested": "Consigliato",
-    "usualTag": "Il tuo viaggio abituale",
+    "usualTag": "Il mio viaggio",
     "from": "Da {stop}",
     "departure": "Parte alle {time}",
     "arrival": "Arrivo alle {time}",

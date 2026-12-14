@@ -17,12 +17,16 @@ export function canWarn(state) {
 
 // The trips in use now (F29-R9). When none is, a trip of today that has left stays in use while F4 still follows a
 // way home to its destination (a disruption, the rider not arrived yet): its arrival time has passed, the rider has not
-// (WorstUserJourney 4.0). state: the store.
+// (WorstUserJourney 4.0). Once the rider has arrived there, the trip is over, even before the arrival time of the way
+// taken (a slower way chosen in F4): Home then shows the next trip, In programma. state: the store.
 export function tripsFollowed(state) {
   const { day, time } = state;
-  const inUse = tripsInUse(state.usualTrips, { day, time, stayedAt: state.tripLive?.stayedAt });
   const live = state.disruptionLive;
   const destination = state.otherWays?.trip?.destination;
+  // shortcut: "arrived" is the scenario's last state, so it ends every trip to that destination; per day if scenarios go on after it.
+  const arrived = live?.where === 'arrived' && destination;
+  const inUse = tripsInUse(state.usualTrips, { day, time, stayedAt: state.tripLive?.stayedAt })
+    .filter(trip => !(arrived && trip.to === destination));
   if (inUse.length || !time || !destination || !live || ['idle', 'arrived'].includes(live.where)) return inUse;
   return state.usualTrips.trips.filter(isFollowed).map(trip => forToday(trip, day))
     .filter(trip => trip.to === destination && (trip.today?.day === day || trip.days.includes(day))

@@ -189,6 +189,11 @@ const way = (where, destination = 'Garbagnate Milanese') => ({ usualTrips: data,
   tripLive: { stayedAt: null }, otherWays: { trip: { destination } }, disruptionLive: { where } });
 assert.deepEqual(tripsFollowed(way('on-train')).map(t => t.id), ['ufficio-casa']);
 assert.deepEqual(tripsFollowed(way('arrived')), [], 'arrived: no more');
+// Arrived before the arrival time of a slower way chosen in F4 (today's legs end at 19:22): over all the same.
+const slower = { ...data, trips: data.trips.map(t => (t.id === 'ufficio-casa'
+  ? { ...t, today: { day: 'lunedì', legs: [...t.legs.slice(0, -1), { ...t.legs.at(-1), arrives: '19:22' }] } } : t)) };
+assert.deepEqual(tripsFollowed({ ...way('on-train'), usualTrips: slower }).map(t => t.id), ['ufficio-casa']);
+assert.deepEqual(tripsFollowed({ ...way('arrived'), usualTrips: slower }), [], 'arrived: over before the way\'s arrival time');
 assert.deepEqual(tripsFollowed(way('idle')), [], 'no disruption followed: as the timetable says');
 assert.deepEqual(tripsFollowed(way('on-train', 'Lissone')), [], 'another destination: not this trip');
 assert.deepEqual(tripsFollowed({ ...way('on-train'), day: 'martedì' }), [], 'not a day of the trip');

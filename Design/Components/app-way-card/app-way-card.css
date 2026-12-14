@@ -23,3 +23,16 @@ app-badge[hidden] { display: none; }
 .duration::before { content: ""; flex: none; width: 1lh; height: 1lh; background: url("../../Assets/icons/schedule.svg") center / contain no-repeat; }
 .tag { margin-bottom: var(--space-8); } /* the usual trip: outlined grey badge, as "Viaggio abituale" in app-connection-check */
 .note { font: var(--type-body-default); font-weight: 600; color: var(--color-warning); }
+
+/* The card opens the trip's detail: a chevron on the right, centred on the card's height, as in app-line-card. */
+.card { position: relative; padding-right: calc(var(--space-24) + 15.5px + var(--space-24)); }
+.card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-24);
+  width: 15.5px;
+  height: 15.5px;
+  background: url("../../Assets/icons/chevron-right.svg") center / contain no-repeat;
+  transform: translateY(-50%);
+}

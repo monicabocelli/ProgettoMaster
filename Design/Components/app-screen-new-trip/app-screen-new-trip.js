@@ -17,9 +17,20 @@ class AppScreenNewTrip extends AppElement {
       <app-page-header back="#my-trips" back-label="Torna a I miei viaggi"></app-page-header>
       <div class="content">
         <form class="form search">
-          <fieldset class="weekdays"><legend class="days-legend"></legend></fieldset>
-          <label><span class="from-label"></span> <select name="from" required></select></label>
-          <label><span class="to-label"></span> <select name="to" required></select></label>
+          <div class="route">
+            <label class="stop"><span class="from-label"></span><input name="from" list="from-list" autocomplete="off" required></label>
+            <label class="stop"><span class="to-label"></span><input name="to" list="to-list" autocomplete="off" required></label>
+            <datalist id="from-list"></datalist>
+            <datalist id="to-list"></datalist>
+            <button class="reset-button swap" type="button"><img class="icon" src="Assets/icons/swap-vertical.svg" alt=""></button>
+          </div>
+          <div class="field">
+            <span class="days-legend" id="days-legend"></span>
+            <button class="reset-button selector" type="button" aria-haspopup="dialog" aria-labelledby="days-legend days-chosen">
+              <span class="days-chosen" id="days-chosen"></span>
+              <img class="icon" src="Assets/icons/chevron-down.svg" alt="">
+            </button>
+          </div>
           <fieldset class="kind">
             <legend class="kind-legend"></legend>
             <label class="check"><input type="radio" name="hourKind" value="departure" checked> <span class="departure"></span></label>
@@ -44,7 +55,8 @@ class AppScreenNewTrip extends AppElement {
         </section>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
-    </div>`;
+    </div>
+    <app-bottom-sheet class="sheet"></app-bottom-sheet>`;
 
   connectedCallback() {
     const state = getState();
@@ -62,6 +74,9 @@ class AppScreenNewTrip extends AppElement {
       this.search();
     };
     this.$('.save').onclick = () => this.save();
+    // The days are chosen in a bottom sheet with check boxes, as the kind of lines in Cerca linea.
+    this.$('.selector').onclick = () => this.$('.sheet').open();
+    this.$('.sheet').addEventListener('sheet-confirm', event => this.setDays(event.detail.value));
     const box = this.$('app-faster-way');
     box.addEventListener('faster-decline', () => { box.hidden = true; });
     box.addEventListener('faster-accept', () => {
@@ -75,18 +90,25 @@ class AppScreenNewTrip extends AppElement {
     const { labels } = this.texts;
     this.$('app-page-header').label = labels.newTitle;
     this.$('.days-legend').textContent = labels.days;
-    this.$('.weekdays').append(...labels.weekdays.map(day => {
-      const label = el('label', 'check');
-      const box = Object.assign(el('input'), { type: 'checkbox', name: 'days', value: day, checked: false });
-      label.append(box, ` ${day}`);
-      return label;
-    }));
-    const stations = [...new Set(state.timetable.flatMap(o => [o.from, o.to]))].sort();
+    this.setDays([]);
+    // Free fields: from the 3rd character, the stations and metro stops of the timetable that contain the text.
+    this.stations = [...new Set(state.timetable.flatMap(o => [o.from, o.to, ...o.legs.flatMap(leg => [leg.from, leg.to])]))].sort();
     const form = this.$('.search');
     for (const name of ['from', 'to']) {
-      form.elements[name].append(...stations.map(s => Object.assign(el('option', null, s), { value: s })));
-      this.$(`.${name}-label`).textContent = labels[name];
+      const field = form.elements[name];
+      field.placeholder = labels[`${name}Placeholder`];
+      field.oninput = () => {
+        const text = field.value.trim().toLowerCase();
+        const found = text.length < 3 ? [] : this.stations.filter(s => s.toLowerCase().includes(text));
+        this.$(`#${name}-list`).replaceChildren(...found.map(s => Object.assign(el('option'), { value: s })));
+      };
+      this.$(`.${name}-label`).textContent = `${labels[name]}:`;
     }
+    // Da · A as in Cerca viaggio (Moodboard/Trenord/14): the round button swaps the two stations.
+    this.$('.swap').setAttribute('aria-label', labels.swapStations);
+    this.$('.swap').onclick = () => {
+      [form.elements.from.value, form.elements.to.value] = [form.elements.to.value, form.elements.from.value];
+    };
     this.$('.kind-legend').textContent = labels.hourKind;
     this.$('.departure').textContent = labels.departure;
     this.$('.arrival').textContent = labels.arrival;
@@ -95,13 +117,22 @@ class AppScreenNewTrip extends AppElement {
     this.$('.options-title').textContent = labels.pickOne;
     this.$('.check-title').textContent = labels.checkTitle;
     this.$('.save').textContent = labels.save;
-    form.elements.to.value = stations.find(s => s !== form.elements.from.value);
+  }
+
+  setDays(days) {
+    const { labels } = this.texts;
+    this.days = days;
+    this.$('.days-chosen').textContent = days.length ? days.join(', ') : labels.pickDaysPlaceholder;
+    this.$('.sheet').data = {
+      title: labels.daysSheetTitle, options: labels.weekdays, selected: days, resetTo: [],
+      resetLabel: labels.reset, confirmLabel: labels.confirm, multiple: true
+    };
   }
 
   query() {
     const form = this.$('.search');
     return {
-      days: [...form.querySelectorAll('input[name="days"]:checked')].map(box => box.value),
+      days: this.days,
       from: form.elements.from.value,
       to: form.elements.to.value,
       hourKind: form.elements.hourKind.value,
@@ -114,6 +145,7 @@ class AppScreenNewTrip extends AppElement {
     const query = this.query();
     this.$('.check').hidden = true;
     this.$('.options-block').hidden = true;
+    if (![query.from, query.to].every(name => this.stations.includes(name))) return this.show(messages.pickStation);
     if (query.days.length === 0) return this.show(messages.pickDays);
     const { timetable, usualTrips } = getState();
     const options = searchTrips(timetable, query, usualTrips.settings.listSize);
