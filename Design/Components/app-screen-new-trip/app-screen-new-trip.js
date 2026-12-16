@@ -1,5 +1,5 @@
 // F29-R7 · setting a usual trip by hand: days, starting station, destination, hour of departure or of arrival →
-// the trips between the two stations, moved to that hour in the prototype (tripsNear; E17 only with none) → one picked → shown back
+// the trips between the two stations from that hour on, or moved to it when none (tripsNear; E17 only with none) → one picked → shown back
 // (E18 legs with no real time; E9 already on it) → saved as a favourite with all its legs.
 // The trips found open in a page of their own, #trip-new/options (the one arriving first marked "Viaggio più veloce"); its
 // back arrow returns to the form, filled in. A trip found opens in a card from the bottom: its legs, and Salva viaggio.
@@ -234,7 +234,7 @@ class AppScreenNewTrip extends AppElement {
   pick(option, query, badges = []) {
     this.show('');
     const legs = option.legs.map(({ days, ...leg }) => leg); // The saved legs are watched on the trip's days.
-    this.picked = { days: query.days, from: option.from, to: option.to, hourKind: query.hourKind, hour: query.hour, legs };
+    this.picked = { days: query.days, from: option.from, to: option.to, hourKind: query.hourKind, hour: query.hourKind === 'arrival' ? option.arrives : option.departs, legs };
     const { labels } = this.texts;
     this.$('.picked-title').textContent = labels.checkTitle;
     this.$('.fastest').hidden = !badges.length;

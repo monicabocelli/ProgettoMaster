@@ -113,12 +113,16 @@ export function missingDay(option, days) {
 
 // Nuovo viaggio in the prototype: whatever the days and hour chosen, the rider goes on. The runs between the two
 // stations nearest to the hour (of departure or of arrival), moved to that hour, every leg by the same minutes.
+// A departure hour is a "from" hour (B10: riders set it early for a margin), so runs leaving at or after it come
+// first, at their own times; only when none does are the nearest runs moved to it.
 // shortcut: the mock timetable has a few runs only, so they stand in for any hour and day; with a real timetable, searchTrips (and E7, E17).
 export function tripsNear(timetable, { from, to, hourKind, hour }, listSize) {
   const at = option => toMinutes(hourKind === 'arrival' ? option.arrives : option.departs);
   const wanted = toMinutes(hour);
   const runs = timetable.filter(o => o.from === from && o.to === to);
   const gap = option => Math.abs(at(option) - wanted);
+  const fromHour = hourKind === 'arrival' ? [] : runs.filter(o => at(o) >= wanted).sort((a, b) => gap(a) - gap(b));
+  if (fromHour.length > 0) return fromHour.slice(0, listSize);
   const nearest = Math.min(...runs.map(gap));
   const move = (time, by) => toTime((toMinutes(time) + by + 1440) % 1440);
   return runs.filter(o => gap(o) === nearest).slice(0, listSize).map(option => {

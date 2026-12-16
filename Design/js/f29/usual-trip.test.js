@@ -83,6 +83,8 @@ assert.deepEqual(search({ from: 'Garbagnate, via Milano', to: 'Sesto Marelli', h
 // Nuovo viaggio in the prototype: any hour finds the nearest runs, moved to it; another pair of stations, nothing.
 const near = q => tripsNear(timetable, { hourKind: 'departure', ...q }, settings.listSize);
 assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '17:12' }).map(o => o.id), ['sm-gm-1712', 'sm-gm-1712-cadorna']);
+// B10 — an earlier departure hour finds the runs from that hour on, at their real times, not moved to it.
+assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '17:00' }).map(o => [o.id, o.departs, o.legs[0].departs]), [['sm-gm-1712', '17:12', '17:12'], ['sm-gm-1712-cadorna', '17:12', '17:12']]);
 const later18 = near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '18:00' });
 assert.deepEqual(later18.map(o => [o.departs, o.arrives, o.legs[0].departs, o.legs.at(-1).arrives]), [['18:00', '19:00', '18:00', '19:00'], ['18:00', '19:10', '18:00', '19:10']]);
 assert.deepEqual(near({ from: 'Garbagnate Milanese', to: 'Sesto Marelli', hourKind: 'arrival', hour: '08:00' }).map(o => [o.id, o.arrives]), [['gm-sm-0703', '08:00']]);
