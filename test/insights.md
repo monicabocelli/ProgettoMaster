@@ -23,7 +23,7 @@ What the test did not show me. What I would ask the next tester.
 
 
 
-# TASK 1
+# Task 1 · Set up the trip home
 
 ## Insight 1
 
@@ -68,7 +68,7 @@ What the test did not show me. What I would ask the next tester.
 
 
 
-# TASK 2
+# Task 2 · Let the app learn a trip
 
 ## Insight 1
 
@@ -110,7 +110,7 @@ Ideas, even rough ones. Not a spec: a direction.
 What I'm not sure about
 What the test did not show me. What I would ask the next tester.
 
-# TASK 3 e 4
+# Task 3 · The metro is late
 
 ## Insight 1
 
