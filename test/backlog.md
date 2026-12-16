@@ -1,36 +1,55 @@
-Prompt A — backlog
-Context: test/report.md, the spec and the repo.
+# Backlog · the "Viaggi" section
 
-TASK — turn the report into a backlog, saved as test/backlog.md.
-Do not change any other file.
+**Source:** [report.md](report.md). Ticket `B<n>` is report finding `#<n>`, with the evidence copied word for word. The transcript has no timestamps, so human quotes are placed by task.
 
-One ticket per finding:
-ID | title | evidence (quote or log line) | where (file,
-component, spec section) | severity | effort (S / M / L) |
-cycle (NOW / LATER)
+**Cycle rule:** NOW = BLOCKS a task **and** effort S or M. Everything else is LATER.
+**Order:** severity (BLOCKS › SLOWS › DETAIL), then effort (S › M › L).
 
-RULES:
-- NOW = blocks a task AND effort S or M. Everything else LATER.
-- Order by severity first, then effort.
-- Keep the evidence from the report, word for word.
-- Add a section "Spec to update" with the findings that show a
-  spec rule was missing or wrong.
-Prompt B — fix one ticket
-Context: test/backlog.md, the spec, DESIGN.md and the repo.
+**Effort:** S = text, a condition or a layout change in one component or data file. M = new logic or a new UI element, with its test. L = a new flow across screens and controllers. None is L.
 
-TASK — fix ticket [ID] only, on a new branch named fix/[ID].
+---
 
-SCOPE:
-- Files you may change: [list the files from the ticket].
-- Only the problem in the ticket. No refactoring, no style
-  changes, nothing else "while you're there".
-- Use the existing tokens and components. No raw values.
+## Tickets
 
-REPORT when done: what you changed, in which file, which line,
-and why this change solves the evidence in the ticket.
-Prompt C — check the fix
-Use prompt-02-agent-run.md again, on the same script and the same link, after you've deployed the branch. Then:
+| ID | title | evidence (quote or log line) | where (file, component, spec section) | severity | effort | cycle |
+|---|---|---|---|---|---|---|
+| B10 | Trip search shows only trips at exactly the hour given; the tester expected every trip from that hour on | Human: "imposteri tipo dalle 5. Perché così sono sicuro che la prendo" · "Scelgo sempre un orario un po' prima." · "Io ero convinto che mi avrebbe dato tutte le combinazioni dalle 5 in poi, per cui avrei trovato anche 512, invece è stato preciso proprio alle 5" · "se alle 5 non c'era nessuna metro che passava ... cosa succedeva" — Task 1 | [Design/js/f29/usual-trip.js](../Design/js/f29/usual-trip.js) `tripsNear` (moves the nearest runs to the exact hour), `searchTrips`; [usual-trip.test.js](../Design/js/f29/usual-trip.test.js); `app-screen-new-trip`, `app-time-sheet` · Spec F29-R7, E17, X27 | BLOCKS the task | M | **NOW** |
+| B2 | No duration on the trips to choose from | Human: "Ah, si, devo è un'ora. Presumo perché dal 17 a 18" · "se mi dicesse anche quanto dura, non mi dispiacerebbe" · "se partisse tipo 50 9 e arrivassi 1822, sarebbe uno sbattimento calcolato. Da solo" — Task 1. Agent: T1-10 saw "17:12 → 18:12" and "17:12 → 18:22" and raised nothing. | [app-trip-row](../Design/Components/app-trip-row/app-trip-row.js) on `#trip-new/options` · Spec F29-R7 | SLOWS it | S | LATER |
+| B8 | "Vuoi che lo segua?" uses a new verb where the app always said "aggiungere" | Human: "Vuoi che lo segua vuol dire che lo aggiungo? O che lo seguo, perché non abbiamo mai parlato di seguire un viaggio" · "se scommettere 2 euro li mettere sul fatto che non aggiunge" · "seguo questo viaggio, che immagino voglio dire che è raggiunto" — Task 2. Agent: T2-06 confirmed; "the meaning is clear from the confirmation message" (Task 2 result). | [usual-trip-texts.json](../Design/data/usual-trip-texts.json); `app-trip-row` proposal in `app-screen-my-trips` · Spec F29-R3, F29-R4 | SLOWS it | S | LATER |
+| B11 | «Non vuoi aspettare?» still shown after a trip has been proposed | Human: "non capisco cosa vuol dire non vuoi aspettare. Non voglio aspettare cosa?" · "non è ben chiaro cosa non voglio aspettare" — Task 2. Agent: T2-04 "**Problem:** «Non vuoi aspettare? Aggiungi tu il viaggio da seguire.» is still shown, though the trip I was "waiting" for has just been proposed." | [app-today-trip](../Design/Components/app-today-trip/app-today-trip.js); [usual-trip-texts.json](../Design/data/usual-trip-texts.json) `addTripHint` · Spec F29-R3 | SLOWS it | S | LATER |
+| B12 | Subscription coverage line sits below «Conferma viaggio» | Agent: T4-03 "**Problem:** the line that answers my question, "Il tuo abbonamento copre tutta la tratta… non serve un altro biglietto", sits *below* the button." | [app-screen-way](../Design/Components/app-screen-way/app-screen-way.js) (`.covered`) · Spec F4-R5, X16 | SLOWS it | S | LATER |
+| B16 | Human session: tester ran the test controls and Avvia, moderator answered | Human: "ora cosa devo fare" · "questa parte fa parte della app" · "come faccio a vedere l'app" · "devi schiacciare su A Via, ok, mi mancava questo pezzo" — Task 1; "Monica, non devi mai rispondere" — Task 2; "Considera che tenzialmente i treni passano ogni mezz'ora" (moderator) — Task 3 | [test/script.md](script.md) setup and moderator note; `app-test-controls` · Spec P0-R9 | SLOWS it (Task 1 start) | S | LATER |
+| B17 | Script's Task 2 setup says two presses; one is right | Agent: T2-00 "one Passo successivo reached 09:01, not two as the script says. **Script fix needed.**" | [test/script.md](script.md) Task 2 · Spec P0-R9 | SLOWS it (moderator) | S | LATER |
+| B18 | Test sheet jumps to the top as steps run | Agent: T3-00 "The sheet jumps back to the top as steps run, so two presses missed and had to be repeated." · T4-00 "Same sheet-jumping problem as T3-00" | [app-test-controls](../Design/Components/app-test-controls/app-test-controls.js) · Spec P0-R9 | SLOWS it (moderator) | S | LATER |
+| B1 | Connection check doesn't say when each choice gets you home | Human: "Ma a che ora arrivo a casa, per scegliere uno dei due mi manca sapere quello da Cadorna" · "in questo momento mi mancano dei pezzi per poter fare questa scelta" · "scelgo comunque Cadorna, al netto del fatto che non so quanto tempo ci metterò" — Task 3. Agent: T3-02 "**Problem:** neither card says when I'd get home, which is what I'd compare." | [app-connection-check](../Design/Components/app-connection-check/app-connection-check.js), `app-screen-connection`; [connection.json](../Design/data/connection.json); [js/f2/](../Design/js/f2/) · Spec F2-R5 | SLOWS it | M | LATER |
+| B5 | Location tracking turns on with one tap, with no word on what is tracked or kept | Human: "non so quanto mi traccia, quando mi traccia, in che modo mi traccia anche quando sono in giro in macchina" · "mi fido un po' poco, cioè mi da pochi dettagli e quindi probabilmente non lo farei" · "ho troppe poche informazioni per dirgli sì" — Task 2. Agent: T2-02 "**Problem:** location turns on with a single tap, and nothing says what gets recorded or kept (spec F29-R1 asks for this)." | [app-today-trip](../Design/Components/app-today-trip/app-today-trip.js) («Attiva la posizione»), `app-screen-profile`; [usual-trip-texts.json](../Design/data/usual-trip-texts.json) · Spec F29-R1 | SLOWS it | M | LATER |
+| B6 | Saving a trip doesn't say what it gives | Human: "Ok, però ora che l'ho salvato cosa, cosa succede? Cosa vuol dire? Cosa? Cosa ottengo?" · "mi aspetto che mi dica qual è il vantaggio perché dovrei salvarlo? Perché non l'ho trovato" — Task 1. Agent: T1-12 "**Problem:** no message says the trip was saved or that the app will now warn me about it." | `app-screen-new-trip` → [app-screen-my-trips](../Design/Components/app-screen-my-trips/app-screen-my-trips.js); [usual-trip-texts.json](../Design/data/usual-trip-texts.json) · Spec F29-R7, F29-R9 | SLOWS it | M | LATER |
+| B9 | Way cards don't show where the changes are | Human: "prendo M2 fino a dove S 1 da dove?" · "se voglio averli tutti, devo entrare in ognuno. Tornare indietro ricordarmi quella roba e confrontarla con quell'altro" · "quando le durate sono così vicine, preferisco metterci 6 minuti in più, ma sono già Cadorna" — Task 4. Agent: T4-02 picked «Consigliato» with no remark; the change shows only on the way page ("Cambio a Milano Porta Garibaldi · 9 min", T4-03). | [app-way-card](../Design/Components/app-way-card/app-way-card.js) in `app-screen-other-ways` · Spec F4-R5, F4 E11 | SLOWS it | M | LATER |
+| B3 | Duration in the other-ways list isn't labelled as "from now" | Agent: T4-02 "The "60 min" counts from now, not from departure; it isn't labelled, but it's understandable." | [app-way-card](../Design/Components/app-way-card/app-way-card.js); [other-ways-texts.json](../Design/data/other-ways-texts.json) · Spec F4-R5 | DETAIL | S | LATER |
+| B4 | CTA «Altri modi per tornare» assumes the trip goes home | Human: "clicco altri modi per tornare per tornare a casa, perché presumo che lui sappia che io dando a casa." · "magari non è casa, magari io faccio il viaggio per andare a un'altra parte." — Task 4 | [app-today-trip](../Design/Components/app-today-trip/app-today-trip.js) CTA; [other-ways-texts.json](../Design/data/other-ways-texts.json), [usual-trip-texts.json](../Design/data/usual-trip-texts.json) · Spec F4 (destination = home) | DETAIL | S | LATER |
+| B7 | No message after confirming a choice on the connection check or a way | Agent: T3-03 "Tapped «Conferma viaggio consigliato» → back to Home with no message." · T4-04 "Tapped «Conferma viaggio» → back to Home with no message." | `app-screen-connection`, [app-screen-way](../Design/Components/app-screen-way/app-screen-way.js) · Spec F2-R5, F4 | DETAIL | S | LATER |
+| B14 | «Parto ora» offered while the rider is on the metro | Agent: T3-01 "**Problem:** «Parti prima o più tardi del solito? · Parto ora» is still offered while I'm already on the metro." | [app-screen-home](../Design/Components/app-screen-home/app-screen-home.js) `leaveNow` condition (line 91); `app-today-trip` `.leave-now` · no spec | DETAIL | S | LATER |
+| B15 | "del solito" on a trip created one minute earlier | Agent: T1-13 "**Problem:** "del solito" is confusing on a trip created one minute ago." | [usual-trip-texts.json](../Design/data/usual-trip-texts.json) `leaveNowTitle`; `app-today-trip` · no spec | DETAIL | S | LATER |
+| B13 | Late metro turns «In orario» after the Cadorna choice | Agent: T3-04 "**Problem:** the M1, shown "+12 min" a moment earlier, now says «In orario»." | [js/f2/](../Design/js/f2/) (`chooseWay`), `app-today-trip` / [app-leg](../Design/Components/app-leg/app-leg.js) · Spec F2 (E5, E6) | DETAIL | M | LATER |
 
-Compare test/agent/log.md with the log from before the fix.
-For ticket [ID]: is the problem gone? Did any other task change
-from PASS to FAIL? Answer in three lines.
+---
+
+## Spec to update
+
+Each item shows a rule that is **missing** (the spec says nothing) or **wrong** (the spec says something the test contradicts).
+
+| Ticket | Spec | Missing / wrong | What the test showed |
+|---|---|---|---|
+| B10 | F29-R7, E17, X27 | **Wrong** | Only exact-hour trips are shown, and with none E17 asks for another hour. The tester set an earlier hour on purpose and expected every trip "dalle 5 in poi", or "la prima dopo". |
+| B2 | F29-R7 | **Missing** | The list of trips to choose gives no total duration. F4 defines one; F29 doesn't. |
+| B1 | F2-R5 | **Missing** | Gives "the next train from Cadorna", but not the arrival at the destination for either choice, nor a later passante from Porta Venezia ("se aspetto quello dopo"). |
+| B4 | F4 (title, destination) | **Missing** | F4 assumes the destination is home. F29 learns trips that end elsewhere (Garbagnate → Cadorna). Nothing says what the CTA and list say then. |
+| B9 | F4-R5, E11 | **Missing** | Nothing says what a way card shows besides duration: not where the changes are, not how many. The tester traded 6 minutes for no change; E11 counts changes only on ties. |
+| B5 | F29-R1 | **Missing** | Says *what* to tell when tracking starts, not *where*. The Home one-tap path skips it. Open question 3 is still open. |
+| B8 | F29-R3, R4, R7, R9 | **Missing** | Two verbs for one result, add and follow. Nothing says which word the rider sees. |
+| B6 | F29-R7 | **Missing** | A check *before* the trip is kept, nothing *after*: not that it was saved, nor what saving gives. |
+| B7 | F2-R5, F4 | **Missing** | Neither says what the rider is told after confirming a choice. |
+| B11 | F29-R3 | **Missing** | Doesn't say whether the invitation to add a trip by hand stays once a proposal is made. |
+| B13 | F2 (E5, E6) | **Missing** | Doesn't say what status the late metro shows after the rider accepts the move. |
+| B14, B15 | none | **Missing** | "Parti prima o più tardi del solito? · Parto ora" is in no spec: not when it shows, nor when it hides (in use, on board, a brand-new trip). |
+| B3, B12 | F4-R5, X16 | **Missing** | The duration is "from now", but no label is set, and nothing sets the order of the coverage line against the confirm button. |
