@@ -23,7 +23,7 @@
     },
     {
       "at": "16:58",
-      "note": "Il passante S1 delle 17:09, quello che sta prendendo, ha 8 minuti di ritardo: notifica, e la card «Il mio viaggio» lo dice con «Altri modi per tornare».",
+      "note": "Il passante S1 delle 17:09, quello che sta prendendo, ha 8 minuti di ritardo: notifica, e la card «Il mio viaggio» lo dice con «Altri modi per arrivare».",
       "set": {
         "usualTrips.trips.1.today.legs.1.status": "delayed",
         "usualTrips.trips.1.today.legs.1.delayMinutes": 8

@@ -1,6 +1,6 @@
 {
   "labels": {
-    "screenTitle": "Altri modi per tornare",
+    "screenTitle": "Altri modi per arrivare",
     "idle": "Nessun viaggio in corso. Avvia uno scenario F4 dai controlli di test.",
     "inUse": "Il tuo viaggio verso {destination} è regolare: nessuna alternativa da cercare.",
     "ended": "Sei arrivato: per questo viaggio non c'è altro da dirti.",
@@ -17,7 +17,7 @@
     "from": "Da {stop}",
     "departure": "Parte alle {time}",
     "arrival": "Arrivo alle {time}",
-    "duration": "{minutes} min",
+    "duration": "{minutes} min da ora",
     "timeUnknown": "Orario non noto",
     "waitingLine": "In attesa che la linea riparta",
     "unavailable": "Non disponibile oggi",
@@ -29,15 +29,16 @@
     "stops": "Fermate",
     "change": "Cambio a {stop} · {minutes} min",
     "changeAt": "Cambio a {stop}",
+    "noChange": "Senza cambi",
     "frequency": "Frequenza",
     "ticket": "Biglietto",
     "choose": "Conferma viaggio",
-    "chosen": "Hai scelto questo modo per tornare.",
+    "chosen": "Hai scelto {name}: Il mio viaggio in Home ora mostra questo viaggio.",
     "covered": "Il tuo abbonamento copre tutta la tratta di questo percorso: non serve un altro biglietto.",
     "extraTicket": "Questa tratta richiede un biglietto aggiuntivo: il tuo abbonamento non copre l'intero percorso.",
     "buyTicket": "Acquista il biglietto",
     "back": "Torna agli altri modi",
-    "linkFromJourney": "Altri modi per tornare"
+    "linkFromJourney": "Altri modi per arrivare"
   },
   "messages": {
     "fault": "Guasto sulla linea {line}: i treni per {destination} sono fermi o rallentati.",

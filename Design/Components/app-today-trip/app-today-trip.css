@@ -75,6 +75,8 @@
 /* Adding a trip by hand, set apart from the position text above it. */
 .add-hint { padding-top: var(--space-16); border-top: 1px solid var(--color-border); font: var(--type-body-default); color: var(--content-secondary); }
 .add-hint:empty { display: none; }
+.tracking-hint { font: var(--type-body-default); color: var(--content-secondary); }
+.tracking-hint:empty { display: none; }
 .ctas { display: grid; gap: var(--space-12); }
 /* Legs as app-leg, with the line between them as in a journey. */
 .leg-item + .leg-item { border-top: 1px solid var(--color-border); }

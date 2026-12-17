@@ -31,6 +31,13 @@ export function setMany(changes) {
   emit();
 }
 
+// A confirmation said on the next screen (state.notice, set before moving there): read once, then gone.
+export function takeNotice() {
+  const notice = state?.notice ?? null;
+  if (notice) set('notice', null);
+  return notice;
+}
+
 export function addNotification(notification) {
   state = { ...state, notifications: [notification, ...state.notifications] };
   emit();

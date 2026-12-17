@@ -1,4 +1,4 @@
-// One trip of the F4 list (F4-R5): mode and line, where it starts, departure, arrival and duration, where it ends.
+// One trip of the F4 list (F4-R5): mode and line, where it changes, where it starts, departure, arrival and duration, where it ends.
 // The usual trip is marked, with its state (waiting for the line, not available today). Data: { way, labels, suggested }:
 // suggested, the fastest (first of the list), has the "Consigliato" badge and a green border.
 // The card opens the trip's detail.
@@ -13,6 +13,7 @@ class AppWayCard extends AppElement {
       <app-badge class="suggested" hidden></app-badge>
       <app-badge class="tag" variant="quiet" hidden></app-badge>
       <span class="line"></span>
+      <span class="changes"></span>
       <span class="from"></span>
       <span class="departure"></span>
       <span class="duration"></span>
@@ -31,6 +32,10 @@ class AppWayCard extends AppElement {
     this.$('.tag').textContent = labels.usualTag;
     this.$('.line').textContent = wayName(way);
     this.$('.from').textContent = fill(labels.from, { stop: way.from });
+    // Where each change is, so the ways compare without opening each one. No stops in the data: nothing said.
+    const legs = way.info?.legs ?? [];
+    this.$('.changes').textContent = legs.length === 1 ? labels.noChange
+      : legs.slice(1).map(leg => fill(labels.changeAt, { stop: leg.stops[0].name })).join(' · ');
 
     // E10: not available today, no duration. Fault: waiting for the line. E1: unknown time, shown as such.
     const timeless = way.unavailable ? labels.unavailable : way.state === 'waiting' ? labels.waitingLine : labels.timeUnknown;

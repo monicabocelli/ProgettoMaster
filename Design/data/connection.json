@@ -6,6 +6,9 @@
     "connectionName": "treno",
     "connectionTime": "17:39",
     "connectionLine": "S1",
+    "connectionArrival": "18:12",
+    "nextConnectionTime": "18:09",
+    "nextConnectionArrival": "18:41",
     "destination": "Garbagnate Milanese",
     "otherName": "treno",
     "otherStation": "Cadorna",
@@ -44,6 +47,8 @@
     "chosenOther": "Hai scelto di restare sulla metro fino a {other}: Il mio viaggio in Home ora mostra il treno da lì.",
     "chosenUsual": "Hai scelto di scendere a {change}: Il mio viaggio in Home resta quello di sempre.",
     "arrival": "arrivo {arrival}",
+    "arrivesAt": "Arrivo a {destination} alle {arrival}",
+    "arrivesNext": "Se lo perdi, con il treno delle {next}: arrivo a {destination} alle {arrival}",
     "states": {
       "on-time": "In orario",
       "delayed": "In ritardo di {delay} min",

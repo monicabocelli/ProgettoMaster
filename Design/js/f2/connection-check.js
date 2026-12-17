@@ -94,10 +94,19 @@ export function runViaOther(legs, { trip }, live) {
   ];
 }
 
-// The two ways side by side, each with its state.
+// The two ways side by side, each with its state and its arrival at the destination (null when not known). The usual
+// connection lost: the arrival with the next one (`next`, its departure).
 function ways(trip, usualState, otherState, delay, otherSuggested) {
   return [
-    { id: 'usual', name: trip.connectionName, line: trip.connectionLine, time: trip.connectionTime, station: trip.changeStation, state: usualState, delay, suggested: false },
-    { id: 'other', name: trip.otherName, line: trip.otherLine, time: trip.otherTime, station: trip.otherStation, state: otherState, delay: 0, suggested: otherSuggested }
+    { id: 'usual', name: trip.connectionName, line: trip.connectionLine, time: trip.connectionTime, station: trip.changeStation, state: usualState, delay, suggested: false,
+      ...usualArrival(trip, usualState, delay) },
+    { id: 'other', name: trip.otherName, line: trip.otherLine, time: trip.otherTime, station: trip.otherStation, state: otherState, delay: 0, suggested: otherSuggested,
+      arrival: otherState === 'not-as-planned' ? null : trip.otherArrival }
   ];
+}
+
+function usualArrival(trip, state, delay) {
+  if (state === 'unknown') return { arrival: null };
+  if (state === 'lost') return { arrival: trip.nextConnectionArrival, next: trip.nextConnectionTime };
+  return { arrival: toTime(toMinutes(trip.connectionArrival) + delay) };
 }

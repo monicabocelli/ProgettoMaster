@@ -1,7 +1,7 @@
 // F2 · Verifica coincidenza: where the commuter is on the metro, and the connection check.
 // Reads state.connection (data/connection.json) and state.connectionLive (the scenario) from the store.
 import { AppElement } from '../../js/app-element.js';
-import { subscribe } from '../../js/store.js';
+import { getState, set, subscribe } from '../../js/store.js';
 import { checkConnection, fill } from '../../js/f2/connection-check.js';
 import { chooseWay } from '../../js/f2/controller.js';
 
@@ -21,7 +21,11 @@ class AppScreenConnection extends AppElement {
   connectedCallback() {
     // F2-R5: the rider's choice updates "Il mio viaggio" (js/f2/controller.js), then Home shows it.
     this.addEventListener('connection-choice', event => {
-      chooseWay(event.detail.choice);
+      // Home says the choice made, as this page does once chosen.
+      const { labels, trip } = getState().connection;
+      const { choice } = event.detail;
+      set('notice', fill(choice === 'other' ? labels.chosenOther : labels.chosenUsual, { other: trip.otherStation, change: trip.changeStation }));
+      chooseWay(choice);
       location.hash = '#home';
     });
     this.unsubscribe = subscribe(state => this.render(state));

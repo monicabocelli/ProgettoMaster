@@ -6,9 +6,9 @@
 // Only for adding a trip: a saved trip is changed in Modifica viaggio (#trip-edit/<id>), never swapped from here.
 import { AppElement } from '../../js/app-element.js';
 import { el, sentences } from '../../js/dom.js';
-import { getState, set } from '../../js/store.js';
+import { getState, set, setMany } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
-import { tripsNear, legText, fasterAlternative } from '../../js/f29/usual-trip.js';
+import { tripsNear, legText, fasterAlternative, tripName } from '../../js/f29/usual-trip.js';
 import { toMinutes } from '../../js/scenario-player.js';
 import { saveTrip } from '../../js/f29/controller.js';
 
@@ -272,7 +272,8 @@ class AppScreenNewTrip extends AppElement {
     // When it was added: a trip saved while its run of today is on is not "In corso" (js/f29/usual-trip.js tripsInUse).
     // Home shows it, In programma, the day it is added.
     saveTrip({ ...this.picked, status: 'set-by-hand', added: { day, time } });
-    set('newTripQuery', null); // a new trip starts from an empty form
+    // A new trip starts from an empty form. I miei viaggi says it was saved, and what saving it gives (F29-R9).
+    setMany({ newTripQuery: null, notice: fill(this.texts.messages.saved, { trip: tripName(this.picked) }) });
     location.hash = '#my-trips'; // I miei viaggi, with the trip just added
   }
 

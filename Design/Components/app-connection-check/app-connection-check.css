@@ -33,6 +33,7 @@
 .title { font: var(--type-title-card); color: var(--content-primary); }
 .place { font: var(--type-body-default); color: var(--content-secondary); overflow-wrap: anywhere; }
 .state { font: var(--type-body-default); font-weight: 600; }
+.arrives { font: var(--type-body-default); font-weight: 600; color: var(--content-primary); }
 
 /* The state is always written in words; the colour only adds to it. */
 .way--on-time .state { color: var(--color-ok); }

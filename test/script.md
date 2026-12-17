@@ -91,7 +91,7 @@
 
 **Expected path:**
 1. Home › card **Il mio viaggio**: the alert "Il treno delle 18:00 da Milano Cadorna è soppresso" (or the bell › **Notifiche › Viaggi** › the notification).
-2. **Altri modi per tornare** (`app-screen-other-ways`): "Per arrivare a Garbagnate Milanese, dal più veloce"; cards `app-way-card`, the first **Consigliato** (M2 + S1, arrival 18:52), the usual trip tagged **Il mio viaggio** now at 18:30.
+2. **Altri modi per arrivare** (`app-screen-other-ways`): "Per arrivare a Garbagnate Milanese, dal più veloce"; cards `app-way-card`, the first **Consigliato** (M2 + S1, arrival 18:52), the usual trip tagged **Il mio viaggio** now at 18:30.
 3. Tap the first card › way page (`app-screen-way`): stops leg by leg, **Frequenza**, **Biglietto**, "Il tuo abbonamento copre tutta la tratta…".
 4. **Conferma viaggio** › back to Home, card **Il mio viaggio** shows the new trip.
 

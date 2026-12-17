@@ -25,7 +25,7 @@ class AppConnectionCheck extends AppElement {
     message.classList.toggle('message--ok', result.outcome === 'holds');
 
     const actions = this.renderChoice(result, labels, choice);
-    this.$('.ways').replaceChildren(...result.ways.map((way, i) => this.way(way, labels, actions?.[i])));
+    this.$('.ways').replaceChildren(...result.ways.map((way, i) => this.way(way, labels, destination, actions?.[i])));
 
     // E4 / F4-R5: with no move to give, the trips to the destination, fastest first.
     this.$('.home').hidden = !result.waysHome;
@@ -58,7 +58,7 @@ class AppConnectionCheck extends AppElement {
     });
   }
 
-  way(way, labels, action) {
+  way(way, labels, destination, action) {
     const item = el('li', `way way--${way.state}${way.suggested ? ' way--suggested' : ''}`);
     if (way.suggested) item.append(el('app-badge', null, labels.suggested));
     if (way.id === 'usual') {
@@ -72,6 +72,8 @@ class AppConnectionCheck extends AppElement {
       el('span', 'place', fill(labels.from, { station: way.station })),
       el('span', 'state', fill(labels.states[way.state], { delay: way.delay }))
     );
+    // F2-R5: when each choice gets the rider to the destination, the thing to compare; the usual one lost, with the next train.
+    if (way.arrival) item.append(el('span', 'arrives', fill(way.next ? labels.arrivesNext : labels.arrivesAt, { ...way, destination })));
     if (action) item.append(action);
     return item;
   }

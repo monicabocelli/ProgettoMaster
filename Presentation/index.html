@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next move · Pitch ProgettoMaster</title>
+  <meta name="claude:search" content="Presentazione a slide di un pitch di 5 minuti per una nuova funzione dell'app Trenord che avvisa i pendolari quando una coincidenza è a rischio. Racconta problema, ipotesi, ricerca, insight, design e test, con schermate e il prototipo interattivo incorporato. Slide verdi in stile Trenord, navigabili con le frecce.">
+  <link rel="stylesheet" href="deck.css">
+  <script src="deck.js" defer></script>
+</head>
+<body>
+<main class="deck" aria-live="polite">
+
+  <!-- 1 · Cover -->
+  <section class="slide cover" data-notes="Apertura, 15 s. Una frase: aiutiamo chi fa il pendolare con più mezzi a recuperare da un ritardo mentre è ancora in viaggio.">
+    <img class="logo" src="../Design/Assets/images/trenord-logo.png" alt="Trenord">
+    <p class="kicker">Una nuova funzione per l'app Trenord</p>
+    <h1>Next move</h1>
+    <p class="lead">Ti avvisa quando la coincidenza non tiene più, mentre c'è ancora tempo per agire, e ti dice cosa fare.</p>
+    <p class="meta">Pitch di progetto · dal brief al prototipo testato</p>
+  </section>
+
+  <!-- 2 · Problema -->
+  <section class="slide" data-notes="30 s. Il problema raccontato con una persona vera (C4). Il punto: pochi minuti di ritardo diventano mezz'ora o più, perché la coincidenza persa non ripassa.">
+    <p class="kicker">01 · Il problema</p>
+    <h2>Un ritardo di 10 minuti non resta di 10 minuti</h2>
+    <div class="cols">
+      <div>
+        <p class="lead">Chi vive fuori Milano combina treno, metro e bus. Ogni tratta funziona solo se la precedente arriva in tempo.</p>
+        <p>Quando una tratta ritarda, il piano fatto a casa smette di funzionare: il pendolare lo scopre tardi, sul binario o a bordo, e deve decidere da solo, in pochi minuti, mentre si muove.</p>
+      </div>
+      <div class="chain">
+        <div class="leg"><span class="tag">METRO</span> M1 Sesto Marelli → Porta Venezia <b class="warn">+12 min</b></div>
+        <div class="leg"><span class="tag">TRENO</span> S1 Porta Venezia → Garbagnate <b class="danger">persa</b></div>
+        <div class="leg ghost"><span class="tag">ATTESA</span> il prossimo passante <b>+30 min a casa</b></div>
+      </div>
+    </div>
+    <blockquote>«Era tardi per fare il tragitto per prendere la metro e andare a Cadorna.»<cite>C4, pendolare Garbagnate – Milano</cite></blockquote>
+  </section>
+
+  <!-- 3 · Assumptions -->
+  <section class="slide" data-notes="25 s. Quattro ipotesi sul perché il problema esiste ancora. Le abbiamo trattate come ipotesi da verificare, non come verità.">
+    <p class="kicker">02 · Assumptions</p>
+    <h2>Perché nessuno lo risolve? Quattro ipotesi</h2>
+    <ol class="cards four">
+      <li><b>Il percorso si calcola una volta sola</b>, alla partenza. Nessuno segue il viaggio e si accorge che la coincidenza è a rischio.</li>
+      <li><b>Le informazioni sono sparse</b> tra operatori e app diverse: il pendolare deve rimetterle insieme da solo.</li>
+      <li><b>Gli avvisi parlano del mezzo</b> («treno in ritardo di 10 min»), non della conseguenza («perderai la metro delle 8:12»).</li>
+      <li><b>Le alternative non vengono offerte</b>: bisogna rifare una ricerca proprio quando si ha meno tempo e attenzione.</li>
+    </ol>
+  </section>
+
+  <!-- 4 · Ricerca -->
+  <section class="slide" data-notes="30 s. Metodo in 5 giorni: desk research su 6 strumenti + recensioni sugli store, poi 4 interviste a pendolari reali. Risultato: le ipotesi reggono.">
+    <p class="kicker">03 · Ricerca</p>
+    <h2>Ipotesi verificate con app e persone reali</h2>
+    <div class="stats">
+      <div><strong>6</strong><span>strumenti analizzati<br><small>Trenord, ATM, Google Maps, Moovit, Citymapper, Treninoo</small></span></div>
+      <div><strong>13</strong><span>temi dalle recensioni<br><small>Google Play e App Store</small></span></div>
+      <div><strong>4</strong><span>interviste a pendolari<br><small>multimodali, hinterland milanese</small></span></div>
+      <div><strong>58</strong><span>note di evidenza<br><small>tracciate con fonte e affidabilità</small></span></div>
+    </div>
+    <table class="verdict">
+      <tr><td>Percorso calcolato una volta, viaggio non seguito</td><td><span class="pill part">in parte confermata</span></td></tr>
+      <tr><td>Informazioni sparse tra operatori</td><td><span class="pill part">in parte confermata</span></td></tr>
+      <tr><td>Avvisi sul mezzo, non sulla conseguenza</td><td><span class="pill ok">confermata · 6 su 6</span></td></tr>
+      <tr><td>Alternative non offerte</td><td><span class="pill ok">confermata · 5 su 6</span></td></tr>
+    </table>
+  </section>
+
+  <!-- 5 · Insights -->
+  <section class="slide" data-notes="40 s. Le quattro cose che le persone ci hanno detto. Leggere solo le citazioni in grassetto.">
+    <p class="kicker">04 · Insights</p>
+    <h2>Cosa ci hanno detto i pendolari</h2>
+    <div class="cards four quotes">
+      <figure><b>Lo scoprono troppo tardi</b><blockquote>«Era tardi per […] andare a Cadorna.»</blockquote><figcaption>C4 · sul binario, a coincidenza già persa</figcaption></figure>
+      <figure><b>L'annuncio dice il numero del treno, non cosa significa per me</b><blockquote>«Aver saputo prima […] mi avrebbe portato a prendere decisioni diverse.»</blockquote><figcaption>C2</figcaption></figure>
+      <figure><b>Sei fonti che non sono d'accordo</b><blockquote>App, tabellone, annunci: il tabellone in stazione batte l'app.</blockquote><figcaption>C1 · C2 · C4</figcaption></figure>
+      <figure><b>L'alternativa arriva da un collega, non da un'app</b><blockquote>Saperlo, sarebbe sceso a Sesto e avrebbe preso un bus vicino a casa.</blockquote><figcaption>C3 · bloccato a Monza</figcaption></figure>
+    </div>
+    <p class="takeaway">Le persone conoscono le alternative. <b>Le serve saperlo prima, e sapere quale.</b></p>
+  </section>
+
+  <!-- 6 · Dalla ricerca al concept -->
+  <section class="slide" data-notes="25 s. Il processo di sintesi, non va spiegato nel dettaglio: un imbuto da 47 momenti del viaggio a un concept.">
+    <p class="kicker">05 · Sintesi</p>
+    <h2>Dall'evidenza a un'idea sola</h2>
+    <ol class="funnel">
+      <li style="--w:100%"><strong>47</strong> touchpoint del viaggio, con importanza ed evidenza</li>
+      <li style="--w:88%"><strong>29</strong> feature dai touchpoint più critici</li>
+      <li style="--w:76%"><strong>14</strong> domande How Might We</li>
+      <li style="--w:64%"><strong>40</strong> concept, valutati per valore, fattibilità, rilevanza</li>
+      <li style="--w:52%"><strong>14</strong> famiglie di concept</li>
+      <li style="--w:40%" class="pick"><strong>1</strong> concept: Next move</li>
+    </ol>
+    <p class="hmw">Come potremmo far sapere a chi torna a Garbagnate, <b>mentre è ancora in metro prima di Porta Venezia</b>, se il ritardo gli lascia prendere il passante, invece di scoprirlo sul binario quando è tardi per andare a Cadorna?</p>
+  </section>
+
+  <!-- 7 · Concept -->
+  <section class="slide" data-notes="30 s. Il concept in tre pezzi. F29 è la base: senza sapere qual è il tuo viaggio, l'app non può seguirlo.">
+    <p class="kicker">06 · Concept</p>
+    <h2>Next move: l'app segue il tuo viaggio e ti dice la mossa</h2>
+    <div class="cards three steps">
+      <div><span class="num">F29</span><b>Il mio viaggio</b><p>Imposti una volta il tuo viaggio abituale, o l'app lo impara dai tuoi spostamenti. Da quel momento lo segue al posto tuo.</p></div>
+      <div><span class="num">F2</span><b>Verifica coincidenza</b><p>In metro, prima del cambio: «rischi di perdere il treno, resta sulla metro fino a Cadorna». Quando la scelta è ancora aperta.</p></div>
+      <div><span class="num">F4</span><b>Altri modi per arrivare</b><p>Treno soppresso o linea guasta: le alternative con tutti i mezzi disponibili, e l'ultima fermata utile per scendere.</p></div>
+    </div>
+    <p class="takeaway">Dentro l'app Trenord che i pendolari usano già: <b>stessa struttura, nuova scheda «Viaggi»</b>.</p>
+  </section>
+
+  <!-- 8 · Design: le schermate -->
+  <section class="slide" data-notes="45 s. Tre momenti della stessa card «Il mio viaggio» in Home. Raccontare: l'app propone il viaggio, poi avvisa del rischio, poi offre l'alternativa.">
+    <p class="kicker">07 · Design</p>
+    <h2>Una card in Home, che cambia con il viaggio</h2>
+    <div class="phones">
+      <figure><div class="phone"><img src="screenshots/1-proposal.png" alt="Card Il mio viaggio con un viaggio proposto dall'app"></div><figcaption><b>1 · Impara</b> L'app nota un viaggio che fai spesso e ti propone di aggiungerlo.</figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/2-connection-risk.png" alt="Card con la metro in ritardo e la coincidenza a rischio"></div><figcaption><b>2 · Avvisa</b> Metro +12 min: la coincidenza è a rischio, prima di arrivare al cambio.</figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/3-connection-check.png" alt="Schermata Verifica coincidenza con due scelte e l'ora di arrivo di ciascuna"></div><figcaption><b>3 · Consiglia</b> Due scelte a confronto, con l'ora di arrivo a casa: il tuo viaggio o quello consigliato da Cadorna.</figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/4-cancelled.png" alt="Card con il treno soppresso e il pulsante Altri modi per arrivare"></div><figcaption><b>4 · Ripiega</b> Treno soppresso: un tocco per gli altri modi di arrivare.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 9 · Prototipo live -->
+  <section class="slide live" data-notes="40 s. Demo dal vivo. Aprire Controlli di test, scegliere uno scenario e premere Passo successivo. Se l'iframe non carica, servire la cartella del progetto con un server locale.">
+    <div class="live-text">
+      <p class="kicker">08 · Prototipo</p>
+      <h2>Provatelo: è il prototipo vero</h2>
+      <p>HTML, CSS e JavaScript, senza backend. Uno <b>scenario player</b> simula l'orologio e il traffico: ritardi, soppressioni, guasti di linea.</p>
+      <ul class="facts">
+        <li><b>3</b> funzioni costruite: F29, F2, F4</li>
+        <li><b>49</b> scenari, dal caso tipico al caso limite</li>
+        <li><b>61</b> componenti, di cui 17 schermate, in stile Trenord</li>
+        <li>Test automatici sulla logica di F2, F4, F29</li>
+      </ul>
+      <p class="hint">Sotto la barra in basso: <b>Controlli di test</b> → scegli uno scenario → <b>Passo successivo</b>.</p>
+    </div>
+    <div class="phone big"><iframe data-src="../Design/index.html" title="Prototipo interattivo dell'app Trenord con Next move" loading="lazy"></iframe></div>
+  </section>
+
+  <!-- 10 · Test -->
+  <section class="slide" data-notes="30 s. Due test in parallelo: una persona reale che pensa ad alta voce e un agente AI che segue lo script. Tutti i task superati, ma 18 punti da migliorare.">
+    <p class="kicker">09 · Test</p>
+    <h2>Un tester umano e un agente AI, quattro task</h2>
+    <table class="results">
+      <thead><tr><th>Task</th><th>Agente AI</th><th>Tester umano</th></tr></thead>
+      <tr><td>1 · Imposta il viaggio di ritorno</td><td><span class="pill ok">pass</span></td><td><span class="pill ko">fail sul criterio</span></td></tr>
+      <tr><td>2 · Lascia che l'app impari un viaggio</td><td><span class="pill ok">pass</span></td><td><span class="pill part">pass, con dubbi</span></td></tr>
+      <tr><td>3 · La metro è in ritardo</td><td><span class="pill ok">pass</span></td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>4 · Il treno è soppresso</td><td><span class="pill ok">pass</span></td><td><span class="pill ok">pass</span></td></tr>
+    </table>
+    <div class="cols tight">
+      <blockquote>«Mi sembra il posto in cui posso vedere se la perdo oppure no.»<cite>Tester, Task 3 · il concept funziona</cite></blockquote>
+      <blockquote>«Ma a che ora arrivo a casa? Per scegliere uno dei due mi manca sapere quello da Cadorna.»<cite>Tester, Task 3 · manca un dato decisivo</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- 11 · Iterazione -->
+  <section class="slide" data-notes="30 s. I test diventano un backlog di 18 ticket, ordinati per gravità. 13 sono già corretti nel prototipo: mostrare un prima/dopo.">
+    <p class="kicker">10 · Iterazione</p>
+    <h2>Dal test al backlog: 13 ticket su 18 già corretti</h2>
+    <div class="cols">
+      <ul class="fixes">
+        <li class="done"><b>Durata del viaggio</b> nelle scelte<br><small>«Se mi dicesse anche quanto dura, non mi dispiacerebbe»</small></li>
+        <li class="done"><b>Viaggi dall'ora scelta in poi</b>, non solo a quell'ora esatta<br><small>«Imposterei tipo dalle 5, così sono sicuro che la prendo»</small></li>
+        <li class="done"><b>Una sola parola</b>: «aggiungere», non «seguire»<br><small>«Vuoi che lo segua vuol dire che lo aggiungo?»</small></li>
+        <li class="done"><b>Ora di arrivo a casa</b> per ogni scelta della verifica coincidenza<br><small>«Ma a che ora arrivo a casa?»</small></li>
+        <li class="done"><b>Privacy della posizione</b> spiegata prima di attivarla<br><small>«Ho troppe poche informazioni per dirgli sì»</small></li>
+        <li class="done"><b>Cambi visibili</b> sulle alternative, per scegliere la più comoda<br><small>«Prendo M2 fino a dove? S1 da dove?»</small></li>
+        <li class="done"><b>«Altri modi per arrivare»</b>, non «per tornare»<br><small>«Magari non è casa»</small></li>
+      </ul>
+      <div class="before-after">
+        <div><small>Prima</small><code>17:12 → 18:12</code><code>Vuoi che lo segua?</code><code>Treno 18:00 · da Cadorna</code></div>
+        <div class="after"><small>Dopo</small><code>17:12 → 18:12 · 60 min</code><code>Vuoi aggiungerlo ai tuoi viaggi?</code><code>Arrivo a Garbagnate alle 18:28</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · Chiusura -->
+  <section class="slide cover end" data-notes="20 s. Chiusura e richiesta: un pilota su una linea.">
+    <p class="kicker">Prossimi passi</p>
+    <h2>Dal prototipo a un pilota su una linea</h2>
+    <ol class="next">
+      <li>Correggere i ticket rimasti e ripetere il test con <b>5 pendolari</b> di linee e età diverse</li>
+      <li>Collegare i dati in tempo reale di <b>Trenord e ATM</b> sulla stessa tratta</li>
+      <li>Pilota sulla <b>S1 – M1</b>: misurare coincidenze salvate e minuti risparmiati</li>
+    </ol>
+    <p class="lead">Next move: meno ricerche sotto pressione, più pendolari a casa in orario.</p>
+    <p class="meta">Grazie</p>
+  </section>
+
+</main>
+
+<nav class="bar" aria-label="Navigazione slide">
+  <button type="button" data-go="-1" aria-label="Slide precedente">←</button>
+  <span class="count"></span>
+  <button type="button" data-go="1" aria-label="Slide successiva">→</button>
+  <span class="timer" title="Tempo del pitch">0:00</span>
+  <button type="button" data-notes-toggle aria-pressed="false">Note (N)</button>
+</nav>
+<div class="progress"><span></span></div>
+<aside class="notes" hidden></aside>
+</body>
+</html>

@@ -51,6 +51,7 @@ class AppTodayTrip extends AppElement {
       <div class="actions" hidden>
         <p class="add-hint"></p>
         <app-button class="add" href="#trip-new"></app-button>
+        <p class="tracking-hint"></p>
         <app-button class="tracking" variant="secondary"></app-button>
       </div>
     </div>`;
@@ -108,11 +109,13 @@ class AppTodayTrip extends AppElement {
       sentences(this.$('.text'), tracking ? (learning ? labels.trackingOnInvite : '') : labels.inviteText);
       // "Profilo" is a link to the page where the position is turned off.
       if (learning) this.$('.text').append(el('br'), ...textWithLink(labels.trackingOffHint, labels.profileLink, '#profile'));
-      this.$('.add-hint').textContent = tracking ? labels.addTripHint : '';
+      this.$('.add-hint').textContent = learning ? labels.addTripHint : ''; // "Non vuoi aspettare?": gone once a trip is proposed
       list.replaceChildren();
       this.$('.add').textContent = labels.addTrip;
       this.$('.tracking').textContent = labels.enableTracking;
       this.$('.tracking').hidden = tracking;
+      // F29-R1: what the position records and keeps, said before the tap that turns it on.
+      this.$('.tracking-hint').textContent = tracking ? '' : labels.trackingWhat;
     } else if (silenced) {
       if (!trip) name.removeAttribute('href');
       name.textContent = trip?.name ?? silenced.title;

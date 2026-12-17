@@ -18,6 +18,7 @@ assert.equal(r.outcome, 'holds');
 assert.equal(r.notify, false);
 assert.equal(r.message, null);
 r = check({ connectionDeparture: '17:49' });
+assert.equal(r.ways[0].arrival, '18:22'); // late by 10, still caught: arrives 10 min later
 assert.equal(r.outcome, 'holds');
 assert.equal(r.notify, false);
 
@@ -29,6 +30,8 @@ assert.equal(r.key, 'move');
 assert.match(r.message, /^Rischi di perdere il treno delle 17:39 a Porta Venezia/);
 assert.match(r.message, /fino a Cadorna.*18:00/);
 assert.equal(r.ways[1].suggested, true);
+// F2-R5 — each way says when it reaches home: the 17:39 lost, with the next one; Cadorna with its own train.
+assert.deepEqual([r.ways[0].arrival, r.ways[0].next, r.ways[1].arrival], ['18:41', '18:09', '18:28']);
 const moved = r.key;
 
 // X5, E6 — the delay grows after the move: no second message.

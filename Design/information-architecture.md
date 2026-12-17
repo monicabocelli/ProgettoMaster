@@ -55,7 +55,7 @@ App Trenord (360 px)
 │       │   ├── Modifica viaggio .................... #trip-edit/<id>  F29-R8   built
 │       │   └── while in use (Viaggio in corso, 3.5):
 │       │       ├── Verifica coincidenza ............ F2 · P2.1, P2.2, P2.4
-│       │       └── Altri modi per tornare .......... F4 · P4.1
+│       │       └── Altri modi per arrivare .......... F4 · P4.1
 │       │           └── Scendi a <fermata> .......... F4 · P4.2
 │       └── Aggiungi un viaggio ..................... #trip-new        F29-R7, E7, E17   built
 │           └── Nessun problema sul viaggio ......... (empty state: all silent rules)
@@ -124,7 +124,7 @@ The Trenord app has two kinds of page, and the prototype keeps them apart.
 | Blocks, in the order of the app | Header (profile, logo, bell) · "Ciao, <nome>!" · Cerca viaggio · Prossime partenze da <stazione> · **Il mio viaggio** (new, `app-today-trip`, under the header) · Acquisti rapidi · Info e news |
 | Il mio viaggio (`app-today-trip`) | Title "Il mio viaggio" · the state of the trip as a **label** on the right (`app-badge`) · the trip name, tap → `#my-trips/<id>`. One of four states, below |
 | · In corso | Label **In corso** (filled green) · each leg of today's run (mode, line, from → to, times; the runs of "Parto ora" when used) (F29-R9) |
-| · In corso, something wrong | Below the legs, on a warning ground, one line for each problem: first the legs: cancelled, late (e.g. "La Metro M1 delle 17:12 da Sesto Marelli è in ritardo di 12 min."); then the connection at risk, only the risk (e.g. "La coincidenza con il Treno S1 delle 17:39 a Porta Venezia è a rischio.", said once; F2's advice is on `#connection`, and after the choice there it is no longer said); a disruption on the line (F4 message; the usual train cancelled makes its leg "Soppresso"), or a new time from the timetable (E8). F2 and F4 count only for the trip going to their destination. Then **one CTA per page that can help**: **Verifica coincidenza** → `#connection` (F2) and/or **Altri modi per tornare** → `#other-ways` (F4, also for a leg changed with no F2 or F4 problem). The first CTA is filled, the second outlined. Worked out by `tripAlerts` in `js/f29/usual-trip.js` |
+| · In corso, something wrong | Below the legs, on a warning ground, one line for each problem: first the legs: cancelled, late (e.g. "La Metro M1 delle 17:12 da Sesto Marelli è in ritardo di 12 min."); then the connection at risk, only the risk (e.g. "La coincidenza con il Treno S1 delle 17:39 a Porta Venezia è a rischio.", said once; F2's advice is on `#connection`, and after the choice there it is no longer said); a disruption on the line (F4 message; the usual train cancelled makes its leg "Soppresso"), or a new time from the timetable (E8). F2 and F4 count only for the trip going to their destination. Then **one CTA per page that can help**: **Verifica coincidenza** → `#connection` (F2) and/or **Altri modi per arrivare** → `#other-ways` (F4, also for a leg changed with no F2 or F4 problem). The first CTA is filled, the second outlined. Worked out by `tripAlerts` in `js/f29/usual-trip.js` |
 | · In pausa / Avvisi spenti | Label **In pausa** (outlined grey) for a paused trip; with warnings off the label stays In corso and the text says "Avvisi spenti" · every message already sent, each with its time · "Messaggi già inviati, non più aggiornati." (F29-R16, X19, X20); no warning lines, no CTA |
 | · In programma | No trip in use: the **next** followed trip to leave, label **In programma** (outlined grey) · "Oggi, partenza alle <ora>" or "<Giorno>, partenza alle <ora>" · its legs. Worked out by `nextTrip` in `js/f29/usual-trip.js` |
 | · Empty state | No usual trip: "Imposta il tuo viaggio abituale…" · **Aggiungi un viaggio** → `#trip-new` (F29-R7) · **Attiva la posizione** → `#profile`, where the switch explains what is noted (F29-R1), so usual trips are learned and proposed (F29-R3); with the position already on, only the first button and "quando noto un viaggio che fai spesso, te lo propongo" (F29 · E3) |
@@ -157,7 +157,7 @@ Not a page of its own: the page of the usual trip in use (3.13) shows it, so the
 |---|---|---|
 | All runs as planned, or delay with no effect | **Nessun problema**: the legs of the trip with their times, nothing to choose | F2 · 7.1; F4 · 6 (silent) |
 | On the metro, connection lost or too late | **Verifica coincidenza** (3.5.1) | F2 · 7.2–7.6 |
-| Line broken by a disruption | **Altri modi per tornare** (3.5.2) | F4 · 7.1–7.6 |
+| Line broken by a disruption | **Altri modi per arrivare** (3.5.2) | F4 · 7.1–7.6 |
 | On the train, a bus leaves from a stop ahead | **Scendi a <fermata>** (3.5.3), above the list | F4 · 7.2–7.3 |
 | No way home found | **Nessun'altra soluzione**: "Da qui non c'è un altro modo per tornare… con i mezzi pubblici." | F4 · 7.4 |
 | Information missing | The leg with "orario non disponibile"; the known choice named | F2 · 9; F4 · 9 |
@@ -180,7 +180,7 @@ Not a page of its own: the page of the usual trip in use (3.13) shows it, so the
 | Ends | When the commuter gets off at Porta Venezia or stays on past it (F2 · 9) |
 | Specs | F2 · P2.1 ✅, P2.2 ✅, P2.4 ✅. Not here: P2.5 ❌ "Connessione incerta" (the uncertain case still follows F2 · 9 in text) |
 
-#### 3.5.2 Altri modi per tornare (block of `#trip/now`)
+#### 3.5.2 Altri modi per arrivare (block of `#trip/now`)
 
 | | |
 |---|---|
@@ -282,7 +282,7 @@ F2 and F4 do not write here: their messages are personal and go to Notifiche (3.
 
 | | |
 |---|---|
-| Viaggio in corso | At the top of the page, only while this trip is in use (F29-R9): **In corso** · title "Viaggio in corso" · "Arrivo previsto <ora>" · each leg (`app-leg`: mode, line, from → to, times) with its state in words (in orario, in ritardo +N min, coincidenza a rischio, soppresso) · **Verifica coincidenza** → `#connection` (F2) · **Altri modi per tornare** → `#other-ways` (F4). See 3.5 |
+| Viaggio in corso | At the top of the page, only while this trip is in use (F29-R9): **In corso** · title "Viaggio in corso" · "Arrivo previsto <ora>" · each leg (`app-leg`: mode, line, from → to, times) with its state in words (in orario, in ritardo +N min, coincidenza a rischio, soppresso) · **Verifica coincidenza** → `#connection` (F2) · **Altri modi per arrivare** → `#other-ways` (F4). See 3.5 |
 | Giorni e ora | Days · "Partenza alle <ora>" or "Arrivo alle <ora>" · how it came to be known |
 | Tratte | Every saved leg: mode, line, from → to, times. "senza tempo reale" on a leg whose operator gives no real-time data (F29 · E18). When the timetable changes a leg by itself (E8), the saved trip follows it with no action from the rider: the leg shows the new time + "orario aggiornato dall'orario ufficiale (prima <ora>)", and a notification says it: "Nuovo orario: il <mezzo> <linea> da <fermata> delle <ora> ora parte alle <ora>… Ho aggiornato da solo il tuo viaggio «<nome>»." |
 | Parto ora | Replaces "Sono a bordo", no longer shown: the legs are watched and the real-time messages sent all the same. On the trip's days: "Parti più tardi?" + **Parto ora**. Pressed, today's run is worked out again from where the rider is, now: the same legs on their first runs from now (each line runs every few minutes, `settings.headwayMinutes`; changes as short as in the saved trip). "Oggi parti da <fermata> alle <ora>: arrivo previsto alle <ora>." The trip is in use on those runs until they arrive (card "In corso", Home, Viaggio in corso); the saved trip does not change, and the next day the usual times are back. **Torna all'orario abituale** undoes it |
@@ -385,7 +385,7 @@ Not part of the product: the tool to play the scenarios. Deliberately not in the
 | I · Timetable change | Push N11 → the trip, leg marked → Scegli un altro viaggio → save in its place | F29 · E8, R8 | `f29-timetable-change` |
 | J · "RIT 10" on the 17:39 | On the metro → push N2 → Viaggio in corso · Verifica coincidenza → stays on to Cadorna | F2 · Scenario 1 | `f2-*` |
 | K · Small delay | On the metro → nothing is sent → Viaggio in corso shows "Nessun problema" | F2 · Scenario 2 | `f2-*` |
-| L · Fault, train to Monza | Garibaldi → push N5 → Altri modi per tornare → push N6 → Scendi a Sesto → detail of the bus way | F4 · Scenario 1 | `f4-garibaldi-sesto` |
+| L · Fault, train to Monza | Garibaldi → push N5 → Altri modi per arrivare → push N6 → Scendi a Sesto → detail of the bus way | F4 · Scenario 1 | `f4-garibaldi-sesto` |
 | M · No other way | Push N7 → Viaggio in corso · Nessun'altra soluzione | F4 · Scenario 3 | `f4-no-way` |
 
 Every journey that starts from the menu starts from the Viaggi tab: I miei viaggi (A–D, F–I), or I miei viaggi → Il mio viaggio in corso (J–M). The I miei viaggi widget in Profilo leads to the same page.
@@ -420,7 +420,7 @@ F29 logic: [js/f29/usual-trip.js](js/f29/usual-trip.js) (pure, checked by `node 
 4. **The pause uses weekdays, not dates.** The simulated clock has no calendar; a pause is from a day and hour to a day and hour within the week (F29-R13).
 5. **Two or more trips in use at once.** The Home card (Il mio viaggio) shows the first only; a disruption on a shared leg told once is not simulated (F29 · E19, X26).
 6. **Values the F29 spec leaves [untraced]**, set in `usual-trips.json` `settings`: watching starts 15 minutes before the first leg; 3 similar trips within 10 minutes make a proposal; at most 3 trips are listed when several match.
-7. **Who speaks first.** F2-R10 and F4-R11 say which of the two speaks when both could; here Verifica coincidenza (F2) and Altri modi per tornare (F4) are blocks of the same page.
+7. **Who speaks first.** F2-R10 and F4-R11 say which of the two speaks when both could; here Verifica coincidenza (F2) and Altri modi per arrivare (F4) are blocks of the same page.
 8. **`#journey` becomes `#trip/now`.** The Infomobilità link and `main.js` would change together.
 9. **"Near home"** is [to define] in F4.
 10. **Secondary pages lose the simulated Android bar.** It is drawn by `app-bottom-nav`, so pages without the bottom navigation (Viaggio in corso, the F2/F4 pages, Il viaggio, Nuovo viaggio, Profilo) no longer show it. Splitting it into its own component would put it back. Viaggio in corso is reached from the menu only while a usual trip is in use; otherwise only from a push.

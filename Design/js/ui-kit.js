@@ -99,7 +99,7 @@ const SCREENS = [
   ['app-screen-new-trip', '#trip-new', 'Nuovo viaggio'],
   ['app-screen-connection', '#connection', 'Verifica coincidenza (F2)'],
   ['app-screen-connection-settings', '#connection-settings', 'La mia coincidenza (F2)'],
-  ['app-screen-other-ways', '#other-ways', 'Altri modi per tornare (F4)'],
+  ['app-screen-other-ways', '#other-ways', 'Altri modi per arrivare (F4)'],
   ['app-screen-way', `#other-ways/${otherWays.trips[0].id}`, 'Un altro modo per tornare (F4)'],
   ['app-screen-profile', '#profile', 'Profilo'],
   ['app-screen-notifications', '#notifications', 'Notifiche: Viaggi, Infomobilità, Offerte'],

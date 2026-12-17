@@ -15,6 +15,8 @@
 .suggested { margin-bottom: var(--space-8); } /* 4px more between "Consigliato" and what follows, as in app-connection-check */
 app-badge[hidden] { display: none; }
 .line { font: var(--type-title-card); color: var(--brand-primary); text-transform: capitalize; }
+.changes { font: var(--type-body-default); }
+.changes:empty { display: none; }
 .from, .ends { font: var(--type-body-default); color: var(--content-secondary); }
 .departure { font: var(--type-body-default); font-weight: 600; }
 .duration { display: flex; align-items: center; gap: var(--space-8); font: var(--type-title-card); color: var(--content-primary); }

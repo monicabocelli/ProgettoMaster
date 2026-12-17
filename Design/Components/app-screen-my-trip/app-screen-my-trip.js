@@ -22,7 +22,7 @@ class AppScreenMyTrip extends AppElement {
             <ul class="live-legs" role="list"></ul>
             <p class="advice" role="status" hidden></p>
             <app-text-action href="#connection">Verifica coincidenza</app-text-action>
-            <app-text-action href="#other-ways">Altri modi per tornare</app-text-action>
+            <app-text-action href="#other-ways">Altri modi per arrivare</app-text-action>
           </section>
           <section class="block details">
             <h2 class="block-title details-title"></h2>

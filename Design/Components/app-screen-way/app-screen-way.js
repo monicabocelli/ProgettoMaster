@@ -2,7 +2,7 @@
 // subscription covers it all or an extra ticket is needed, with Acquista. Times shown are the timetable's; the list screen shows today's.
 // Attribute: item-id (from #other-ways/<id>).
 import { AppElement } from '../../js/app-element.js';
-import { subscribe } from '../../js/store.js';
+import { set, subscribe } from '../../js/store.js';
 import { chooseOtherWay } from '../../js/f4/controller.js';
 import { fill } from '../../js/f2/connection-check.js';
 import { wayName } from '../../js/f4/other-way-check.js';
@@ -28,10 +28,10 @@ class AppScreenWay extends AppElement {
           <h2 class="block-title ticket-title"></h2>
           <p class="ticket"></p>
         </section>
-        <app-button class="choose"></app-button>
-        <p class="chosen" role="status"></p>
         <p class="covered"></p>
         <a class="buy" href="#buy"></a>
+        <app-button class="choose"></app-button>
+        <p class="chosen" role="status"></p>
         <app-state-message class="error" kind="error" hidden></app-state-message>
       </div>
     </div>`;
@@ -75,11 +75,12 @@ class AppScreenWay extends AppElement {
     this.$('.choose').textContent = labels.choose;
     // As the choice of F2: the store first, then Home, where Il mio viaggio shows the way chosen.
     this.$('.choose').onclick = () => {
+      set('notice', fill(labels.chosen, { name: wayName(way) })); // said on Home, above Il mio viaggio
       chooseOtherWay(way.id);
       location.hash = '#home';
     };
     this.$('.chosen').hidden = !chosen;
-    this.$('.chosen').textContent = labels.chosen;
+    this.$('.chosen').textContent = fill(labels.chosen, { name: wayName(way) });
     // An extra-urban bus (way.extraTicket): the subscription does not cover it all, so a ticket to buy (not simulated: Acquista, E10).
     this.$('.covered').textContent = way.extraTicket ? labels.extraTicket : labels.covered;
     this.$('.covered').classList.toggle('warning', Boolean(way.extraTicket));

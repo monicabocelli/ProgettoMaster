@@ -1,7 +1,7 @@
 // Screen/Home. Reads state.home from the store (data/home.json) and hands each child its data.
 import { AppElement } from '../../js/app-element.js';
 import { el } from '../../js/dom.js';
-import { subscribe } from '../../js/store.js';
+import { getState, subscribe, takeNotice } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
 import { canWarn, tripName, legText, currentLeg, tripAlerts, legsWithStatus, nextTrip, proposalCard } from '../../js/f29/usual-trip.js';
 import { tripsInUseNow } from '../../js/f29/controller.js';
@@ -22,6 +22,7 @@ class AppScreenHome extends AppElement {
       </header>
 
       <div class="content">
+        <p class="notice" role="status"></p>
         <app-today-trip class="today" hidden></app-today-trip>
 
         <section class="section" aria-labelledby="home-purchases">
@@ -44,6 +45,10 @@ class AppScreenHome extends AppElement {
 
   connectedCallback() {
     this.$('.text-action').onclick = () => this.emit('news-more');
+    // The choice just confirmed in Verifica coincidenza (F2) or on a way (F4), said above Il mio viaggio.
+    // Said until the clock moves on: the next moment of the trip makes it old news.
+    this.$('.notice').textContent = takeNotice() ?? '';
+    this.noticeAt = getState().time;
     this.unsubscribe = subscribe(state => this.render(state));
   }
 
@@ -53,6 +58,7 @@ class AppScreenHome extends AppElement {
 
   render(state) {
     const { home, errors } = state;
+    if (state.time !== this.noticeAt) this.$('.notice').textContent = '';
     this.renderTodayTrip(state);
     this.$('.home').hidden = !home;
     this.$('.error').hidden = Boolean(home);
@@ -87,8 +93,10 @@ class AppScreenHome extends AppElement {
     const trip = tripsInUseNow(state)[0];
     const proposal = data.proposal && proposalCard(data.proposal, labels, '#my-trips');
     // "Parti prima o più tardi?", for today's trip, scheduled or in use, until the rider chose a way in F2 or F4 (then
-    // they are already travelling at the usual time) or today's run was set (Parto ora, or that choice).
-    const leaveNow = t => !state.connectionCheck.choice && !state.disruptionCheck.choice && t.today?.day !== state.day;
+    // they are already travelling at the usual time) or today's run was set (Parto ora, or that choice); not once the
+    // rider has acted on the trip: said "Sono a bordo" (the app does not guess it from where the rider is).
+    const aboard = t => data.onBoard?.tripId === t.id;
+    const leaveNow = t => !state.connectionCheck.choice && !state.disruptionCheck.choice && t.today?.day !== state.day && !aboard(t);
     today.hidden = false;
     if (!canWarn(state)) {
       // Warnings off, or the trip in use paused: what was sent stays (F29-R16).

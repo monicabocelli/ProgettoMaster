@@ -2,7 +2,7 @@
 // (R3, R4; once confirmed it is changed with Modifica viaggio), the usual trips (no limit) and setting one by hand (R7, E3). Reads state.usualTrips and state.usualTripTexts.
 import { AppElement } from '../../js/app-element.js';
 import { el, textWithLink } from '../../js/dom.js';
-import { getState, subscribe, set, setMany } from '../../js/store.js';
+import { getState, subscribe, set, setMany, takeNotice } from '../../js/store.js';
 import { fill } from '../../js/f2/connection-check.js';
 import { tripName, tripLine, proposalCard } from '../../js/f29/usual-trip.js';
 import { saveTrip, tripsInUseNow } from '../../js/f29/controller.js';
@@ -40,6 +40,7 @@ class AppScreenMyTrips extends AppElement {
   connectedCallback() {
     this.$('.confirm').onclick = () => this.confirm();
     this.$('.refuse').onclick = () => this.refuse();
+    this.note = takeNotice() ?? undefined; // a trip just saved in Nuovo viaggio: what saving it gives
     this.unsubscribe = subscribe(state => this.render(state));
   }
 
