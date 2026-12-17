@@ -59,7 +59,7 @@
 **Scenario, part B (read aloud):**
 > Sono passati tre fine settimana. Il sabato e la domenica vai spesso a Milano, da Garbagnate a Cadorna, sempre con lo stesso treno del mattino. Dai un'occhiata all'app e occupati di quello che ha per te.
 
-**Expected path, part B:** Home › card **Il mio viaggio** with the badge **Un viaggio che fai spesso** › **Vedi dettagli** › **I miei viaggi** › proposal card (`app-trip-row`, "L'ho notato dai tuoi spostamenti. Vuoi che lo segua?") › **Conferma** or **No**. (The red dot on the bell › **Notifiche** › **Viaggi** also leads there.)
+**Expected path, part B:** Home › card **Il mio viaggio** with the badge **Un viaggio che fai spesso** › **Vedi dettagli** › **I miei viaggi** › proposal card (`app-trip-row`, "L'ho notato dai tuoi spostamenti. Vuoi aggiungerlo ai tuoi viaggi?") › **Conferma** or **No**. (The red dot on the bell › **Notifiche** › **Viaggi** also leads there.)
 
 **Success criterion:** A: tracking is on (switch or Home button). B: the tester answers the proposal with **Conferma** or **No** and can say what that answer means. Either answer counts; after **Conferma** the trip is listed as **Imparato dai tuoi spostamenti**.
 

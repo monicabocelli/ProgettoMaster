@@ -182,7 +182,7 @@ class AppScreenNewTrip extends AppElement {
     location.hash = '#trip-new/options';
   }
 
-  // The trips found for the last search, each as a card: its hours, its legs and, for the one shorter than all
+  // The trips found for the last search, each as a card: its hours and duration (B2), its legs and, for the one shorter than all
   // the others (several can arrive together), "Viaggio più veloce".
   found(state) {
     const query = state.newTripQuery;
@@ -192,7 +192,7 @@ class AppScreenNewTrip extends AppElement {
     const cards = options.map(option => ({
       option,
       card: {
-        name: `${option.departs} → ${option.arrives}`, legs: option.legs,
+        name: fill(this.texts.labels.tripOption, { departs: option.departs, arrives: option.arrives, minutes: duration(option) }), legs: option.legs,
         badges: options.every(o => o === option || duration(option) < duration(o)) && options.length > 1
           ? [{ label: this.texts.labels.fastest }] : []
       }

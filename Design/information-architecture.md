@@ -344,7 +344,7 @@ The pieces the real app repeats, and where the new pages use them. Structure onl
 | N5 | Way home broken | "Treni per Lissone fermi per un guasto. Da qui puoi tornare con il bus che parte da Sesto San Giovanni alle 18:25 e ferma vicino a casa." | `#trip/now` · 3.5.2 | F4 · 7.1, 8 |
 | N6 | Last stop for the bus | "Scendi a Sesto San Giovanni: da lì il bus per Lissone parte alle 18:25. È l'ultima fermata da cui c'è un bus vicino a casa." | `#trip/now` · 3.5.3 | F4 · 7.3, 8 |
 | N7 | No way found | "Da qui non c'è un altro modo per tornare a Lissone con i mezzi pubblici." | `#trip/now` | F4 · 7.4 |
-| N9 | A usual trip is proposed | "Ho notato un viaggio che fai spesso: <viaggio>. Vuoi che lo segua?" | `#my-trips` · 3.12 | F29-R3, R5 |
+| N9 | A usual trip is proposed | "Ho notato un viaggio che fai spesso: <viaggio>. Vuoi aggiungerlo ai tuoi viaggi?" | `#my-trips` · 3.12 | F29-R3, R5 |
 | N10 | The pause is over | "La pausa è finita: avvisi e posizione tornano come li avevi impostati." | `#my-trips` · 3.12 | F29-R14 |
 | N11 | A saved leg left the timetable | "Il passante S1 delle 06:48 da Garbagnate Milanese non c'è più nell'orario. Scegli un altro viaggio alla stessa ora." | `#my-trips/<id>` · 3.13 | F29 · E8 |
 
