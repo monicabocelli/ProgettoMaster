@@ -5,7 +5,7 @@
     "watchBeforeMinutes": 15,
     "repeatsForProposal": 3,
     "hourSpreadMinutes": 10,
-    "listSize": 3,
+    "listSize": 6,
     "headwayMinutes": {
       "M1": 4,
       "M2": 4,

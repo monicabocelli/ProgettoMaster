@@ -112,26 +112,35 @@ export function missingDay(option, days) {
 }
 
 // Nuovo viaggio in the prototype: whatever the days and hour chosen, the rider goes on. The runs between the two
-// stations nearest to the hour (of departure or of arrival), moved to that hour, every leg by the same minutes.
-// A departure hour is a "from" hour (B10: riders set it early for a margin), so runs leaving at or after it come
-// first, at their own times; only when none does are the nearest runs moved to it.
+// stations, every leg moved by the same minutes. An arrival hour: the runs nearest to it, moved to it.
+// A departure hour is a "from" hour (B10: riders set it early for a margin): the first leg repeats every `every` of its
+// mode from the hour on, one trip each, and every next leg is its first repeat that keeps the run's own change time.
 // shortcut: the mock timetable has a few runs only, so they stand in for any hour and day; with a real timetable, searchTrips (and E7, E17).
+const every = leg => (leg.mode === 'Metro' ? 5 : 30); // shortcut: metro every 5 min, trains and buses every 30; a real timetable has the times.
 export function tripsNear(timetable, { from, to, hourKind, hour }, listSize) {
   const at = option => toMinutes(hourKind === 'arrival' ? option.arrives : option.departs);
   const wanted = toMinutes(hour);
   const runs = timetable.filter(o => o.from === from && o.to === to);
-  const gap = option => Math.abs(at(option) - wanted);
-  const fromHour = hourKind === 'arrival' ? [] : runs.filter(o => at(o) >= wanted).sort((a, b) => gap(a) - gap(b));
-  if (fromHour.length > 0) return fromHour.slice(0, listSize);
-  const nearest = Math.min(...runs.map(gap));
   const move = (time, by) => toTime((toMinutes(time) + by + 1440) % 1440);
-  return runs.filter(o => gap(o) === nearest).slice(0, listSize).map(option => {
-    const by = wanted - at(option);
-    return {
-      ...option, departs: move(option.departs, by), arrives: move(option.arrives, by),
-      legs: option.legs.map(leg => ({ ...leg, departs: move(leg.departs, by), arrives: move(leg.arrives, by) }))
-    };
-  });
+  const shiftLegs = (option, bys) => {
+    const legs = option.legs.map((leg, i) => ({ ...leg, departs: move(leg.departs, bys[i]), arrives: move(leg.arrives, bys[i]) }));
+    return { ...option, departs: legs[0].departs, arrives: legs.at(-1).arrives, legs };
+  };
+  if (hourKind !== 'arrival') {
+    const trips = runs.flatMap(option => {
+      const step = every(option.legs[0]);
+      const first = Math.ceil((wanted - at(option)) / step) * step;
+      return Array.from({ length: listSize }, (_, n) => {
+        const bys = [first + n * step];
+        option.legs.slice(1).forEach(leg => bys.push(Math.ceil(bys.at(-1) / every(leg)) * every(leg)));
+        return { option, bys, leaves: at(option) + bys[0], reaches: toMinutes(option.arrives) + bys.at(-1) };
+      });
+    });
+    return trips.sort((a, b) => a.leaves - b.leaves || a.reaches - b.reaches).slice(0, listSize).map(({ option, bys }) => shiftLegs(option, bys));
+  }
+  const gap = option => Math.abs(at(option) - wanted);
+  const nearest = Math.min(...runs.map(gap));
+  return runs.filter(o => gap(o) === nearest).slice(0, listSize).map(option => shiftLegs(option, option.legs.map(() => wanted - at(option))));
 }
 
 // "Il mio viaggio" with no trip in use: the next followed trip to leave, today after `time` or on the next days of

@@ -80,13 +80,20 @@ assert.deepEqual(search({ from: 'Garbagnate Milanese', to: 'Sesto Marelli', hour
 // Every leg must run on at least one of the days: a weekday bus is not offered for Sunday only.
 assert.deepEqual(search({ from: 'Garbagnate, via Milano', to: 'Sesto Marelli', hour: '06:30', days: ['domenica'] }), []);
 
-// Nuovo viaggio in the prototype: any hour finds the nearest runs, moved to it; another pair of stations, nothing.
+// Nuovo viaggio in the prototype: a departure hour finds every metro from it on (every 5 minutes), each with the first
+// train it catches (every 30); an arrival hour the nearest runs, moved to it; another pair of stations, nothing.
 const near = q => tripsNear(timetable, { hourKind: 'departure', ...q }, settings.listSize);
-assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '17:12' }).map(o => o.id), ['sm-gm-1712', 'sm-gm-1712-cadorna']);
-// B10 — an earlier departure hour finds the runs from that hour on, at their real times, not moved to it.
-assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '17:00' }).map(o => [o.id, o.departs, o.legs[0].departs]), [['sm-gm-1712', '17:12', '17:12'], ['sm-gm-1712-cadorna', '17:12', '17:12']]);
-const later18 = near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '18:00' });
-assert.deepEqual(later18.map(o => [o.departs, o.arrives, o.legs[0].departs, o.legs.at(-1).arrives]), [['18:00', '19:00', '18:00', '19:00'], ['18:00', '19:10', '18:00', '19:10']]);
+const legTimes = o => [o.departs, o.arrives, ...o.legs.flatMap(leg => [leg.departs, leg.arrives])];
+assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '17:12' }).map(o => [o.id, o.departs, o.arrives]).slice(0, 3), [['sm-gm-1712', '17:12', '18:12'], ['sm-gm-1712-cadorna', '17:12', '18:22'], ['sm-gm-1712', '17:17', '18:42']]);
+// B10 — an earlier departure hour finds every metro from that hour on, at its real time, not moved to it.
+assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '17:00' }).map(legTimes), [
+  ['17:02', '18:12', '17:02', '17:15', '17:39', '18:12'], ['17:02', '18:22', '17:02', '17:28', '18:00', '18:22'],
+  ['17:07', '18:12', '17:07', '17:20', '17:39', '18:12'], ['17:07', '18:22', '17:07', '17:33', '18:00', '18:22'],
+  ['17:12', '18:12', '17:12', '17:25', '17:39', '18:12'], ['17:12', '18:22', '17:12', '17:38', '18:00', '18:22']]);
+// The first leg a train or a bus: every 30 minutes.
+assert.deepEqual(near({ from: 'Garbagnate, via Milano', to: 'Sesto Marelli', hour: '06:30' }).map(o => o.departs).slice(0, 2), ['06:30', '07:00']);
+// Past midnight the times wrap.
+assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Garbagnate Milanese', hour: '23:50' }).map(o => o.departs).slice(0, 3), ['23:52', '23:52', '23:57']);
 assert.deepEqual(near({ from: 'Garbagnate Milanese', to: 'Sesto Marelli', hourKind: 'arrival', hour: '08:00' }).map(o => [o.id, o.arrives]), [['gm-sm-0703', '08:00']]);
 assert.deepEqual(near({ from: 'Sesto Marelli', to: 'Milano Cadorna', hour: '08:00' }), []);
 

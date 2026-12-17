@@ -1,5 +1,5 @@
 // F29-R7 · setting a usual trip by hand: days, starting station, destination, hour of departure or of arrival →
-// the trips between the two stations from that hour on, or moved to it when none (tripsNear; E17 only with none) → one picked → shown back
+// the trips between the two stations from that hour on (an arrival hour: moved to it) (tripsNear; E17 only with none) → one picked → shown back
 // (E18 legs with no real time; E9 already on it) → saved as a favourite with all its legs.
 // The trips found open in a page of their own, #trip-new/options (the one arriving first marked "Viaggio più veloce"); its
 // back arrow returns to the form, filled in. A trip found opens in a card from the bottom: its legs, and Salva viaggio.
@@ -182,18 +182,18 @@ class AppScreenNewTrip extends AppElement {
     location.hash = '#trip-new/options';
   }
 
-  // The trips found for the last search, each as a card: its hours, its legs and, for the one arriving before all
-  // the others, "Viaggio più veloce".
+  // The trips found for the last search, each as a card: its hours, its legs and, for the one shorter than all
+  // the others (several can arrive together), "Viaggio più veloce".
   found(state) {
     const query = state.newTripQuery;
     if (!query) return null;
     const options = tripsNear(state.timetable, query, state.usualTrips.settings.listSize);
-    const arrival = option => toMinutes(option.arrives);
+    const duration = option => (toMinutes(option.arrives) - toMinutes(option.departs) + 1440) % 1440;
     const cards = options.map(option => ({
       option,
       card: {
         name: `${option.departs} → ${option.arrives}`, legs: option.legs,
-        badges: options.every(o => o === option || arrival(option) < arrival(o)) && options.length > 1
+        badges: options.every(o => o === option || duration(option) < duration(o)) && options.length > 1
           ? [{ label: this.texts.labels.fastest }] : []
       }
     }));
