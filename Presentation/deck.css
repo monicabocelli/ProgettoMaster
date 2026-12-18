@@ -82,8 +82,7 @@ td, th { padding: 14px 18px; border-bottom: 1px solid #e0e0e0; text-align: left;
 .funnel strong { font-size: 28px; margin-right: 10px; color: var(--green-dark); }
 .funnel .pick { background: var(--green); color: #fff; }
 .funnel .pick strong { color: #fff; }
-.hmw { font-size: 22px; background: #e4f2fd; border-radius: 14px; padding: 18px 26px; }
-.hmw::before { content: "HMW · "; font: 600 22px var(--head); color: var(--info); }
+.hmw { font-size: 30px; background: #e4f2fd; border-radius: 14px; padding: 18px 26px; }
 
 /* Phones */
 .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; flex: 1; min-height: 0; }
