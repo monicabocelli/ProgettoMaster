@@ -71,7 +71,10 @@ button:disabled { cursor: default; opacity: 0.5; }
 .about { display: grid; gap: var(--space-8); }
 .description:empty { display: none; }
 h3 { font: var(--type-body-default); font-weight: 600; }
-.steps { margin: 0; padding-left: var(--space-32); display: grid; gap: var(--space-8); }
+/* The scenario's steps stay hidden: whoever tries the prototype is not told what comes next. */
+.steps { display: none; }
+/* Speed and simulated time are not for changing. */
+.row[hidden] { display: none; }
 .step-time { font-weight: 600; margin-right: var(--space-8); }
 .step-done { color: var(--content-secondary); }
 /* A step that has run: marked in words, the colour only adds to it. */

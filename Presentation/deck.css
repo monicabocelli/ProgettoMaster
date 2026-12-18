@@ -31,7 +31,10 @@ small { font-size: 18px; color: var(--ink-2); font-family: var(--body); font-wei
 .cover h2 { color: #fff; }
 .cover .logo { width: 300px; margin-bottom: 30px; }
 .cover .lead { max-width: 1100px; }
+.cover .slogan { font-family: var(--head); font-weight: 600; font-size: 44px; line-height: 1.2; color: var(--green-mid); margin: 16px 0 12px; }
 .cover .meta { font-family: var(--head); color: var(--green-mid); margin-top: 20px; }
+.cover.thanks { align-items: center; text-align: center; }
+.cover.thanks h1 { font-size: 72px; }
 
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
 .cols.tight { gap: 30px; }
@@ -59,7 +62,7 @@ ol.cards b { display: block; margin-bottom: 8px; }
 .quotes figcaption { font-size: 18px; color: var(--ink-2); margin-top: auto; }
 .steps .num { display: inline-block; background: var(--green); color: #fff; font: 600 18px var(--head); padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
 .steps b { display: block; font-size: 30px; margin-bottom: 10px; color: var(--green); }
-.takeaway { font-size: 30px; margin-top: auto; }
+.takeaway { font-size: 30px; margin-top: auto; background: var(--green); color: #fff; border-radius: 18px; padding: 24px 32px; }
 
 /* Research */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }

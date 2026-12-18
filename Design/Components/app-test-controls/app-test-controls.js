@@ -25,7 +25,7 @@ class AppTestControls extends AppElement {
       <label>Scenario <select class="scenario"></select></label>
       <div class="about">
         <p class="description"></p>
-        <h3>Passi dello scenario</h3>
+        <h3 hidden>Passi dello scenario</h3>
         <ol class="steps"></ol>
       </div>
       <div class="row">
@@ -33,7 +33,7 @@ class AppTestControls extends AppElement {
         <button type="button" class="next">Passo successivo</button>
         <button type="button" class="reset">Reset</button>
       </div>
-      <div class="row">
+      <div class="row" hidden>
         <label>Velocità <select class="speed"></select></label>
         <label>Ora simulata <input class="time" type="time"></label>
         <button type="button" class="go">Vai</button>
