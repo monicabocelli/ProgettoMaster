@@ -20,9 +20,8 @@ function show(index) {
     slide.classList.toggle('active', i === current);
     slide.inert = i !== current; // hidden slides (and the iframe) stay out of the tab order
   });
-  // The live prototype loads only when its slide is first shown.
-  const frame = slides[current].querySelector('iframe[data-src]');
-  if (frame && !frame.src) frame.src = frame.dataset.src;
+  // A design slide replays its interaction in the prototype each time it opens; the others stop.
+  slides.forEach((slide, i) => slide.querySelectorAll('iframe[data-demo]').forEach(frame => (i === current ? playDemo(frame) : stopDemo(frame))));
   count.textContent = `${current + 1} / ${slides.length}`;
   bar.style.width = `${((current + 1) / slides.length) * 100}%`;
   notes.textContent = slides[current].dataset.notes || '';
